@@ -36,4 +36,12 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,11,16,0,tzinfo=p.UTC)),"Kickoff with Boomer and Valenti")
   self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,14,2,17,tzinfo=p.UTC)),"Sharp or Square")
   self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,15,7,0,tzinfo=p.UTC)),"The Daily Juice")
+ def test_publisher_word_segments(self):
+  raw=b'{"segments":[{"speaker":0,"words":[{"start":1,"end":2,"text":"Hello"},{"start":2,"end":3,"text":"world"}]}]}'
+  self.assertEqual(p.published_segments(raw),[{"start":1,"end":3,"text":"Hello world","speaker":0}])
+ def test_vtt_segments(self):
+  raw=b"WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nExample transcript\n\n00:00:04.000 --> 00:00:06.000\nNext segment\n"
+  self.assertEqual(len(p.published_segments(raw)),2)
+ def test_reject_nontranscript(self):
+  self.assertEqual(p.published_segments(b"<html>Not found</html>"),[])
 if __name__=="__main__":unittest.main()

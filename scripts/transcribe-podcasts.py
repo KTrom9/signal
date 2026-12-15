@@ -1,5 +1,5 @@
 """Signal private podcast queue: all three feeds, bounded CPU chunks, durable inventory."""
-import argparse, datetime as dt, email.utils, hashlib, json, pathlib, re, tempfile
+import argparse, datetime as dt, email.utils, hashlib, json, pathlib, re, tempfile, time
 import urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 UTC=dt.timezone.utc
@@ -50,7 +50,12 @@ def read_feed(source,url,now):
   eligible=bool(audio.startswith("https://"))
   # Full shows are retained in inventory. Dedicated segments take priority, not silently discarded.
   priority=0 if source!="Kickoff with Boomer and Valenti" or re.search(r"\b(?:NFL\s+)?Week\s+\d+\s+Picks\b",title,re.I) else 1
-  rows.append(dict(id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority))
+  links=[{"url":n.get("url",""),"type":n.get("type","")} for n in item if n.tag.endswith("}transcript") and n.get("url","").startswith("https://")]
+  # The published Omny clip ID is in the official enclosure path; do not assume arbitrary GUIDs are clip IDs.
+  clip=re.search(r"/clips/([0-9a-f-]{36})/[0-9a-f-]{36}/([0-9a-f-]{36})/audio",audio,re.I)
+  if source in ("The Daily Juice","Sharp or Square") and clip:
+   links.append({"url":"https://api.omny.fm/orgs/"+clip.group(1)+"/clips/"+clip.group(2)+"/transcript?format=JSON","type":"application/json"})
+  rows.append(dict(transcriptLinks=links,id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority))
  return rows
 def complete(row):
  path=ROOT/(row["id"]+".json")
@@ -73,6 +78,7 @@ def choose_next(ready,state,now,partial):
   isfresh=r["date"]>=fresh
   return (0 if isfresh else 1,
           0 if isfresh and r["source"]==preferred else 1,
+          -dt.datetime.fromisoformat(r["publishedAt"]).timestamp() if isfresh else 0,
           r.get("priority",0),
           0 if partial(r) else 1,
           "" if isfresh else state["lastAttempt"].get(r["source"],""),
@@ -103,35 +109,84 @@ def discover(now=None):
   selected["state"]="attempting"
  save(STATE,state)
  return selected
+def published_segments(raw):
+ # Accept timestamped Omny word segments or standard WebVTT/SubRip cues only.
+ try:
+  data=json.loads(raw)
+ except (ValueError,UnicodeError):
+  data=None
+ if isinstance(data,dict):
+  out=[]
+  for seg in data.get("segments",[]):
+   words=seg.get("words",[])
+   if words and all(isinstance(w,dict) and isinstance(w.get("start"),(int,float)) and isinstance(w.get("end"),(int,float)) and isinstance(w.get("text"),str) for w in words):
+    out.append({"start":words[0]["start"],"end":words[-1]["end"],"text":" ".join(w["text"] for w in words),"speaker":seg.get("speaker")})
+  return out
+ def sec(s):
+  parts=s.replace(",",".").split(":")
+  return sum(float(v)*60**i for i,v in enumerate(reversed(parts)))
+ out=[]
+ for match in re.finditer(r"(?m)^((?:\d{1,2}:)?\d{2}:\d{2}[.,]\d{3})\s+-->\s+((?:\d{1,2}:)?\d{2}:\d{2}[.,]\d{3})[^\n]*\n([^\n]+(?:\n(?!\s*\n)[^\n]+)*)",raw.decode("utf-8-sig",errors="replace")):
+  out.append({"start":sec(match[1]),"end":sec(match[2]),"text":re.sub(r"<[^>]+>",""," ".join(match[3].splitlines())).strip()})
+ return out
+
+def publisher_transcript(row):
+ for link in row.get("transcriptLinks",[]):
+  url=link.get("url","")
+  host=urllib.parse.urlparse(url).hostname or ""
+  # Only known publisher-controlled transcript hosts; arbitrary RSS URLs are not fetched.
+  if not any(host==d or host.endswith("."+d) for d in ("omny.fm","omnycontent.com","amperwave.net","audacy.com")): continue
+  try:
+   segments=published_segments(read_url(url,8*1024*1024))
+   if len(segments)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in segments): continue
+   return url,segments
+  except Exception as err:
+   print("Published transcript unavailable:",type(err).__name__,flush=True)
+ return None
+
 def transcribe(row):
- from faster_whisper import WhisperModel
- import subprocess,imageio_ffmpeg,numpy as np
  path=ROOT/(row["id"]+".json")
  old=load(path,{})
+ published=publisher_transcript(row)
+ if published:
+  url,segments=published
+  save(path,{**row,"transcribedAt":nowiso(),"model":"publisher transcript","transcriptSource":url,"status":"machine_transcript_unreviewed","complete":True,"nextOffset":int(segments[-1]["end"]),"segments":segments})
+  print("Saved published transcript",row["id"],"segments",len(segments),flush=True)
+  return True
+ from faster_whisper import WhisperModel
+ import subprocess,imageio_ffmpeg,numpy as np
  offset=int(old.get("nextOffset",0))
  if offset<0 or offset>7200: raise ValueError("Episode exceeds bounded 120-minute transcription window")
+ deadline=time.monotonic()+17*60
+ text=list(old.get("segments",[]))
  with tempfile.TemporaryDirectory() as tmp:
   audio=pathlib.Path(tmp)/"episode.audio"
   audio.write_bytes(read_url(row["audioUrl"],MAX_BYTES))
-  start=max(0,offset-OVERLAP)
-  limit=CHUNK+(offset-start)
-  pcm=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-nostdin","-v","error","-ss",str(start),"-i",str(audio),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=110).stdout
-  samples=np.frombuffer(pcm,dtype="<f4").copy()
-  duration=samples.size/16000
-  if not samples.size and offset==0: raise ValueError("Empty audio")
-  text=list(old.get("segments",[]))
-  if duration>offset-start:
-   model=WhisperModel("small.en",device="cpu",compute_type="int8",cpu_threads=4)
-   segments,_=model.transcribe(samples,language="en",beam_size=3,vad_filter=True,condition_on_previous_text=False)
-   for s in segments:
-    if s.text.strip() and start+s.end>offset and start+s.start>=offset-0.5:
-     text.append({"start":round(start+s.start,2),"end":round(start+s.end,2),"text":s.text.strip(),"avgLogprob":round(s.avg_logprob,3)})
-  done=duration<limit-0.2
-  if done and len(text)<3: raise ValueError("Insufficient transcript")
-  obj={**row,"transcribedAt":nowiso(),"model":"faster-whisper small.en int8","status":"machine_transcript_unreviewed" if done else "machine_transcript_partial","complete":done,"nextOffset":offset+CHUNK,"segments":text}
-  save(path,obj)
-  print("Saved private transcript",row["id"],"complete",done,"segments",len(text),flush=True)
-  return done
+  model=None
+  # One download/model per run; checkpoint every chunk and stop before runner timeout.
+  for _ in range(4):
+   if offset>7200: raise ValueError("Episode exceeds bounded 120-minute transcription window")
+   start=max(0,offset-OVERLAP)
+   limit=CHUNK+(offset-start)
+   pcm=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-nostdin","-v","error","-ss",str(start),"-i",str(audio),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=110).stdout
+   samples=np.frombuffer(pcm,dtype="<f4").copy()
+   duration=samples.size/16000
+   if not samples.size and offset==0: raise ValueError("Empty audio")
+   if duration>offset-start:
+    if model is None: model=WhisperModel("small.en",device="cpu",compute_type="int8",cpu_threads=4)
+    segments,_=model.transcribe(samples,language="en",beam_size=3,vad_filter=True,condition_on_previous_text=False)
+    for s in segments:
+     if s.text.strip() and start+s.end>offset and start+s.start>=offset-0.5:
+      text.append({"start":round(start+s.start,2),"end":round(start+s.end,2),"text":s.text.strip(),"avgLogprob":round(s.avg_logprob,3)})
+   done=duration<limit-0.2
+   if done and len(text)<3: raise ValueError("Insufficient transcript")
+   offset+=CHUNK
+   save(path,{**row,"transcribedAt":nowiso(),"model":"faster-whisper small.en int8","status":"machine_transcript_unreviewed" if done else "machine_transcript_partial","complete":done,"nextOffset":offset,"segments":text})
+   print("Saved private transcript",row["id"],"complete",done,"segments",len(text),flush=True)
+   if done:return True
+   if time.monotonic()+5*60>deadline:break
+ return False
+
 def main():
  p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");args=p.parse_args()
  candidate=pathlib.Path(args.candidate)
@@ -150,7 +205,7 @@ def main():
   current.pop("retryAfter",None);current.pop("error",None)
  except Exception as err:
   current["state"]="failed";current["error"]=str(err)[:220]
-  current["retryAfter"]=(dt.datetime.now(UTC)+dt.timedelta(hours=24)).isoformat()
+  current["retryAfter"]=(dt.datetime.now(UTC)+dt.timedelta(minutes=30)).isoformat()
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()

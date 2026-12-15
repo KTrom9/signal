@@ -4,7 +4,7 @@ on:
     # UTC cron; below comments show December Eastern Standard Time.
     - cron: '37 6,8 * * *'     # Daily Juice: 1:37, 3:37 AM ET
     - cron: '17 18 * * 2,4'    # Sharp: Tuesday/Thursday 1:17 PM
-    - cron: '47 20 * * 2,4'    # Sharp: Tuesday/Thursday 3:47 PM
+    - cron: '47 19 * * 2,4'    # Sharp: Tuesday/Thursday 2:47 PM
     - cron: '17 15 * * 5'      # Boomer/Valenti: Friday 10:17 AM
     - cron: '47 18 * * 5'      # Boomer/Valenti: Friday 1:47 PM
     - cron: '17 17,18 * * 0'   # Sharp: Sunday 12:17, 1:17 PM
@@ -27,7 +27,7 @@ jobs:
     # Fail closed until the repository owner confirms a zero-spend Actions budget.
     if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -53,7 +53,7 @@ jobs:
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-pipeline/data.json
       - name: Inventory all three feeds and select next audio chunk
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
-      - name: Transcribe at most one episode on CPU
+      - name: Retrieve publisher transcript or continue one episode on CPU
         run: |
           if test -f /tmp/signal-candidate.json; then
             python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
