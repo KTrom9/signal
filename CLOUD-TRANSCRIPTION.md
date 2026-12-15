@@ -1,0 +1,7 @@
+# Cloud podcast transcription
+
+The private GitHub Actions workflow runs Faster-Whisper on hosted Linux CPU runners, not a personal PC. Initial scope: Boomer and Valenti's dedicated weekly picks episodes only, rolling 30 days, newest first. One new eligible episode per job. No audio retained. Private transcript branch signal-transcripts is excluded from Vercel deployment; machine transcripts are not published to main. The research automation must independently verify exact lines, host attribution and results before publishing summaries. No Pinnacle access.
+
+Cost safety: twice daily schedule, 12-minute maximum job duration, at most 744 scheduled runner minutes in a 31-day month, plus manual runs. Account-wide GitHub minutes are shared. Before enabling the workflow, verify an Actions budget with stop-usage enabled and $0 additional spending (or that no paid usage is possible). Then set repository Actions variable SIGNAL_FREE_RUNNER_APPROVED to true. No user credentials or paid APIs needed. The scheduled job skips until this condition is met. Manual run is available from Actions after activation. No guarantee of transcription accuracy; flag low confidence and never infer picks from ambiguous text.
+
+Workflow requires Actions enabled and contents write permission for its built-in token. Verify first successful run and private branch before using transcripts. RSS or model download errors are surfaced in Actions. No picks are imported by this runner alone.

@@ -12,5 +12,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "signal-transcripts": false
+    }
+  }
 }

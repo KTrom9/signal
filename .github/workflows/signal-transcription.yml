@@ -1,0 +1,50 @@
+name: Signal private podcast transcription
+on:
+  schedule:
+    - cron: '17 10,22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: signal-transcription
+  cancel-in-progress: false
+jobs:
+  transcribe:
+    # Fail closed until the repository owner confirms a zero-spend Actions budget.
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Open private transcript branch
+        run: |
+          git config user.name 'Signal Transcription'
+          git config user.email 'signal-transcription@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin signal-transcripts >/dev/null; then
+            git fetch origin signal-transcripts
+            git switch -C signal-transcripts FETCH_HEAD
+          else
+            git switch -c signal-transcripts
+          fi
+          git show "${GITHUB_SHA}:scripts/transcribe-podcasts.py" > /tmp/signal-transcribe.py
+          # Retain the current deploy exclusion in this private branch.
+          git show "${GITHUB_SHA}:vercel.json" > vercel.json
+      - name: Detect unprocessed dedicated picks segment
+        run: python /tmp/signal-transcribe.py --discover
+      - name: Transcribe at most one episode on CPU
+        run: |
+          if test -f /tmp/signal-candidate.json; then
+            python -m pip install --disable-pip-version-check faster-whisper==1.2.1
+            python /tmp/signal-transcribe.py
+          fi
+      - name: Preserve private transcript without publishing raw audio or text to main
+        run: |
+          if test -d .signal-private/transcripts; then
+            git add .signal-private/transcripts vercel.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Archive unreviewed Signal machine transcript'
+              git push origin HEAD:refs/heads/signal-transcripts
+            fi
+          fi
