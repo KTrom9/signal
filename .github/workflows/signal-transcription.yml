@@ -45,10 +45,16 @@ jobs:
           mkdir -p /tmp/signal-pipeline
           for f in transcribe-podcasts.py score-candidates.py test-pipeline.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
+          mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
+          git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
+          git show "${GITHUB_SHA}:scripts/test-market-intelligence.mjs" > /tmp/signal-market/scripts/test-market-intelligence.mjs
+          git show "${GITHUB_SHA}:package.json" > /tmp/signal-market/package.json
           # Retain the current deploy exclusion in this private branch.
           git show "${GITHUB_SHA}:vercel.json" > vercel.json
       - name: Test score matching and pipeline safeguards
         run: python /tmp/signal-pipeline/test-pipeline.py
+      - name: Test market adapter without provider requests
+        run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Collect completed-game score candidates
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-pipeline/data.json
       - name: Inventory all three feeds and select next audio chunk
