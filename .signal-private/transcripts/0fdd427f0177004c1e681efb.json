@@ -10,12 +10,12 @@
   "eligible": true,
   "priority": 0,
   "state": "attempting",
-  "lastAttempt": "2026-12-15T19:09:43.089355+00:00",
-  "transcribedAt": "2026-12-15T19:13:41.178709+00:00",
+  "lastAttempt": "2026-12-15T19:20:20.767605+00:00",
+  "transcribedAt": "2026-12-15T19:25:14.400687+00:00",
   "model": "faster-whisper small.en int8",
   "status": "machine_transcript_partial",
   "complete": false,
-  "nextOffset": 1080,
+  "nextOffset": 2160,
   "segments": [
     {
       "start": 0.0,
@@ -2476,6 +2476,2274 @@
       "end": 1080.2,
       "text": "Yeah, just, I mean, just off the top, I just.",
       "avgLogprob": -0.148
+    },
+    {
+      "start": 1082.08,
+      "end": 1086.8,
+      "text": "thing went long for us to have to cover it. Like the coach not kicking field goals, they're",
+      "avgLogprob": -0.306
+    },
+    {
+      "start": 1086.8,
+      "end": 1091.36,
+      "text": "just very bizarro world for KOS. Penalty on a ball that went deep downfield",
+      "avgLogprob": -0.306
+    },
+    {
+      "start": 1091.36,
+      "end": 1093.2,
+      "text": "and got him to the goal line. Like I remember all of it.",
+      "avgLogprob": -0.306
+    },
+    {
+      "start": 1093.84,
+      "end": 1098.0,
+      "text": "And think about how much more healthy Detroit was at that point in the season.",
+      "avgLogprob": -0.306
+    },
+    {
+      "start": 1098.0,
+      "end": 1101.44,
+      "text": "thing about Minnesota. I mean, obviously we've talked about the bad injuries to defense since then, but",
+      "avgLogprob": -0.166
+    },
+    {
+      "start": 1102.0,
+      "end": 1106.64,
+      "text": "adding Kirk to this team and we're getting Kirk off a really bad game of extended rest,",
+      "avgLogprob": -0.166
+    },
+    {
+      "start": 1106.64,
+      "end": 1110.56,
+      "text": "which I really like as well. If Kirk was a young quarterback, maybe that would matter more to me",
+      "avgLogprob": -0.166
+    },
+    {
+      "start": 1110.56,
+      "end": 1115.68,
+      "text": "because it's more time to get in his head. A veteran pro like him, that's just, that's like",
+      "avgLogprob": -0.166
+    },
+    {
+      "start": 1115.68,
+      "end": 1119.76,
+      "text": "the dream scenario. You're getting an extended time with a guy who should bounce back. Kirk",
+      "avgLogprob": -0.166
+    },
+    {
+      "start": 1119.76,
+      "end": 1124.08,
+      "text": "always tends to bounce back on those types of games. And, you know, I talked a little about",
+      "avgLogprob": -0.166
+    },
+    {
+      "start": 1124.08,
+      "end": 1128.76,
+      "text": "He's got a voodoo on him. I mean the Vikings did on those Thursday night games. They're 0-9 historically Kirk",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1128.88,
+      "end": 1131.18,
+      "text": "His career I think was one of five against the spread",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1131.64,
+      "end": 1134.48,
+      "text": "Throw that stuff out because it's like I know this another prime time game",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1134.48,
+      "end": 1138.06,
+      "text": "But this is a game where I still have like I did last week",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1138.06,
+      "end": 1143.78,
+      "text": "I have them I had Detroit way rated lower than the books do so I had them to set five",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1143.78,
+      "end": 1145.78,
+      "text": "I just came to five and a half. So right there",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1146.28,
+      "end": 1150.52,
+      "text": "The talk all the time. That's a key number everything under six. So it's like alright, this was six",
+      "avgLogprob": -0.266
+    },
+    {
+      "start": 1150.52,
+      "end": 1153.08,
+      "text": "could have been talking to Detroit,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1153.08,
+      "end": 1155.52,
+      "text": "but if I'm getting two points of value potential",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1155.52,
+      "end": 1156.76,
+      "text": "on this Viking side,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1156.76,
+      "end": 1158.36,
+      "text": "and we still don't know the status of Gibbs yet,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1158.36,
+      "end": 1160.7,
+      "text": "I assume he's gonna try to play,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1160.7,
+      "end": 1164.06,
+      "text": "but to me, this is the dream for Brian Flores,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1164.06,
+      "end": 1165.98,
+      "text": "knowing that that's a banged up offensive line,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1165.98,
+      "end": 1168.48,
+      "text": "they're gonna live and die on 50-50 deep pulse.",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1168.48,
+      "end": 1170.2,
+      "text": "I mean, you saw that game against Tennessee,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1170.2,
+      "end": 1171.96,
+      "text": "that's how they were able to change that game, right?",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1171.96,
+      "end": 1173.56,
+      "text": "They decided to keep taking deep shots",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1173.56,
+      "end": 1175.36,
+      "text": "with Jameson Williams until it hit.",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1175.36,
+      "end": 1177.0,
+      "text": "You cannot do that against the Vikings.",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1177.0,
+      "end": 1179.08,
+      "text": "So I just, these type of games,",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1179.08,
+      "end": 1183.28,
+      "text": "They're going to tee off on golf and it's just a, it's a bad number and going to be probably",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1183.28,
+      "end": 1184.88,
+      "text": "the most public dog of the week in my opinion.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1184.88,
+      "end": 1186.36,
+      "text": "I don't know what the early, the early betting is.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1186.36,
+      "end": 1188.0,
+      "text": "I haven't talked to much bookmakers yet.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1188.0,
+      "end": 1191.92,
+      "text": "I will obviously, by the time we have a Thursday show, but to me, the general public, just",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1191.92,
+      "end": 1196.32,
+      "text": "like I talked about the jets in Denver last week, they walk in, they look for these easy",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1196.32,
+      "end": 1197.48,
+      "text": "lines that just don't make sense.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1197.48,
+      "end": 1200.72,
+      "text": "And they're going to look at this one saying, well, divisionally, these teams are basically",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1200.72,
+      "end": 1201.72,
+      "text": "equal record.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1201.72,
+      "end": 1202.8,
+      "text": "And I'm getting three and a half points.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1202.8,
+      "end": 1204.8,
+      "text": "Like this is going to be a coin flip close game.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1204.8,
+      "end": 1205.8,
+      "text": "And I'm done.",
+      "avgLogprob": -0.174
+    },
+    {
+      "start": 1205.8,
+      "end": 1209.3,
+      "text": "Minnesota, more likely than not, could roll in this game.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1209.3,
+      "end": 1211.2,
+      "text": "By the way, I'm checking it right now.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1211.2,
+      "end": 1212.58,
+      "text": "Very, very early.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1212.58,
+      "end": 1216.24,
+      "text": "25% of bets, 25% of bets, remember, not money,",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1216.24,
+      "end": 1219.08,
+      "text": "bets on the Minnesota Vikings.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1219.08,
+      "end": 1223.08,
+      "text": "To your point, this could be a very, very public dog",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1223.98,
+      "end": 1226.38,
+      "text": "in the Detroit Lions in this game.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1226.38,
+      "end": 1229.06,
+      "text": "That's fascinating.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1229.06,
+      "end": 1232.82,
+      "text": "That discrepancy is freaking massive",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1232.82,
+      "end": 1234.52,
+      "text": "as I look at it right now.",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 1234.52,
+      "end": 1235.52,
+      "text": "That's unbelievable.",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1237.68,
+      "end": 1239.06,
+      "text": "You don't have to wait until March",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1239.06,
+      "end": 1240.84,
+      "text": "with our friends at Poly Market.",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1240.84,
+      "end": 1243.68,
+      "text": "We're starting bracket season early.",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1243.68,
+      "end": 1245.96,
+      "text": "Build your college football bracket in the app",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1245.96,
+      "end": 1247.88,
+      "text": "and share with your friends and squads.",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1247.88,
+      "end": 1251.2,
+      "text": "The Poly Market CFB bracket builder lets you pick",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1251.2,
+      "end": 1255.52,
+      "text": "the outcome of each game and builds a combo for you.",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1255.52,
+      "end": 1257.6,
+      "text": "You don't have to worry about your market being busted",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1257.6,
+      "end": 1260.08,
+      "text": "after the first round because on Poly Market,",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1260.08,
+      "end": 1263.44,
+      "text": "you can keep making brackets throughout the playoffs,",
+      "avgLogprob": -0.14
+    },
+    {
+      "start": 1263.44,
+      "end": 1267.4,
+      "text": "trading college football on your terms as the bracket unfolds.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1267.68,
+      "end": 1270.74,
+      "text": "Polymarket is a federally regulated prediction market",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1271.04,
+      "end": 1274.58,
+      "text": "and the best way to trade the college football playoff.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1274.88,
+      "end": 1278.02,
+      "text": "Use promo code sharp to get $25 free.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1278.62,
+      "end": 1282.28,
+      "text": "When you trade just $10, trade responsibly.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1282.38,
+      "end": 1283.92,
+      "text": "Can't tailgate without my burgers.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1283.92,
+      "end": 1284.72,
+      "text": "Thanks, man.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1284.72,
+      "end": 1287.32,
+      "text": "And the tailgate without Pepsi is just people eating in a parking lot.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1287.46,
+      "end": 1288.02,
+      "text": "There you go.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1289.92,
+      "end": 1291.76,
+      "text": "Taste down Pepsi.",
+      "avgLogprob": -0.292
+    },
+    {
+      "start": 1291.76,
+      "end": 1297.44,
+      "text": "Level up your tailgating food with Pepsi, because food deserves Pepsi. Official soft drink of the NFL.",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1297.44,
+      "end": 1299.92,
+      "text": "I hope I don't have to cancel again tonight.",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1299.92,
+      "end": 1304.08,
+      "text": "Chronic migraine means 15 or more headache days a month, each lasting four hours or more.",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1304.08,
+      "end": 1308.24,
+      "text": "Botox, on a batch of linum toxin A, prevents headaches in adults with chronic migraine.",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1308.24,
+      "end": 1310.96,
+      "text": "It is not approved for those with 14 or fewer headache days a month.",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1310.96,
+      "end": 1314.56,
+      "text": "Botox, the number one prescribed branded chronic migraine preventive treatment,",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1314.56,
+      "end": 1318.72,
+      "text": "prevents, on average, eight to nine headache days a month, versus six to seven for placebo.",
+      "avgLogprob": -0.103
+    },
+    {
+      "start": 1318.72,
+      "end": 1322.64,
+      "text": "Prescription Botox is injected by your doctor. Effects of Botox may spread hours to weeks",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1322.64,
+      "end": 1326.0,
+      "text": "after injection causing serious symptoms. Alert your doctor right away as difficulty",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1326.0,
+      "end": 1329.84,
+      "text": "swallowing, speaking, breathing, eye problems or muscle weakness can be signs of a life-threatening",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1329.84,
+      "end": 1333.04,
+      "text": "condition. Patients with these conditions before injection are at highest risk. Side",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1333.04,
+      "end": 1336.64,
+      "text": "effects may include allergic reactions, neck and injection site pain, fatigue and headache.",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1336.64,
+      "end": 1339.84,
+      "text": "Allergic reactions can include rash, welts, asthma symptoms and dizziness.",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1339.84,
+      "end": 1343.44,
+      "text": "Don't receive Botox if there's a skin infection. Tell your doctor your medical history, muscle",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1343.44,
+      "end": 1347.76,
+      "text": "or nerve conditions, including ALS Lou Gehrig's disease, myasthenia gravis or Lambert-Eton syndrome",
+      "avgLogprob": -0.078
+    },
+    {
+      "start": 1347.76,
+      "end": 1351.68,
+      "text": "and medications, including botulinum toxins, as these may increase the risk of serious side effects.",
+      "avgLogprob": -0.188
+    },
+    {
+      "start": 1351.68,
+      "end": 1357.84,
+      "text": "Ask your doctor. Visit BotoxChronicMigraine.com or call 1-800-44-Botox to learn more.",
+      "avgLogprob": -0.188
+    },
+    {
+      "start": 1357.84,
+      "end": 1361.92,
+      "text": "Yes, the talk on New York, Tony AO. You look at your phone bill and the number didn't match",
+      "avgLogprob": -0.188
+    },
+    {
+      "start": 1361.92,
+      "end": 1366.88,
+      "text": "what you signed up for. What's your plan? Keep paying whatever they charge you? Boost mobile.",
+      "avgLogprob": -0.188
+    },
+    {
+      "start": 1366.88,
+      "end": 1373.04,
+      "text": "$25 a month. Unlimited data? Talk and text forever. That's the price. It doesn't creep up.",
+      "avgLogprob": -0.188
+    },
+    {
+      "start": 1373.04,
+      "end": 1376.72,
+      "text": "No contract, no price hikes, just a locked price",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1376.72,
+      "end": 1377.76,
+      "text": "that stays locked.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1377.76,
+      "end": 1381.0,
+      "text": "After 30 gigabytes of data, speeds will be slowed.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1381.0,
+      "end": 1384.64,
+      "text": "$25 a month will auto pay taxes and fees extra.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1384.64,
+      "end": 1387.36,
+      "text": "Lock it in at boostmobile.com.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1387.36,
+      "end": 1389.64,
+      "text": "That's boostmobile.com.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1389.64,
+      "end": 1391.28,
+      "text": "Hey, it's Jason Timm from Hoops Tonight.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1391.28,
+      "end": 1392.96,
+      "text": "There's nothing better than the holidays.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1392.96,
+      "end": 1395.28,
+      "text": "The house is full, music is playing,",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1395.28,
+      "end": 1397.0,
+      "text": "cousins are talking trash over games.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1397.0,
+      "end": 1398.28,
+      "text": "It's like the family group chat",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1398.28,
+      "end": 1400.24,
+      "text": "finally made it to real life.",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1400.24,
+      "end": 1402.96,
+      "text": "And right there, when you need something refreshing,",
+      "avgLogprob": -0.129
+    },
+    {
+      "start": 1402.96,
+      "end": 1405.52,
+      "text": "is Sprite Winter Spice Cranberry.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1405.52,
+      "end": 1407.04,
+      "text": "It has that crisp cranberry flavor",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1407.04,
+      "end": 1409.3,
+      "text": "with a smooth winter spice twist.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1409.3,
+      "end": 1411.52,
+      "text": "Just feels made for festive moments like these,",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1411.52,
+      "end": 1413.24,
+      "text": "whether you're cooking with your auntie,",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1413.24,
+      "end": 1414.72,
+      "text": "laughing with old friends,",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1414.72,
+      "end": 1416.24,
+      "text": "or catching up with the favorite cousin",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1416.24,
+      "end": 1417.68,
+      "text": "that you haven't seen all year.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1417.68,
+      "end": 1420.52,
+      "text": "Sprite keeps the celebration bright and refreshing.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1420.52,
+      "end": 1422.02,
+      "text": "It's the perfect holiday sip.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1422.02,
+      "end": 1425.16,
+      "text": "It's light, flavorful, festive, and worth sharing.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1425.16,
+      "end": 1427.12,
+      "text": "But heads up, Sprite Winter Spice Cranberry",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1427.12,
+      "end": 1428.96,
+      "text": "is only here for a limited time.",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1428.96,
+      "end": 1430.64,
+      "text": "So grab it now, throw it in the fridge,",
+      "avgLogprob": -0.093
+    },
+    {
+      "start": 1430.64,
+      "end": 1433.18,
+      "text": "and crack another open to keep the good vibes flowing.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1433.18,
+      "end": 1435.44,
+      "text": "Your favorite flavor has officially arrived.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1435.44,
+      "end": 1437.6,
+      "text": "Sprite, winter spice cranberry.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1437.6,
+      "end": 1440.32,
+      "text": "Sprite, obey your thirst.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1440.32,
+      "end": 1441.2,
+      "text": "Oh boy.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1441.2,
+      "end": 1442.64,
+      "text": "Baltimore at Pittsburgh.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1442.64,
+      "end": 1445.24,
+      "text": "Pittsburgh is a two and a half point favorite",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1445.24,
+      "end": 1447.84,
+      "text": "even after last night's debacle.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1447.84,
+      "end": 1449.16,
+      "text": "The only thing keeping it there",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1449.16,
+      "end": 1451.88,
+      "text": "is the fact the Ravens came off another debacle.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1451.88,
+      "end": 1454.52,
+      "text": "Simon, you are a fan of history.",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1454.52,
+      "end": 1458.88,
+      "text": "With new coaches, new players, new situations,",
+      "avgLogprob": -0.106
+    },
+    {
+      "start": 1458.88,
+      "end": 1460.58,
+      "text": "you are going to have an opinion",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1460.58,
+      "end": 1463.52,
+      "text": "about the side to play here, I think,",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1463.52,
+      "end": 1467.34,
+      "text": "because historically the dogs in the series cover,",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1467.34,
+      "end": 1471.36,
+      "text": "that was a legacy of 20 years of rock fights",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1471.36,
+      "end": 1475.14,
+      "text": "between John Harbaugh and Mike Tomlin.",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1476.6,
+      "end": 1479.8,
+      "text": "Professionals seem to be adhering to that rule",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1479.8,
+      "end": 1482.8,
+      "text": "because every time, at least before last night,",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1482.8,
+      "end": 1485.46,
+      "text": "that the public was betting this game up to three,",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1485.46,
+      "end": 1487.58,
+      "text": "professionals were buying it back",
+      "avgLogprob": -0.118
+    },
+    {
+      "start": 1487.58,
+      "end": 1489.78,
+      "text": "and moving it down to two and a half.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1489.78,
+      "end": 1492.06,
+      "text": "I will, I don't even know if I'll watch this game,",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1492.06,
+      "end": 1494.18,
+      "text": "let alone bet this game.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1494.18,
+      "end": 1495.62,
+      "text": "Do you have a strong opinion?",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1496.5,
+      "end": 1500.02,
+      "text": "Yeah, people know I'm the ultimate Mason Rudolph hater.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1500.02,
+      "end": 1501.26,
+      "text": "I'm just super down on them.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1501.26,
+      "end": 1503.9,
+      "text": "I just never, never understood the love and the hype",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1503.9,
+      "end": 1505.54,
+      "text": "and you're really just betting Pittsburgh",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1505.54,
+      "end": 1506.38,
+      "text": "because I kept talking about it,",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1506.38,
+      "end": 1507.58,
+      "text": "the situation and numbers.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1507.58,
+      "end": 1510.1,
+      "text": "And last night you just saw a catch up to him.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1510.1,
+      "end": 1512.86,
+      "text": "I mean, I know Troy Aikman's basically giving up on life",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1512.86,
+      "end": 1514.02,
+      "text": "and talking on football games,",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1514.02,
+      "end": 1516.06,
+      "text": "but even he was smart enough to notice",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1516.06,
+      "end": 1518.94,
+      "text": "that the score is 17 to six and it's like,",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1518.94,
+      "end": 1521.26,
+      "text": "that feels like an impossible number to come back from",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1521.26,
+      "end": 1523.42,
+      "text": "if you have missed Rudolph as your quarterback.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1523.42,
+      "end": 1524.74,
+      "text": "And it was, he put up, I think,",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1524.74,
+      "end": 1525.96,
+      "text": "three points the rest of the game.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1525.96,
+      "end": 1529.7,
+      "text": "So it's just two touchdowns and three games offensively",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1529.7,
+      "end": 1530.74,
+      "text": "since he's taken over.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1530.74,
+      "end": 1534.34,
+      "text": "They're terrible on the flip side, you know,",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1534.34,
+      "end": 1537.38,
+      "text": "this Ravens team, I mean, we can go through it.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1537.38,
+      "end": 1540.26,
+      "text": "32 points against Tampa, pretty good defense.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1540.26,
+      "end": 1543.5,
+      "text": "23 points against Houston, pretty good defense.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1543.5,
+      "end": 1544.56,
+      "text": "Carolina is not the best,",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 1544.56,
+      "end": 1546.96,
+      "text": "So they put up 33 points against them.",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1546.96,
+      "end": 1551.24,
+      "text": "So we want to knock them, but it is Jensi Minter we've been knocking, but it's like Jacobia",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1551.24,
+      "end": 1555.48,
+      "text": "Brissett's come into that offense and they've moved the ball every week and put up points.",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1555.48,
+      "end": 1558.88,
+      "text": "So yeah, am I going to probably be on the Ravens?",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1558.88,
+      "end": 1560.52,
+      "text": "Unfortunately, which I just talked about the trend.",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1560.52,
+      "end": 1563.76,
+      "text": "We blindly back the trend of backing the dogs in this conference.",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1563.76,
+      "end": 1567.64,
+      "text": "Like you said, it doesn't matter over the years, the quarterbacks have always changed.",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1567.64,
+      "end": 1570.44,
+      "text": "The coaches, I guess, have always been the same and that could be the difference going",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1570.44,
+      "end": 1571.44,
+      "text": "forward.",
+      "avgLogprob": -0.244
+    },
+    {
+      "start": 1571.44,
+      "end": 1576.56,
+      "text": "Historically these teams just play very close divisionally and I think it's gonna be the same here where it just feels like a coinflip game",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1576.56,
+      "end": 1580.98,
+      "text": "I know it sounds crazy because the Ravens blow so many leads",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1580.98,
+      "end": 1587.18,
+      "text": "But they're one of these teams where they just if they just figured that stuff out that could easily be sitting here with the same",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1587.18,
+      "end": 1591.98,
+      "text": "Record as Pittsburgh or at least 500 said they're four and eight or four and out over there are now and they're just",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1592.98,
+      "end": 1599.28,
+      "text": "The one the worst teams on football for public perception, but I look at this game. It's just like yeah coinflip game",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1599.28,
+      "end": 1603.32,
+      "text": "I'll take the dog obviously and yeah, I'm like you it's not a game",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1603.32,
+      "end": 1604.94,
+      "text": "I'm gonna try to watch in any meaningful way",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1604.94,
+      "end": 1608.22,
+      "text": "But yeah, if there's some type of value here and I think there is no Ravens",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1608.22,
+      "end": 1614.16,
+      "text": "I'm gonna take a position on it, but the position would be let's see if we can get it back to three before",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1614.92,
+      "end": 1617.36,
+      "text": "You take the two and a half or do you think the three is gone?",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1618.16,
+      "end": 1621.18,
+      "text": "Which was a bit widely available yesterday. Yeah",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1621.68,
+      "end": 1624.74,
+      "text": "I would be shocked if you get back there just cuz Mason was so bad",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1624.76,
+      "end": 1628.32,
+      "text": "Like the public is not running to the window now to back Pittsburgh where last night",
+      "avgLogprob": -0.204
+    },
+    {
+      "start": 1628.32,
+      "end": 1630.64,
+      "text": "Not just pros were on Pittsburgh,",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1630.64,
+      "end": 1632.36,
+      "text": "but the general public was because of the bad weather.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1632.36,
+      "end": 1633.84,
+      "text": "Like you could talk yourself into why",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1633.84,
+      "end": 1636.32,
+      "text": "you were taking Pittsburgh last night.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1636.32,
+      "end": 1639.2,
+      "text": "I mean, it's so hard to talk yourself into that once again,",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1639.2,
+      "end": 1642.52,
+      "text": "where it's like, you just saw nothing from them offensively.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1642.52,
+      "end": 1645.6,
+      "text": "So yeah, I'll be interested where this one number goes,",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1645.6,
+      "end": 1646.58,
+      "text": "but yeah, professional wise,",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1646.58,
+      "end": 1649.28,
+      "text": "I just think the pros will all be up on the Ravens.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1649.28,
+      "end": 1650.76,
+      "text": "Cleveland Browns are visiting",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1650.76,
+      "end": 1652.72,
+      "text": "the New York football Giants.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1652.72,
+      "end": 1655.12,
+      "text": "The Giants are two and a half point favorites.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1655.12,
+      "end": 1658.04,
+      "text": "Simon, this is Chad's choice.",
+      "avgLogprob": -0.162
+    },
+    {
+      "start": 1658.04,
+      "end": 1661.78,
+      "text": "We had a long conversation about this on Sunday",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1661.78,
+      "end": 1664.48,
+      "text": "and I was a little bit in the dumps.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1664.48,
+      "end": 1667.16,
+      "text": "Apologize if you're hearing the sirens on La Cienega",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1667.16,
+      "end": 1669.38,
+      "text": "outside my hotel right now.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1669.38,
+      "end": 1671.86,
+      "text": "But you said something, I was down in the dumps",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1671.86,
+      "end": 1674.72,
+      "text": "because I had bet on the Giants",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1674.72,
+      "end": 1676.92,
+      "text": "when it got to nine and a half",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1676.92,
+      "end": 1678.32,
+      "text": "and then they just looked awful.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1678.32,
+      "end": 1680.24,
+      "text": "And you said that that's something I took to heart",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1680.24,
+      "end": 1684.16,
+      "text": "which was, isn't this when you back the Giants?",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1684.16,
+      "end": 1685.0,
+      "text": "Yeah.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1685.0,
+      "end": 1686.14,
+      "text": "And it is.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1686.14,
+      "end": 1686.98,
+      "text": "So I did.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 1686.98,
+      "end": 1688.42,
+      "text": "I bet the Giants a two and a half.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1688.42,
+      "end": 1689.58,
+      "text": "The line's gonna move to three.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1689.58,
+      "end": 1691.98,
+      "text": "So if you're listening to this, it's still a two and a half.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1691.98,
+      "end": 1694.16,
+      "text": "Go get it if you want that.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1694.16,
+      "end": 1695.9,
+      "text": "That game against Seattle turned out to be",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1695.9,
+      "end": 1699.38,
+      "text": "like a worst case scenario for JJ and the Giants,",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1699.38,
+      "end": 1701.46,
+      "text": "which is why the wise guys were all over it",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1701.46,
+      "end": 1703.94,
+      "text": "and moved it from seven to nine and a half.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1703.94,
+      "end": 1706.18,
+      "text": "Meanwhile, the Browns are getting all the shine, right?",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1706.18,
+      "end": 1707.66,
+      "text": "Chador was nearly perfect.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1707.66,
+      "end": 1709.64,
+      "text": "What was it, 30 of 33.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1709.64,
+      "end": 1712.86,
+      "text": "They are eight and five.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1712.86,
+      "end": 1716.1,
+      "text": "They're one gate back of Cincy, a team they just beat.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1716.1,
+      "end": 1719.34,
+      "text": "But they beat Cincy when Cincy didn't have T Higgins",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1719.34,
+      "end": 1721.14,
+      "text": "and the game was slop.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1721.14,
+      "end": 1726.14,
+      "text": "I think we have sort of competing perceptions",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1726.66,
+      "end": 1728.54,
+      "text": "giving us some value.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1728.54,
+      "end": 1732.64,
+      "text": "And then I went and looked and before those two games,",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1732.64,
+      "end": 1736.9,
+      "text": "the line, the look ahead line was three and a half to four.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1736.9,
+      "end": 1738.96,
+      "text": "I think that's really what it should be now.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1738.96,
+      "end": 1741.46,
+      "text": "And it probably is gonna at least end up at three.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1742.74,
+      "end": 1745.3,
+      "text": "So I'm taking the Giants back at home in a must-win game",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 1745.3,
+      "end": 1748.34,
+      "text": "against a very, very beloved Cleveland Browns.",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1749.96,
+      "end": 1752.2,
+      "text": "Yeah, and like I said, a very simple spot read",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1752.2,
+      "end": 1754.18,
+      "text": "of like, this is gonna be the pro side of the Giants.",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1754.18,
+      "end": 1755.96,
+      "text": "And like you said, early action points that out",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1755.96,
+      "end": 1757.7,
+      "text": "where now it is moving towards three.",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1757.7,
+      "end": 1759.5,
+      "text": "So yeah, hopefully people can get it in time.",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1759.5,
+      "end": 1762.9,
+      "text": "And it's situationally, you're looking at a Giants team",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1762.9,
+      "end": 1764.46,
+      "text": "that basically just played what I just told you",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1764.46,
+      "end": 1767.02,
+      "text": "is the two teams that are giving professional betters",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1767.02,
+      "end": 1769.34,
+      "text": "the most confidence in the entire league, right?",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1769.34,
+      "end": 1771.54,
+      "text": "49ers in Seattle.",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1771.54,
+      "end": 1774.46,
+      "text": "So yeah, they got ragdolled by those two teams.",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1774.46,
+      "end": 1777.22,
+      "text": "You and the 49ers, they were in that game competitively,",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1777.22,
+      "end": 1778.58,
+      "text": "but yeah, their shine is gone.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1778.58,
+      "end": 1779.54,
+      "text": "They burned people now.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1779.54,
+      "end": 1780.58,
+      "text": "People have backed this team.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1780.58,
+      "end": 1781.94,
+      "text": "Two weeks in a row, it was big dogs,",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1781.94,
+      "end": 1784.98,
+      "text": "Perry Berry public dogs, burned them,",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1784.98,
+      "end": 1786.06,
+      "text": "and now they're totally off of it.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1786.06,
+      "end": 1787.34,
+      "text": "On the flip side, like you said,",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1787.34,
+      "end": 1788.66,
+      "text": "this is a beloved Cleveland team.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1788.66,
+      "end": 1792.7,
+      "text": "Now, your only fear here is how do we price Shador?",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1792.7,
+      "end": 1795.86,
+      "text": "And we're two weeks in the Shador Sanders experience",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1795.86,
+      "end": 1798.76,
+      "text": "with Todd Monken, and the books don't add up pricing.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1798.76,
+      "end": 1799.7,
+      "text": "I mean, it's simple as that.",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1799.7,
+      "end": 1801.46,
+      "text": "You look at these last couple of games and it's like,",
+      "avgLogprob": -0.215
+    },
+    {
+      "start": 1801.46,
+      "end": 1805.18,
+      "text": "Okay, are we still under price, under value him?",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1805.18,
+      "end": 1808.06,
+      "text": "Cause I told you that was a Cleveland spot",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1808.06,
+      "end": 1809.06,
+      "text": "against the Bengals.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1809.06,
+      "end": 1811.18,
+      "text": "So I didn't want to overreact to the red, overrated to it.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1811.18,
+      "end": 1812.98,
+      "text": "The Browns always cover and went,",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1812.98,
+      "end": 1815.86,
+      "text": "or not just win, but cover at home, especially as a dog.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1815.86,
+      "end": 1817.18,
+      "text": "That one told sideways, right?",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1817.18,
+      "end": 1818.02,
+      "text": "What was it?",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1818.02,
+      "end": 1819.96,
+      "text": "27 to 10, big blowout win.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1819.96,
+      "end": 1822.62,
+      "text": "Then you have the worst team we talked about in football.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1822.62,
+      "end": 1824.1,
+      "text": "And even then we were a little gunshot",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1824.1,
+      "end": 1825.66,
+      "text": "cause we were still unsure about the door.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1825.66,
+      "end": 1826.9,
+      "text": "Like that's how I was killing myself.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1826.9,
+      "end": 1828.58,
+      "text": "We had talked to ourselves about taking that three.",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1828.58,
+      "end": 1829.58,
+      "text": "I was over at three, I should say,",
+      "avgLogprob": -0.278
+    },
+    {
+      "start": 1829.58,
+      "end": 1832.1,
+      "text": "but we didn't put in the contest at three and a half,",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1832.1,
+      "end": 1832.94,
+      "text": "blow them out.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1832.94,
+      "end": 1835.22,
+      "text": "Shador, historical game, all-time game.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1835.22,
+      "end": 1836.46,
+      "text": "We look at the stats he puts up,",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1836.46,
+      "end": 1838.26,
+      "text": "and I know you could call him Charlie Checkdown,",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1838.26,
+      "end": 1840.26,
+      "text": "but he still made the throws.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1840.26,
+      "end": 1842.38,
+      "text": "You can't say it about Shador last year.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1842.38,
+      "end": 1843.98,
+      "text": "Like I said, you watched the film.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1843.98,
+      "end": 1846.18,
+      "text": "He couldn't help himself push the ball downfield",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1846.18,
+      "end": 1847.14,
+      "text": "and make the bad decision.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1847.14,
+      "end": 1849.38,
+      "text": "So that's the fear here.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1849.38,
+      "end": 1851.1,
+      "text": "Are we underrating too much of Cleveland?",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1851.1,
+      "end": 1853.78,
+      "text": "But I just look at a Cleveland side that,",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1853.78,
+      "end": 1854.9,
+      "text": "yeah, they've been good,",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1854.9,
+      "end": 1856.14,
+      "text": "but it's a little bit of fool's gold.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1856.14,
+      "end": 1858.06,
+      "text": "People are buying high on them.",
+      "avgLogprob": -0.222
+    },
+    {
+      "start": 1858.06,
+      "end": 1862.14,
+      "text": "I think they are a talented team, but this should be probably, like you said, three and",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1862.14,
+      "end": 1863.14,
+      "text": "a half, four.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1863.14,
+      "end": 1866.78,
+      "text": "Like the Giants are a good team, especially at home, and they're coming off two really",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1866.78,
+      "end": 1868.22,
+      "text": "hard games.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1868.22,
+      "end": 1872.58,
+      "text": "And I look at this as such a letdown spot for the Browns who are feeling themselves in",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1872.58,
+      "end": 1873.58,
+      "text": "the flip side.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1873.58,
+      "end": 1876.66,
+      "text": "The Giants have been humbled and they need, like you said, they desperately need this",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1876.66,
+      "end": 1877.66,
+      "text": "game.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1877.66,
+      "end": 1878.66,
+      "text": "So it really is about the number.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1878.66,
+      "end": 1881.62,
+      "text": "Hopefully people can still get the two and a half because once it gets to three, three",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1881.62,
+      "end": 1885.82,
+      "text": "and a half, it's not as enticing to take a Giants team here, but that's, that's going",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1885.82,
+      "end": 1889.26,
+      "text": "the pro side of the public is I think coming pretty heavy on the brown side.",
+      "avgLogprob": -0.156
+    },
+    {
+      "start": 1889.26,
+      "end": 1891.34,
+      "text": "Yeah, the other thing to consider Denzel Boston.",
+      "avgLogprob": -0.156
+    },
+    {
+      "start": 1893.82,
+      "end": 1900.14,
+      "text": "He might not be playing in this game. It's still to be determined. Obviously, I don't think the",
+      "avgLogprob": -0.156
+    },
+    {
+      "start": 1900.14,
+      "end": 1905.42,
+      "text": "Browns defense we love, we normally love the Browns defense at home. We don't know what the",
+      "avgLogprob": -0.156
+    },
+    {
+      "start": 1905.42,
+      "end": 1911.02,
+      "text": "impact of not having Carson Schwessinger in the middle of that defense for the Browns is yet",
+      "avgLogprob": -0.156
+    },
+    {
+      "start": 1911.02,
+      "end": 1917.02,
+      "text": "against a good team. They played a really bad team in the Falcons. So I do think that also has more",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1917.02,
+      "end": 1922.94,
+      "text": "of an impact. People are only paying attention to what the Browns did and what Trudeau did.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1922.94,
+      "end": 1926.38,
+      "text": "I give him credit for taking the checkdowns because like you said, he wasn't doing it in",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1926.38,
+      "end": 1932.7,
+      "text": "the past. Credit to Todd Munkin, another John Harbaugh versus an assistant game like you had",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1932.7,
+      "end": 1938.3,
+      "text": "last weekend. We're taking the Giants, minus two and a half. But Brown's defense doesn't",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1938.3,
+      "end": 1942.1,
+      "text": "travel. So I don't I don't want to say I say that they really",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1942.1,
+      "end": 1945.88,
+      "text": "don't don't try. I mean, they lost the Saints before they had",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1945.88,
+      "end": 1948.84,
+      "text": "this homestead of they won three straight or no, they lost. They",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1948.84,
+      "end": 1952.72,
+      "text": "lost to Vegas, but they basically are home Cleveland. I",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1952.72,
+      "end": 1956.24,
+      "text": "mean, home for Houston, home for Vegas, home for Cynthia, then",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1956.24,
+      "end": 1960.74,
+      "text": "home for Atlanta. Like that you won't see a team just have, you",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1960.74,
+      "end": 1963.44,
+      "text": "know, a bunch of home games in a row like that. It was very",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1963.44,
+      "end": 1968.12,
+      "text": "bizarre world. So it's lining up. Yeah, exactly. Cincinnati",
+      "avgLogprob": -0.269
+    },
+    {
+      "start": 1968.12,
+      "end": 1976.04,
+      "text": "Carolina. I said it on Sunday night. I bet it on Sunday night. Carolina plus three and a half.",
+      "avgLogprob": -0.105
+    },
+    {
+      "start": 1976.68,
+      "end": 1982.68,
+      "text": "When we were on the show, the line actually dipped to three and then it went back up to three and a",
+      "avgLogprob": -0.105
+    },
+    {
+      "start": 1982.68,
+      "end": 1987.4,
+      "text": "half. I think it's going to go back to three. So if people like Carolina, they might want to start",
+      "avgLogprob": -0.105
+    },
+    {
+      "start": 1987.4,
+      "end": 1994.76,
+      "text": "grabbing Carolina at three and a half. I'm a little surprised that it didn't stay at three",
+      "avgLogprob": -0.105
+    },
+    {
+      "start": 1994.76,
+      "end": 2001.4,
+      "text": "or at least bounce back down that there wasn't resistance at the three and a half.",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2001.4,
+      "end": 2005.28,
+      "text": "Forget about Bryce Young as a dog at home.",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2005.28,
+      "end": 2006.96,
+      "text": "You know we love Bryce Young.",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2006.96,
+      "end": 2010.98,
+      "text": "Everyone who listens knows that we love this Panthers team in this spot.",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2010.98,
+      "end": 2017.64,
+      "text": "With Bryce Young, they are well over 500 at home as underdogs.",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2017.64,
+      "end": 2022.88,
+      "text": "The last few seasons, I think it's three seasons, he is six and two straight up as",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2022.88,
+      "end": 2023.88,
+      "text": "an underdog.",
+      "avgLogprob": -0.116
+    },
+    {
+      "start": 2023.88,
+      "end": 2030.04,
+      "text": "covering he's winning and they will get no credit for beating up the Saints I",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2030.04,
+      "end": 2033.84,
+      "text": "think the Bengals will get a little bit too much credit for beating the Chiefs",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2033.84,
+      "end": 2038.52,
+      "text": "so I'm taking the hook if it's there I'm taking it I am I am gonna be the fish",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2038.52,
+      "end": 2045.17,
+      "text": "that takes the hook yeah exactly that's that's just it's a line that I mean",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2045.17,
+      "end": 2047.69,
+      "text": "just there's certain games you can't avoid this is one of them where it's",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2047.69,
+      "end": 2051.13,
+      "text": "as soon as we saw it's like all right well hopefully pros do come in it",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2051.13,
+      "end": 2053.89,
+      "text": "because we're definitely the suckers right now we're immediately my so this",
+      "avgLogprob": -0.19
+    },
+    {
+      "start": 2053.89,
+      "end": 2057.73,
+      "text": "when it just, you expect a close game and the Panthers should be able to cover and we",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 2057.73,
+      "end": 2061.69,
+      "text": "lose it. It's going to be some stupid play by Brad Shung in the game. It's going to cost",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 2061.69,
+      "end": 2066.19,
+      "text": "us this cover because it just equal, equal teams. Like I keep saying, I just think the",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 2066.19,
+      "end": 2071.77,
+      "text": "NFC is much better. I know it's the best team in the worst division in all football.",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 2071.77,
+      "end": 2076.77,
+      "text": "You could say in the NFC South, which is fair, but it's just, I look at this team.",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 2076.77,
+      "end": 2080.85,
+      "text": "I'm just like, man, Panthers are so competitive. They've been in so many close competitive games.",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 2080.85,
+      "end": 2084.33,
+      "text": "I mean, the one that really burned me, I'm thinking back to is again, we were all",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2084.33,
+      "end": 2086.89,
+      "text": "over Panthers at home against Denver.",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2086.93,
+      "end": 2091.35,
+      "text": "They're plus three, plus three and a half and Denver one, 26 to 21.",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2092.03,
+      "end": 2095.69,
+      "text": "And like, that's my fear here, where it's just something stupid is going to happen.",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2095.69,
+      "end": 2096.25,
+      "text": "We're going to burn them.",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2096.25,
+      "end": 2098.27,
+      "text": "What's a good number, a good matchup.",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2098.27,
+      "end": 2099.45,
+      "text": "I still would go back in time.",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2099.45,
+      "end": 2102.69,
+      "text": "I still would bet that Panthers game against, if anyone, I know now against",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2102.69,
+      "end": 2105.93,
+      "text": "Denver, it's like still don't trust Denver is a big favor like that against",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2105.93,
+      "end": 2108.77,
+      "text": "a playoff team, like the Panthers that burned us same with Joe Burrow and",
+      "avgLogprob": -0.246
+    },
+    {
+      "start": 2108.77,
+      "end": 2111.17,
+      "text": "this bangle steam. It's like, yeah, they're going to move the",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2111.17,
+      "end": 2114.17,
+      "text": "ball and put up points, but I think the Panthers can do the",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2114.17,
+      "end": 2116.65,
+      "text": "same thing. So that's, that's the issue I'm having here. We're",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2116.65,
+      "end": 2119.37,
+      "text": "just, we're coming off a Panthers team. We just put up 51",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2119.37,
+      "end": 2121.89,
+      "text": "points and they're getting zero respect from the shop. Like if",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2121.89,
+      "end": 2123.81,
+      "text": "this had gone to three, I'd be much more confident about it.",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2123.81,
+      "end": 2126.47,
+      "text": "But the fact that it bounced right back, which just shows me",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2126.47,
+      "end": 2128.89,
+      "text": "like, I don't know who it is. I'll try to find out, but",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2128.93,
+      "end": 2130.77,
+      "text": "obviously there's a really smart group that's taking a",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2130.77,
+      "end": 2133.69,
+      "text": "position on the bangles and I can't hate it. I think it's",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2133.69,
+      "end": 2136.89,
+      "text": "like, it's a fishy line. So I get why they're doing that",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2136.89,
+      "end": 2139.37,
+      "text": "where they're begging us to take the Panthers",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2139.37,
+      "end": 2141.13,
+      "text": "and I'm about to oblige.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2141.13,
+      "end": 2143.65,
+      "text": "Well, look, it bounced back",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2143.65,
+      "end": 2146.25,
+      "text": "because of the team they played last week,",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2146.25,
+      "end": 2147.85,
+      "text": "which is the next game on the board,",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2147.85,
+      "end": 2151.87,
+      "text": "the New Orleans Saints, who nobody really has faith in,",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2151.87,
+      "end": 2153.91,
+      "text": "especially a lot of wise guys were bettin' the Saints",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2153.91,
+      "end": 2156.53,
+      "text": "last week and they got totally burned.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 2157.49,
+      "end": 2159.85,
+      "text": "New Orleans is playing Tampa Bay.",
+      "avgLogprob": -0.168
     }
   ]
 }
