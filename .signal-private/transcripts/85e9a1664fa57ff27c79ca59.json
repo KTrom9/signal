@@ -1,0 +1,1184 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1b41a267-bef7-46e0-acc1-b4ef005581dd/transcript?format=SubRip&t=1792991594",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1b41a267-bef7-46e0-acc1-b4ef005581dd/transcript?format=WebVTT&t=1792991594",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1b41a267-bef7-46e0-acc1-b4ef005581dd/transcript?format=TextWithTimestamps&t=1792991594",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1b41a267-bef7-46e0-acc1-b4ef005581dd/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "85e9a1664fa57ff27c79ca59",
+  "title": "Top 4 Bets for Monday | NBA Picks, Monday Night Football & Sports Equinox",
+  "publishedAt": "2026-10-26T05:13:27+00:00",
+  "date": "2026-10-26",
+  "source": "The Daily Juice",
+  "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-monday-nba-picks-monday-night-football-sports-equinox",
+  "audioUrl": "https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/1b41a267-bef7-46e0-acc1-b4ef005581dd/audio.mp3?utm_source=Podcast&in_playlist=cddd4ab4-85f4-4769-9ca3-b2d70144b8ef",
+  "guid": "1b41a267-bef7-46e0-acc1-b4ef005581dd",
+  "eligible": true,
+  "priority": 0,
+  "state": "queued",
+  "transcribedAt": "2026-12-15T21:52:59.593387+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1b41a267-bef7-46e0-acc1-b4ef005581dd/transcript?format=SubRip&t=1792991594",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 771,
+  "segments": [
+    {
+      "start": 15.64,
+      "end": 17.36,
+      "text": "Speaker 1: What's up, guys? How are you? Happy Monday."
+    },
+    {
+      "start": 17.42,
+      "end": 20.7,
+      "text": "Speaker 2: Welcome into a new episode of the Daily Juice podcast."
+    },
+    {
+      "start": 20.76,
+      "end": 23.34,
+      "text": "Speaker 2: My name is Matt Peralt. You guys can follow me"
+    },
+    {
+      "start": 23.4,
+      "end": 26.18,
+      "text": "Speaker 2: across all of my socials. And we ended the week"
+    },
+    {
+      "start": 26.92,
+      "end": 31.09,
+      "text": "Speaker 2: with a winning Sunday. If you played everything, we went"
+    },
+    {
+      "start": 31.21,
+      "end": 34.18,
+      "text": "Speaker 2: six and three that from the live stream. But on"
+    },
+    {
+      "start": 34.22,
+      "end": 37.099,
+      "text": "Speaker 2: the daily juice, it's an official two in one mark."
+    },
+    {
+      "start": 37.659,
+      "end": 40.34,
+      "text": "Speaker 2: Steelers get there with a three nothing lead at the"
+    },
+    {
+      "start": 40.4,
+      "end": 43.42,
+      "text": "Speaker 2: end of the first quarter. The Buccaneers blew the doors"
+    },
+    {
+      "start": 43.52,
+      "end": 45.86,
+      "text": "Speaker 2: off the Panthers. That was the best bet of the day."
+    },
+    {
+      "start": 46.729,
+      "end": 49.57,
+      "text": "Speaker 2: And then the 49ers just fell apart in the second half."
+    },
+    {
+      "start": 49.93,
+      "end": 51.87,
+      "text": "Speaker 2: And I don't know what the heck that was, but"
+    },
+    {
+      "start": 51.909,
+      "end": 54.09,
+      "text": "Speaker 2: a bad performance. Niners lose."
+    },
+    {
+      "start": 54.25,
+      "end": 55.31,
+      "text": "Speaker 1: Chiefs lose."
+    },
+    {
+      "start": 55.49,
+      "end": 60.32,
+      "text": "Speaker 2: The Minnesota Vikings are the last team left standing who"
+    },
+    {
+      "start": 60.66,
+      "end": 64.819,
+      "text": "Speaker 2: are undefeated in the NFL. They will not be undefeated"
+    },
+    {
+      "start": 64.86,
+      "end": 68.56,
+      "text": "Speaker 2: for much longer, given the way that they play. But OK,"
+    },
+    {
+      "start": 69.319,
+      "end": 73.52,
+      "text": "Speaker 2: they play their schedule. Schedule hasn't been all that difficult,"
+    },
+    {
+      "start": 73.58,
+      "end": 76.1,
+      "text": "Speaker 2: but they are 6-0 and Viking fans are all running"
+    },
+    {
+      "start": 76.16,
+      "end": 81.53,
+      "text": "Speaker 2: around talking about how, oh, okay, your quarterback is Kyler Murray. Sorry,"
+    },
+    {
+      "start": 81.86,
+      "end": 84.91,
+      "text": "Speaker 2: I'm just not in on the Vikings, but congratulations. So"
+    },
+    {
+      "start": 85.63,
+      "end": 89.75,
+      "text": "Speaker 2: here we are headed towards a sports equinox day. How"
+    },
+    {
+      "start": 89.77,
+      "end": 96.3,
+      "text": "Speaker 2: about this? Four, all four major leagues in action tonight."
+    },
+    {
+      "start": 97.06,
+      "end": 99.9,
+      "text": "Speaker 2: Major League Baseball with the World Series, the NFL with"
+    },
+    {
+      "start": 99.97999999999999,
+      "end": 103.94,
+      "text": "Speaker 2: Monday Night Football, the NBA and the NHL."
+    },
+    {
+      "start": 104.5,
+      "end": 107.19,
+      "text": "Speaker 1: So, of course, we're going to do a parlay, right?"
+    },
+    {
+      "start": 107.39,
+      "end": 107.84,
+      "text": "Speaker 1: Why not?"
+    },
+    {
+      "start": 107.92,
+      "end": 110.13,
+      "text": "Speaker 2: We haven't done one in a while. It is a"
+    },
+    {
+      "start": 110.22999999999999,
+      "end": 113.83,
+      "text": "Speaker 2: sports equinox parlay day for us today. I do have"
+    },
+    {
+      "start": 113.89,
+      "end": 117.15,
+      "text": "Speaker 2: three other plays to give you guys, including a polymarket"
+    },
+    {
+      "start": 117.33,
+      "end": 117.95,
+      "text": "Speaker 2: pick of the."
+    },
+    {
+      "start": 117.88,
+      "end": 121.02,
+      "text": "Speaker 1: Day as well to give you here. But before we"
+    },
+    {
+      "start": 121.04,
+      "end": 121.48,
+      "text": "Speaker 1: do that."
+    },
+    {
+      "start": 122.17,
+      "end": 124.52,
+      "text": "Speaker 2: And one of the bets I'm going to give you"
+    },
+    {
+      "start": 124.68,
+      "end": 128.32,
+      "text": "Speaker 2: here on the Daily Juice is going to be posted"
+    },
+    {
+      "start": 128.5,
+      "end": 133.2,
+      "text": "Speaker 2: to two different places. One, the betting pros app, and"
+    },
+    {
+      "start": 133.24,
+      "end": 136.64,
+      "text": "Speaker 2: the other is the game day app. Now, if you"
+    },
+    {
+      "start": 136.68,
+      "end": 139.75,
+      "text": "Speaker 2: don't know what the game day app is, the game"
+    },
+    {
+      "start": 139.78,
+      "end": 144.76,
+      "text": "Speaker 2: day app is your one stop shop for everything. You"
+    },
+    {
+      "start": 144.82,
+      "end": 149.06,
+      "text": "Speaker 2: can't watch every game, but game day can. It'll sync"
+    },
+    {
+      "start": 149.1,
+      "end": 153.53,
+      "text": "Speaker 2: your sports books to track every play, every bet, all live."
+    },
+    {
+      "start": 154.16899999999998,
+      "end": 157.73,
+      "text": "Speaker 2: You can see exactly what you need, follow the players"
+    },
+    {
+      "start": 157.79,
+      "end": 161.71,
+      "text": "Speaker 2: that matter, and catch the highlights without leaving the app."
+    },
+    {
+      "start": 162.21,
+      "end": 165.22,
+      "text": "Speaker 2: If you play fantasy, this is all in one app."
+    },
+    {
+      "start": 165.62,
+      "end": 170.4,
+      "text": "Speaker 2: Betting and fantasy tied. It's live for all the sports"
+    },
+    {
+      "start": 170.44,
+      "end": 173.32,
+      "text": "Speaker 2: you love, from the NFL to college football to the"
+    },
+    {
+      "start": 173.44,
+      "end": 177.22,
+      "text": "Speaker 2: NBA and It's got you covered. Game day is free."
+    },
+    {
+      "start": 177.6,
+      "end": 183.31,
+      "text": "Speaker 2: You can download it today at bettingpros.com slash game day."
+    },
+    {
+      "start": 183.59,
+      "end": 188.75,
+      "text": "Speaker 2: That's bettingpros.com slash game day. Now I need to learn"
+    },
+    {
+      "start": 188.81,
+      "end": 192.419,
+      "text": "Speaker 2: how to post picks on that site still. So I'm"
+    },
+    {
+      "start": 192.46,
+      "end": 195.06,
+      "text": "Speaker 2: still learning game day. So if you don't have the"
+    },
+    {
+      "start": 195.1,
+      "end": 197.67000000000002,
+      "text": "Speaker 2: game day app yet, go get it. But if you"
+    },
+    {
+      "start": 197.71,
+      "end": 201.35,
+      "text": "Speaker 2: have the betting pros app already, I will post on"
+    },
+    {
+      "start": 201.49,
+      "end": 203.77,
+      "text": "Speaker 2: if you follow me at Sports Talk Matt on the"
+    },
+    {
+      "start": 203.81,
+      "end": 207.31,
+      "text": "Speaker 2: betting pros app, I will put. One of the four"
+    },
+    {
+      "start": 207.35,
+      "end": 210.12,
+      "text": "Speaker 2: bets up here on the betting pros app. And I"
+    },
+    {
+      "start": 210.28,
+      "end": 212.28,
+      "text": "Speaker 2: also will put it on the game day app as well."
+    },
+    {
+      "start": 212.57999999999998,
+      "end": 214.8,
+      "text": "Speaker 2: So go download the game day app in case you"
+    },
+    {
+      "start": 214.92000000000002,
+      "end": 216.56,
+      "text": "Speaker 2: if you don't have the betting pros app, go to"
+    },
+    {
+      "start": 216.57999999999998,
+      "end": 218.62,
+      "text": "Speaker 2: the game day app. That's more universal. But if you"
+    },
+    {
+      "start": 218.64,
+      "end": 221.02,
+      "text": "Speaker 2: just have the betting pros app, I'll put it in"
+    },
+    {
+      "start": 221.06,
+      "end": 225.0,
+      "text": "Speaker 2: both places. What's the bet? Well, it's the Boston Celtics"
+    },
+    {
+      "start": 225.12,
+      "end": 229.62,
+      "text": "Speaker 2: first half team total. Up against the Bulls tonight. OK,"
+    },
+    {
+      "start": 230.06,
+      "end": 232.86,
+      "text": "Speaker 2: this is one of these numbers that will not post"
+    },
+    {
+      "start": 233.02,
+      "end": 236.63,
+      "text": "Speaker 2: until a couple of hours before tip time. But I"
+    },
+    {
+      "start": 236.69,
+      "end": 239.69,
+      "text": "Speaker 2: think Boston's in for a big first half. OK, this"
+    },
+    {
+      "start": 239.75,
+      "end": 242.51,
+      "text": "Speaker 2: is a bet we have made three years running now"
+    },
+    {
+      "start": 242.87,
+      "end": 246.47,
+      "text": "Speaker 2: with the Celtics for team total. It should be somewhere"
+    },
+    {
+      "start": 246.61,
+      "end": 252.17,
+      "text": "Speaker 2: around the lower 60s, like 62, 63, somewhere in that range."
+    },
+    {
+      "start": 252.55,
+      "end": 255.07,
+      "text": "Speaker 2: When we get into the upper 50s, we jump on"
+    },
+    {
+      "start": 255.13,
+      "end": 257.849,
+      "text": "Speaker 2: it quickly, right? But this has been something, if you're"
+    },
+    {
+      "start": 258.01,
+      "end": 261.58,
+      "text": "Speaker 2: a OG Daily Juice person, you know that this has"
+    },
+    {
+      "start": 261.6,
+      "end": 264.0,
+      "text": "Speaker 2: been a very popular bet for mine for a while."
+    },
+    {
+      "start": 264.5,
+      "end": 267.82,
+      "text": "Speaker 2: Celtics first half team total here against the Bulls."
+    },
+    {
+      "start": 268.08,
+      "end": 268.92,
+      "text": "Speaker 1: Let's see where it is."
+    },
+    {
+      "start": 269.02,
+      "end": 271.9,
+      "text": "Speaker 2: But I will put both those bets, that one bet"
+    },
+    {
+      "start": 272.04,
+      "end": 274.61,
+      "text": "Speaker 2: on both the game day app and the Betting Pros"
+    },
+    {
+      "start": 274.81,
+      "end": 280.81,
+      "text": "Speaker 2: app later today. Tip time is 7 p.m., 7, I think, right? 7.15,"
+    },
+    {
+      "start": 280.81,
+      "end": 283.1,
+      "text": "Speaker 2: somewhere in the Eastern time. I'll put it out midday"
+    },
+    {
+      "start": 283.19,
+      "end": 285.64,
+      "text": "Speaker 2: sometime around like noon."
+    },
+    {
+      "start": 285.38,
+      "end": 287.8,
+      "text": "Speaker 1: Pacific, 3 p.m. Eastern is when it will go up."
+    },
+    {
+      "start": 288.22,
+      "end": 293.84000000000003,
+      "text": "Speaker 2: Do not at me on the Discord channel and ask me,"
+    },
+    {
+      "start": 294.04,
+      "end": 299.08,
+      "text": "Speaker 2: where's the bet? Okay? Do not at me on the"
+    },
+    {
+      "start": 299.12,
+      "end": 301.52,
+      "text": "Speaker 2: Discord channel and ask me where the bet is."
+    },
+    {
+      "start": 301.75,
+      "end": 304.13,
+      "text": "Speaker 1: I'm going to post it. It will be there. You"
+    },
+    {
+      "start": 304.17,
+      "end": 306.63,
+      "text": "Speaker 1: will have time to do whatever you want with it."
+    },
+    {
+      "start": 307.39,
+      "end": 309.52,
+      "text": "Speaker 2: But I will post it, but it's going to be"
+    },
+    {
+      "start": 309.839,
+      "end": 312.82,
+      "text": "Speaker 2: after pushing the odds and after I do some other"
+    },
+    {
+      "start": 312.86,
+      "end": 316.64,
+      "text": "Speaker 2: stuff and probably midday Pacific time is when I'll get"
+    },
+    {
+      "start": 316.7,
+      "end": 318.279,
+      "text": "Speaker 2: to it to be able to post it for the"
+    },
+    {
+      "start": 318.32,
+      "end": 319.7,
+      "text": "Speaker 2: game Eastern time."
+    },
+    {
+      "start": 319.8,
+      "end": 320.04,
+      "text": "Speaker 1: Okay."
+    },
+    {
+      "start": 320.06,
+      "end": 322.93,
+      "text": "Speaker 2: So if it's like three o'clock Eastern and it hasn't"
+    },
+    {
+      "start": 322.97,
+      "end": 325.65,
+      "text": "Speaker 2: appeared yet on the discord channel or on the betting"
+    },
+    {
+      "start": 325.67,
+      "end": 328.789,
+      "text": "Speaker 2: pros app or on the game day app, pump the brakes."
+    },
+    {
+      "start": 329.05,
+      "end": 330.789,
+      "text": "Speaker 1: It will be there. I promise you."
+    },
+    {
+      "start": 330.81,
+      "end": 335.599,
+      "text": "Speaker 2: Okay. Okay. Now let's talk about the sports Equinox parlay"
+    },
+    {
+      "start": 336.1,
+      "end": 337.64,
+      "text": "Speaker 2: for sports for bets."
+    },
+    {
+      "start": 338.15999999999997,
+      "end": 340.15,
+      "text": "Speaker 1: I'm not going to go too deep into each one."
+    },
+    {
+      "start": 340.18,
+      "end": 341.659,
+      "text": "Speaker 2: I'm just going to tell you what I am betting"
+    },
+    {
+      "start": 341.72,
+      "end": 343.82,
+      "text": "Speaker 2: is a plus four 30 parlay that you can be"
+    },
+    {
+      "start": 343.839,
+      "end": 344.279,
+      "text": "Speaker 2: a part of."
+    },
+    {
+      "start": 344.8,
+      "end": 346.43,
+      "text": "Speaker 1: It's over four to one."
+    },
+    {
+      "start": 346.44,
+      "end": 351.90999999999997,
+      "text": "Speaker 2: The Edmonton Oilers are at home against the Detroit Red Wings. Okay."
+    },
+    {
+      "start": 352.55,
+      "end": 355.33,
+      "text": "Speaker 2: I'm going to go money line here with this one."
+    },
+    {
+      "start": 355.63,
+      "end": 359.55,
+      "text": "Speaker 2: Edmonton at home against a Red Wings team that really"
+    },
+    {
+      "start": 359.67,
+      "end": 363.27,
+      "text": "Speaker 2: isn't all that great. This should be a W. You"
+    },
+    {
+      "start": 363.33,
+      "end": 367.63,
+      "text": "Speaker 2: have a 4-4-3. Red Wings team, they're 1-1-2 on the road."
+    },
+    {
+      "start": 367.71,
+      "end": 371.469,
+      "text": "Speaker 2: The Edmonton Oilers are 8-2-1 on the year. They're 3-2-1"
+    },
+    {
+      "start": 371.61,
+      "end": 374.87,
+      "text": "Speaker 2: at home. Let's get the W here for the Edmonton"
+    },
+    {
+      "start": 374.99,
+      "end": 379.97,
+      "text": "Speaker 2: Oilers in any way possible. The OKC Thunder is just"
+    },
+    {
+      "start": 380.029,
+      "end": 382.9,
+      "text": "Speaker 2: saw one of their teammates snap his leg in half."
+    },
+    {
+      "start": 383.2,
+      "end": 390.1,
+      "text": "Speaker 2: I mean, literally, really bad situation going on with the"
+    },
+    {
+      "start": 390.16,
+      "end": 395.4,
+      "text": "Speaker 2: Thunder as Jalen Williams suffered a significant leg injury that"
+    },
+    {
+      "start": 395.44,
+      "end": 397.7,
+      "text": "Speaker 2: will probably keep him out for the rest of the year."
+    },
+    {
+      "start": 397.81,
+      "end": 399.55,
+      "text": "Speaker 1: The team did not give any information."
+    },
+    {
+      "start": 399.95,
+      "end": 402.15,
+      "text": "Speaker 2: They'll say they'll brief on Monday morning as to what's"
+    },
+    {
+      "start": 402.19,
+      "end": 404.29,
+      "text": "Speaker 2: going on, but I expect the Thunder to come out"
+    },
+    {
+      "start": 404.71,
+      "end": 409.74,
+      "text": "Speaker 2: like gangbusters here for Jay Williams tonight. And I think"
+    },
+    {
+      "start": 409.779,
+      "end": 412.24,
+      "text": "Speaker 2: you see a win here up against the Phoenix Suns,"
+    },
+    {
+      "start": 412.58,
+      "end": 415.96,
+      "text": "Speaker 2: the Thunder on the money line to beat the Suns."
+    },
+    {
+      "start": 416.339,
+      "end": 421.27,
+      "text": "Speaker 2: So Oilers money line, Thunder money line. William Contreras has"
+    },
+    {
+      "start": 421.31,
+      "end": 425.349,
+      "text": "Speaker 2: been an absolute demon at the plate. He's been the"
+    },
+    {
+      "start": 425.39,
+      "end": 429.45,
+      "text": "Speaker 2: best hitter. Let's just have him to record a hit. OK,"
+    },
+    {
+      "start": 429.59,
+      "end": 433.02,
+      "text": "Speaker 2: any hit single, double, triple home run doesn't matter. Let's"
+    },
+    {
+      "start": 433.1,
+      "end": 436.56,
+      "text": "Speaker 2: get Contreras to get a hit tonight in game three"
+    },
+    {
+      "start": 437.1,
+      "end": 441.38,
+      "text": "Speaker 2: of the World Series for the Milwaukee Brewers. And finally,"
+    },
+    {
+      "start": 441.62,
+      "end": 446.27,
+      "text": "Speaker 2: we are going to go with Dak Prescott over one"
+    },
+    {
+      "start": 446.31,
+      "end": 450.07,
+      "text": "Speaker 2: and a half touchdown tosses here up against the Philadelphia"
+    },
+    {
+      "start": 450.21,
+      "end": 453.15,
+      "text": "Speaker 2: Eagles tonight. I think we see points in this game."
+    },
+    {
+      "start": 453.63,
+      "end": 457.29,
+      "text": "Speaker 2: Dak Prescott over one and a half passing touchdowns up"
+    },
+    {
+      "start": 457.35,
+      "end": 460.61,
+      "text": "Speaker 2: against this Eagles defense. It's banged up and not very good."
+    },
+    {
+      "start": 461.39,
+      "end": 465.42,
+      "text": "Speaker 2: Cowboys on the road. Two passing touchdowns for Dak Prescott. So,"
+    },
+    {
+      "start": 466.06,
+      "end": 470.25,
+      "text": "Speaker 2: Oilers money line, Thunder money line, Contreras to record a hit,"
+    },
+    {
+      "start": 470.75,
+      "end": 473.45,
+      "text": "Speaker 2: and Dak Prescott over one and a half passing touchdowns"
+    },
+    {
+      "start": 473.51,
+      "end": 476.19,
+      "text": "Speaker 2: is a plus 430 parlay for us. We are going"
+    },
+    {
+      "start": 476.21,
+      "end": 479.62,
+      "text": "Speaker 2: to jump in with one unit on a plus 430 parlay."
+    },
+    {
+      "start": 479.89,
+      "end": 487.52,
+      "text": "Speaker 2: Your sports equinox parlay here today. Baseball, basketball, hockey, and"
+    },
+    {
+      "start": 487.68,
+      "end": 491.5,
+      "text": "Speaker 2: football in the NFL. Like I mentioned, I like points"
+    },
+    {
+      "start": 491.54,
+      "end": 495.49,
+      "text": "Speaker 2: between Dallas and Philadelphia. The total is $ 44 million. There's"
+    },
+    {
+      "start": 495.51,
+      "end": 498.31,
+      "text": "Speaker 2: some interesting trends going on here for the Dallas Cowboys."
+    },
+    {
+      "start": 498.33,
+      "end": 501.41,
+      "text": "Speaker 2: The last two weeks for Dallas, the games have gone under,"
+    },
+    {
+      "start": 501.61,
+      "end": 503.57,
+      "text": "Speaker 2: which is kind of a weird thing for Dallas. You"
+    },
+    {
+      "start": 503.59,
+      "end": 506.8,
+      "text": "Speaker 2: don't normally see Dallas games going under in consecutive weeks,"
+    },
+    {
+      "start": 507.13,
+      "end": 510.46,
+      "text": "Speaker 2: but three straight weeks would be really odd for the"
+    },
+    {
+      "start": 510.52,
+      "end": 514.38,
+      "text": "Speaker 2: Cowboys to go under for three consecutive weeks. That simply"
+    },
+    {
+      "start": 514.44,
+      "end": 518.5,
+      "text": "Speaker 2: does not happen. Hasn't happened since 2023 for the Cowboys."
+    },
+    {
+      "start": 518.54,
+      "end": 521.75,
+      "text": "Speaker 2: So this has been a team that does go to overs."
+    },
+    {
+      "start": 522.01,
+      "end": 523.95,
+      "text": "Speaker 2: This is a team that does score a lot of points."
+    },
+    {
+      "start": 524.59,
+      "end": 527.41,
+      "text": "Speaker 2: And look, Nick Sirianni as an underdog at home has"
+    },
+    {
+      "start": 527.45,
+      "end": 530.57,
+      "text": "Speaker 2: been awful. He's 0-8 straight up. The 0-8 mark is"
+    },
+    {
+      "start": 530.61,
+      "end": 534.74,
+      "text": "Speaker 2: the worst by any coach since 2000. Dak Prescott, however, though,"
+    },
+    {
+      "start": 534.78,
+      "end": 538.64,
+      "text": "Speaker 2: is 3-11 ATS when the Cowboys are listed as a"
+    },
+    {
+      "start": 538.82,
+      "end": 540.54,
+      "text": "Speaker 2: favorite during the regular season."
+    },
+    {
+      "start": 540.86,
+      "end": 543.02,
+      "text": "Speaker 1: That is not great for Dak Prescott."
+    },
+    {
+      "start": 543.179,
+      "end": 545.829,
+      "text": "Speaker 2: And I mean, this is just one of those games"
+    },
+    {
+      "start": 545.85,
+      "end": 548.0,
+      "text": "Speaker 2: where I'm not sure what side comes out of it."
+    },
+    {
+      "start": 548.21,
+      "end": 549.97,
+      "text": "Speaker 1: I mean, you know, Tanner."
+    },
+    {
+      "start": 549.71,
+      "end": 552.75,
+      "text": "Speaker 2: McGee is a kid out of Stanford who hasn't played"
+    },
+    {
+      "start": 552.809,
+      "end": 555.79,
+      "text": "Speaker 2: much football. He gets the start here coming up tonight."
+    },
+    {
+      "start": 555.809,
+      "end": 557.74,
+      "text": "Speaker 2: So we're going to need him to take apart this"
+    },
+    {
+      "start": 557.79,
+      "end": 560.24,
+      "text": "Speaker 2: defense a little bit for the Cowboys, which has been"
+    },
+    {
+      "start": 560.44,
+      "end": 562.9,
+      "text": "Speaker 2: so bad. We're going to need a little help here"
+    },
+    {
+      "start": 562.98,
+      "end": 565.64,
+      "text": "Speaker 2: on this, but the Cowboys box game two weeks ago"
+    },
+    {
+      "start": 565.66,
+      "end": 568.96,
+      "text": "Speaker 2: went under breaking a 10 game over streak for Dallas."
+    },
+    {
+      "start": 569.179,
+      "end": 572.62,
+      "text": "Speaker 2: Then the green Bay game last week went under as well."
+    },
+    {
+      "start": 572.88,
+      "end": 576.64,
+      "text": "Speaker 2: The Cowboys have not gone under a total in consecutive"
+    },
+    {
+      "start": 576.66,
+      "end": 579.8,
+      "text": "Speaker 2: games in weeks, nine and 10 back in 24. They"
+    },
+    {
+      "start": 579.84,
+      "end": 582.68,
+      "text": "Speaker 2: haven't done it three straight. which this one would be"
+    },
+    {
+      "start": 583.1,
+      "end": 586.57,
+      "text": "Speaker 2: since the end of the 2023 season."
+    },
+    {
+      "start": 587.39,
+      "end": 590.19,
+      "text": "Speaker 1: Cowboys, I think, score what? Twenty eight."
+    },
+    {
+      "start": 590.53,
+      "end": 594.33,
+      "text": "Speaker 2: Some are in that range. Eagles with Tanner McGee. Hopefully"
+    },
+    {
+      "start": 594.45,
+      "end": 597.199,
+      "text": "Speaker 2: he just goes out there and balls out. And this"
+    },
+    {
+      "start": 597.24,
+      "end": 600.47,
+      "text": "Speaker 2: Cowboys defense continues to be a major problem. Let's go"
+    },
+    {
+      "start": 600.51,
+      "end": 604.79,
+      "text": "Speaker 2: ahead and bet that trend. Dallas, Philly over 44 and"
+    },
+    {
+      "start": 604.82,
+      "end": 609.66,
+      "text": "Speaker 2: a half at minus 110. Now, like I mentioned, we're"
+    },
+    {
+      "start": 609.7,
+      "end": 612.34,
+      "text": "Speaker 2: going with the first half team total for the Celtics."
+    },
+    {
+      "start": 613.26,
+      "end": 614.44,
+      "text": "Speaker 2: That will be on the betting pros app."
+    },
+    {
+      "start": 614.88,
+      "end": 616.3,
+      "text": "Speaker 1: And on the Game Day app."
+    },
+    {
+      "start": 616.4,
+      "end": 620.2,
+      "text": "Speaker 2: So that takes us to our Polymarket pick of the day."
+    },
+    {
+      "start": 620.679,
+      "end": 626.14,
+      "text": "Speaker 2: The Golden State Warriors are 0-3. The Golden State Warriors"
+    },
+    {
+      "start": 626.2,
+      "end": 630.54,
+      "text": "Speaker 2: have not opened up a season 0-4 since Steph Curry"
+    },
+    {
+      "start": 630.62,
+      "end": 636.18,
+      "text": "Speaker 2: was in college. Now, the Warriors are major dogs on"
+    },
+    {
+      "start": 636.24,
+      "end": 639.48,
+      "text": "Speaker 2: the road to Denver coming up here for tonight. But"
+    },
+    {
+      "start": 639.96,
+      "end": 645.82,
+      "text": "Speaker 2: Golden State's 1-2 ATS is Denver is 1-1, but they're"
+    },
+    {
+      "start": 645.84,
+      "end": 650.099,
+      "text": "Speaker 2: 0-2 ATS. This number is 8 or 8.5, depending on"
+    },
+    {
+      "start": 650.12,
+      "end": 650.98,
+      "text": "Speaker 2: where you're going to find it."
+    },
+    {
+      "start": 651.179,
+      "end": 653.0889999999999,
+      "text": "Speaker 1: I can only get 8. I hope you get 8.5"
+    },
+    {
+      "start": 653.09,
+      "end": 653.35,
+      "text": "Speaker 1: or better."
+    },
+    {
+      "start": 654.99,
+      "end": 656.849,
+      "text": "Speaker 2: But I think the Golden State Warriors are going to"
+    },
+    {
+      "start": 656.89,
+      "end": 659.91,
+      "text": "Speaker 2: play their tails off tonight. I think they're going to fight."
+    },
+    {
+      "start": 660.53,
+      "end": 662.99,
+      "text": "Speaker 2: I mean, this is still Steph Curry. This is still,"
+    },
+    {
+      "start": 663.53,
+      "end": 667.81,
+      "text": "Speaker 2: you know, a very prideful organization that really will not"
+    },
+    {
+      "start": 667.89,
+      "end": 671.55,
+      "text": "Speaker 2: like this. And, you know, they've been dogs before. Back"
+    },
+    {
+      "start": 671.59,
+      "end": 673.75,
+      "text": "Speaker 2: at the end of February, they were catching six and"
+    },
+    {
+      "start": 673.77,
+      "end": 676.3,
+      "text": "Speaker 2: a half points at home and they won the game"
+    },
+    {
+      "start": 676.52,
+      "end": 679.71,
+      "text": "Speaker 2: outright against Denver. Not sure they win the game outright,"
+    },
+    {
+      "start": 679.75,
+      "end": 681.79,
+      "text": "Speaker 2: but I think they can keep this game close enough"
+    },
+    {
+      "start": 681.85,
+      "end": 685.75,
+      "text": "Speaker 2: to cover. Golden State trying to avoid an 0-4 start"
+    },
+    {
+      "start": 685.809,
+      "end": 686.91,
+      "text": "Speaker 2: to the NBA season."
+    },
+    {
+      "start": 687.33,
+      "end": 689.03,
+      "text": "Speaker 1: This is a horrible spot."
+    },
+    {
+      "start": 689.53,
+      "end": 692.27,
+      "text": "Speaker 2: Let's go ahead and for our polymarket pick of the day,"
+    },
+    {
+      "start": 692.51,
+      "end": 696.46,
+      "text": "Speaker 2: the Warriors plus eight on the road against Denver tonight."
+    },
+    {
+      "start": 696.54,
+      "end": 700.45,
+      "text": "Speaker 1: Trying to avoid an 0-4 start tonight. in the season."
+    },
+    {
+      "start": 700.61,
+      "end": 702.27,
+      "text": "Speaker 2: I don't think they win the game outright, but let's"
+    },
+    {
+      "start": 702.29,
+      "end": 704.81,
+      "text": "Speaker 2: just take the points for the Warriors plus eight to"
+    },
+    {
+      "start": 704.87,
+      "end": 707.45,
+      "text": "Speaker 2: keep the game coming up, keep the game close coming"
+    },
+    {
+      "start": 707.51,
+      "end": 709.51,
+      "text": "Speaker 2: up here for today."
+    },
+    {
+      "start": 710.03,
+      "end": 711.15,
+      "text": "Speaker 1: If you guys would like to make your."
+    },
+    {
+      "start": 711.12,
+      "end": 714.8,
+      "text": "Speaker 2: Own predictions, you can sign up at polymarket.us with the"
+    },
+    {
+      "start": 714.84,
+      "end": 716.88,
+      "text": "Speaker 2: promo code FPPOD."
+    },
+    {
+      "start": 717.14,
+      "end": 718.84,
+      "text": "Speaker 1: That's FPPOD."
+    },
+    {
+      "start": 719.14,
+      "end": 721.7,
+      "text": "Speaker 2: When you deposit just $ 10, you will receive a bonus"
+    },
+    {
+      "start": 721.72,
+      "end": 729.13,
+      "text": "Speaker 2: of $ 25 from Polymarket.us. Polymarket.us promo code FPPOD. A lot"
+    },
+    {
+      "start": 729.17,
+      "end": 732.23,
+      "text": "Speaker 2: of good stuff coming here today. Sports Equinox is always"
+    },
+    {
+      "start": 732.309,
+      "end": 734.45,
+      "text": "Speaker 2: a lot of fun. So once again, our plays for"
+    },
+    {
+      "start": 734.49,
+      "end": 737.16,
+      "text": "Speaker 2: today are Sports Equinox Parlay."
+    },
+    {
+      "start": 737.7,
+      "end": 739.5,
+      "text": "Speaker 1: Which is going to feature four sports."
+    },
+    {
+      "start": 740.16,
+      "end": 743.84,
+      "text": "Speaker 2: Edmonton Moneyline, OKC Moneyline, Contreras to get a hit, and"
+    },
+    {
+      "start": 743.88,
+      "end": 747.0,
+      "text": "Speaker 2: Dak Prescott over one and a half passing touchdowns. The"
+    },
+    {
+      "start": 747.24,
+      "end": 750.26,
+      "text": "Speaker 2: over for Dallas and Philly on Monday night at 44"
+    },
+    {
+      "start": 750.26,
+      "end": 754.16,
+      "text": "Speaker 2: and a half. Celtics team total over, depending on the number."
+    },
+    {
+      "start": 754.44,
+      "end": 757.6,
+      "text": "Speaker 2: We'll put that out there on the apps. And then"
+    },
+    {
+      "start": 757.82,
+      "end": 760.74,
+      "text": "Speaker 2: the polymarket pick of the day, the Warriors plus eight"
+    },
+    {
+      "start": 761.2,
+      "end": 764.06,
+      "text": "Speaker 2: against the Thunder, against the Nuggets rather."
+    },
+    {
+      "start": 764.49,
+      "end": 765.25,
+      "text": "Speaker 1: My name is Matt Peralta."
+    },
+    {
+      "start": 765.27,
+      "end": 767.17,
+      "text": "Speaker 2: You guys can follow me across all my socials at"
+    },
+    {
+      "start": 767.19,
+      "end": 770.21,
+      "text": "Speaker 2: Sports Talk Matt every morning, wherever you guys get your podcasts."
+    },
+    {
+      "start": 770.67,
+      "end": 771.87,
+      "text": "Speaker 1: It is the Daily Juice."
+    }
+  ]
+}

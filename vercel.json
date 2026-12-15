@@ -18,15 +18,25 @@
       "signal-transcripts": false
     }
   },
-  "crons": [
-    {
-      "path": "/api/collect-odds",
-      "schedule": "0 21 * * *"
-    }
-  ],
   "functions": {
     "api/collect-odds.js": {
       "maxDuration": 120
+    }
+  },
+  "schedules": {
+    "signal-market-peak": {
+      "schedule": "0,30 0-2,17-23 * * *",
+      "path": "/api/collect-odds",
+      "requestMethod": "GET",
+      "timezone": "UTC",
+      "jitter": 15
+    },
+    "signal-market-offpeak": {
+      "schedule": "0 5,7,9,11 * * *",
+      "path": "/api/collect-odds",
+      "requestMethod": "GET",
+      "timezone": "UTC",
+      "jitter": 15
     }
   }
 }

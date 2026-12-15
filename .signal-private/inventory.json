@@ -1518,8 +1518,9 @@
       "guid": "o5quOW2G26qnfi83hKGo2ktO5rdUUGrB",
       "eligible": true,
       "priority": 0,
-      "state": "queued",
-      "transcriptLinks": []
+      "state": "transcribed",
+      "transcriptLinks": [],
+      "lastAttempt": "2026-12-15T21:52:56.059721+00:00"
     },
     "5707563cd4f3a41ef2a1711d": {
       "id": "5707563cd4f3a41ef2a1711d",
@@ -1775,7 +1776,7 @@
       "guid": "89d7925f-c96f-4469-bb5b-b4fe0072b851",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "12b8c1627c25ef0c0a433d7a": {
       "transcriptLinks": [
@@ -1806,7 +1807,7 @@
       "guid": "4a0e4820-2a53-4278-91a9-b4fd00662eba",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "5e1786babe456be299f3b607": {
       "transcriptLinks": [
@@ -1837,7 +1838,7 @@
       "guid": "5fc18c61-762f-4a4c-bae8-b4fc006e2ef2",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "fd92373b796da11e4b3beeae": {
       "transcriptLinks": [
@@ -1868,7 +1869,7 @@
       "guid": "76a8c8e6-daeb-4a5b-9dbc-b4fb008598fa",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "7d8364e866641477e8617515": {
       "transcriptLinks": [
@@ -1899,7 +1900,7 @@
       "guid": "86e9a17a-f0dd-4f0c-aabd-b4fa00617d55",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "5eb39b55e1f6efe0b41d9f24": {
       "transcriptLinks": [
@@ -1930,7 +1931,7 @@
       "guid": "f7b07996-7f38-40ba-adbe-b4f90065dcd8",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "8d5b338cceb1641b932e0396": {
       "transcriptLinks": [
@@ -1961,7 +1962,7 @@
       "guid": "35cdab2c-96f7-4c89-be6a-b4f8006cbf3c",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "c947d18fa255a45c567d372d": {
       "transcriptLinks": [
@@ -1992,7 +1993,7 @@
       "guid": "993f8951-03f6-45ca-807d-b4f7006730dc",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "998f6fcfc8692857433b46b2": {
       "transcriptLinks": [
@@ -2023,7 +2024,7 @@
       "guid": "4120a890-cc33-4150-862d-b4f6005e707e",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "e3868d15420067edd9edc8ad": {
       "transcriptLinks": [
@@ -2054,7 +2055,7 @@
       "guid": "33eafeba-e4cd-469a-8e5a-b4f5005ca7bc",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "3827cb06b713ee21974f179a": {
       "transcriptLinks": [
@@ -2085,7 +2086,7 @@
       "guid": "6516b713-c355-4c4c-beb0-b4f4007363ab",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "7e2b2a470c757188519a17c6": {
       "transcriptLinks": [
@@ -2116,7 +2117,7 @@
       "guid": "b6f943fc-88a5-4156-a250-b4f3005363d9",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "efa5cd9fa9fc970301a922c6": {
       "transcriptLinks": [
@@ -2147,7 +2148,7 @@
       "guid": "910b4875-a23d-4ac0-a000-b4f2005d58cb",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "fdbf7008d54bf8d1911d20f9": {
       "transcriptLinks": [
@@ -2178,7 +2179,7 @@
       "guid": "5b89e66e-f3b2-4f24-a26d-b4f100525335",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "fc5b56c166a970e3263a96d0": {
       "transcriptLinks": [
@@ -2209,7 +2210,7 @@
       "guid": "0b8989eb-a735-4b25-b090-b4f0005b2d7f",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "85e9a1664fa57ff27c79ca59": {
       "transcriptLinks": [
@@ -2240,7 +2241,7 @@
       "guid": "1b41a267-bef7-46e0-acc1-b4ef005581dd",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "4ef5732f03ff593fc73c8c10": {
       "transcriptLinks": [
@@ -2271,7 +2272,7 @@
       "guid": "8339fb57-17c8-4fc2-b994-b4ee004f3fdb",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "f2d25f461f163c6fe3f834f4": {
       "transcriptLinks": [
@@ -2302,7 +2303,7 @@
       "guid": "8fd932c6-c138-4c8a-b3f0-b4ed0073743c",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "167844ed86b01a87a1ff3b94": {
       "transcriptLinks": [
@@ -2333,7 +2334,7 @@
       "guid": "49e4e186-4eab-404a-9c56-b4eb012fa5a9",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "505147f026d273a08841bfe7": {
       "transcriptLinks": [
@@ -2364,7 +2365,7 @@
       "guid": "bfa51ec1-219b-4e31-9881-b4ec00557f85",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "ab4789f01e2321f66c7b71d0": {
       "transcriptLinks": [
@@ -2395,7 +2396,7 @@
       "guid": "d4dcee9c-aa11-4476-b433-b4ea0056edd2",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "a19a256dbc9fdfd56d30b4f7": {
       "transcriptLinks": [
@@ -2426,7 +2427,7 @@
       "guid": "e27c1b23-b776-47bc-a0a9-b4e9005c7efe",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "6a8c45bf883f7d2a98e4662c": {
       "transcriptLinks": [
@@ -2457,7 +2458,7 @@
       "guid": "085f93e1-1ee4-4726-a0d2-b4e80050e25d",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "8a2212a4c81272b58ff04bf6": {
       "transcriptLinks": [
@@ -2488,7 +2489,7 @@
       "guid": "53324245-02e0-4788-8430-b4e70051726b",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "b5119d381479f6c2ca8c9d2f": {
       "transcriptLinks": [
@@ -2519,7 +2520,7 @@
       "guid": "cb9a86d7-df82-49d1-92e0-b4e6005ba21e",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "570f81a46bb65dc1334fe735": {
       "transcriptLinks": [
@@ -3573,7 +3574,7 @@
       "guid": "89c7dd4a-4c4d-406e-8628-b4fe0136c336",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "0ad661d59ac5650f7dc782b3": {
       "transcriptLinks": [
@@ -3604,7 +3605,7 @@
       "guid": "59084268-ac5e-4782-b341-b4fd0018de8c",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "128157199beb8e401680880d": {
       "transcriptLinks": [
@@ -3635,7 +3636,7 @@
       "guid": "eb125c90-fd81-4073-b2b7-b4fc01113837",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "451c91cc31c33981344db284": {
       "transcriptLinks": [
@@ -3666,7 +3667,7 @@
       "guid": "fba1757b-b820-4313-b491-b4f9012b0513",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "a366714d8d24f66445f2251f": {
       "transcriptLinks": [
@@ -3697,7 +3698,7 @@
       "guid": "5c9af286-86d1-490c-8158-b4f70135ba30",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "b158216a855df4ab56f91922": {
       "transcriptLinks": [
@@ -3728,7 +3729,7 @@
       "guid": "e4a9f0a1-b705-4e89-9248-b4f6001871f9",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "c5e0581ca57ab3c1aa776425": {
       "transcriptLinks": [
@@ -3759,7 +3760,7 @@
       "guid": "a08d9b6c-5fdb-4959-95f4-b4f50111878d",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "e7364058c6a55a6b7a991492": {
       "transcriptLinks": [
@@ -3790,7 +3791,7 @@
       "guid": "cc5447a8-914d-488b-8c59-b4f201188047",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "91b8488dc536a1a9f1f753d0": {
       "transcriptLinks": [
@@ -3821,7 +3822,7 @@
       "guid": "ffd95af8-8eef-4ca3-89d7-b4f0011f2a2d",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "627ed1468557440a111bd40b": {
       "transcriptLinks": [
@@ -3852,7 +3853,7 @@
       "guid": "78feb3e1-80cd-40ee-ac92-b4ef0008f0e3",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "9b6b803bc933e3e3956addf3": {
       "transcriptLinks": [
@@ -3883,7 +3884,7 @@
       "guid": "26679cd0-bf4d-4660-9850-b4ee01019951",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "3ce58b5edc5f72987839d7c7": {
       "transcriptLinks": [
@@ -3914,7 +3915,7 @@
       "guid": "0ea628f0-df96-41ba-8532-b4eb01176d85",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "c14290bfa14f27097871e614": {
       "transcriptLinks": [
@@ -3945,7 +3946,7 @@
       "guid": "bcdc6bc0-e1e3-481d-836a-b4e9012a5c36",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "1c69eaae760da06233ee80f3": {
       "transcriptLinks": [
@@ -3976,7 +3977,7 @@
       "guid": "da7b9e8b-fa0e-458a-b24b-b4e8000c10d3",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "ecef2933daecffc6e0f4564b": {
       "transcriptLinks": [
@@ -4007,7 +4008,7 @@
       "guid": "39df3440-5b38-4e7c-b8b6-b4e701025c91",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed"
     },
     "bedbccbb18fd956ec39961fe": {
       "transcriptLinks": [
@@ -5075,22 +5076,23 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-15T20:58:25.412222+00:00",
-      "discovered": 88
+      "checkedAt": "2026-12-15T21:52:56.059721+00:00",
+      "discovered": 58
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-15T20:58:25.412222+00:00",
-      "discovered": 52
+      "checkedAt": "2026-12-15T21:52:56.059721+00:00",
+      "discovered": 34
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-15T20:58:25.412222+00:00",
-      "discovered": 52
+      "checkedAt": "2026-12-15T21:52:56.059721+00:00",
+      "discovered": 32
     }
   },
   "lastAttempt": {
     "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
-    "The Daily Juice": "2026-12-15T20:58:25.412222+00:00"
+    "The Daily Juice": "2026-12-15T20:58:25.412222+00:00",
+    "Kickoff with Boomer and Valenti": "2026-12-15T21:52:56.059721+00:00"
   }
 }

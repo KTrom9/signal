@@ -1,0 +1,939 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/86e9a17a-f0dd-4f0c-aabd-b4fa00617d55/transcript?format=SubRip&t=1793944760",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/86e9a17a-f0dd-4f0c-aabd-b4fa00617d55/transcript?format=WebVTT&t=1793944760",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/86e9a17a-f0dd-4f0c-aabd-b4fa00617d55/transcript?format=TextWithTimestamps&t=1793944760",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/86e9a17a-f0dd-4f0c-aabd-b4fa00617d55/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "7d8364e866641477e8617515",
+  "title": "Friday College Football Best Bets | 3 Picks to Start the Weekend Strong",
+  "publishedAt": "2026-11-06T05:59:32+00:00",
+  "date": "2026-11-06",
+  "source": "The Daily Juice",
+  "sourceUrl": "https://omny.fm/shows/the-daily-juice/friday-college-football-best-bets-3-picks-to-start-the-weekend-strong",
+  "audioUrl": "https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/86e9a17a-f0dd-4f0c-aabd-b4fa00617d55/audio.mp3?utm_source=Podcast&in_playlist=cddd4ab4-85f4-4769-9ca3-b2d70144b8ef",
+  "guid": "86e9a17a-f0dd-4f0c-aabd-b4fa00617d55",
+  "eligible": true,
+  "priority": 0,
+  "state": "queued",
+  "transcribedAt": "2026-12-15T21:52:58.753470+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/86e9a17a-f0dd-4f0c-aabd-b4fa00617d55/transcript?format=SubRip&t=1793944760",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 607,
+  "segments": [
+    {
+      "start": 15.6,
+      "end": 16.66,
+      "text": "Speaker 1: What's up, guys? How are you?"
+    },
+    {
+      "start": 16.7,
+      "end": 20.28,
+      "text": "Speaker 2: Welcome into a Friday morning episode of the Daily Juice podcast."
+    },
+    {
+      "start": 20.34,
+      "end": 22.56,
+      "text": "Speaker 2: My name is Matt Peralt. You guys can follow me"
+    },
+    {
+      "start": 22.6,
+      "end": 26.15,
+      "text": "Speaker 2: across all of my socials at Sports Talk Matt. And"
+    },
+    {
+      "start": 26.17,
+      "end": 29.25,
+      "text": "Speaker 2: we're back after what will be either a 2-1 or"
+    },
+    {
+      "start": 29.27,
+      "end": 32.83,
+      "text": "Speaker 2: a 3-1 day, depending upon what Seattle does, because the"
+    },
+    {
+      "start": 32.87,
+      "end": 36.98,
+      "text": "Speaker 2: Jaguars get there pretty easily. They cover the 9.5, thus"
+    },
+    {
+      "start": 37.02,
+      "end": 40.14,
+      "text": "Speaker 2: they cover the 3.5, and we get that. JMU and"
+    },
+    {
+      "start": 40.28,
+      "end": 45.479,
+      "text": "Speaker 2: SMU goes over. JMU blows out Southern Mississippi. So that hits,"
+    },
+    {
+      "start": 45.5,
+      "end": 49.87,
+      "text": "Speaker 2: and unfortunately, it was a 3-2 final for Colorado and Nashville."
+    },
+    {
+      "start": 49.99,
+      "end": 52.63,
+      "text": "Speaker 2: So that game does not go over 6.5. Even though"
+    },
+    {
+      "start": 52.65,
+      "end": 54.99,
+      "text": "Speaker 2: they scored three goals in the first period, we were"
+    },
+    {
+      "start": 55.01,
+      "end": 58.13,
+      "text": "Speaker 2: going the right direction but this the third period was"
+    },
+    {
+      "start": 58.25,
+      "end": 61.89,
+      "text": "Speaker 2: weird so many scoring opportunities for both teams this couldn't"
+    },
+    {
+      "start": 61.91,
+      "end": 64.35,
+      "text": "Speaker 2: put the puck in the net so unfortunately we go"
+    },
+    {
+      "start": 64.39,
+      "end": 67.149,
+      "text": "Speaker 2: down there so two and one pending with a three"
+    },
+    {
+      "start": 67.19,
+      "end": 70.42,
+      "text": "Speaker 2: and one day potentially for us coming up here on"
+    },
+    {
+      "start": 70.78,
+      "end": 75.14,
+      "text": "Speaker 2: a uh from thursday in the weekend which see us"
+    },
+    {
+      "start": 75.56,
+      "end": 79.03999999999999,
+      "text": "Speaker 2: uh the seahawks on sunday at home taking on the"
+    },
+    {
+      "start": 79.08,
+      "end": 82.68,
+      "text": "Speaker 2: cardinals so Big weekend for us, okay?"
+    },
+    {
+      "start": 82.9,
+      "end": 84.7,
+      "text": "Speaker 1: The Discord channel chat on Saturday."
+    },
+    {
+      "start": 84.77,
+      "end": 86.669,
+      "text": "Speaker 2: If you have not been a part of it as"
+    },
+    {
+      "start": 86.73,
+      "end": 89.03,
+      "text": "Speaker 2: of yet, I highly recommend you come on in, make"
+    },
+    {
+      "start": 89.069,
+      "end": 91.91,
+      "text": "Speaker 2: an appointment, set an alarm, 11 a.m. Eastern time to"
+    },
+    {
+      "start": 91.97,
+      "end": 93.649,
+      "text": "Speaker 2: come on in and be a part of it on"
+    },
+    {
+      "start": 93.69,
+      "end": 97.78,
+      "text": "Speaker 2: the Discord channel chat. The college football schedule on Saturday"
+    },
+    {
+      "start": 98.02000000000001,
+      "end": 102.7,
+      "text": "Speaker 2: is ridiculous. If you are a college football better, it"
+    },
+    {
+      "start": 102.74000000000001,
+      "end": 104.14,
+      "text": "Speaker 2: doesn't get any better than that."
+    },
+    {
+      "start": 104.44,
+      "end": 104.759,
+      "text": "Speaker 1: Okay."
+    },
+    {
+      "start": 105.53999999999999,
+      "end": 108.42,
+      "text": "Speaker 2: There are so many important games, so many big games."
+    },
+    {
+      "start": 109.06,
+      "end": 111.92,
+      "text": "Speaker 2: I've got three college football bets here on a Friday"
+    },
+    {
+      "start": 111.97999999999999,
+      "end": 115.75,
+      "text": "Speaker 2: because I'm locked into the college football handicapping here. I'm"
+    },
+    {
+      "start": 115.81,
+      "end": 119.13,
+      "text": "Speaker 2: not looking too much at NBA basketball or the NHL."
+    },
+    {
+      "start": 119.22999999999999,
+      "end": 122.99,
+      "text": "Speaker 2: I'm very much fixated on college football for Friday and"
+    },
+    {
+      "start": 123.03,
+      "end": 125.27,
+      "text": "Speaker 2: for Saturday, but make a note of it. 11 a.m."
+    },
+    {
+      "start": 125.33,
+      "end": 130.51,
+      "text": "Speaker 2: Eastern time on the discord channel. bettingpros.com slash chat. We"
+    },
+    {
+      "start": 130.53,
+      "end": 133.49,
+      "text": "Speaker 2: get going at 11 o'clock on the mat stages, part"
+    },
+    {
+      "start": 133.69,
+      "end": 136.64,
+      "text": "Speaker 2: of the discord. Come on in, be a part of it."
+    },
+    {
+      "start": 136.98,
+      "end": 138.57999999999998,
+      "text": "Speaker 2: We have a lot of fun, give out picks and"
+    },
+    {
+      "start": 138.62,
+      "end": 140.859,
+      "text": "Speaker 2: plays and thoughts because goodness, are there a lot of"
+    },
+    {
+      "start": 140.9,
+      "end": 144.04,
+      "text": "Speaker 2: games to talk about and break down from a playoff perspective,"
+    },
+    {
+      "start": 144.419,
+      "end": 147.299,
+      "text": "Speaker 2: from a handicapping perspective, just a lot of good games"
+    },
+    {
+      "start": 147.34,
+      "end": 150.529,
+      "text": "Speaker 2: to get into on Saturday. So let's start it with"
+    },
+    {
+      "start": 150.57,
+      "end": 153.25,
+      "text": "Speaker 2: the Friday night games here for us. And let's start"
+    },
+    {
+      "start": 153.29,
+      "end": 158.32,
+      "text": "Speaker 2: with SMU and look, I'm, I'm big on SMU. We're"
+    },
+    {
+      "start": 158.36,
+      "end": 160.74,
+      "text": "Speaker 2: big on them early. We're over on their wind total."
+    },
+    {
+      "start": 160.8,
+      "end": 163.74,
+      "text": "Speaker 2: We took a flyer on them to do some damage"
+    },
+    {
+      "start": 163.8,
+      "end": 167.59,
+      "text": "Speaker 2: here in college football. And I just think SMU with"
+    },
+    {
+      "start": 167.62,
+      "end": 169.53,
+      "text": "Speaker 2: this game at home against Vatek, if this was on"
+    },
+    {
+      "start": 169.54,
+      "end": 172.75,
+      "text": "Speaker 2: the road, I probably wouldn't feel as good about this game,"
+    },
+    {
+      "start": 172.77,
+      "end": 176.049,
+      "text": "Speaker 2: but with SMU being at home here and the way"
+    },
+    {
+      "start": 176.09,
+      "end": 178.829,
+      "text": "Speaker 2: they have played this season, I think this is a"
+    },
+    {
+      "start": 178.91,
+      "end": 182.25,
+      "text": "Speaker 2: great opportunity to jump on SMU up to six and"
+    },
+    {
+      "start": 182.72,
+      "end": 184.28,
+      "text": "Speaker 2: Six and a half would be as high. I don't"
+    },
+    {
+      "start": 184.32,
+      "end": 186.78,
+      "text": "Speaker 2: like seven, but up to five and a half or"
+    },
+    {
+      "start": 186.86,
+      "end": 188.96,
+      "text": "Speaker 2: six or even up to six and a half, depending"
+    },
+    {
+      "start": 189.0,
+      "end": 192.75,
+      "text": "Speaker 2: on where this number climbs to here for SMU. I"
+    },
+    {
+      "start": 192.79,
+      "end": 195.63,
+      "text": "Speaker 2: think we got a really good shot of covering this."
+    },
+    {
+      "start": 195.83,
+      "end": 198.11,
+      "text": "Speaker 2: And if you look at the way that SMU has"
+    },
+    {
+      "start": 198.13,
+      "end": 203.47,
+      "text": "Speaker 2: been playing, I'm just really high on their quarterback, Kevin Jennings."
+    },
+    {
+      "start": 203.57,
+      "end": 206.14,
+      "text": "Speaker 2: I just think he's a tremendous football player. This offense"
+    },
+    {
+      "start": 206.18,
+      "end": 210.78,
+      "text": "Speaker 2: plays really, really fast. I don't love the defense for SMU,"
+    },
+    {
+      "start": 210.82,
+      "end": 214.82999999999998,
+      "text": "Speaker 2: but I think their offense can keep Vatek off balance."
+    },
+    {
+      "start": 215.01,
+      "end": 217.13,
+      "text": "Speaker 2: And I think they can score and that will really"
+    },
+    {
+      "start": 217.21,
+      "end": 220.11,
+      "text": "Speaker 2: put a lot of pressure on Virginia Tech to keep up."
+    },
+    {
+      "start": 220.55,
+      "end": 223.57,
+      "text": "Speaker 2: So while I think the game could be high scoring,"
+    },
+    {
+      "start": 224.01,
+      "end": 226.56,
+      "text": "Speaker 2: I think SMU's defense is good enough to keep them"
+    },
+    {
+      "start": 226.57,
+      "end": 228.66,
+      "text": "Speaker 2: in the game to cover the five and a half."
+    },
+    {
+      "start": 229.07999999999998,
+      "end": 231.14,
+      "text": "Speaker 2: And I just think this offense is really starting to"
+    },
+    {
+      "start": 231.2,
+      "end": 234.22,
+      "text": "Speaker 2: play well with Kevin Jennings and And really starting to"
+    },
+    {
+      "start": 234.28,
+      "end": 239.07999999999998,
+      "text": "Speaker 2: recognize what opportunities that SMU has in front of them."
+    },
+    {
+      "start": 239.52,
+      "end": 241.24,
+      "text": "Speaker 1: This is a really big game."
+    },
+    {
+      "start": 241.36,
+      "end": 243.88,
+      "text": "Speaker 2: I mean, I mean, you know, it's a nationally televised"
+    },
+    {
+      "start": 243.92,
+      "end": 248.06,
+      "text": "Speaker 2: game on ESPN to chance to showcase their ability to"
+    },
+    {
+      "start": 248.16,
+      "end": 250.55,
+      "text": "Speaker 2: the voters. They are six and two on the year."
+    },
+    {
+      "start": 251.04,
+      "end": 255.47,
+      "text": "Speaker 2: foreign to in the ACC Malachi Tony just got hurt"
+    },
+    {
+      "start": 255.55,
+      "end": 258.89,
+      "text": "Speaker 2: so there's some interesting situations going on with Miami to"
+    },
+    {
+      "start": 258.95,
+      "end": 261.95,
+      "text": "Speaker 2: look at and SMU has a game coming up with"
+    },
+    {
+      "start": 262.01,
+      "end": 265.33,
+      "text": "Speaker 2: Notre Dame on the road where if they could beat"
+    },
+    {
+      "start": 265.39,
+      "end": 267.83,
+      "text": "Speaker 2: Wake Forest which is not going to be easy they"
+    },
+    {
+      "start": 267.85,
+      "end": 271.18,
+      "text": "Speaker 2: have Vatek tonight they have Wake Forest next week then"
+    },
+    {
+      "start": 271.2,
+      "end": 274.339,
+      "text": "Speaker 2: they have Notre Dame and And they end with Stanford."
+    },
+    {
+      "start": 275.0,
+      "end": 278.44,
+      "text": "Speaker 2: If they ran the table, I think SMU would be in. Now,"
+    },
+    {
+      "start": 278.6,
+      "end": 280.82,
+      "text": "Speaker 2: they got to go and win the ACC championship game."
+    },
+    {
+      "start": 280.86,
+      "end": 282.96,
+      "text": "Speaker 2: And there are some teams like Wake Forest and Louisville"
+    },
+    {
+      "start": 283.3,
+      "end": 285.7,
+      "text": "Speaker 2: who are in their way. But I think this is"
+    },
+    {
+      "start": 285.79,
+      "end": 289.15,
+      "text": "Speaker 2: a big game for SMU on national TV to get"
+    },
+    {
+      "start": 289.21,
+      "end": 292.37,
+      "text": "Speaker 2: some momentum before they play Wake Forest at home coming"
+    },
+    {
+      "start": 292.43,
+      "end": 295.11,
+      "text": "Speaker 2: up on the 14th of November. And then they play"
+    },
+    {
+      "start": 295.15,
+      "end": 298.79,
+      "text": "Speaker 2: Notre Dame on the 21st of November, which are the"
+    },
+    {
+      "start": 298.93,
+      "end": 302.21,
+      "text": "Speaker 2: two biggest games of the year. SMU has played one"
+    },
+    {
+      "start": 302.29,
+      "end": 305.13,
+      "text": "Speaker 2: ranked team this year. That was Louisville. They lost 41"
+    },
+    {
+      "start": 305.13,
+      "end": 309.3,
+      "text": "Speaker 2: to 31. So game tonight, I think SMU does not"
+    },
+    {
+      "start": 309.48,
+      "end": 312.26,
+      "text": "Speaker 2: overlook what they've got in front of them with Va Tech."
+    },
+    {
+      "start": 312.38,
+      "end": 313.6,
+      "text": "Speaker 2: And we're going to go ahead and we're going to"
+    },
+    {
+      "start": 313.66,
+      "end": 317.18,
+      "text": "Speaker 2: take SMU laying five and a half at home tonight"
+    },
+    {
+      "start": 317.66,
+      "end": 321.56,
+      "text": "Speaker 2: against Virginia Tech. Bet number two, we go to Nebraska"
+    },
+    {
+      "start": 321.7,
+      "end": 323.69,
+      "text": "Speaker 2: and Illinois. And when you look at the way the"
+    },
+    {
+      "start": 323.73,
+      "end": 327.85,
+      "text": "Speaker 2: Huskers have played defensively, over the last month, three of"
+    },
+    {
+      "start": 327.89,
+      "end": 331.98,
+      "text": "Speaker 2: the last four games have gone under for Nebraska. Five"
+    },
+    {
+      "start": 332.02,
+      "end": 336.339,
+      "text": "Speaker 2: of the last six games have gone under for Nebraska defensively."
+    },
+    {
+      "start": 336.65999999999997,
+      "end": 342.62,
+      "text": "Speaker 2: They've given up 17, 17, 20, 23, 13, and seven"
+    },
+    {
+      "start": 342.98,
+      "end": 346.15,
+      "text": "Speaker 2: points during this stretch of five out of the six"
+    },
+    {
+      "start": 346.47,
+      "end": 350.029,
+      "text": "Speaker 2: going under the Blackshirt defense for Nebraska has had to"
+    },
+    {
+      "start": 350.07,
+      "end": 352.89,
+      "text": "Speaker 2: play like that because our offense at times has been"
+    },
+    {
+      "start": 352.97,
+      "end": 356.96,
+      "text": "Speaker 2: somewhat anemic. So This defense is for real, and this"
+    },
+    {
+      "start": 357.0,
+      "end": 360.64,
+      "text": "Speaker 2: defense will travel. On the flip side, you look at Illinois."
+    },
+    {
+      "start": 360.66,
+      "end": 363.64,
+      "text": "Speaker 2: They've gone under in three of their last four games,"
+    },
+    {
+      "start": 363.74,
+      "end": 365.46,
+      "text": "Speaker 2: giving up 17, 10, 37, and 24 points. The game"
+    },
+    {
+      "start": 365.48,
+      "end": 369.62,
+      "text": "Speaker 2: against Purdue was at home. It went under by 21.5 points."
+    },
+    {
+      "start": 370.0,
+      "end": 372.44,
+      "text": "Speaker 2: The game against Oregon was at home. It went under"
+    },
+    {
+      "start": 372.76,
+      "end": 381.91,
+      "text": "Speaker 2: by 18.5 points. The game against Maryland last week was 20-17."
+    },
+    {
+      "start": 381.93,
+      "end": 386.99,
+      "text": "Speaker 2: The game went under by 17.5 points. I'm actually pretty"
+    },
+    {
+      "start": 387.029,
+      "end": 389.92,
+      "text": "Speaker 2: surprised to see this number as high as it is"
+    },
+    {
+      "start": 390.07,
+      "end": 394.02,
+      "text": "Speaker 2: at 50.5. This is when the number, it's been pretty"
+    },
+    {
+      "start": 394.06,
+      "end": 398.12,
+      "text": "Speaker 2: much here of the five games to go under for Nebraska."
+    },
+    {
+      "start": 398.12,
+      "end": 398.52,
+      "text": "Speaker 1: 56.5, 48.5, 48.5, 50.5, and 49.5."
+    },
+    {
+      "start": 398.52,
+      "end": 407.69,
+      "text": "Speaker 2: And for those five games that went under, went under"
+    },
+    {
+      "start": 407.74,
+      "end": 410.84000000000003,
+      "text": "Speaker 2: by double digits. So it's just been sort of this"
+    },
+    {
+      "start": 411.0,
+      "end": 414.7,
+      "text": "Speaker 2: trend where the market is not pricing Nebraska football games properly."
+    },
+    {
+      "start": 415.08,
+      "end": 416.86,
+      "text": "Speaker 1: When it comes to a total perspective."
+    },
+    {
+      "start": 416.88,
+      "end": 419.64,
+      "text": "Speaker 2: I think the best play in this game, I think"
+    },
+    {
+      "start": 419.69,
+      "end": 423.15,
+      "text": "Speaker 2: Nebraska could hang around here. They're catching four and a half,"
+    },
+    {
+      "start": 423.21,
+      "end": 425.65,
+      "text": "Speaker 2: five points to Illinois. I think the Huskers could lose"
+    },
+    {
+      "start": 425.71,
+      "end": 427.37,
+      "text": "Speaker 2: a game by a field goal. So I don't mind"
+    },
+    {
+      "start": 427.39,
+      "end": 429.29,
+      "text": "Speaker 2: the dog, but the best play in the game is"
+    },
+    {
+      "start": 429.31,
+      "end": 436.66,
+      "text": "Speaker 2: the under Nebraska, Illinois. Under 50.5 at minus 110. Third"
+    },
+    {
+      "start": 436.7,
+      "end": 441.1,
+      "text": "Speaker 2: and final game here for tonight, and it's TCU at Arizona."
+    },
+    {
+      "start": 441.14,
+      "end": 443.02,
+      "text": "Speaker 2: This number has come all the way down from 9.5"
+    },
+    {
+      "start": 443.02,
+      "end": 445.67,
+      "text": "Speaker 2: at the Open all the way down to 7."
+    },
+    {
+      "start": 445.67,
+      "end": 448.45,
+      "text": "Speaker 1: TCU is 3-5 ATS on the year. They're 1-4 ATS tonight."
+    },
+    {
+      "start": 451.76,
+      "end": 454.9,
+      "text": "Speaker 2: In the big 12 arizona is just three and five"
+    },
+    {
+      "start": 455.18,
+      "end": 458.2,
+      "text": "Speaker 2: overall but they're three and two in the big 12"
+    },
+    {
+      "start": 458.2,
+      "end": 461.62,
+      "text": "Speaker 2: conference they're two and two at home three and two"
+    },
+    {
+      "start": 461.84000000000003,
+      "end": 464.5,
+      "text": "Speaker 2: over their last five games they're coming off of a"
+    },
+    {
+      "start": 464.54,
+      "end": 467.7,
+      "text": "Speaker 2: somewhat disappointing performance on the road at texas tech we"
+    },
+    {
+      "start": 467.74,
+      "end": 470.3,
+      "text": "Speaker 2: were on texas tech in that game tech was catching"
+    },
+    {
+      "start": 470.34000000000003,
+      "end": 472.46,
+      "text": "Speaker 2: three and a half they lost by eight but that"
+    },
+    {
+      "start": 472.5,
+      "end": 477.119,
+      "text": "Speaker 2: snapped a five game win streak for Arizona, including blowing"
+    },
+    {
+      "start": 477.2,
+      "end": 481.3,
+      "text": "Speaker 2: out Iowa State, blowing out West Virginia, and blowing out Cincinnati."
+    },
+    {
+      "start": 481.66,
+      "end": 484.18,
+      "text": "Speaker 2: So they stubbed their toe a little bit here up"
+    },
+    {
+      "start": 484.22,
+      "end": 487.35,
+      "text": "Speaker 2: against Texas Tech, but I think they get right back"
+    },
+    {
+      "start": 487.47,
+      "end": 491.19,
+      "text": "Speaker 2: onto the horse here and take care of business against TCU."
+    },
+    {
+      "start": 491.59,
+      "end": 495.13,
+      "text": "Speaker 2: TCU didn't cover last week against Kansas. They were laying"
+    },
+    {
+      "start": 495.13,
+      "end": 497.87,
+      "text": "Speaker 2: 6.5 at home. They won by 6. They were laying"
+    },
+    {
+      "start": 497.87,
+      "end": 501.78,
+      "text": "Speaker 2: 10 against West Virginia. They lost by four. That's the"
+    },
+    {
+      "start": 501.82,
+      "end": 505.04,
+      "text": "Speaker 2: same West Virginia team that Arizona beat by 21 points."
+    },
+    {
+      "start": 505.46,
+      "end": 506.4,
+      "text": "Speaker 1: They beat Baylor."
+    },
+    {
+      "start": 506.66,
+      "end": 510.22,
+      "text": "Speaker 2: They lost to BYU by seven at home. They lost"
+    },
+    {
+      "start": 510.26,
+      "end": 513.15,
+      "text": "Speaker 2: to UCF on the road by eight. They didn't cover"
+    },
+    {
+      "start": 513.51,
+      "end": 515.87,
+      "text": "Speaker 2: in either one of those games, including, in fact, four"
+    },
+    {
+      "start": 515.89,
+      "end": 519.83,
+      "text": "Speaker 2: of the last five games, TCU has failed to cover here."
+    },
+    {
+      "start": 520.17,
+      "end": 523.27,
+      "text": "Speaker 2: They're one and two ATS on the road. This number"
+    },
+    {
+      "start": 523.29,
+      "end": 525.26,
+      "text": "Speaker 2: has come down low enough now that I think it's"
+    },
+    {
+      "start": 525.28,
+      "end": 528.32,
+      "text": "Speaker 2: a good play here. Arizona's at home on a Friday"
+    },
+    {
+      "start": 528.38,
+      "end": 532.0,
+      "text": "Speaker 2: night up against T against TCU. I think this offense"
+    },
+    {
+      "start": 532.04,
+      "end": 534.14,
+      "text": "Speaker 2: and company can put points up on the board enough"
+    },
+    {
+      "start": 534.5,
+      "end": 537.92,
+      "text": "Speaker 2: to cover the seven points. I'm taking Arizona lane, seven"
+    },
+    {
+      "start": 538.38,
+      "end": 543.62,
+      "text": "Speaker 2: Arizona minus seven for 1.1 units. A reminder that the"
+    },
+    {
+      "start": 543.679,
+      "end": 546.49,
+      "text": "Speaker 2: daily juice podcast is being brought to you by our"
+    },
+    {
+      "start": 546.52,
+      "end": 549.89,
+      "text": "Speaker 2: friends at poly market basketball seasons here, a new way"
+    },
+    {
+      "start": 549.929,
+      "end": 550.41,
+      "text": "Speaker 2: to trade."
+    },
+    {
+      "start": 551.01,
+      "end": 553.57,
+      "text": "Speaker 1: Is on Polymarket. It's a prediction market."
+    },
+    {
+      "start": 553.67,
+      "end": 556.19,
+      "text": "Speaker 2: It's a stock exchange for sports, buying in and selling"
+    },
+    {
+      "start": 556.25,
+      "end": 558.59,
+      "text": "Speaker 2: out on your own terms. They're so confident you never"
+    },
+    {
+      "start": 558.63,
+      "end": 560.25,
+      "text": "Speaker 2: go back to the other guys. They're giving you a"
+    },
+    {
+      "start": 560.27,
+      "end": 564.73,
+      "text": "Speaker 2: free $ 25 in your first trade when you deposit just $ 10."
+    },
+    {
+      "start": 564.309,
+      "end": 568.25,
+      "text": "Speaker 2: Every bucket, every block, every scintillating matchup in basketball trades"
+    },
+    {
+      "start": 568.46,
+      "end": 571.5,
+      "text": "Speaker 2: on Polymarket. So download the Polymarket app today and use"
+    },
+    {
+      "start": 571.52,
+      "end": 576.01,
+      "text": "Speaker 2: the code FPPOD when you sign up. That's F-P-P-O-D to"
+    },
+    {
+      "start": 576.05,
+      "end": 582.49,
+      "text": "Speaker 2: get $ 25 for free after you deposit just $ 10."
+    },
+    {
+      "start": 581.14,
+      "end": 584.24,
+      "text": "Speaker 1: So our plays for today here on a Friday."
+    },
+    {
+      "start": 584.3,
+      "end": 588.68,
+      "text": "Speaker 2: We're going with SMU laying 5.5 at home tonight. We"
+    },
+    {
+      "start": 588.7,
+      "end": 593.59,
+      "text": "Speaker 2: got Nebraska and Illinois with the under 50.5. And Arizona"
+    },
+    {
+      "start": 593.679,
+      "end": 597.73,
+      "text": "Speaker 2: at home tonight laying 7 points tonight for our plays"
+    },
+    {
+      "start": 598.05,
+      "end": 598.53,
+      "text": "Speaker 2: for us."
+    },
+    {
+      "start": 598.87,
+      "end": 600.95,
+      "text": "Speaker 1: On a Friday. My name is Matt Peralta."
+    },
+    {
+      "start": 600.97,
+      "end": 602.93,
+      "text": "Speaker 2: You guys can follow me across all my socials at"
+    },
+    {
+      "start": 602.96,
+      "end": 605.92,
+      "text": "Speaker 2: Sports Talk Matt every morning, wherever you guys get your podcasts."
+    },
+    {
+      "start": 606.46,
+      "end": 607.5,
+      "text": "Speaker 1: It is the Daily Juice."
+    }
+  ]
+}

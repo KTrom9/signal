@@ -1,0 +1,934 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4dcee9c-aa11-4476-b433-b4ea0056edd2/transcript?format=SubRip&t=1792559924",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4dcee9c-aa11-4476-b433-b4ea0056edd2/transcript?format=WebVTT&t=1792559924",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4dcee9c-aa11-4476-b433-b4ea0056edd2/transcript?format=TextWithTimestamps&t=1792559924",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4dcee9c-aa11-4476-b433-b4ea0056edd2/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "ab4789f01e2321f66c7b71d0",
+  "title": "Top 3 Bets for Wednesday | NHL Predictions, NBA Picks & Daily Juice Best Bets",
+  "publishedAt": "2026-10-21T05:19:08+00:00",
+  "date": "2026-10-21",
+  "source": "The Daily Juice",
+  "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-wednesday-nhl-predictions-nba-picks-daily-juice-best-bets",
+  "audioUrl": "https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/d4dcee9c-aa11-4476-b433-b4ea0056edd2/audio.mp3?utm_source=Podcast&in_playlist=cddd4ab4-85f4-4769-9ca3-b2d70144b8ef",
+  "guid": "d4dcee9c-aa11-4476-b433-b4ea0056edd2",
+  "eligible": true,
+  "priority": 0,
+  "state": "queued",
+  "transcribedAt": "2026-12-15T21:52:59.906442+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4dcee9c-aa11-4476-b433-b4ea0056edd2/transcript?format=SubRip&t=1792559924",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 636,
+  "segments": [
+    {
+      "start": 15.65,
+      "end": 18.05,
+      "text": "Speaker 1: What's up, guys? How are you? Welcome into a Wednesday"
+    },
+    {
+      "start": 18.11,
+      "end": 21.53,
+      "text": "Speaker 1: morning episode of the Daily Juice podcast with me, Matt Peralta."
+    },
+    {
+      "start": 21.87,
+      "end": 23.989,
+      "text": "Speaker 1: You guys can follow me across all of my socials"
+    },
+    {
+      "start": 24.23,
+      "end": 26.9,
+      "text": "Speaker 1: at Sports Talk Matt, and there's nothing to recap because"
+    },
+    {
+      "start": 26.98,
+      "end": 30.8,
+      "text": "Speaker 1: we did not have anything with action. Yesterday was a"
+    },
+    {
+      "start": 31.48,
+      "end": 34.06,
+      "text": "Speaker 1: reset day, if you will. It was a wait and watch."
+    },
+    {
+      "start": 34.6,
+      "end": 37.08,
+      "text": "Speaker 1: It was a futures bet day for us. If you"
+    },
+    {
+      "start": 37.1,
+      "end": 40.28,
+      "text": "Speaker 1: have not watched yesterday's podcast, go ahead and do so."
+    },
+    {
+      "start": 40.82,
+      "end": 42.919,
+      "text": "Speaker 1: You can argue with the wind if you don't like"
+    },
+    {
+      "start": 42.96,
+      "end": 45.449,
+      "text": "Speaker 1: what I have bet. I do not care. You guys"
+    },
+    {
+      "start": 45.479,
+      "end": 48.309,
+      "text": "Speaker 1: are all poking holes in the Packer bet and poking"
+    },
+    {
+      "start": 48.35,
+      "end": 51.81,
+      "text": "Speaker 1: hole in the UCLA play, and that's all fine and great."
+    },
+    {
+      "start": 51.83,
+      "end": 54.05,
+      "text": "Speaker 1: You can have your own opinions, but that is what"
+    },
+    {
+      "start": 54.13,
+      "end": 56.639,
+      "text": "Speaker 1: I am betting. You don't have to follow. But then"
+    },
+    {
+      "start": 56.68,
+      "end": 59.14,
+      "text": "Speaker 1: you don't get the fun of on Friday when we"
+    },
+    {
+      "start": 59.18,
+      "end": 61.52,
+      "text": "Speaker 1: start the World Series and we have that 12-1 ticket"
+    },
+    {
+      "start": 61.56,
+      "end": 63.72,
+      "text": "Speaker 1: on the Brewers. You don't get to have that same"
+    },
+    {
+      "start": 63.76,
+      "end": 66.25,
+      "text": "Speaker 1: experience that we're having because we've done quite well with"
+    },
+    {
+      "start": 66.31,
+      "end": 71.789,
+      "text": "Speaker 1: our futures. So that is on the docket for Friday. Thursday,"
+    },
+    {
+      "start": 71.85,
+      "end": 77.869,
+      "text": "Speaker 1: we have football with the Patriots. Live Daily Juice. Thursday,"
+    },
+    {
+      "start": 78.209,
+      "end": 81.39,
+      "text": "Speaker 1: myself and Andrew Erickson, we will be live coming up"
+    },
+    {
+      "start": 81.53,
+      "end": 84.809,
+      "text": "Speaker 1: at one o'clock Eastern time on the betting pros YouTube"
+    },
+    {
+      "start": 84.87,
+      "end": 88.289,
+      "text": "Speaker 1: channel for the live version of the daily juice. I"
+    },
+    {
+      "start": 88.42,
+      "end": 91.53999999999999,
+      "text": "Speaker 1: love doing these. They're super fun. And it's my team."
+    },
+    {
+      "start": 91.6,
+      "end": 93.66,
+      "text": "Speaker 1: It's Erickson's team. And we get a chance to watch"
+    },
+    {
+      "start": 94.12,
+      "end": 96.2,
+      "text": "Speaker 1: what's going to happen for the bears and the Patriots."
+    },
+    {
+      "start": 96.24000000000001,
+      "end": 98.58,
+      "text": "Speaker 1: So very excited about that. Excited to see how that's"
+    },
+    {
+      "start": 98.64,
+      "end": 101.25999999999999,
+      "text": "Speaker 1: going to play out on Thursday, Friday. We have the"
+    },
+    {
+      "start": 101.28,
+      "end": 106.16,
+      "text": "Speaker 1: world series. What the heck do we do today? There"
+    },
+    {
+      "start": 106.22,
+      "end": 111.88,
+      "text": "Speaker 1: are two. hockey games. There's no baseball. There's one college"
+    },
+    {
+      "start": 111.92,
+      "end": 115.47999999999999,
+      "text": "Speaker 1: game that I'm not betting. And then there's a litany"
+    },
+    {
+      "start": 115.53999999999999,
+      "end": 120.21,
+      "text": "Speaker 1: of NBA opening night starting games. I'm kind of forced"
+    },
+    {
+      "start": 120.35,
+      "end": 123.33,
+      "text": "Speaker 1: into my first NBA play of the year. I don't"
+    },
+    {
+      "start": 123.41,
+      "end": 125.49,
+      "text": "Speaker 1: really love it, but I have to play it because"
+    },
+    {
+      "start": 125.57,
+      "end": 128.25,
+      "text": "Speaker 1: I'm trying to get the three bets for tonight. So"
+    },
+    {
+      "start": 128.41,
+      "end": 130.91,
+      "text": "Speaker 1: we're going to play it. Got two bets for us"
+    },
+    {
+      "start": 130.97,
+      "end": 134.82,
+      "text": "Speaker 1: coming up here in hockey for tonight. But it's a"
+    },
+    {
+      "start": 134.88,
+      "end": 137.53,
+      "text": "Speaker 1: weird day. This is kind of a Monday was so good."
+    },
+    {
+      "start": 137.81,
+      "end": 141.07,
+      "text": "Speaker 1: Like Monday was epic. This is kind of a blah day,"
+    },
+    {
+      "start": 141.23,
+      "end": 147.99,
+      "text": "Speaker 1: but let's start with tonight's NHL games with Philadelphia at Buffalo."
+    },
+    {
+      "start": 148.25,
+      "end": 151.75,
+      "text": "Speaker 1: Now the flyers are bad. Okay. They've gotten off to"
+    },
+    {
+      "start": 151.79,
+      "end": 155.01,
+      "text": "Speaker 1: a very rough, rough start. They're two, six and three"
+    },
+    {
+      "start": 155.05,
+      "end": 157.01,
+      "text": "Speaker 1: on the year, but they are Oh four and one"
+    },
+    {
+      "start": 157.75,
+      "end": 160.329,
+      "text": "Speaker 1: on the road. The Sabres are four, three and two"
+    },
+    {
+      "start": 160.43,
+      "end": 163.089,
+      "text": "Speaker 1: on the year, but they are three and two at home."
+    },
+    {
+      "start": 163.66,
+      "end": 166.28,
+      "text": "Speaker 1: And the Sabres are coming off of a 3-2 loss"
+    },
+    {
+      "start": 166.38,
+      "end": 169.04,
+      "text": "Speaker 1: on the road to Montreal. They went 1-2 on this"
+    },
+    {
+      "start": 169.12,
+      "end": 171.98,
+      "text": "Speaker 1: road trip they're coming off of. They lost two times"
+    },
+    {
+      "start": 172.02,
+      "end": 178.549,
+      "text": "Speaker 1: to Montreal and they beat Toronto 5-4. High scoring games, 4-3, 5-4, 4-3."
+    },
+    {
+      "start": 179.25,
+      "end": 181.39,
+      "text": "Speaker 1: I don't mind a play on the over in this game."
+    },
+    {
+      "start": 181.51,
+      "end": 185.15,
+      "text": "Speaker 1: I really don't. Flyers have won back-to-back games, both at home."
+    },
+    {
+      "start": 185.19,
+      "end": 190.889,
+      "text": "Speaker 1: Their last game on the road, they lost 2-1 to Detroit. However,"
+    },
+    {
+      "start": 191.55,
+      "end": 194.53,
+      "text": "Speaker 1: I just don't really think this Flyer team is all"
+    },
+    {
+      "start": 194.57,
+      "end": 199.41,
+      "text": "Speaker 1: that great. I mean, they're 2-6-3. They have seven points"
+    },
+    {
+      "start": 200.09,
+      "end": 202.91,
+      "text": "Speaker 1: on the road so far this year. 3-2 loss, 4-1 loss,"
+    },
+    {
+      "start": 202.93,
+      "end": 211.67000000000002,
+      "text": "Speaker 1: 2-1 loss, 5-1 loss. Not good. 2-1 loss. So they've"
+    },
+    {
+      "start": 211.71,
+      "end": 214.23,
+      "text": "Speaker 1: had a couple of games go under, which leads me"
+    },
+    {
+      "start": 214.27,
+      "end": 216.51,
+      "text": "Speaker 1: to kind of stay away from the total on this game."
+    },
+    {
+      "start": 216.57,
+      "end": 219.619,
+      "text": "Speaker 1: I do think an over 5.5 is a decent bet."
+    },
+    {
+      "start": 220.28,
+      "end": 222.26,
+      "text": "Speaker 1: It's a little juicy. Minus 130, minus 140. But instead..."
+    },
+    {
+      "start": 224.61,
+      "end": 227.03,
+      "text": "Speaker 1: I'm going to take the Sabres at home who have"
+    },
+    {
+      "start": 227.05,
+      "end": 231.25,
+      "text": "Speaker 1: been really good at three and two and their offensive firepower."
+    },
+    {
+      "start": 231.27,
+      "end": 235.25,
+      "text": "Speaker 1: I think you're looking at no goals per game. Buffalo"
+    },
+    {
+      "start": 235.28,
+      "end": 237.94,
+      "text": "Speaker 1: is averaging three goals per game. Philadelphia is averaging one"
+    },
+    {
+      "start": 238.0,
+      "end": 241.56,
+      "text": "Speaker 1: point five goals. I think we might need an open net,"
+    },
+    {
+      "start": 241.76,
+      "end": 243.22,
+      "text": "Speaker 1: but I think we can go ahead and take a"
+    },
+    {
+      "start": 243.34,
+      "end": 247.16,
+      "text": "Speaker 1: shot here at plus money for the Flyers to get"
+    },
+    {
+      "start": 247.22,
+      "end": 250.17,
+      "text": "Speaker 1: beat by more than one goal. Sabres on the money"
+    },
+    {
+      "start": 250.21,
+      "end": 253.49,
+      "text": "Speaker 1: line is too expensive at minus 185. But on the"
+    },
+    {
+      "start": 253.51,
+      "end": 256.45,
+      "text": "Speaker 1: puck line, you're getting a decent plus price on them"
+    },
+    {
+      "start": 256.51,
+      "end": 259.31,
+      "text": "Speaker 1: on the puck line. We bet this before. We've done"
+    },
+    {
+      "start": 259.37,
+      "end": 261.61,
+      "text": "Speaker 1: pretty well in hockey. We got it with an open"
+    },
+    {
+      "start": 261.71,
+      "end": 263.91,
+      "text": "Speaker 1: net the last time we bet puck line. So let's"
+    },
+    {
+      "start": 264.17,
+      "end": 267.529,
+      "text": "Speaker 1: try it again here and get the Buffalo Sabres offense clicking."
+    },
+    {
+      "start": 268.1,
+      "end": 271.46,
+      "text": "Speaker 1: And let's keep the Philadelphia Flyers who stink on the road."
+    },
+    {
+      "start": 271.76,
+      "end": 274.44,
+      "text": "Speaker 1: Let's keep it rolling here. Let's go ahead and jump"
+    },
+    {
+      "start": 274.54,
+      "end": 277.859,
+      "text": "Speaker 1: in and let's take the Buffalo Sabres on the puck"
+    },
+    {
+      "start": 277.9,
+      "end": 283.88,
+      "text": "Speaker 1: line at plus 145 for one unit. Now, bet number two,"
+    },
+    {
+      "start": 284.06,
+      "end": 286.64,
+      "text": "Speaker 1: it's the second game in the NHL coming up here"
+    },
+    {
+      "start": 286.76,
+      "end": 291.51,
+      "text": "Speaker 1: for tonight. And it's going to be essentially it's just"
+    },
+    {
+      "start": 291.55,
+      "end": 294.81,
+      "text": "Speaker 1: a standalone, right? It's two games. It's Buffalo, Philadelphia, and"
+    },
+    {
+      "start": 294.87,
+      "end": 297.54,
+      "text": "Speaker 1: it goes right into Florida and Ottawa tonight. Florida on"
+    },
+    {
+      "start": 297.56,
+      "end": 303.46,
+      "text": "Speaker 1: the road this year is 3-1-2. Overall, 5-2-2. Ottawa, 6-3."
+    },
+    {
+      "start": 304.24,
+      "end": 307.42,
+      "text": "Speaker 1: Pretty good at home. 3-1 at home. It's a toss-up."
+    },
+    {
+      "start": 307.54,
+      "end": 311.52,
+      "text": "Speaker 1: It's basically minus 110 on either side here. Now, I'm"
+    },
+    {
+      "start": 311.55,
+      "end": 314.25,
+      "text": "Speaker 1: going to take the team that's won three games in"
+    },
+    {
+      "start": 314.29,
+      "end": 317.15,
+      "text": "Speaker 1: a row and bet the streak at a cheap money"
+    },
+    {
+      "start": 317.19,
+      "end": 320.19,
+      "text": "Speaker 1: line price and fade the team that just lost two"
+    },
+    {
+      "start": 320.23,
+      "end": 323.31,
+      "text": "Speaker 1: of their last three games on the road at Philadelphia,"
+    },
+    {
+      "start": 323.35,
+      "end": 326.69,
+      "text": "Speaker 1: losing 3-1-2. beating the Islanders in their last home game,"
+    },
+    {
+      "start": 326.71,
+      "end": 331.39,
+      "text": "Speaker 1: 2-1 in a shootout, and then losing 7-2 to the St."
+    },
+    {
+      "start": 331.43,
+      "end": 336.089,
+      "text": "Speaker 1: Louis Blues at home. Panthers on the road, they're coming"
+    },
+    {
+      "start": 336.11,
+      "end": 338.99,
+      "text": "Speaker 1: off of a win over Columbus, then back-to-back home games,"
+    },
+    {
+      "start": 339.13,
+      "end": 342.68,
+      "text": "Speaker 1: a 3-2 win over Vancouver, and an 8-3 win over"
+    },
+    {
+      "start": 342.74,
+      "end": 346.08,
+      "text": "Speaker 1: the Seattle Kraken. We have seen a really nice start"
+    },
+    {
+      "start": 346.14,
+      "end": 349.24,
+      "text": "Speaker 1: to the Brady and Matthew Kachuk era. here with the"
+    },
+    {
+      "start": 349.3,
+      "end": 352.64,
+      "text": "Speaker 1: Florida Panthers. They've played well on the road. They've played"
+    },
+    {
+      "start": 352.7,
+      "end": 356.05,
+      "text": "Speaker 1: well recently. And I just, on a short price, I"
+    },
+    {
+      "start": 356.089,
+      "end": 359.87,
+      "text": "Speaker 1: know Ottawa is good. I'm not discounting Ottawa and how"
+    },
+    {
+      "start": 359.90999999999997,
+      "end": 363.75,
+      "text": "Speaker 1: they have played this season, in particular at home, with"
+    },
+    {
+      "start": 363.91,
+      "end": 368.799,
+      "text": "Speaker 1: a 3-1 mark, winning their last two home games against Nashville,"
+    },
+    {
+      "start": 368.81,
+      "end": 371.7,
+      "text": "Speaker 1: 3-2 in a shootout, and the Islanders, 2-1 in a shootout."
+    },
+    {
+      "start": 372.29,
+      "end": 374.07,
+      "text": "Speaker 1: There's going to be some variance there. If you're winning"
+    },
+    {
+      "start": 374.11,
+      "end": 376.54,
+      "text": "Speaker 1: most of your games in shootouts, eventually you're going to lose."
+    },
+    {
+      "start": 376.62,
+      "end": 380.0,
+      "text": "Speaker 1: So I have a money line play on the Florida Panthers."
+    },
+    {
+      "start": 380.02,
+      "end": 381.38,
+      "text": "Speaker 1: That's all I need them to do is just to"
+    },
+    {
+      "start": 381.46,
+      "end": 383.479,
+      "text": "Speaker 1: win the hockey game. I think you're going to get"
+    },
+    {
+      "start": 383.5,
+      "end": 385.86,
+      "text": "Speaker 1: the better team, team that's hot and team that plays"
+    },
+    {
+      "start": 385.9,
+      "end": 389.08,
+      "text": "Speaker 1: well on the road. Let's go ahead and take the"
+    },
+    {
+      "start": 389.14,
+      "end": 394.55,
+      "text": "Speaker 1: Florida money line for the Panthers at minus 110 for"
+    },
+    {
+      "start": 394.55,
+      "end": 398.409,
+      "text": "Speaker 1: 1.1 units. Now that takes us to our poly market"
+    },
+    {
+      "start": 398.45,
+      "end": 401.63,
+      "text": "Speaker 1: pick of the day. I am not in love with"
+    },
+    {
+      "start": 401.67,
+      "end": 403.93,
+      "text": "Speaker 1: betting the NBA here on the opening night, but there's"
+    },
+    {
+      "start": 403.97,
+      "end": 407.81,
+      "text": "Speaker 1: not much else to bet. So, you know, in day one,"
+    },
+    {
+      "start": 408.75,
+      "end": 412.679,
+      "text": "Speaker 1: dogs won two games outright. Detroit was a home dog."
+    },
+    {
+      "start": 412.88,
+      "end": 416.18,
+      "text": "Speaker 1: They won. Philadelphia was a road dog. They won. And"
+    },
+    {
+      "start": 416.68,
+      "end": 419.26,
+      "text": "Speaker 1: then OKC was a road favorite and they won and"
+    },
+    {
+      "start": 419.279,
+      "end": 424.12,
+      "text": "Speaker 1: they covered against the Spurs. Every game is different. Can't"
+    },
+    {
+      "start": 424.16,
+      "end": 426.76,
+      "text": "Speaker 1: take much from what happened last night in the first"
+    },
+    {
+      "start": 426.81,
+      "end": 430.69,
+      "text": "Speaker 1: three games of the NBA. But I went and took"
+    },
+    {
+      "start": 430.73,
+      "end": 434.29,
+      "text": "Speaker 1: a look at kind of what might end up happening"
+    },
+    {
+      "start": 434.35,
+      "end": 437.45,
+      "text": "Speaker 1: here for a couple of games in Atlanta, in Orlando."
+    },
+    {
+      "start": 438.12,
+      "end": 441.94,
+      "text": "Speaker 1: is an interesting matchup. So Atlanta, this is all last year,"
+    },
+    {
+      "start": 441.98,
+      "end": 446.07,
+      "text": "Speaker 1: but Atlanta, when they were on the road, they were"
+    },
+    {
+      "start": 446.09,
+      "end": 449.09,
+      "text": "Speaker 1: 25-19 to the over. And if you remember, we bet"
+    },
+    {
+      "start": 449.13,
+      "end": 451.81,
+      "text": "Speaker 1: that quite a bit when it came to the over."
+    },
+    {
+      "start": 452.39,
+      "end": 456.8,
+      "text": "Speaker 1: On the other side, Orlando at home, not outstanding, but"
+    },
+    {
+      "start": 456.82,
+      "end": 458.3,
+      "text": "Speaker 1: they were 23-21 to the over at home. And this total..."
+    },
+    {
+      "start": 461.88,
+      "end": 466.1,
+      "text": "Speaker 1: It's not extremely high. I mean, it's high at 235,"
+    },
+    {
+      "start": 466.1,
+      "end": 469.54,
+      "text": "Speaker 1: but it's not like obscenely high. It opened up at"
+    },
+    {
+      "start": 469.54,
+      "end": 471.79,
+      "text": "Speaker 1: 233 and a half. It's been creeping up throughout the day."
+    },
+    {
+      "start": 472.19,
+      "end": 476.05,
+      "text": "Speaker 1: But Atlanta doesn't play defense and Przingis is not on"
+    },
+    {
+      "start": 476.09000000000003,
+      "end": 478.81,
+      "text": "Speaker 1: this roster anymore. And like they just don't have the"
+    },
+    {
+      "start": 478.85,
+      "end": 483.16,
+      "text": "Speaker 1: same type of players defensively. That would make me be okay."
+    },
+    {
+      "start": 483.18,
+      "end": 485.3,
+      "text": "Speaker 1: Like say, yeah, this game is going to go under."
+    },
+    {
+      "start": 485.74,
+      "end": 488.82,
+      "text": "Speaker 1: This feels like typical Atlanta Hawks. We're going to go"
+    },
+    {
+      "start": 489.04,
+      "end": 491.16,
+      "text": "Speaker 1: up and down. We're going to try to score. I mean,"
+    },
+    {
+      "start": 491.18,
+      "end": 493.38,
+      "text": "Speaker 1: in the preseason, they were scoring 123, 123, 119, 113, 135."
+    },
+    {
+      "start": 493.36,
+      "end": 496.76,
+      "text": "Speaker 1: I mean, that's preseason basketball, but it's, you know, it's"
+    },
+    {
+      "start": 496.78,
+      "end": 500.34,
+      "text": "Speaker 1: kind of what we expect out of this season overall."
+    },
+    {
+      "start": 504.38,
+      "end": 508.1,
+      "text": "Speaker 1: for this Hawks roster and they have Lou Dort now"
+    },
+    {
+      "start": 508.16,
+      "end": 510.76,
+      "text": "Speaker 1: they traded for him so a little more firepower from"
+    },
+    {
+      "start": 510.78,
+      "end": 515.18,
+      "text": "Speaker 1: the outside season McCollum on this roster Andrew Wiggins on"
+    },
+    {
+      "start": 515.2,
+      "end": 518.52,
+      "text": "Speaker 1: this roster I just think we will see pace and"
+    },
+    {
+      "start": 518.54,
+      "end": 521.15,
+      "text": "Speaker 1: we'll see offense and even though Orlando you know in"
+    },
+    {
+      "start": 521.17,
+      "end": 523.429,
+      "text": "Speaker 1: the beginning part of last year Orlando was a pretty"
+    },
+    {
+      "start": 523.49,
+      "end": 525.89,
+      "text": "Speaker 1: nice under team and then they kind of exploded and"
+    },
+    {
+      "start": 525.929,
+      "end": 528.54,
+      "text": "Speaker 1: flipped things on its head and became an over team"
+    },
+    {
+      "start": 529.14,
+      "end": 532.27,
+      "text": "Speaker 1: in the preseason. They scored one 22, one Oh five,"
+    },
+    {
+      "start": 532.429,
+      "end": 537.29,
+      "text": "Speaker 1: one 32 and one 36. It's game one. So it"
+    },
+    {
+      "start": 537.33,
+      "end": 538.95,
+      "text": "Speaker 1: makes it a little bit difficult, a little bit more"
+    },
+    {
+      "start": 539.01,
+      "end": 542.81,
+      "text": "Speaker 1: dangerous to bet, but you know, in, in, in terms of,"
+    },
+    {
+      "start": 543.17,
+      "end": 545.349,
+      "text": "Speaker 1: you know, a prediction in terms of a play, I"
+    },
+    {
+      "start": 546.67,
+      "end": 549.66,
+      "text": "Speaker 1: think when you're starting to look around at NBA plays"
+    },
+    {
+      "start": 549.84,
+      "end": 552.04,
+      "text": "Speaker 1: and in what might be the best way, you know,"
+    },
+    {
+      "start": 552.1,
+      "end": 556.26,
+      "text": "Speaker 1: my eye and my my handicap starts to navigate, starts"
+    },
+    {
+      "start": 556.28,
+      "end": 560.0,
+      "text": "Speaker 1: to drift towards what happened last year here on opening night."
+    },
+    {
+      "start": 560.679,
+      "end": 562.699,
+      "text": "Speaker 1: And so that's where I'm going to jump in here"
+    },
+    {
+      "start": 562.74,
+      "end": 565.099,
+      "text": "Speaker 1: for my polymarket pick of the day. I'm going to"
+    },
+    {
+      "start": 565.12,
+      "end": 568.12,
+      "text": "Speaker 1: look at Orlando, I'm going to look at Atlanta, and"
+    },
+    {
+      "start": 568.34,
+      "end": 571.86,
+      "text": "Speaker 1: I'm going to ride the trend of last year for"
+    },
+    {
+      "start": 571.92,
+      "end": 577.18,
+      "text": "Speaker 1: Atlanta when it came to overs. And let's play a total. Atlanta,"
+    },
+    {
+      "start": 577.79,
+      "end": 583.22,
+      "text": "Speaker 1: In Orlando, let's go over 235 for our Polymarket pick"
+    },
+    {
+      "start": 583.54,
+      "end": 588.0,
+      "text": "Speaker 1: of the day. Atlanta and Orlando over 235 for the"
+    },
+    {
+      "start": 588.08,
+      "end": 591.2,
+      "text": "Speaker 1: Polymarket pick of the day. Now, if you'd like to"
+    },
+    {
+      "start": 591.24,
+      "end": 594.77,
+      "text": "Speaker 1: make your own predictions, you can sign up at polymarket.us"
+    },
+    {
+      "start": 595.07,
+      "end": 599.31,
+      "text": "Speaker 1: with the promo code FPPOD, deposit $ 10, and you will"
+    },
+    {
+      "start": 599.35,
+      "end": 604.92,
+      "text": "Speaker 1: receive a 20 bonus with the promo code FPPOD. So"
+    },
+    {
+      "start": 605.16,
+      "end": 608.54,
+      "text": "Speaker 1: three plays for us here on a Wednesday, our Polymarket"
+    },
+    {
+      "start": 608.559,
+      "end": 611.179,
+      "text": "Speaker 1: Pick of the Day. We're going with Orlando and Atlanta"
+    },
+    {
+      "start": 611.32,
+      "end": 614.42,
+      "text": "Speaker 1: over 235. Hockey with the Sabres on the puck line"
+    },
+    {
+      "start": 614.74,
+      "end": 617.84,
+      "text": "Speaker 1: in Florida on the money line coming up here for today."
+    },
+    {
+      "start": 617.94,
+      "end": 619.78,
+      "text": "Speaker 1: Not a very good sports day. It's kind of a"
+    },
+    {
+      "start": 620.28,
+      "end": 623.76,
+      "text": "Speaker 1: Let's get through Wednesday and then lock and load for Thursday, Friday, Saturday,"
+    },
+    {
+      "start": 623.8,
+      "end": 626.179,
+      "text": "Speaker 1: and Sunday. We got four great days after this. So"
+    },
+    {
+      "start": 626.22,
+      "end": 629.25,
+      "text": "Speaker 1: let's just roll through today and get cracking tomorrow. My"
+    },
+    {
+      "start": 629.27,
+      "end": 630.99,
+      "text": "Speaker 1: name is Matt Peralta. You guys can follow me across"
+    },
+    {
+      "start": 631.05,
+      "end": 633.87,
+      "text": "Speaker 1: all my socials at Sports Talk Matt every morning, wherever"
+    },
+    {
+      "start": 633.91,
+      "end": 636.349,
+      "text": "Speaker 1: you guys get your podcasts. It is the Daily Juice."
+    }
+  ]
+}

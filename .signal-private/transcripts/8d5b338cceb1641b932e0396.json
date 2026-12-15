@@ -1,0 +1,864 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/35cdab2c-96f7-4c89-be6a-b4f8006cbf3c/transcript?format=SubRip&t=1793775349",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/35cdab2c-96f7-4c89-be6a-b4f8006cbf3c/transcript?format=WebVTT&t=1793775349",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/35cdab2c-96f7-4c89-be6a-b4f8006cbf3c/transcript?format=TextWithTimestamps&t=1793775349",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/35cdab2c-96f7-4c89-be6a-b4f8006cbf3c/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "8d5b338cceb1641b932e0396",
+  "title": "College Football & NBA Picks for Wednesday | Daily Juice Best Bets",
+  "publishedAt": "2026-11-04T06:46:22+00:00",
+  "date": "2026-11-04",
+  "source": "The Daily Juice",
+  "sourceUrl": "https://omny.fm/shows/the-daily-juice/college-football-nba-picks-for-wednesday-daily-juice-best-bets",
+  "audioUrl": "https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/35cdab2c-96f7-4c89-be6a-b4f8006cbf3c/audio.mp3?utm_source=Podcast&in_playlist=cddd4ab4-85f4-4769-9ca3-b2d70144b8ef",
+  "guid": "35cdab2c-96f7-4c89-be6a-b4f8006cbf3c",
+  "eligible": true,
+  "priority": 0,
+  "state": "queued",
+  "transcribedAt": "2026-12-15T21:52:58.909152+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/35cdab2c-96f7-4c89-be6a-b4f8006cbf3c/transcript?format=SubRip&t=1793775349",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 615,
+  "segments": [
+    {
+      "start": 15.62,
+      "end": 18.18,
+      "text": "Speaker 1: Good morning, guys. How are you? Welcome into a Wednesday"
+    },
+    {
+      "start": 18.239,
+      "end": 21.66,
+      "text": "Speaker 1: morning episode of the Daily Juice podcast. My name is"
+    },
+    {
+      "start": 21.7,
+      "end": 24.14,
+      "text": "Speaker 1: Matt Peralt. You guys can follow me across all of"
+    },
+    {
+      "start": 24.2,
+      "end": 27.51,
+      "text": "Speaker 1: my socials at Sports Talk Matt. And a one in"
+    },
+    {
+      "start": 27.57,
+      "end": 30.57,
+      "text": "Speaker 1: two day, kind of a crummy week we got going"
+    },
+    {
+      "start": 30.64,
+      "end": 34.66,
+      "text": "Speaker 1: here so far on Monday and Tuesday here. We get"
+    },
+    {
+      "start": 34.68,
+      "end": 40.82,
+      "text": "Speaker 1: the Buffalo win outright in overtime. But unfortunately, Pittsburgh, 25"
+    },
+    {
+      "start": 40.82,
+      "end": 44.88,
+      "text": "Speaker 1: seconds to go in the third period. And excuse me,"
+    },
+    {
+      "start": 44.92,
+      "end": 47.909,
+      "text": "Speaker 1: in Vegas gets the game winner. That was rather unfortunate."
+    },
+    {
+      "start": 48.01,
+      "end": 52.11,
+      "text": "Speaker 1: And then Washington gave up six goals. Should have at"
+    },
+    {
+      "start": 52.15,
+      "end": 54.99,
+      "text": "Speaker 1: the over. That was the play. Ohio football. I said"
+    },
+    {
+      "start": 55.05,
+      "end": 59.69,
+      "text": "Speaker 1: basketball last night. My fault. Ohio football wins. UVA basketball wins."
+    },
+    {
+      "start": 60.21,
+      "end": 65.53,
+      "text": "Speaker 1: Washington does not win in the NHL. They lose six"
+    },
+    {
+      "start": 65.58,
+      "end": 69.059,
+      "text": "Speaker 1: to five to Dallas. So that one unit goes down."
+    },
+    {
+      "start": 69.1,
+      "end": 71.059,
+      "text": "Speaker 1: We get a unit back on Buffalo and we lost"
+    },
+    {
+      "start": 71.06,
+      "end": 75.44,
+      "text": "Speaker 1: 1.05 units on Pittsburgh, 25 seconds away from getting to"
+    },
+    {
+      "start": 75.58,
+      "end": 78.419,
+      "text": "Speaker 1: overtime and maybe getting a win, but unfortunately a one"
+    },
+    {
+      "start": 78.459,
+      "end": 81.02,
+      "text": "Speaker 1: and two day for us. Now it is time to"
+    },
+    {
+      "start": 81.1,
+      "end": 85.55,
+      "text": "Speaker 1: award the winner of the Reggie Wayne signed Jersey. We have,"
+    },
+    {
+      "start": 85.87,
+      "end": 89.15,
+      "text": "Speaker 1: have drawn the winner and the winner of the Reggie"
+    },
+    {
+      "start": 89.19,
+      "end": 98.28,
+      "text": "Speaker 1: Wayne signed Colts jersey is, without further ado, Giants369. Giants369,"
+    },
+    {
+      "start": 98.34,
+      "end": 101.8,
+      "text": "Speaker 1: please get in touch with our customer support agents at mailbag.com."
+    },
+    {
+      "start": 102.39,
+      "end": 106.55,
+      "text": "Speaker 1: At FantasyPros.com. With a screenshot of your YouTube account page"
+    },
+    {
+      "start": 106.66,
+      "end": 109.8,
+      "text": "Speaker 1: while you're logged in. And once we're confirmed that it"
+    },
+    {
+      "start": 109.88,
+      "end": 116.0,
+      "text": "Speaker 1: is you, you will get your prize. Again, congrats to Giants369."
+    },
+    {
+      "start": 116.03999999999999,
+      "end": 119.03999999999999,
+      "text": "Speaker 1: You have won the Reggie Wayne signed Colts jersey for"
+    },
+    {
+      "start": 119.06,
+      "end": 123.36,
+      "text": "Speaker 1: the month of October. Now, what are we giving away"
+    },
+    {
+      "start": 123.88,
+      "end": 128.06,
+      "text": "Speaker 1: for the month of November? We do have the giveaway."
+    },
+    {
+      "start": 128.18,
+      "end": 131.24,
+      "text": "Speaker 1: What we are going to be giving away? Well... We're"
+    },
+    {
+      "start": 131.26,
+      "end": 139.34,
+      "text": "Speaker 1: going to give away a oversized large NFL PA wall smack."
+    },
+    {
+      "start": 139.91,
+      "end": 144.269,
+      "text": "Speaker 1: These are officially licensed NFL PA wall smack that are"
+    },
+    {
+      "start": 144.31,
+      "end": 147.77,
+      "text": "Speaker 1: a bold statement piece that are perfect for your fan cave,"
+    },
+    {
+      "start": 147.81,
+      "end": 150.82999999999998,
+      "text": "Speaker 1: your offense, your living room wall, wherever you want to"
+    },
+    {
+      "start": 150.889,
+      "end": 153.49,
+      "text": "Speaker 1: put it. All you have to do is subscribe to"
+    },
+    {
+      "start": 153.51,
+      "end": 155.989,
+      "text": "Speaker 1: the betting pros YouTube channel right now and drop a"
+    },
+    {
+      "start": 156.09,
+      "end": 158.23,
+      "text": "Speaker 1: comment on any of our videos and and you will"
+    },
+    {
+      "start": 158.25,
+      "end": 163.07,
+      "text": "Speaker 1: be entered to win this very cool large NFL PA"
+    },
+    {
+      "start": 163.21,
+      "end": 167.25,
+      "text": "Speaker 1: wall smack giveaway courtesy of our friends at trophy smack."
+    },
+    {
+      "start": 167.56,
+      "end": 169.859,
+      "text": "Speaker 1: This is your chance to get involved. So make sure"
+    },
+    {
+      "start": 169.9,
+      "end": 173.299,
+      "text": "Speaker 1: those notifications are turned on. So, you know, when we"
+    },
+    {
+      "start": 173.34,
+      "end": 176.24,
+      "text": "Speaker 1: drop new videos and you could claim your prize of"
+    },
+    {
+      "start": 176.3,
+      "end": 179.52,
+      "text": "Speaker 1: this large NFL PA wall smack, thanks to our friends"
+    },
+    {
+      "start": 180.1,
+      "end": 184.32,
+      "text": "Speaker 1: at trophy smack here for the month of November. Now,"
+    },
+    {
+      "start": 185.15,
+      "end": 188.51,
+      "text": "Speaker 1: Let's talk Philadelphia Sixers basketball here for just one second"
+    },
+    {
+      "start": 188.55,
+      "end": 194.0,
+      "text": "Speaker 1: in Philadelphia's game today up against the Pistons. So we"
+    },
+    {
+      "start": 194.04,
+      "end": 196.68,
+      "text": "Speaker 1: have Joel Embiid, who you always have to watch out"
+    },
+    {
+      "start": 196.86,
+      "end": 201.32,
+      "text": "Speaker 1: for his availability. But as what we can tell right now,"
+    },
+    {
+      "start": 201.57999999999998,
+      "end": 204.28,
+      "text": "Speaker 1: Joel Embiid is going to play tonight here for the"
+    },
+    {
+      "start": 204.32,
+      "end": 207.87,
+      "text": "Speaker 1: Philadelphia 76ers. And when he plays. This is when it's"
+    },
+    {
+      "start": 207.91,
+      "end": 210.85,
+      "text": "Speaker 1: time to jump in. Detroit is without Jalen Dern still,"
+    },
+    {
+      "start": 210.9,
+      "end": 214.92000000000002,
+      "text": "Speaker 1: so their big is out. The Sixers' big is available,"
+    },
+    {
+      "start": 215.22,
+      "end": 218.42000000000002,
+      "text": "Speaker 1: and this number is Detroit being favored by 2.5. Now,"
+    },
+    {
+      "start": 218.46,
+      "end": 222.78,
+      "text": "Speaker 1: Detroit's 2-0 this year at home ATS-wise. On the road, though,"
+    },
+    {
+      "start": 222.82,
+      "end": 227.29,
+      "text": "Speaker 1: Philadelphia is 2-1. These two teams played back on the"
+    },
+    {
+      "start": 227.35,
+      "end": 231.79,
+      "text": "Speaker 1: 25th of October, and Detroit won the game by 13 points. Now,"
+    },
+    {
+      "start": 231.82999999999998,
+      "end": 235.01,
+      "text": "Speaker 1: this game is also in Detroit, but I think there's"
+    },
+    {
+      "start": 235.03,
+      "end": 238.52,
+      "text": "Speaker 1: some payback coming back Embiid didn't play in the first game."
+    },
+    {
+      "start": 238.54,
+      "end": 241.26,
+      "text": "Speaker 1: I like Embiid playing in the second game and maybe"
+    },
+    {
+      "start": 241.3,
+      "end": 244.54,
+      "text": "Speaker 1: some payback coming to Detroit here. I'm going to take"
+    },
+    {
+      "start": 244.56,
+      "end": 246.88,
+      "text": "Speaker 1: the two and a half points with Philadelphia and get"
+    },
+    {
+      "start": 246.94,
+      "end": 250.53,
+      "text": "Speaker 1: a Sixers W. Sixers, Philly, plus two and a half,"
+    },
+    {
+      "start": 250.77,
+      "end": 254.21,
+      "text": "Speaker 1: minus 110 for 1.1 units, and I don't need to"
+    },
+    {
+      "start": 254.25,
+      "end": 259.11,
+      "text": "Speaker 1: play on the money line either for Philadelphia. Now, the"
+    },
+    {
+      "start": 259.13,
+      "end": 262.039,
+      "text": "Speaker 1: Boston Celtics are playing at home against the Milwaukee Bucks."
+    },
+    {
+      "start": 262.1,
+      "end": 266.56,
+      "text": "Speaker 1: The total is not that high, but... I want to"
+    },
+    {
+      "start": 266.64,
+      "end": 269.64,
+      "text": "Speaker 1: see where the books put the first half team total"
+    },
+    {
+      "start": 269.74,
+      "end": 272.7,
+      "text": "Speaker 1: for the Boston Celtics. We bet this three times we're"
+    },
+    {
+      "start": 272.76,
+      "end": 275.3,
+      "text": "Speaker 1: two in one. Now Boston's a big favorite. They're laying"
+    },
+    {
+      "start": 275.3,
+      "end": 279.339,
+      "text": "Speaker 1: 11 and a half points at home. When Boston is"
+    },
+    {
+      "start": 279.38,
+      "end": 284.22,
+      "text": "Speaker 1: this big of favorites and the total is not outrageous."
+    },
+    {
+      "start": 284.44,
+      "end": 287.62,
+      "text": "Speaker 1: Like it's, it's not ridiculous. It's two 23 and a half."
+    },
+    {
+      "start": 288.44,
+      "end": 292.32,
+      "text": "Speaker 1: So you got to think the first half one 10,"
+    },
+    {
+      "start": 292.32,
+      "end": 296.33,
+      "text": "Speaker 1: one 12, one, Somewhere in that range. That's the case."
+    },
+    {
+      "start": 296.43,
+      "end": 300.37,
+      "text": "Speaker 1: Boston is going to be somewhere around 58, 59 or"
+    },
+    {
+      "start": 300.37,
+      "end": 303.77,
+      "text": "Speaker 1: 60 for a first half team total. The Milwaukee Bucks"
+    },
+    {
+      "start": 303.83,
+      "end": 307.01,
+      "text": "Speaker 1: don't play defense. OK, the Milwaukee Bucks simply don't care"
+    },
+    {
+      "start": 307.15,
+      "end": 311.99,
+      "text": "Speaker 1: about playing basketball much anymore just because of their roster inefficiency."
+    },
+    {
+      "start": 312.05,
+      "end": 314.67,
+      "text": "Speaker 1: They're five and two to the over. They're two and"
+    },
+    {
+      "start": 314.77,
+      "end": 318.04,
+      "text": "Speaker 1: one to the over on the road. So far, they've"
+    },
+    {
+      "start": 318.06,
+      "end": 324.46,
+      "text": "Speaker 1: given up 112, 136 and 132 over their last three games."
+    },
+    {
+      "start": 324.96,
+      "end": 327.64,
+      "text": "Speaker 1: So Boston, if they hit their jump shots, should be"
+    },
+    {
+      "start": 327.68,
+      "end": 330.1,
+      "text": "Speaker 1: able to clear 60 pretty easily. But I don't want"
+    },
+    {
+      "start": 330.12,
+      "end": 333.19,
+      "text": "Speaker 1: to go much higher than 60. So definitely check with"
+    },
+    {
+      "start": 333.23,
+      "end": 335.23,
+      "text": "Speaker 1: me on the Discord channel. That's where I'll put the"
+    },
+    {
+      "start": 335.27,
+      "end": 339.25,
+      "text": "Speaker 1: official play. But Boston Celtics first half team total up"
+    },
+    {
+      "start": 339.29,
+      "end": 341.969,
+      "text": "Speaker 1: against the Bucs. We want it somewhere between 58 and 61,"
+    },
+    {
+      "start": 341.97,
+      "end": 346.69,
+      "text": "Speaker 1: somewhere in that range. We don't want it louder or"
+    },
+    {
+      "start": 346.75,
+      "end": 349.32,
+      "text": "Speaker 1: longer or higher than that. That's all we want it."
+    },
+    {
+      "start": 349.39,
+      "end": 351.27,
+      "text": "Speaker 1: So as long as it's in that range, go ahead"
+    },
+    {
+      "start": 351.29,
+      "end": 353.89,
+      "text": "Speaker 1: and fire on it. You don't need my quote permission,"
+    },
+    {
+      "start": 353.95,
+      "end": 356.839,
+      "text": "Speaker 1: but that's the numbers I'm looking for. 58, 59, 60"
+    },
+    {
+      "start": 356.839,
+      "end": 360.4,
+      "text": "Speaker 1: for the Celtics first half team total up against the"
+    },
+    {
+      "start": 360.44,
+      "end": 364.52,
+      "text": "Speaker 1: Milwaukee Bucks here. Bucks defensively have not been good by"
+    },
+    {
+      "start": 364.8,
+      "end": 367.289,
+      "text": "Speaker 1: any stretch of the imagination. This is a team that"
+    },
+    {
+      "start": 367.33,
+      "end": 371.25,
+      "text": "Speaker 1: does not have much firepower after Giannis. Defensively, though, they're"
+    },
+    {
+      "start": 371.27,
+      "end": 375.65,
+      "text": "Speaker 1: giving up 124.1 points per game. That is 28th so"
+    },
+    {
+      "start": 375.71,
+      "end": 381.46,
+      "text": "Speaker 1: far in the NBA. They have given up 28.7 assists"
+    },
+    {
+      "start": 381.54,
+      "end": 385.64,
+      "text": "Speaker 1: per game. That's 27th in the NBA. They've given up"
+    },
+    {
+      "start": 385.64,
+      "end": 390.48,
+      "text": "Speaker 1: 58 opposing rebounds per game. That's 29th in the NBA."
+    },
+    {
+      "start": 391.32,
+      "end": 396.2,
+      "text": "Speaker 1: Two-point shooting, 56.6. That's 25th in the NBA. They're not"
+    },
+    {
+      "start": 396.3,
+      "end": 400.21,
+      "text": "Speaker 1: horrible at three-point defense. They're 14th in three-point percentage, but"
+    },
+    {
+      "start": 400.75,
+      "end": 403.15,
+      "text": "Speaker 1: They are really not a good defensive team in Boston."
+    },
+    {
+      "start": 403.25,
+      "end": 405.19,
+      "text": "Speaker 1: Should be able to get open looks and should be"
+    },
+    {
+      "start": 405.25,
+      "end": 408.289,
+      "text": "Speaker 1: able to hit discord channel for the actual play to"
+    },
+    {
+      "start": 408.33,
+      "end": 411.75,
+      "text": "Speaker 1: get there. It's betting pros dot com slash chat. That's"
+    },
+    {
+      "start": 411.81,
+      "end": 416.51,
+      "text": "Speaker 1: betting pros dot com slash chat for the Boston Celtics"
+    },
+    {
+      "start": 416.68,
+      "end": 420.48,
+      "text": "Speaker 1: here for them coming up here for today. Celtics first"
+    },
+    {
+      "start": 420.54,
+      "end": 423.7,
+      "text": "Speaker 1: half team total over with Philadelphia at plus two and"
+    },
+    {
+      "start": 423.74,
+      "end": 426.88,
+      "text": "Speaker 1: a half for their game on the road. against Detroit."
+    },
+    {
+      "start": 427.0,
+      "end": 429.66,
+      "text": "Speaker 1: Now that takes us to our poly market pick of"
+    },
+    {
+      "start": 429.72,
+      "end": 432.5,
+      "text": "Speaker 1: the day. And we go to Mac shin. We were"
+    },
+    {
+      "start": 432.6,
+      "end": 435.74,
+      "text": "Speaker 1: in involved with Buffalo and Ohio. We technically went to"
+    },
+    {
+      "start": 435.78,
+      "end": 438.78,
+      "text": "Speaker 1: an O on our Mac picks yesterday. Ball state is"
+    },
+    {
+      "start": 439.0,
+      "end": 443.58,
+      "text": "Speaker 1: at UMass ball state is four and O against the"
+    },
+    {
+      "start": 443.64,
+      "end": 447.38,
+      "text": "Speaker 1: number over their last four games. The, the UMass Minutemen"
+    },
+    {
+      "start": 447.4,
+      "end": 451.47,
+      "text": "Speaker 1: are O and four straight up over their last four."
+    },
+    {
+      "start": 451.87,
+      "end": 455.54,
+      "text": "Speaker 1: And they are one in three straight. ATS wise, we"
+    },
+    {
+      "start": 455.58,
+      "end": 458.81,
+      "text": "Speaker 1: bet them against UConn and they got smoked by 19"
+    },
+    {
+      "start": 458.81,
+      "end": 463.33,
+      "text": "Speaker 1: on the road. Look, this team at home against Miami"
+    },
+    {
+      "start": 463.35,
+      "end": 467.11,
+      "text": "Speaker 1: of Ohio was catching six points. They lost by one."
+    },
+    {
+      "start": 467.23,
+      "end": 469.57,
+      "text": "Speaker 1: They were catching five and a half or they're laying"
+    },
+    {
+      "start": 469.63,
+      "end": 472.29,
+      "text": "Speaker 1: five and a half against Eastern Michigan and they lost"
+    },
+    {
+      "start": 472.35,
+      "end": 476.48,
+      "text": "Speaker 1: by 24 against Stonehill. They're laying 30 and a half"
+    },
+    {
+      "start": 476.52,
+      "end": 479.2,
+      "text": "Speaker 1: and they won by 22 against Sacred Heart. They were"
+    },
+    {
+      "start": 479.24,
+      "end": 482.82,
+      "text": "Speaker 1: laying 23 and a half. And they won by 27 points."
+    },
+    {
+      "start": 483.56,
+      "end": 487.12,
+      "text": "Speaker 1: I think UMass is live here in this football game."
+    },
+    {
+      "start": 487.5,
+      "end": 489.96,
+      "text": "Speaker 1: And I think UMass is going to have something for"
+    },
+    {
+      "start": 490.0,
+      "end": 492.1,
+      "text": "Speaker 1: Ball State. Look at the way they played last week."
+    },
+    {
+      "start": 492.16,
+      "end": 495.45,
+      "text": "Speaker 1: It wasn't great. But against Buffalo, they took Buffalo to overtime."
+    },
+    {
+      "start": 495.47,
+      "end": 497.91,
+      "text": "Speaker 1: The same Buffalo team that just won in overtime last night."
+    },
+    {
+      "start": 497.95,
+      "end": 500.37,
+      "text": "Speaker 1: We were on Buffalo last night. Won the game outright."
+    },
+    {
+      "start": 500.39,
+      "end": 504.35,
+      "text": "Speaker 1: 25-18 the loss as Buffalo now has won six straight"
+    },
+    {
+      "start": 504.39,
+      "end": 506.74,
+      "text": "Speaker 1: games in overtime, by the way. So when the Bulls"
+    },
+    {
+      "start": 506.77,
+      "end": 508.87,
+      "text": "Speaker 1: go to overtime... that's not a good time to bet"
+    },
+    {
+      "start": 508.89,
+      "end": 512.35,
+      "text": "Speaker 1: against them. But I just think the UMass Minutemen, you"
+    },
+    {
+      "start": 512.37,
+      "end": 515.13,
+      "text": "Speaker 1: got a two win in a row ball state team"
+    },
+    {
+      "start": 515.17,
+      "end": 517.7090000000001,
+      "text": "Speaker 1: coming in. They're two and two on the Mac. UMass"
+    },
+    {
+      "start": 517.75,
+      "end": 520.2090000000001,
+      "text": "Speaker 1: is one and three in conference. And this is a"
+    },
+    {
+      "start": 520.33,
+      "end": 523.77,
+      "text": "Speaker 1: pretty big game for them here. It's a standalone. It's"
+    },
+    {
+      "start": 523.85,
+      "end": 526.77,
+      "text": "Speaker 1: on ESPNU. They have a lot of people watching them."
+    },
+    {
+      "start": 526.79,
+      "end": 530.73,
+      "text": "Speaker 1: I think UMass bounces back after the loss here. And"
+    },
+    {
+      "start": 530.95,
+      "end": 534.39,
+      "text": "Speaker 1: I think three, find three in the market, but I"
+    },
+    {
+      "start": 534.429,
+      "end": 538.28,
+      "text": "Speaker 1: like UMass laying three at home Up against Ball State"
+    },
+    {
+      "start": 538.66,
+      "end": 541.02,
+      "text": "Speaker 1: for the Minutemen to get back on track here and"
+    },
+    {
+      "start": 541.04,
+      "end": 542.52,
+      "text": "Speaker 1: get a W. If you don't want to lay the"
+    },
+    {
+      "start": 542.62,
+      "end": 544.83,
+      "text": "Speaker 1: three and you just want to lay the money line"
+    },
+    {
+      "start": 544.87,
+      "end": 548.449,
+      "text": "Speaker 1: at 165, I don't hate that either. Just for UMass"
+    },
+    {
+      "start": 548.47,
+      "end": 550.35,
+      "text": "Speaker 1: to win the football game. It could go to overtime."
+    },
+    {
+      "start": 550.39,
+      "end": 553.11,
+      "text": "Speaker 1: Who knows? But I like UMass to get a W"
+    },
+    {
+      "start": 553.19,
+      "end": 557.92,
+      "text": "Speaker 1: here tonight for our Polymarket pick of the day. UMass"
+    },
+    {
+      "start": 558.12,
+      "end": 565.68,
+      "text": "Speaker 1: minus three at home here in Maction up against Ball State. Now,"
+    },
+    {
+      "start": 565.92,
+      "end": 569.25,
+      "text": "Speaker 1: if you guys would like to get involved and have"
+    },
+    {
+      "start": 569.29,
+      "end": 573.7,
+      "text": "Speaker 1: your own prediction, Polymarket Prediction of the Day. is available"
+    },
+    {
+      "start": 573.76,
+      "end": 575.64,
+      "text": "Speaker 1: to you guys if you want to get involved to"
+    },
+    {
+      "start": 575.66,
+      "end": 579.64,
+      "text": "Speaker 1: make your own predictions. Sign up at polymarket.us with the"
+    },
+    {
+      "start": 579.679,
+      "end": 586.78,
+      "text": "Speaker 1: promo code FPPOD. That's FPPOD. Deposit $ 10 and receive a"
+    },
+    {
+      "start": 586.78,
+      "end": 591.67,
+      "text": "Speaker 1: $ 50 bonus. So, plays for us here on the day."
+    },
+    {
+      "start": 592.11,
+      "end": 594.69,
+      "text": "Speaker 1: The Polymarket pick of the day is UMass minus three."
+    },
+    {
+      "start": 594.99,
+      "end": 597.67,
+      "text": "Speaker 1: We're going team total for the Celtics over against the"
+    },
+    {
+      "start": 597.72,
+      "end": 600.88,
+      "text": "Speaker 1: Bucks and the Philadelphia 76ers plus two and a half"
+    },
+    {
+      "start": 601.12,
+      "end": 605.38,
+      "text": "Speaker 1: here today going on the road against the Detroit Pistons"
+    },
+    {
+      "start": 605.5,
+      "end": 607.02,
+      "text": "Speaker 1: my name is Matt Peralta you guys can follow me"
+    },
+    {
+      "start": 607.04,
+      "end": 609.83,
+      "text": "Speaker 1: across all my socials at sports talk Matt every morning"
+    },
+    {
+      "start": 609.85,
+      "end": 612.449,
+      "text": "Speaker 1: wherever you guys get your podcasts it is the daily"
+    },
+    {
+      "start": 612.51,
+      "end": 615.9,
+      "text": "Speaker 1: juice Thank you."
+    }
+  ]
+}
