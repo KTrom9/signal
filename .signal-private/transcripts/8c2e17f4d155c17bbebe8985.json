@@ -1,0 +1,6784 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/79e8431f-60e2-47bf-a432-b500012d34f9/transcript?format=SubRip&t=1794507777",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/79e8431f-60e2-47bf-a432-b500012d34f9/transcript?format=WebVTT&t=1794507777",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/79e8431f-60e2-47bf-a432-b500012d34f9/transcript?format=TextWithTimestamps&t=1794507777",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/79e8431f-60e2-47bf-a432-b500012d34f9/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "8c2e17f4d155c17bbebe8985",
+  "title": "SHARP NFL Week 10 Bets: Vikings-Packers, 49ers-Cowboys and more",
+  "publishedAt": "2026-11-12T18:23:37+00:00",
+  "date": "2026-11-12",
+  "source": "Sharp or Square",
+  "sourceUrl": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-10-bets-49ers-cowboys-and-more",
+  "audioUrl": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/291fe8ed-f80d-4107-9ee1-b34c015266d0/79e8431f-60e2-47bf-a432-b500012d34f9/audio.mp3?utm_source=Podcast&in_playlist=51f38aeb-0341-43f7-a21b-b34c01526b07",
+  "guid": "79e8431f-60e2-47bf-a432-b500012d34f9",
+  "eligible": true,
+  "priority": 0,
+  "state": "queued",
+  "transcribedAt": "2026-12-15T20:58:28.927873+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/79e8431f-60e2-47bf-a432-b500012d34f9/transcript?format=SubRip&t=1794507777",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 3951,
+  "segments": [
+    {
+      "start": 0.77,
+      "end": 6.64,
+      "text": "Speaker 1: Welcome to Sharper Square, presented by Polymarket. We are part"
+    },
+    {
+      "start": 6.66,
+      "end": 10.0,
+      "text": "Speaker 1: of the Volume Podcast Network. This is the show that"
+    },
+    {
+      "start": 10.039,
+      "end": 13.92,
+      "text": "Speaker 1: makes the squares sharper and makes the wise guys pay attention."
+    },
+    {
+      "start": 14.04,
+      "end": 17.82,
+      "text": "Speaker 1: I am Chad Millman. I am joined, as always, by"
+    },
+    {
+      "start": 17.92,
+      "end": 22.869,
+      "text": "Speaker 1: my co-host, my BFF, my companion, my compadre, professional bettor,"
+    },
+    {
+      "start": 23.31,
+      "end": 27.77,
+      "text": "Speaker 1: Simon Hunter. Hello, Simon."
+    },
+    {
+      "start": 28.59,
+      "end": 29.43,
+      "text": "Speaker 2: How are we doing, Chad?"
+    },
+    {
+      "start": 30.68,
+      "end": 34.26,
+      "text": "Speaker 1: Brother, we are good. Tuesday was a pretty wild day."
+    },
+    {
+      "start": 34.72,
+      "end": 39.58,
+      "text": "Speaker 1: We recorded the show at noon Eastern. The trade deadline"
+    },
+    {
+      "start": 39.64,
+      "end": 42.58,
+      "text": "Speaker 1: was for Eastern. So we did a lot of our"
+    },
+    {
+      "start": 42.8,
+      "end": 48.01,
+      "text": "Speaker 1: analysis based on what we expected to happen. The biggest"
+    },
+    {
+      "start": 48.09,
+      "end": 51.79,
+      "text": "Speaker 1: out of that was we expected the Raiders to trade"
+    },
+    {
+      "start": 51.909,
+      "end": 54.65,
+      "text": "Speaker 1: Kirk Cousins to Minnesota. When we were doing the show,"
+    },
+    {
+      "start": 54.67,
+      "end": 57.16,
+      "text": "Speaker 1: that line was, I think, three and a half I"
+    },
+    {
+      "start": 57.2,
+      "end": 58.54,
+      "text": "Speaker 1: think when we got off the air, it was at"
+    },
+    {
+      "start": 58.64,
+      "end": 60.76,
+      "text": "Speaker 1: four and a half. We were telling people to grab"
+    },
+    {
+      "start": 60.82,
+      "end": 63.46,
+      "text": "Speaker 1: it while they could. That line is at six and"
+    },
+    {
+      "start": 63.5,
+      "end": 66.76,
+      "text": "Speaker 1: a half. So there's a lot to dig in on"
+    },
+    {
+      "start": 66.819,
+      "end": 71.19,
+      "text": "Speaker 1: because it's not the only activity that happened on Tuesday."
+    },
+    {
+      "start": 71.27,
+      "end": 74.91,
+      "text": "Speaker 1: Pretty exciting stuff. This is our Thursday week 10 show."
+    },
+    {
+      "start": 75.41,
+      "end": 80.41,
+      "text": "Speaker 1: You'll hear sharp calls. You'll hear brass balls. Our favorites"
+    },
+    {
+      "start": 80.59,
+      "end": 83.59,
+      "text": "Speaker 1: and our underdog round robins. We're going to narrow down"
+    },
+    {
+      "start": 83.63,
+      "end": 89.51,
+      "text": "Speaker 1: the board to get closer to to our final five"
+    },
+    {
+      "start": 89.77,
+      "end": 94.83,
+      "text": "Speaker 1: picks for the Sharper Square $ 25, 000 Pro Football Pick'em Contest."
+    },
+    {
+      "start": 95.03,
+      "end": 100.729,
+      "text": "Speaker 1: But first, Simon, you've been hearing from the wise guys."
+    },
+    {
+      "start": 100.95,
+      "end": 104.25,
+      "text": "Speaker 1: I know they've been putting bugs in your ears about"
+    },
+    {
+      "start": 104.36,
+      "end": 107.53999999999999,
+      "text": "Speaker 1: what we talked about on Tuesday. It is time for"
+    },
+    {
+      "start": 108.32,
+      "end": 109.02000000000001,
+      "text": "Speaker 1: Sharp Calls."
+    },
+    {
+      "start": 109.52000000000001,
+      "end": 110.02000000000001,
+      "text": "Speaker 2: Who's there?"
+    },
+    {
+      "start": 110.08,
+      "end": 114.7,
+      "text": "Speaker 1: I'm talking. Ring, ring, telephone ring. Somebody say it."
+    },
+    {
+      "start": 119.35,
+      "end": 122.53,
+      "text": "Speaker 2: Yeah. Big, big conversation this week, just about the trade market. Right."
+    },
+    {
+      "start": 122.57,
+      "end": 125.73,
+      "text": "Speaker 2: And we, we talked on Tuesday about that, where guys"
+    },
+    {
+      "start": 125.77,
+      "end": 128.65,
+      "text": "Speaker 2: are trying to get ahead of it. And fortunately, if"
+    },
+    {
+      "start": 128.669,
+      "end": 130.85,
+      "text": "Speaker 2: you listen to the show early enough, allow those lines,"
+    },
+    {
+      "start": 130.87,
+      "end": 133.79,
+      "text": "Speaker 2: you do get ahead of them. That's always the goal here."
+    },
+    {
+      "start": 133.85,
+      "end": 137.46,
+      "text": "Speaker 2: So yeah, the biggest one's definitely going to be that"
+    },
+    {
+      "start": 137.5,
+      "end": 140.0,
+      "text": "Speaker 2: Seattle game, right? It was minus three, minus three and"
+    },
+    {
+      "start": 140.02,
+      "end": 142.8,
+      "text": "Speaker 2: a half. It's now minus six and a half because"
+    },
+    {
+      "start": 142.84,
+      "end": 145.769,
+      "text": "Speaker 2: it's Fernando Mendoza. And yeah, even then you talk to"
+    },
+    {
+      "start": 145.79,
+      "end": 148.51,
+      "text": "Speaker 2: a lot of pros and they're saying, did it move enough?"
+    },
+    {
+      "start": 148.95,
+      "end": 154.01,
+      "text": "Speaker 2: Is Kirk only three point difference than Fernando? That's a"
+    },
+    {
+      "start": 154.03,
+      "end": 156.03,
+      "text": "Speaker 2: fair question. And that's a lot of pros are asking."
+    },
+    {
+      "start": 156.09,
+      "end": 159.23,
+      "text": "Speaker 2: So it's a unique number where it moved so much"
+    },
+    {
+      "start": 159.25,
+      "end": 162.43,
+      "text": "Speaker 2: that pros came in on the other side and they've"
+    },
+    {
+      "start": 162.45,
+      "end": 163.85,
+      "text": "Speaker 2: kind of held it now at six and a half."
+    },
+    {
+      "start": 164.16,
+      "end": 166.34,
+      "text": "Speaker 2: But most guys I've talked to, it's such a small amount."
+    },
+    {
+      "start": 166.36,
+      "end": 168.72,
+      "text": "Speaker 2: They're like, that's going to get to seven by Sunday, right?"
+    },
+    {
+      "start": 168.74,
+      "end": 171.43,
+      "text": "Speaker 2: You just expect the general public coming so heavy and,"
+    },
+    {
+      "start": 172.32999999999998,
+      "end": 174.27,
+      "text": "Speaker 2: Most pros I talked to took a really big position"
+    },
+    {
+      "start": 174.32999999999998,
+      "end": 177.43,
+      "text": "Speaker 2: on the Seattle team. So, yeah, another game where you"
+    },
+    {
+      "start": 177.47,
+      "end": 179.11,
+      "text": "Speaker 2: hope you got it. I hope people listened to what"
+    },
+    {
+      "start": 179.13,
+      "end": 181.57,
+      "text": "Speaker 2: we were talking about with that one. And big, big"
+    },
+    {
+      "start": 181.63,
+      "end": 183.38,
+      "text": "Speaker 2: movement off of that. Saints."
+    },
+    {
+      "start": 183.54,
+      "end": 185.5,
+      "text": "Speaker 1: But just to be clear on that, sorry to interrupt,"
+    },
+    {
+      "start": 185.52,
+      "end": 188.66,
+      "text": "Speaker 1: but they were taking the big positions mostly at three"
+    },
+    {
+      "start": 188.7,
+      "end": 191.72,
+      "text": "Speaker 1: and a half, four and a half, not necessarily at"
+    },
+    {
+      "start": 191.76,
+      "end": 194.0,
+      "text": "Speaker 1: six and a half. Or are you saying they're still"
+    },
+    {
+      "start": 194.03,
+      "end": 195.03,
+      "text": "Speaker 1: taking it at six and a half?"
+    },
+    {
+      "start": 195.919,
+      "end": 197.9,
+      "text": "Speaker 2: You're right. I guess not as much money at the"
+    },
+    {
+      "start": 197.96,
+      "end": 201.07999999999998,
+      "text": "Speaker 2: six and a half more, obviously towards the Raiders side,"
+    },
+    {
+      "start": 201.4,
+      "end": 203.079,
+      "text": "Speaker 2: obviously the plus six and a half, but it was"
+    },
+    {
+      "start": 203.12,
+      "end": 206.179,
+      "text": "Speaker 2: just interesting to me that they, the book tried to"
+    },
+    {
+      "start": 206.22,
+      "end": 207.82,
+      "text": "Speaker 2: move it to four, four and a half. They got"
+    },
+    {
+      "start": 207.9,
+      "end": 210.519,
+      "text": "Speaker 2: hammered so much money. They tried to move it to five,"
+    },
+    {
+      "start": 210.56,
+      "end": 212.52,
+      "text": "Speaker 2: five and a half took even more money. They just"
+    },
+    {
+      "start": 212.57999999999998,
+      "end": 214.26,
+      "text": "Speaker 2: were like, okay, fine. We'll go to six and a half."
+    },
+    {
+      "start": 214.28,
+      "end": 216.32999999999998,
+      "text": "Speaker 2: So that, that was just interesting to follow along and"
+    },
+    {
+      "start": 216.35,
+      "end": 218.32999999999998,
+      "text": "Speaker 2: watch where I already had my position. So I didn't"
+    },
+    {
+      "start": 218.35,
+      "end": 220.77,
+      "text": "Speaker 2: really bet much to do it. I was just tracking"
+    },
+    {
+      "start": 220.79,
+      "end": 222.49,
+      "text": "Speaker 2: them because I just wanted to know where do the"
+    },
+    {
+      "start": 222.55,
+      "end": 225.63,
+      "text": "Speaker 2: pros value for Danny Mendoza. And, We found that number, right?"
+    },
+    {
+      "start": 225.67000000000002,
+      "end": 227.61,
+      "text": "Speaker 2: Six and a half. It never got to seven. So"
+    },
+    {
+      "start": 227.97,
+      "end": 230.41,
+      "text": "Speaker 2: it was just a fun one to follow along. Saints,"
+    },
+    {
+      "start": 230.99,
+      "end": 234.12,
+      "text": "Speaker 2: same kind of process here. The Saints, we both kind"
+    },
+    {
+      "start": 234.16,
+      "end": 236.14,
+      "text": "Speaker 2: of talked like Carolina, is that the number? And I"
+    },
+    {
+      "start": 236.18,
+      "end": 238.12,
+      "text": "Speaker 2: told you I was a little weary of it where"
+    },
+    {
+      "start": 238.16,
+      "end": 240.18,
+      "text": "Speaker 2: it's like there's something up with this one. I knew"
+    },
+    {
+      "start": 240.2,
+      "end": 242.339,
+      "text": "Speaker 2: there was going to be some pros on it that"
+    },
+    {
+      "start": 242.38,
+      "end": 243.74,
+      "text": "Speaker 2: I know is going to be such a smart group"
+    },
+    {
+      "start": 243.76,
+      "end": 245.4,
+      "text": "Speaker 2: that was going to take a position. No, if I"
+    },
+    {
+      "start": 245.44,
+      "end": 246.78,
+      "text": "Speaker 2: would have known that, I would have been hammering the"
+    },
+    {
+      "start": 246.82,
+      "end": 250.45,
+      "text": "Speaker 2: Saints here. And yeah, another game where I missed it."
+    },
+    {
+      "start": 250.59,
+      "end": 252.26,
+      "text": "Speaker 2: I wish I'd given out, but was stronger on it."
+    },
+    {
+      "start": 252.81,
+      "end": 255.5,
+      "text": "Speaker 2: I was kind of just– kind of half in, half out."
+    },
+    {
+      "start": 255.52,
+      "end": 256.859,
+      "text": "Speaker 2: I was just like, all right, I'll just take Carolina"
+    },
+    {
+      "start": 256.9,
+      "end": 260.26,
+      "text": "Speaker 2: and teaser where pros, multiple groups I know have taken"
+    },
+    {
+      "start": 260.31,
+      "end": 262.11,
+      "text": "Speaker 2: positions on the Saints, and it looks like that's going"
+    },
+    {
+      "start": 262.13,
+      "end": 264.81,
+      "text": "Speaker 2: to be a big, big pros versus shows. Public is"
+    },
+    {
+      "start": 265.13,
+      "end": 268.31,
+      "text": "Speaker 2: all over Carolina. Most pros groups I've talked to have"
+    },
+    {
+      "start": 268.33,
+      "end": 272.33,
+      "text": "Speaker 2: taken a position on the Saints. Another game we talked"
+    },
+    {
+      "start": 272.37,
+      "end": 275.25,
+      "text": "Speaker 2: about the pros, the number got moved heavily because of"
+    },
+    {
+      "start": 275.27,
+      "end": 280.219,
+      "text": "Speaker 2: influence was that Indiana Colts game. It's always weird coming"
+    },
+    {
+      "start": 280.24,
+      "end": 283.08,
+      "text": "Speaker 2: in here on Tuesday where, I want to give out"
+    },
+    {
+      "start": 283.1,
+      "end": 284.96,
+      "text": "Speaker 2: as much info as I can, but I want to"
+    },
+    {
+      "start": 284.99,
+      "end": 287.37,
+      "text": "Speaker 2: deal with that costing myself a lot of money. And"
+    },
+    {
+      "start": 287.39,
+      "end": 291.45,
+      "text": "Speaker 2: I had known what was going on with Malik, and"
+    },
+    {
+      "start": 291.49,
+      "end": 292.75,
+      "text": "Speaker 2: I knew I was in a weird position where I"
+    },
+    {
+      "start": 292.77,
+      "end": 294.969,
+      "text": "Speaker 2: could talk about it, but I can't in an official"
+    },
+    {
+      "start": 294.99,
+      "end": 297.75,
+      "text": "Speaker 2: position say, no, he's got a bad leg, most likely"
+    },
+    {
+      "start": 297.77,
+      "end": 300.74,
+      "text": "Speaker 2: going to IR. I only could say, well, he doesn't"
+    },
+    {
+      "start": 300.76,
+      "end": 302.98,
+      "text": "Speaker 2: look the same. He doesn't play the same. We want"
+    },
+    {
+      "start": 303.0,
+      "end": 304.44,
+      "text": "Speaker 2: to take a position here on the Colts. And even"
+    },
+    {
+      "start": 304.46,
+      "end": 305.94,
+      "text": "Speaker 2: you were like, I saw we were swearing off the"
+    },
+    {
+      "start": 305.98,
+      "end": 308.18,
+      "text": "Speaker 2: Colts here, and it's like, I am, but it's all"
+    },
+    {
+      "start": 308.22,
+      "end": 311.17,
+      "text": "Speaker 2: a cost, right? And that was... Another game where I"
+    },
+    {
+      "start": 311.17,
+      "end": 313.0,
+      "text": "Speaker 2: thought this would honestly go up to five or six"
+    },
+    {
+      "start": 313.83,
+      "end": 316.46,
+      "text": "Speaker 2: with Malik going out. The Colts, though, have kind of"
+    },
+    {
+      "start": 316.52,
+      "end": 319.2,
+      "text": "Speaker 2: sold everything. If you look at their wide receiving court"
+    },
+    {
+      "start": 319.24,
+      "end": 321.52,
+      "text": "Speaker 2: right now, it's a bunch of names you've never heard of."
+    },
+    {
+      "start": 322.3,
+      "end": 324.299,
+      "text": "Speaker 2: That's why this number's really only moved by a point,"
+    },
+    {
+      "start": 324.48,
+      "end": 326.12,
+      "text": "Speaker 2: which I just think says more about the Colts than"
+    },
+    {
+      "start": 326.14,
+      "end": 329.479,
+      "text": "Speaker 2: it does about Miami, where Miami's a bad team. They're"
+    },
+    {
+      "start": 329.5,
+      "end": 331.219,
+      "text": "Speaker 2: going to have a nobody now at the quarterback position."
+    },
+    {
+      "start": 331.279,
+      "end": 334.94,
+      "text": "Speaker 2: It's just the Colts, man, they're so bad. For anything"
+    },
+    {
+      "start": 335.02,
+      "end": 337.22,
+      "text": "Speaker 2: above three and a half, I get why there's resistance there."
+    },
+    {
+      "start": 337.279,
+      "end": 339.93,
+      "text": "Speaker 2: So that's another number the pros have betted. And now"
+    },
+    {
+      "start": 339.97,
+      "end": 341.47,
+      "text": "Speaker 2: they've come in on the other side on Miami, and"
+    },
+    {
+      "start": 341.529,
+      "end": 343.92,
+      "text": "Speaker 2: it's kind of held now. And I wouldn't be shocked"
+    },
+    {
+      "start": 343.94,
+      "end": 345.89,
+      "text": "Speaker 2: to see more pros take the Colts. Like I said,"
+    },
+    {
+      "start": 347.02,
+      "end": 349.48,
+      "text": "Speaker 2: people think Malik is terrible. Malik has done so much"
+    },
+    {
+      "start": 349.56,
+      "end": 351.26,
+      "text": "Speaker 2: to keep Miami in these games, not only using his"
+    },
+    {
+      "start": 351.36,
+      "end": 353.799,
+      "text": "Speaker 2: arm but using his legs. Like that's really been the difference."
+    },
+    {
+      "start": 353.82,
+      "end": 356.099,
+      "text": "Speaker 2: So that's another number I could see get to four."
+    },
+    {
+      "start": 356.32,
+      "end": 357.9,
+      "text": "Speaker 2: So people have asked a lot about that Colts moment."
+    },
+    {
+      "start": 357.92,
+      "end": 359.68,
+      "text": "Speaker 2: We're going to do it there now. You could still"
+    },
+    {
+      "start": 359.72,
+      "end": 361.58,
+      "text": "Speaker 2: take it if you want, but I'm being very honest here."
+    },
+    {
+      "start": 361.66,
+      "end": 364.26,
+      "text": "Speaker 2: I will not be putting any more money into the Colts."
+    },
+    {
+      "start": 364.3,
+      "end": 368.4,
+      "text": "Speaker 2: I've taken the two-and-a-half. That's my position. I can't bet"
+    },
+    {
+      "start": 368.44,
+      "end": 370.54,
+      "text": "Speaker 2: Daniel Jones a minus three and a half minus four."
+    },
+    {
+      "start": 371.02,
+      "end": 372.8,
+      "text": "Speaker 2: And that's where that number is going. So that's another"
+    },
+    {
+      "start": 372.9,
+      "end": 375.31,
+      "text": "Speaker 2: one where the pros are really taking a stand on it."
+    },
+    {
+      "start": 375.37,
+      "end": 380.03,
+      "text": "Speaker 2: And just like this Vikings game where they bet it"
+    },
+    {
+      "start": 380.089,
+      "end": 381.83,
+      "text": "Speaker 2: so much. Now, I think I'm, I've tried to talk,"
+    },
+    {
+      "start": 381.85,
+      "end": 384.789,
+      "text": "Speaker 2: chat and taking green Bay, but the pros, I know"
+    },
+    {
+      "start": 384.81,
+      "end": 387.789,
+      "text": "Speaker 2: they love, love, love the Vikings. And they're just like us, right?"
+    },
+    {
+      "start": 387.81,
+      "end": 389.98,
+      "text": "Speaker 2: We've loved the Vikings last couple of weeks. It's burned us."
+    },
+    {
+      "start": 391.02,
+      "end": 392.44,
+      "text": "Speaker 2: The three and a half has burned us two weeks"
+    },
+    {
+      "start": 392.48,
+      "end": 395.32,
+      "text": "Speaker 2: in a row on them. And you know, What we've"
+    },
+    {
+      "start": 395.339,
+      "end": 397.56,
+      "text": "Speaker 2: talked about, they've just only been missing a quarterback. So"
+    },
+    {
+      "start": 398.339,
+      "end": 400.679,
+      "text": "Speaker 2: I'm not shocked to see the professionals come in so heavy,"
+    },
+    {
+      "start": 400.779,
+      "end": 402.419,
+      "text": "Speaker 2: taking it from five and a half down to three."
+    },
+    {
+      "start": 402.5,
+      "end": 405.7,
+      "text": "Speaker 2: But I am shocked they're so confident, Kirk, in his"
+    },
+    {
+      "start": 405.74,
+      "end": 408.62,
+      "text": "Speaker 2: first start back on this team against a Green Bay"
+    },
+    {
+      "start": 408.67,
+      "end": 412.85,
+      "text": "Speaker 2: team that looks like a legit Super Bowl contender. That's"
+    },
+    {
+      "start": 412.89,
+      "end": 415.409,
+      "text": "Speaker 2: what's so interesting, where I want to be on the Vikings."
+    },
+    {
+      "start": 415.45,
+      "end": 417.37,
+      "text": "Speaker 2: It does feel like a great letdown spot for Green Bay,"
+    },
+    {
+      "start": 417.39,
+      "end": 419.51,
+      "text": "Speaker 2: who's coming off their best game of the year. But"
+    },
+    {
+      "start": 419.55,
+      "end": 421.85,
+      "text": "Speaker 2: just the amount of money, the amount of pros I've"
+    },
+    {
+      "start": 421.89,
+      "end": 423.83,
+      "text": "Speaker 2: talked to that have taken that position on the Vikings–"
+    },
+    {
+      "start": 424.12,
+      "end": 425.94,
+      "text": "Speaker 2: just really stood out to me. So if you want"
+    },
+    {
+      "start": 425.96,
+      "end": 427.24,
+      "text": "Speaker 2: to join the pros, you can get the three and"
+    },
+    {
+      "start": 427.26,
+      "end": 428.96,
+      "text": "Speaker 2: a half. I would still do it. But at three,"
+    },
+    {
+      "start": 428.98,
+      "end": 431.38,
+      "text": "Speaker 2: I don't know too many pros taking the Vikings at"
+    },
+    {
+      "start": 431.4,
+      "end": 433.08,
+      "text": "Speaker 2: just three. I know them at three and a half,"
+    },
+    {
+      "start": 433.16,
+      "end": 435.679,
+      "text": "Speaker 2: but at three, I think there's a lot of resistance,"
+    },
+    {
+      "start": 435.76,
+      "end": 437.96,
+      "text": "Speaker 2: a lot of green Bay money popping up. And that"
+    },
+    {
+      "start": 437.98,
+      "end": 440.0,
+      "text": "Speaker 2: was just a really hot topic conversation in these last"
+    },
+    {
+      "start": 440.0,
+      "end": 443.18,
+      "text": "Speaker 2: 24 hours was just, did you get the Vikings at"
+    },
+    {
+      "start": 443.2,
+      "end": 445.92,
+      "text": "Speaker 2: a plus number or did you miss the party? And"
+    },
+    {
+      "start": 446.56,
+      "end": 448.48,
+      "text": "Speaker 2: same can be said for Cleveland, right? I thought that"
+    },
+    {
+      "start": 448.52,
+      "end": 450.87,
+      "text": "Speaker 2: was gonna be all pros. It's really split. I know"
+    },
+    {
+      "start": 450.88,
+      "end": 454.36,
+      "text": "Speaker 2: a bunch of pros are on Houston and, Not buying"
+    },
+    {
+      "start": 454.52,
+      "end": 457.5,
+      "text": "Speaker 2: this Cleveland team, let alone what we've talked a little"
+    },
+    {
+      "start": 457.52,
+      "end": 460.37,
+      "text": "Speaker 2: bit about, Chad, just the fact that you're getting arguably"
+    },
+    {
+      "start": 460.40999999999997,
+      "end": 463.27,
+      "text": "Speaker 2: the best two DNs in football going against, you could say,"
+    },
+    {
+      "start": 463.35,
+      "end": 465.90999999999997,
+      "text": "Speaker 2: two of the worst graded out offensive tackles in all"
+    },
+    {
+      "start": 465.93,
+      "end": 469.57,
+      "text": "Speaker 2: of football, which Cleveland, it's not their strength this year, right?"
+    },
+    {
+      "start": 469.59000000000003,
+      "end": 472.54,
+      "text": "Speaker 2: Their offensive line has definitely been a weakness, and especially"
+    },
+    {
+      "start": 472.56,
+      "end": 474.36,
+      "text": "Speaker 2: look at those two offensive tackles. So that's just one"
+    },
+    {
+      "start": 474.4,
+      "end": 476.96,
+      "text": "Speaker 2: where I love Cleveland. I was just shocked to hear"
+    },
+    {
+      "start": 476.98,
+      "end": 479.78,
+      "text": "Speaker 2: there's so much love on the other side, and not"
+    },
+    {
+      "start": 479.84000000000003,
+      "end": 482.7,
+      "text": "Speaker 2: that shocking to hear there's going to be Tons of"
+    },
+    {
+      "start": 482.76,
+      "end": 485.72,
+      "text": "Speaker 2: love for a team we talked about, Atlanta. Lots of"
+    },
+    {
+      "start": 485.78,
+      "end": 487.16,
+      "text": "Speaker 2: love at the plus three and a half on Atlanta."
+    },
+    {
+      "start": 487.18,
+      "end": 489.52,
+      "text": "Speaker 2: Just a little bit what we talked about, this Chiefs"
+    },
+    {
+      "start": 489.58,
+      "end": 492.61,
+      "text": "Speaker 2: team and Mahomes, they're just not the team to blow"
+    },
+    {
+      "start": 492.64,
+      "end": 495.45,
+      "text": "Speaker 2: out teams, and they've been helped out, especially the games"
+    },
+    {
+      "start": 495.47,
+      "end": 498.29,
+      "text": "Speaker 2: they've covered, big games that they've covered. They've been helped"
+    },
+    {
+      "start": 498.35,
+      "end": 501.83,
+      "text": "Speaker 2: out a lot by turnovers. Atlanta, this feels like the"
+    },
+    {
+      "start": 501.87,
+      "end": 504.93,
+      "text": "Speaker 2: exact type of scenario where, once again, it's going to"
+    },
+    {
+      "start": 504.95,
+      "end": 507.01,
+      "text": "Speaker 2: be all pros. I don't know anyone in the general"
+    },
+    {
+      "start": 507.07,
+      "end": 510.37,
+      "text": "Speaker 2: public that's going to bat for Atlanta right now, especially–"
+    },
+    {
+      "start": 510.97,
+      "end": 512.15,
+      "text": "Speaker 2: Most of the people are going to look at this"
+    },
+    {
+      "start": 512.21,
+      "end": 514.65,
+      "text": "Speaker 2: board and say, well, they trade away Jesse Bates. Is"
+    },
+    {
+      "start": 514.69,
+      "end": 518.079,
+      "text": "Speaker 2: this Atlanta team also trading away their center really that committed?"
+    },
+    {
+      "start": 518.82,
+      "end": 521.9590000000001,
+      "text": "Speaker 2: Are they packing in for the season? So that's another"
+    },
+    {
+      "start": 522.02,
+      "end": 524.179,
+      "text": "Speaker 2: number where we could keep going up, Chad, but I"
+    },
+    {
+      "start": 524.22,
+      "end": 525.72,
+      "text": "Speaker 2: want people to grab three and a half now because"
+    },
+    {
+      "start": 525.74,
+      "end": 527.679,
+      "text": "Speaker 2: that's where the pros are grabbing it, just in case"
+    },
+    {
+      "start": 527.72,
+      "end": 530.1,
+      "text": "Speaker 2: it does keep going down if the pros keep hammering."
+    },
+    {
+      "start": 530.12,
+      "end": 532.579,
+      "text": "Speaker 2: But that's another number where we could keep going up too."
+    },
+    {
+      "start": 532.6,
+      "end": 535.76,
+      "text": "Speaker 2: To me, it's only pros, but in Atlanta, it's going"
+    },
+    {
+      "start": 535.78,
+      "end": 538.45,
+      "text": "Speaker 2: to be the general public just hammering the Chiefs side"
+    },
+    {
+      "start": 538.78,
+      "end": 543.05,
+      "text": "Speaker 2: and Yeah, two games we both love. Pittsburgh, Dallas, another"
+    },
+    {
+      "start": 543.23,
+      "end": 546.51,
+      "text": "Speaker 2: pros all over it. And it's a thing, too. We"
+    },
+    {
+      "start": 546.55,
+      "end": 549.38,
+      "text": "Speaker 2: talked a lot of pros. Every week, pros can be"
+    },
+    {
+      "start": 549.4,
+      "end": 553.04,
+      "text": "Speaker 2: heavy on the dogs. This week especially, just because it"
+    },
+    {
+      "start": 553.08,
+      "end": 556.859,
+      "text": "Speaker 2: was so heavily favored last week. These lines are getting"
+    },
+    {
+      "start": 556.92,
+      "end": 559.52,
+      "text": "Speaker 2: a point to a point and a half of free."
+    },
+    {
+      "start": 560.059,
+      "end": 562.5,
+      "text": "Speaker 2: The books got beat so bad last week. They need"
+    },
+    {
+      "start": 562.54,
+      "end": 565.45,
+      "text": "Speaker 2: pro money this week because it's just so much. The public,"
+    },
+    {
+      "start": 565.71,
+      "end": 568.01,
+      "text": "Speaker 2: they don't roll their money out, right? They usually roll"
+    },
+    {
+      "start": 568.05,
+      "end": 571.39,
+      "text": "Speaker 2: it over. So it's a week where A normal week,"
+    },
+    {
+      "start": 571.41,
+      "end": 574.329,
+      "text": "Speaker 2: there might be a couple million here on the 49ers."
+    },
+    {
+      "start": 574.97,
+      "end": 577.22,
+      "text": "Speaker 2: It's reaching the tens, the 20s of millions of dollars"
+    },
+    {
+      "start": 577.25,
+      "end": 579.559,
+      "text": "Speaker 2: for the public coming to the 49ers. It's just they're"
+    },
+    {
+      "start": 579.58,
+      "end": 582.579,
+      "text": "Speaker 2: rolling so much money back into these favorites after last week."
+    },
+    {
+      "start": 583.02,
+      "end": 585.6,
+      "text": "Speaker 2: It's been interesting seeing these numbers fluctuate where talking about"
+    },
+    {
+      "start": 585.62,
+      "end": 587.52,
+      "text": "Speaker 2: Dallas feels like it should be three, three and a half."
+    },
+    {
+      "start": 588.2,
+      "end": 589.48,
+      "text": "Speaker 2: You could still get four and a half at a"
+    },
+    {
+      "start": 589.5,
+      "end": 591.8,
+      "text": "Speaker 2: bunch of different shops. You're getting a really good free"
+    },
+    {
+      "start": 591.85,
+      "end": 593.65,
+      "text": "Speaker 2: point of value there at a lot of different places."
+    },
+    {
+      "start": 594.429,
+      "end": 596.569,
+      "text": "Speaker 2: The two ones that have been a lot of talk"
+    },
+    {
+      "start": 596.59,
+      "end": 600.27,
+      "text": "Speaker 2: about these two late games, 425 obviously start for these"
+    },
+    {
+      "start": 600.29,
+      "end": 602.75,
+      "text": "Speaker 2: Cowboys in the 8 o'clock start for the Pittsburgh team."
+    },
+    {
+      "start": 602.79,
+      "end": 604.84,
+      "text": "Speaker 2: Just a lot of guys are just like, I want"
+    },
+    {
+      "start": 604.86,
+      "end": 607.24,
+      "text": "Speaker 2: to take my position, but I'm also aware that this"
+    },
+    {
+      "start": 607.26,
+      "end": 608.66,
+      "text": "Speaker 2: is the later games where a lot of money is"
+    },
+    {
+      "start": 608.679,
+      "end": 610.86,
+      "text": "Speaker 2: going to be coming in from the public on these favorites."
+    },
+    {
+      "start": 611.44,
+      "end": 612.699,
+      "text": "Speaker 2: Am I getting the best of the number or should"
+    },
+    {
+      "start": 612.72,
+      "end": 615.02,
+      "text": "Speaker 2: I wait and get the four on Pittsburgh? It's a"
+    },
+    {
+      "start": 615.04,
+      "end": 616.74,
+      "text": "Speaker 2: fair argument from a lot of pros this week. So"
+    },
+    {
+      "start": 617.16,
+      "end": 618.92,
+      "text": "Speaker 2: definitely a lot of debate back and forth about that."
+    },
+    {
+      "start": 619.64,
+      "end": 624.18,
+      "text": "Speaker 1: All right, let's dig in and try to make our decisions."
+    },
+    {
+      "start": 624.26,
+      "end": 630.2,
+      "text": "Speaker 1: Although Atlanta, Pittsburgh, Dallas, I think we feel pretty good"
+    },
+    {
+      "start": 630.24,
+      "end": 634.25,
+      "text": "Speaker 1: about what we've been discussing and where we stand and"
+    },
+    {
+      "start": 634.26,
+      "end": 636.829,
+      "text": "Speaker 1: how we're going to make some of our decisions. I"
+    },
+    {
+      "start": 636.85,
+      "end": 638.49,
+      "text": "Speaker 1: do want to talk about the Thursday night game for"
+    },
+    {
+      "start": 638.51,
+      "end": 641.39,
+      "text": "Speaker 1: a second because when we talked about it on Tuesday,"
+    },
+    {
+      "start": 641.41,
+      "end": 644.05,
+      "text": "Speaker 1: we expected weather to be a factor. I don't know"
+    },
+    {
+      "start": 644.11,
+      "end": 647.329,
+      "text": "Speaker 1: that it's going to be in this one. Less of"
+    },
+    {
+      "start": 647.37,
+      "end": 650.2090000000001,
+      "text": "Speaker 1: a chance of rain later in the day than before"
+    },
+    {
+      "start": 650.25,
+      "end": 653.429,
+      "text": "Speaker 1: the game. I bet the Giants at one and a half,"
+    },
+    {
+      "start": 653.65,
+      "end": 655.13,
+      "text": "Speaker 1: it got up to two and a half. Now it's"
+    },
+    {
+      "start": 655.15,
+      "end": 659.1,
+      "text": "Speaker 1: coming down to two. I'm a little wary of it"
+    },
+    {
+      "start": 659.63,
+      "end": 662.78,
+      "text": "Speaker 1: right now. It's surprising to me that I'm hearing a"
+    },
+    {
+      "start": 664.12,
+      "end": 668.62,
+      "text": "Speaker 1: lot of professionals coming in on Washington. I think we've"
+    },
+    {
+      "start": 668.64,
+      "end": 672.099,
+      "text": "Speaker 1: got a coaching mismatch in a short week and a"
+    },
+    {
+      "start": 672.16,
+      "end": 675.579,
+      "text": "Speaker 1: team that is statistically a little bit better. I didn't"
+    },
+    {
+      "start": 675.6,
+      "end": 676.939,
+      "text": "Speaker 1: like it at two and a half, but I did"
+    },
+    {
+      "start": 676.98,
+      "end": 680.949,
+      "text": "Speaker 1: like it at one and a half. Any sentiment on"
+    },
+    {
+      "start": 680.97,
+      "end": 684.03,
+      "text": "Speaker 1: the Thursday night game, if weather is not a factor"
+    },
+    {
+      "start": 684.05,
+      "end": 690.5889999999999,
+      "text": "Speaker 1: and we're just getting two teams at relatively full strength"
+    },
+    {
+      "start": 690.75,
+      "end": 693.97,
+      "text": "Speaker 1: based on what they've been the past couple of weeks"
+    },
+    {
+      "start": 694.59,
+      "end": 696.85,
+      "text": "Speaker 1: in a short week between two division rivals."
+    },
+    {
+      "start": 698.63,
+      "end": 700.63,
+      "text": "Speaker 2: Yeah, you're not wrong. Some pros I talked to have"
+    },
+    {
+      "start": 700.65,
+      "end": 703.63,
+      "text": "Speaker 2: taken big positions on Washington and the over. I think"
+    },
+    {
+      "start": 703.67,
+      "end": 706.8,
+      "text": "Speaker 2: the total is like 41. um because of what chad's"
+    },
+    {
+      "start": 706.82,
+      "end": 708.92,
+      "text": "Speaker 2: talked about a little bit here of this rainstorm was"
+    },
+    {
+      "start": 709.62,
+      "end": 712.04,
+      "text": "Speaker 2: supposed to be much worse earlier than today and they've"
+    },
+    {
+      "start": 712.059,
+      "end": 714.4590000000001,
+      "text": "Speaker 2: kind of predicted now that's kind of kind of moving"
+    },
+    {
+      "start": 714.58,
+      "end": 716.96,
+      "text": "Speaker 2: out towards the north by the time this game kicks"
+    },
+    {
+      "start": 717.059,
+      "end": 719.92,
+      "text": "Speaker 2: off so it could not be that rainy and actually"
+    },
+    {
+      "start": 719.96,
+      "end": 721.54,
+      "text": "Speaker 2: not that bad of conditions for the start of this"
+    },
+    {
+      "start": 721.58,
+      "end": 724.179,
+      "text": "Speaker 2: game and i i don't know i look at this"
+    },
+    {
+      "start": 724.26,
+      "end": 726.33,
+      "text": "Speaker 2: matchup but i i get why people are backing the"
+    },
+    {
+      "start": 726.75,
+      "end": 728.97,
+      "text": "Speaker 2: commanders but i still think we we have this vision"
+    },
+    {
+      "start": 728.99,
+      "end": 732.49,
+      "text": "Speaker 2: of jayden daniels who's just not been that player the"
+    },
+    {
+      "start": 732.51,
+      "end": 736.6,
+      "text": "Speaker 2: last two years and I, I've been someone that's been"
+    },
+    {
+      "start": 736.64,
+      "end": 738.52,
+      "text": "Speaker 2: very wrong about the Giants. So it's like, it's weird"
+    },
+    {
+      "start": 738.54,
+      "end": 741.26,
+      "text": "Speaker 2: for me to talk people into taking the Giants where"
+    },
+    {
+      "start": 741.28,
+      "end": 744.01,
+      "text": "Speaker 2: it's just a team that I totally get. It doesn't"
+    },
+    {
+      "start": 744.09,
+      "end": 747.01,
+      "text": "Speaker 2: make sense week to week, you know, whether it's JJ"
+    },
+    {
+      "start": 747.07,
+      "end": 749.75,
+      "text": "Speaker 2: or Jameis Winston, this team keeps finding ways to win."
+    },
+    {
+      "start": 750.41,
+      "end": 753.05,
+      "text": "Speaker 2: And you see every week through their defensive line keeps"
+    },
+    {
+      "start": 753.07,
+      "end": 754.65,
+      "text": "Speaker 2: getting better as well. Like that's what I'm going to"
+    },
+    {
+      "start": 754.67,
+      "end": 757.23,
+      "text": "Speaker 2: show up out to me. Like these guys, you know, three,"
+    },
+    {
+      "start": 757.29,
+      "end": 759.24,
+      "text": "Speaker 2: four years straight, they've taken these D linemen in the"
+    },
+    {
+      "start": 759.28,
+      "end": 761.77,
+      "text": "Speaker 2: first round. starting to really pay off for him and"
+    },
+    {
+      "start": 761.809,
+      "end": 764.37,
+      "text": "Speaker 2: this is the exact matchup you draft those guys for"
+    },
+    {
+      "start": 764.39,
+      "end": 768.31,
+      "text": "Speaker 2: right a mobile quarterback in jay daniels you saw against"
+    },
+    {
+      "start": 768.33,
+      "end": 770.35,
+      "text": "Speaker 2: the rams right if he can't get outside the pocket"
+    },
+    {
+      "start": 770.37,
+      "end": 773.65,
+      "text": "Speaker 2: and use his legs he is not useless but he's"
+    },
+    {
+      "start": 773.71,
+      "end": 776.23,
+      "text": "Speaker 2: not you're not scared of him you're not scared of"
+    },
+    {
+      "start": 776.27,
+      "end": 778.65,
+      "text": "Speaker 2: him passing the ball downfield like jay daniel's rookie year"
+    },
+    {
+      "start": 779.13,
+      "end": 781.01,
+      "text": "Speaker 2: you were terrified about him pushing the ball downfield this"
+    },
+    {
+      "start": 781.03,
+      "end": 783.079,
+      "text": "Speaker 2: year you don't really have that fear if you can"
+    },
+    {
+      "start": 783.1,
+      "end": 784.9,
+      "text": "Speaker 2: just keep in the back the pocket that's where you"
+    },
+    {
+      "start": 784.92,
+      "end": 787.54,
+      "text": "Speaker 2: feel more confident so I'm going to be with the"
+    },
+    {
+      "start": 787.58,
+      "end": 788.88,
+      "text": "Speaker 2: public here. I'm not going to lie. I'm going to"
+    },
+    {
+      "start": 788.92,
+      "end": 793.13,
+      "text": "Speaker 2: be with the Giants Thursday night, primetime game. Totally get"
+    },
+    {
+      "start": 793.15,
+      "end": 796.57,
+      "text": "Speaker 2: why they're coming on the commandos. I just think they're"
+    },
+    {
+      "start": 796.61,
+      "end": 798.189,
+      "text": "Speaker 2: read on it's wrong, in my opinion. I don't think"
+    },
+    {
+      "start": 798.23,
+      "end": 801.35,
+      "text": "Speaker 2: Gene and Daniel's that great of a situation here. And"
+    },
+    {
+      "start": 801.37,
+      "end": 803.29,
+      "text": "Speaker 2: the fact that, like you talk about the coaching mismatch,"
+    },
+    {
+      "start": 803.309,
+      "end": 805.74,
+      "text": "Speaker 2: Dan Quinn, he's done nothing to show me that he's"
+    },
+    {
+      "start": 805.76,
+      "end": 808.44,
+      "text": "Speaker 2: been a good coach this year. And, you know, defensively,"
+    },
+    {
+      "start": 808.94,
+      "end": 810.48,
+      "text": "Speaker 2: you say, well, they only gave up 20 points against"
+    },
+    {
+      "start": 810.5,
+      "end": 814.199,
+      "text": "Speaker 2: the Rams. That was felt like by design of the Rams, honestly."
+    },
+    {
+      "start": 814.32,
+      "end": 816.85,
+      "text": "Speaker 2: They were just ball controlling that entire second half. And"
+    },
+    {
+      "start": 816.88,
+      "end": 819.21,
+      "text": "Speaker 2: just Stafford, you know, as much as he's been up"
+    },
+    {
+      "start": 819.25,
+      "end": 821.17,
+      "text": "Speaker 2: and down, he wasn't really pushing the ball downfield. They"
+    },
+    {
+      "start": 821.19,
+      "end": 823.429,
+      "text": "Speaker 2: were just literally running it down their throats, which I"
+    },
+    {
+      "start": 823.45,
+      "end": 825.189,
+      "text": "Speaker 2: think the Giants are going to do the exact same"
+    },
+    {
+      "start": 825.23,
+      "end": 828.85,
+      "text": "Speaker 2: thing here. So whether it's JJ, whether it's Winston, it's"
+    },
+    {
+      "start": 828.89,
+      "end": 830.37,
+      "text": "Speaker 2: not going to be that big of a factor to me."
+    },
+    {
+      "start": 830.79,
+      "end": 832.47,
+      "text": "Speaker 2: You kind of see what this Giants team is. They're"
+    },
+    {
+      "start": 832.49,
+      "end": 834.45,
+      "text": "Speaker 2: a team that wants to run the ball, push the"
+    },
+    {
+      "start": 834.47,
+      "end": 838.76,
+      "text": "Speaker 2: ball downfield. If there's no weather, I think that favorites them. So, yeah,"
+    },
+    {
+      "start": 838.94,
+      "end": 840.179,
+      "text": "Speaker 2: I'm against the pros here for sure."
+    },
+    {
+      "start": 840.67,
+      "end": 844.199,
+      "text": "Speaker 1: Abdul Carter is, I think, grading out as the third"
+    },
+    {
+      "start": 844.48,
+      "end": 848.72,
+      "text": "Speaker 1: highest graded pass rusher in the NFL right now. Just"
+    },
+    {
+      "start": 849.3,
+      "end": 852.48,
+      "text": "Speaker 1: as you point out, that defensive line just gets better"
+    },
+    {
+      "start": 852.52,
+      "end": 858.51,
+      "text": "Speaker 1: and better for the Giants. New England versus Detroit in Munich."
+    },
+    {
+      "start": 858.67,
+      "end": 862.29,
+      "text": "Speaker 1: Detroit is a two and a half point favorite. This"
+    },
+    {
+      "start": 862.41,
+      "end": 864.25,
+      "text": "Speaker 1: one goes up to three, gets down to two and"
+    },
+    {
+      "start": 864.27,
+      "end": 866.59,
+      "text": "Speaker 1: a half, goes to three, gets back down to two"
+    },
+    {
+      "start": 866.63,
+      "end": 869.58,
+      "text": "Speaker 1: and a half. In the past 48 hours, three seems"
+    },
+    {
+      "start": 869.66,
+      "end": 874.93,
+      "text": "Speaker 1: to be the line of demarcation. I'm assuming it's just"
+    },
+    {
+      "start": 875.43,
+      "end": 878.09,
+      "text": "Speaker 1: there's some professionals that have opinions on New England at"
+    },
+    {
+      "start": 878.13,
+      "end": 881.11,
+      "text": "Speaker 1: three and professionals that have opinion on Detroit at two"
+    },
+    {
+      "start": 881.15,
+      "end": 884.49,
+      "text": "Speaker 1: and a half. Jared Goff, a surprise limited in practice"
+    },
+    {
+      "start": 884.51,
+      "end": 888.17,
+      "text": "Speaker 1: with a chest injury. The expectation is he'll play. I"
+    },
+    {
+      "start": 888.21,
+      "end": 891.25,
+      "text": "Speaker 1: think the bigger factors are that the Patriots are without"
+    },
+    {
+      "start": 891.27,
+      "end": 895.64,
+      "text": "Speaker 1: Ramondre Stevenson. They are likely to be out without Carlton Davis."
+    },
+    {
+      "start": 896.16,
+      "end": 899.48,
+      "text": "Speaker 1: They are without members of their offensive line. They're without"
+    },
+    {
+      "start": 899.54,
+      "end": 906.0,
+      "text": "Speaker 1: Travion Henderson. They are getting A.J. Brown back, hopefully. He"
+    },
+    {
+      "start": 907.46,
+      "end": 912.54,
+      "text": "Speaker 1: did practice, but their running game is going to struggle,"
+    },
+    {
+      "start": 913.06,
+      "end": 915.72,
+      "text": "Speaker 1: and they don't have a ton of protection for Drake May."
+    },
+    {
+      "start": 915.74,
+      "end": 920.22,
+      "text": "Speaker 1: And getting downfield, the one thing they need to defend"
+    },
+    {
+      "start": 920.26,
+      "end": 923.06,
+      "text": "Speaker 1: against against the Lions, is going to be a challenge."
+    },
+    {
+      "start": 923.88,
+      "end": 925.32,
+      "text": "Speaker 1: So I guess I'm trying to figure out where is"
+    },
+    {
+      "start": 925.36,
+      "end": 927.66,
+      "text": "Speaker 1: the sentiment for the Patriots on this?"
+    },
+    {
+      "start": 929.95,
+      "end": 932.19,
+      "text": "Speaker 2: Yeah, I feel like we should keep selling the Patriots, right?"
+    },
+    {
+      "start": 932.35,
+      "end": 934.42,
+      "text": "Speaker 2: Like we are eventually going to jump back onto this team."
+    },
+    {
+      "start": 934.44,
+      "end": 936.9,
+      "text": "Speaker 2: But you talked about it. Can they overcome all these"
+    },
+    {
+      "start": 936.96,
+      "end": 940.1,
+      "text": "Speaker 2: injuries where they're just not that good of a team?"
+    },
+    {
+      "start": 940.18,
+      "end": 941.78,
+      "text": "Speaker 2: They weren't a good team last year. They just had"
+    },
+    {
+      "start": 941.8,
+      "end": 943.66,
+      "text": "Speaker 2: a nice schedule and things broke their way. We talked"
+    },
+    {
+      "start": 943.68,
+      "end": 946.2,
+      "text": "Speaker 2: about that. It's the same thing this year. Like the"
+    },
+    {
+      "start": 946.24,
+      "end": 949.38,
+      "text": "Speaker 2: moves they've made in the offseason, they just haven't really"
+    },
+    {
+      "start": 949.4,
+      "end": 952.43,
+      "text": "Speaker 2: been able to reap those rewards yet. And you look"
+    },
+    {
+      "start": 952.47,
+      "end": 954.55,
+      "text": "Speaker 2: at all the injuries they've had, they're a worse team"
+    },
+    {
+      "start": 954.57,
+      "end": 957.07,
+      "text": "Speaker 2: than they were last year. And that's the toughest part"
+    },
+    {
+      "start": 957.09,
+      "end": 959.86,
+      "text": "Speaker 2: trying to handicap this where it's like, Both of us"
+    },
+    {
+      "start": 959.92,
+      "end": 962.34,
+      "text": "Speaker 2: want to back Vrabel after getting blown out. Why would"
+    },
+    {
+      "start": 962.38,
+      "end": 964.64,
+      "text": "Speaker 2: we not? He just got embarrassed at home. I mean,"
+    },
+    {
+      "start": 964.68,
+      "end": 966.42,
+      "text": "Speaker 2: the most points they've given up in New England in"
+    },
+    {
+      "start": 966.46,
+      "end": 970.36,
+      "text": "Speaker 2: like 20 years, 45 points at home. You expect Vrabel"
+    },
+    {
+      "start": 970.74,
+      "end": 973.6,
+      "text": "Speaker 2: to just hammer his guys this whole week, and they"
+    },
+    {
+      "start": 973.64,
+      "end": 975.98,
+      "text": "Speaker 2: bounce back in a big way. But they don't have"
+    },
+    {
+      "start": 976.0,
+      "end": 977.64,
+      "text": "Speaker 2: the pieces, in my opinion. They're playing against a Lions"
+    },
+    {
+      "start": 977.72,
+      "end": 980.24,
+      "text": "Speaker 2: team that they do have the pieces. And they're a"
+    },
+    {
+      "start": 980.26,
+      "end": 983.62,
+      "text": "Speaker 2: team that, you know, they're coming off a run here."
+    },
+    {
+      "start": 983.64,
+      "end": 986.739,
+      "text": "Speaker 2: The golf injury does scare me a little bit. That's"
+    },
+    {
+      "start": 986.78,
+      "end": 989.08,
+      "text": "Speaker 2: another part of it where it's not– going to bat"
+    },
+    {
+      "start": 989.2,
+      "end": 992.16,
+      "text": "Speaker 2: here but to me if golf was fully healthy this"
+    },
+    {
+      "start": 992.2,
+      "end": 994.36,
+      "text": "Speaker 2: would be three three and a half by now like i."
+    },
+    {
+      "start": 994.3,
+      "end": 996.72,
+      "text": "Speaker 1: Just you think that's the you think that's what's sort"
+    },
+    {
+      "start": 996.78,
+      "end": 999.56,
+      "text": "Speaker 1: of the hold up the hold up is the golf."
+    },
+    {
+      "start": 999.38,
+      "end": 1002.92,
+      "text": "Speaker 2: Injury because if they're if they can if they can"
+    },
+    {
+      "start": 1002.94,
+      "end": 1006.42,
+      "text": "Speaker 2: get away with protecting him in this matchup you're not"
+    },
+    {
+      "start": 1006.44,
+      "end": 1008.59,
+      "text": "Speaker 2: going to have him drop back 40 times and pass"
+    },
+    {
+      "start": 1008.61,
+      "end": 1011.57,
+      "text": "Speaker 2: the ball and that's that to me stinks because you"
+    },
+    {
+      "start": 1011.59,
+      "end": 1014.05,
+      "text": "Speaker 2: just saw what green bay was able to do pushing"
+    },
+    {
+      "start": 1014.07,
+      "end": 1018.14,
+      "text": "Speaker 2: the ball downfield I mean, not that Goff can redo"
+    },
+    {
+      "start": 1018.28,
+      "end": 1020.45,
+      "text": "Speaker 2: exactly what they just did, right? Jordan Love is very"
+    },
+    {
+      "start": 1020.47,
+      "end": 1023.67,
+      "text": "Speaker 2: unique this season on his 50-50 balls. He's been incredible"
+    },
+    {
+      "start": 1023.69,
+      "end": 1026.71,
+      "text": "Speaker 2: in these deep shots, in rhythm. But you've seen Goff"
+    },
+    {
+      "start": 1026.73,
+      "end": 1029.03,
+      "text": "Speaker 2: when he has time, obviously, he can really light up"
+    },
+    {
+      "start": 1029.07,
+      "end": 1032.28,
+      "text": "Speaker 2: these defenses. And this D-line of the Patriots are not"
+    },
+    {
+      "start": 1032.5,
+      "end": 1037.28,
+      "text": "Speaker 2: exactly getting after quarterbacks. Especially, we saw last week, Green"
+    },
+    {
+      "start": 1037.32,
+      "end": 1039.32,
+      "text": "Speaker 2: Bay is a bad offensive line. That's really what we"
+    },
+    {
+      "start": 1039.34,
+      "end": 1041.46,
+      "text": "Speaker 2: keep harping. That's the biggest weakness they have. They're down"
+    },
+    {
+      "start": 1041.48,
+      "end": 1045.88,
+      "text": "Speaker 2: to third starters on that guard position, the center position. So,"
+    },
+    {
+      "start": 1045.89,
+      "end": 1047.859,
+      "text": "Speaker 2: you know, you look at this match with Detroit, they"
+    },
+    {
+      "start": 1047.88,
+      "end": 1049.34,
+      "text": "Speaker 2: should be able to move the ball at will. They"
+    },
+    {
+      "start": 1049.359,
+      "end": 1051.4,
+      "text": "Speaker 2: have such a better offensive line. They should be able"
+    },
+    {
+      "start": 1051.42,
+      "end": 1053.78,
+      "text": "Speaker 2: to run the ball, pass the ball. And the more"
+    },
+    {
+      "start": 1053.8,
+      "end": 1055.159,
+      "text": "Speaker 2: I break it down, it's just like, if they can"
+    },
+    {
+      "start": 1055.2,
+      "end": 1056.86,
+      "text": "Speaker 2: move the ball on the ground, why wouldn't they just"
+    },
+    {
+      "start": 1056.92,
+      "end": 1059.28,
+      "text": "Speaker 2: eat that clock up, keep the ball at Drake May's hand,"
+    },
+    {
+      "start": 1059.82,
+      "end": 1062.7,
+      "text": "Speaker 2: beat Gibbs in this great matchup where we've seen against"
+    },
+    {
+      "start": 1062.74,
+      "end": 1065.25,
+      "text": "Speaker 2: the Vikings, you saw against Miami, that's what they really"
+    },
+    {
+      "start": 1065.27,
+      "end": 1067.23,
+      "text": "Speaker 2: did in the second half, right? They really ball controlled,"
+    },
+    {
+      "start": 1067.29,
+      "end": 1069.55,
+      "text": "Speaker 2: ran the ball as far as down both those teams' throats. So,"
+    },
+    {
+      "start": 1070.35,
+      "end": 1072.129,
+      "text": "Speaker 2: That's probably my only pause here, but still two and"
+    },
+    {
+      "start": 1072.15,
+      "end": 1073.87,
+      "text": "Speaker 2: a half. Love the number. We talk all the time."
+    },
+    {
+      "start": 1073.89,
+      "end": 1078.47,
+      "text": "Speaker 2: International favorites. It's a nice trend to back them. But shockingly,"
+    },
+    {
+      "start": 1078.58,
+      "end": 1081.46,
+      "text": "Speaker 2: right now, the public side is the Patriots. They have"
+    },
+    {
+      "start": 1081.48,
+      "end": 1083.659,
+      "text": "Speaker 2: the money for the most part from the pros and"
+    },
+    {
+      "start": 1083.68,
+      "end": 1086.32,
+      "text": "Speaker 2: the public. So we'll see where it goes. I think"
+    },
+    {
+      "start": 1086.4,
+      "end": 1088.22,
+      "text": "Speaker 2: at two and a half, that's where I want to"
+    },
+    {
+      "start": 1088.26,
+      "end": 1088.84,
+      "text": "Speaker 2: be with the Lions."
+    },
+    {
+      "start": 1089.84,
+      "end": 1094.06,
+      "text": "Speaker 1: Well, that's where I am. Two and a half. Simon,"
+    },
+    {
+      "start": 1094.9,
+      "end": 1099.669,
+      "text": "Speaker 1: it's time for our Brass Balls Trade of the Week."
+    },
+    {
+      "start": 1100.25,
+      "end": 1105.69,
+      "text": "Speaker 1: presented by Polymarket. It's going to be the Atlanta Falcons"
+    },
+    {
+      "start": 1106.35,
+      "end": 1109.71,
+      "text": "Speaker 1: trading at three and a half at 52%. You know"
+    },
+    {
+      "start": 1110.19,
+      "end": 1116.359,
+      "text": "Speaker 1: what it takes? It takes brass balls. This was, as"
+    },
+    {
+      "start": 1116.42,
+      "end": 1120.56,
+      "text": "Speaker 1: we talked about on Tuesday, very nearly Chad's choice until"
+    },
+    {
+      "start": 1120.6,
+      "end": 1126.86,
+      "text": "Speaker 1: you politely, gently suggested, maybe I want to go with"
+    },
+    {
+      "start": 1126.88,
+      "end": 1131.43,
+      "text": "Speaker 1: the Steelers given our history and tradition. I do see, though,"
+    },
+    {
+      "start": 1131.609,
+      "end": 1134.619,
+      "text": "Speaker 1: one book has moved it to three. Other books are"
+    },
+    {
+      "start": 1135.26,
+      "end": 1140.46,
+      "text": "Speaker 1: headed in that direction. They aren't there yet, but it"
+    },
+    {
+      "start": 1140.52,
+      "end": 1144.639,
+      "text": "Speaker 1: is going to continue to get more expensive to trade"
+    },
+    {
+      "start": 1145.09,
+      "end": 1148.65,
+      "text": "Speaker 1: the Falcons at three and a half. Patrick Mahomes practiced."
+    },
+    {
+      "start": 1149.59,
+      "end": 1151.85,
+      "text": "Speaker 1: You can't assume that the elbow injury is going to"
+    },
+    {
+      "start": 1151.89,
+      "end": 1155.03,
+      "text": "Speaker 1: be a thing. Josh Downs is now on the team."
+    },
+    {
+      "start": 1156.67,
+      "end": 1157.41,
+      "text": "Speaker 1: Is that a factor?"
+    },
+    {
+      "start": 1157.78,
+      "end": 1158.02,
+      "text": "Speaker 2: Sure."
+    },
+    {
+      "start": 1158.56,
+      "end": 1162.2,
+      "text": "Speaker 1: But honestly, we're playing a number. We're playing a spot."
+    },
+    {
+      "start": 1162.6,
+      "end": 1164.939,
+      "text": "Speaker 1: We're playing on the team that just got blown out."
+    },
+    {
+      "start": 1164.96,
+      "end": 1168.66,
+      "text": "Speaker 1: We're playing against the team that wanted to blow out."
+    },
+    {
+      "start": 1169.38,
+      "end": 1174.09,
+      "text": "Speaker 1: We do like the Falcons' ability to execute a pass rush."
+    },
+    {
+      "start": 1174.49,
+      "end": 1177.57,
+      "text": "Speaker 1: We are still not convinced the Chiefs, even if they"
+    },
+    {
+      "start": 1177.97,
+      "end": 1180.57,
+      "text": "Speaker 1: had tremendous pressure against the Raiders, they can replicate that"
+    },
+    {
+      "start": 1181.05,
+      "end": 1184.659,
+      "text": "Speaker 1: against the Falcons. But mostly we just want people to"
+    },
+    {
+      "start": 1184.7,
+      "end": 1185.5,
+      "text": "Speaker 1: get the three and a half."
+    },
+    {
+      "start": 1187.74,
+      "end": 1190.47,
+      "text": "Speaker 2: Yeah, and it's another game where I... had a couple"
+    },
+    {
+      "start": 1190.51,
+      "end": 1192.73,
+      "text": "Speaker 2: of people reach out about it and just just the"
+    },
+    {
+      "start": 1192.77,
+      "end": 1194.73,
+      "text": "Speaker 2: Jesse Bates stuff and the fact like I talked about"
+    },
+    {
+      "start": 1194.75,
+      "end": 1196.86,
+      "text": "Speaker 2: the fact they traded their center does other stuff were"
+    },
+    {
+      "start": 1196.88,
+      "end": 1201.06,
+      "text": "Speaker 2: you it's not great obviously like this is key positions"
+    },
+    {
+      "start": 1201.08,
+      "end": 1204.199,
+      "text": "Speaker 2: and we talked Jesse Bates any time you know the"
+    },
+    {
+      "start": 1204.24,
+      "end": 1206.84,
+      "text": "Speaker 2: running back gets outside the corner misses Jesse Bates started"
+    },
+    {
+      "start": 1206.88,
+      "end": 1209.82,
+      "text": "Speaker 2: cleaning up any time receiver catches the ball the second"
+    },
+    {
+      "start": 1209.84,
+      "end": 1212.52,
+      "text": "Speaker 2: man is always Bates like he's been incredible and I"
+    },
+    {
+      "start": 1213.23,
+      "end": 1215.97,
+      "text": "Speaker 2: totally get why people are asking those questions but I"
+    },
+    {
+      "start": 1215.99,
+      "end": 1219.83,
+      "text": "Speaker 2: also look at this matchup where the Falcons I know"
+    },
+    {
+      "start": 1219.869,
+      "end": 1223.03,
+      "text": "Speaker 2: it's tough to do but they've they've been really up"
+    },
+    {
+      "start": 1223.07,
+      "end": 1224.71,
+      "text": "Speaker 2: and down this season you look at the games they"
+    },
+    {
+      "start": 1224.73,
+      "end": 1226.7,
+      "text": "Speaker 2: have shown up for and the one they played well"
+    },
+    {
+      "start": 1226.78,
+      "end": 1229.06,
+      "text": "Speaker 2: in I mean think about that Green Bay game like"
+    },
+    {
+      "start": 1229.119,
+      "end": 1230.44,
+      "text": "Speaker 2: the fact that they went to Green Bay on a"
+    },
+    {
+      "start": 1230.48,
+      "end": 1233.86,
+      "text": "Speaker 2: Thursday night and blew them out like there's just there's"
+    },
+    {
+      "start": 1233.88,
+      "end": 1235.879,
+      "text": "Speaker 2: a lot about this Atlanta team that I get why"
+    },
+    {
+      "start": 1235.9,
+      "end": 1239.95,
+      "text": "Speaker 2: people hesitate right they're coming off a 34-17 loss to"
+    },
+    {
+      "start": 1240.01,
+      "end": 1242.47,
+      "text": "Speaker 2: the Bengals. The game before that, they got blown out"
+    },
+    {
+      "start": 1242.65,
+      "end": 1246.389,
+      "text": "Speaker 2: by Tampa. Those two guys' games really stick their head"
+    },
+    {
+      "start": 1246.43,
+      "end": 1248.83,
+      "text": "Speaker 2: where just think about how bad all you guys wanted"
+    },
+    {
+      "start": 1248.85,
+      "end": 1250.97,
+      "text": "Speaker 2: to bet the Falcons against Tampa when they just beat"
+    },
+    {
+      "start": 1251.49,
+      "end": 1254.879,
+      "text": "Speaker 2: the 49ers 29-20. Remember we talked about that? That's why"
+    },
+    {
+      "start": 1254.89,
+      "end": 1257.1,
+      "text": "Speaker 2: I was so high on bidding Tampa. It's like we're"
+    },
+    {
+      "start": 1257.22,
+      "end": 1261.34,
+      "text": "Speaker 2: at peak Falcons. It had gone too far at that point. Yeah."
+    },
+    {
+      "start": 1262.72,
+      "end": 1264.6,
+      "text": "Speaker 2: we've come back to their way now where it's like,"
+    },
+    {
+      "start": 1265.24,
+      "end": 1266.85,
+      "text": "Speaker 2: I totally get the love for the chiefs, but we"
+    },
+    {
+      "start": 1266.869,
+      "end": 1270.79,
+      "text": "Speaker 2: haven't seen this Falcons light teams up and you could sell. Well,"
+    },
+    {
+      "start": 1270.83,
+      "end": 1273.609,
+      "text": "Speaker 2: they had the zero against Tampa and that tsunami. And then,"
+    },
+    {
+      "start": 1274.19,
+      "end": 1276.53,
+      "text": "Speaker 2: you know, once again against Cincinnati, they couldn't move the"
+    },
+    {
+      "start": 1276.55,
+      "end": 1278.69,
+      "text": "Speaker 2: ball in the second half. They totally let down. A"
+    },
+    {
+      "start": 1279.109,
+      "end": 1281.47,
+      "text": "Speaker 2: lot of people would back them against the bangles on"
+    },
+    {
+      "start": 1281.52,
+      "end": 1283.879,
+      "text": "Speaker 2: the road there, but it's like, I don't know. I've"
+    },
+    {
+      "start": 1283.98,
+      "end": 1288.34,
+      "text": "Speaker 2: seen this with Pennix where the, the bangles, I feel"
+    },
+    {
+      "start": 1288.359,
+      "end": 1289.92,
+      "text": "Speaker 2: like every little thing was going wrong from that game."
+    },
+    {
+      "start": 1289.94,
+      "end": 1292.43,
+      "text": "Speaker 2: He just couldn't get right where, We talk about this."
+    },
+    {
+      "start": 1292.95,
+      "end": 1295.36,
+      "text": "Speaker 2: This Chiefs team doesn't have a pass rush. You could say, well,"
+    },
+    {
+      "start": 1295.76,
+      "end": 1299.24,
+      "text": "Speaker 2: they did against Geno. That was once they got a"
+    },
+    {
+      "start": 1299.28,
+      "end": 1301.56,
+      "text": "Speaker 2: big lead. They really didn't have that type of rush"
+    },
+    {
+      "start": 1301.619,
+      "end": 1304.88,
+      "text": "Speaker 2: where are we expecting the Falcons to take threes here?"
+    },
+    {
+      "start": 1305.2,
+      "end": 1306.679,
+      "text": "Speaker 2: I'm not. I don't think they're going to be like"
+    },
+    {
+      "start": 1306.7,
+      "end": 1308.27,
+      "text": "Speaker 2: the Jets. I think if they get in the red zone,"
+    },
+    {
+      "start": 1308.67,
+      "end": 1310.13,
+      "text": "Speaker 2: they're going for one of those fourth downs. They're going"
+    },
+    {
+      "start": 1310.15,
+      "end": 1314.25,
+      "text": "Speaker 2: for the sevens against Mahomes and this Chiefs offense. The"
+    },
+    {
+      "start": 1314.29,
+      "end": 1317.09,
+      "text": "Speaker 2: Chiefs have been burning us. That's probably another hang-up I've"
+    },
+    {
+      "start": 1317.13,
+      "end": 1319.99,
+      "text": "Speaker 2: gotten from people, but it's eventually going to turn the"
+    },
+    {
+      "start": 1320.01,
+      "end": 1321.56,
+      "text": "Speaker 2: other way. And this was like another situation where it's"
+    },
+    {
+      "start": 1321.6,
+      "end": 1324.02,
+      "text": "Speaker 2: turning this other way. And like Chad said, we're not"
+    },
+    {
+      "start": 1324.06,
+      "end": 1326.06,
+      "text": "Speaker 2: the only ones who love this, right? Other pros are"
+    },
+    {
+      "start": 1326.08,
+      "end": 1328.84,
+      "text": "Speaker 2: joining us on this one. And despite this being a"
+    },
+    {
+      "start": 1329.34,
+      "end": 1331.179,
+      "text": "Speaker 2: really huge public side, I think it's like 80% of"
+    },
+    {
+      "start": 1331.2,
+      "end": 1332.8,
+      "text": "Speaker 2: the bets and 80% of the money right now is"
+    },
+    {
+      "start": 1332.98,
+      "end": 1336.39,
+      "text": "Speaker 2: on the chiefs. Chad said, this is reverse line action movement."
+    },
+    {
+      "start": 1336.51,
+      "end": 1338.17,
+      "text": "Speaker 2: It is going down to 300, a bunch of different"
+    },
+    {
+      "start": 1338.23,
+      "end": 1340.609,
+      "text": "Speaker 2: shops and poly market even popped at two and a"
+    },
+    {
+      "start": 1340.63,
+      "end": 1342.85,
+      "text": "Speaker 2: half and a couple of different points like yesterday. So"
+    },
+    {
+      "start": 1343.65,
+      "end": 1345.57,
+      "text": "Speaker 2: poly market is not, is not the only one that's"
+    },
+    {
+      "start": 1345.609,
+      "end": 1347.5,
+      "text": "Speaker 2: moving this number right now. A lot of different places are. So,"
+    },
+    {
+      "start": 1348.43,
+      "end": 1350.83,
+      "text": "Speaker 2: You can trade this right now, 3.5 at Polymark. I"
+    },
+    {
+      "start": 1350.85,
+      "end": 1353.47,
+      "text": "Speaker 2: feel like that's a perfect number and perfect spot where"
+    },
+    {
+      "start": 1353.51,
+      "end": 1356.619,
+      "text": "Speaker 2: this feels like a field goal game. The upside of"
+    },
+    {
+      "start": 1356.63,
+      "end": 1359.56,
+      "text": "Speaker 2: Atlanta could easily win this game. They're not that much"
+    },
+    {
+      "start": 1359.64,
+      "end": 1361.02,
+      "text": "Speaker 2: worse of a team than the Chiefs. I know the"
+    },
+    {
+      "start": 1361.06,
+      "end": 1364.679,
+      "text": "Speaker 2: record doesn't prove that out. I don't think Atlanta's put"
+    },
+    {
+      "start": 1364.7,
+      "end": 1366.54,
+      "text": "Speaker 2: on the season like people are thinking they are. I"
+    },
+    {
+      "start": 1366.58,
+      "end": 1369.399,
+      "text": "Speaker 2: think they took advantage of a really strong trade market,"
+    },
+    {
+      "start": 1369.44,
+      "end": 1371.74,
+      "text": "Speaker 2: got a great value on Jesse Bates, who's going to"
+    },
+    {
+      "start": 1371.77,
+      "end": 1373.209,
+      "text": "Speaker 2: be gone after this year, and a center who was"
+    },
+    {
+      "start": 1373.27,
+      "end": 1376.56,
+      "text": "Speaker 2: also on a final year of his contract, and I"
+    },
+    {
+      "start": 1376.58,
+      "end": 1378.46,
+      "text": "Speaker 2: just look at this team that if they made those moves,"
+    },
+    {
+      "start": 1378.48,
+      "end": 1380.72,
+      "text": "Speaker 2: they're obviously confident in the guys behind them. They're not"
+    },
+    {
+      "start": 1381.16,
+      "end": 1383.75,
+      "text": "Speaker 2: plunked on the season in division there. They're tied for"
+    },
+    {
+      "start": 1383.79,
+      "end": 1388.57,
+      "text": "Speaker 2: first place at 3-7. The NFC South is wide open"
+    },
+    {
+      "start": 1388.65,
+      "end": 1391.27,
+      "text": "Speaker 2: even at this spot. This Falcons team, I think they're"
+    },
+    {
+      "start": 1391.29,
+      "end": 1393.17,
+      "text": "Speaker 2: going to be very motivated and hungry in this game."
+    },
+    {
+      "start": 1394.07,
+      "end": 1396.109,
+      "text": "Speaker 2: Just looking at previous matchups when these teams have played,"
+    },
+    {
+      "start": 1396.13,
+      "end": 1400.22,
+      "text": "Speaker 2: it tends to be close games, whether it's Mahomes in"
+    },
+    {
+      "start": 1400.24,
+      "end": 1401.659,
+      "text": "Speaker 2: the quarterback position or back in the day when it"
+    },
+    {
+      "start": 1401.68,
+      "end": 1403.859,
+      "text": "Speaker 2: was Alex Smith. These teams have a long history of"
+    },
+    {
+      "start": 1403.88,
+      "end": 1405.94,
+      "text": "Speaker 2: playing each other. you know, every couple of years, and"
+    },
+    {
+      "start": 1405.96,
+      "end": 1409.26,
+      "text": "Speaker 2: it's always very competitive games. And I look at this"
+    },
+    {
+      "start": 1409.3,
+      "end": 1411.9,
+      "text": "Speaker 2: matchup now with Andy Reid, and it's like, I don't"
+    },
+    {
+      "start": 1411.96,
+      "end": 1413.74,
+      "text": "Speaker 2: know if they have the offensive weapons to really blow"
+    },
+    {
+      "start": 1413.76,
+      "end": 1415.419,
+      "text": "Speaker 2: out this Atlanta team. It feels like Atlanta's always going"
+    },
+    {
+      "start": 1415.44,
+      "end": 1417.139,
+      "text": "Speaker 2: to be in it with the weapons they have offensively."
+    },
+    {
+      "start": 1417.18,
+      "end": 1420.02,
+      "text": "Speaker 2: And we've been talking about B. John Robinson. This is"
+    },
+    {
+      "start": 1420.06,
+      "end": 1422.8,
+      "text": "Speaker 2: another match that favors him. Like, will they go all"
+    },
+    {
+      "start": 1422.84,
+      "end": 1424.04,
+      "text": "Speaker 2: in and take him away? And if they put it"
+    },
+    {
+      "start": 1424.06,
+      "end": 1426.19,
+      "text": "Speaker 2: all on Penix? Me and Chad talk about the injuries"
+    },
+    {
+      "start": 1426.21,
+      "end": 1428.67,
+      "text": "Speaker 2: of the secondary in Kansas City. Doesn't that exploit Penix"
+    },
+    {
+      "start": 1428.71,
+      "end": 1430.71,
+      "text": "Speaker 2: even more? They want to take advantage of the secondary"
+    },
+    {
+      "start": 1430.73,
+      "end": 1433.27,
+      "text": "Speaker 2: of this Chiefs team. So, yeah, I'm trying hard to"
+    },
+    {
+      "start": 1433.31,
+      "end": 1435.149,
+      "text": "Speaker 2: convince myself that people can probably hear it, trying to"
+    },
+    {
+      "start": 1435.29,
+      "end": 1437.969,
+      "text": "Speaker 2: convince myself hard to take this Falcons team. And it's"
+    },
+    {
+      "start": 1438.03,
+      "end": 1440.83,
+      "text": "Speaker 2: one that just– I'm trying to get past what Falcons"
+    },
+    {
+      "start": 1440.85,
+      "end": 1442.369,
+      "text": "Speaker 2: have done the last two weeks. I'm like all you."
+    },
+    {
+      "start": 1443.29,
+      "end": 1445.129,
+      "text": "Speaker 2: Are we buying into our Falcons team? It's on a"
+    },
+    {
+      "start": 1445.17,
+      "end": 1447.8,
+      "text": "Speaker 2: downturn right now. But I think that's just a weird"
+    },
+    {
+      "start": 1447.82,
+      "end": 1450.379,
+      "text": "Speaker 2: tsunami game, then a weird international game, and the public's"
+    },
+    {
+      "start": 1450.44,
+      "end": 1452.26,
+      "text": "Speaker 2: overrating a little bit too much these past two weeks"
+    },
+    {
+      "start": 1452.3,
+      "end": 1452.72,
+      "text": "Speaker 2: in Atlanta."
+    },
+    {
+      "start": 1453.94,
+      "end": 1457.82,
+      "text": "Speaker 1: And probably overrating a little bit too much what's happened"
+    },
+    {
+      "start": 1457.859,
+      "end": 1461.51,
+      "text": "Speaker 1: with Kansas City, right? And they're always going to be"
+    },
+    {
+      "start": 1461.55,
+      "end": 1465.09,
+      "text": "Speaker 1: a public side and you're definitely getting at least a"
+    },
+    {
+      "start": 1465.15,
+      "end": 1469.379,
+      "text": "Speaker 1: half point of value when you're backing a team that"
+    },
+    {
+      "start": 1470.06,
+      "end": 1473.159,
+      "text": "Speaker 1: is just gotten blown out, especially against a team that"
+    },
+    {
+      "start": 1473.18,
+      "end": 1476.1,
+      "text": "Speaker 1: just blew someone out. So that's a trend that's going"
+    },
+    {
+      "start": 1476.119,
+      "end": 1479.899,
+      "text": "Speaker 1: to be on your side. I need to tell you"
+    },
+    {
+      "start": 1479.94,
+      "end": 1483.56,
+      "text": "Speaker 1: about this new prediction market called Polymarket. It's the best"
+    },
+    {
+      "start": 1483.64,
+      "end": 1486.04,
+      "text": "Speaker 1: new way to trade in sports in the past. If"
+    },
+    {
+      "start": 1486.06,
+      "end": 1488.479,
+      "text": "Speaker 1: you wanted action on the game, you'd put some money in."
+    },
+    {
+      "start": 1488.52,
+      "end": 1490.94,
+      "text": "Speaker 1: And if your team was doing well and you wanted"
+    },
+    {
+      "start": 1490.96,
+      "end": 1492.97,
+      "text": "Speaker 1: to cash out, they'd lock the trade or take a"
+    },
+    {
+      "start": 1493.01,
+      "end": 1496.03,
+      "text": "Speaker 1: huge fee. But Polymarket is a prediction market, a stock"
+    },
+    {
+      "start": 1496.09,
+      "end": 1499.01,
+      "text": "Speaker 1: exchange for sports where you can buy and sell on"
+    },
+    {
+      "start": 1499.17,
+      "end": 1502.27,
+      "text": "Speaker 1: your terms. I've tried them all. And Polymarket is simply"
+    },
+    {
+      "start": 1502.31,
+      "end": 1505.99,
+      "text": "Speaker 1: the best prediction market. They're so confident you'll never go"
+    },
+    {
+      "start": 1506.03,
+      "end": 1508.16,
+      "text": "Speaker 1: back to the other guys. They're giving you a free"
+    },
+    {
+      "start": 1508.16,
+      "end": 1512.94,
+      "text": "Speaker 1: $ 25 on your first trade when you deposit just $ 10."
+    },
+    {
+      "start": 1512.22,
+      "end": 1514.92,
+      "text": "Speaker 1: And now they've launched a new feature, Squads, a group chat."
+    },
+    {
+      "start": 1515.39,
+      "end": 1517.77,
+      "text": "Speaker 1: where you can see what everyone is trading on. Check"
+    },
+    {
+      "start": 1517.85,
+      "end": 1520.629,
+      "text": "Speaker 1: the link in the description to join my squad today"
+    },
+    {
+      "start": 1520.69,
+      "end": 1523.949,
+      "text": "Speaker 1: and sweat picks together every Sunday in the Polymarket app."
+    },
+    {
+      "start": 1524.09,
+      "end": 1526.76,
+      "text": "Speaker 1: So download the Polymarket app today and use Sharp when"
+    },
+    {
+      "start": 1526.8,
+      "end": 1531.32,
+      "text": "Speaker 1: you sign up. That's Sharp to get $ 25 free after"
+    },
+    {
+      "start": 1531.34,
+      "end": 1535.939,
+      "text": "Speaker 1: you deposit just $ 10. You mentioned Houston and Cleveland in"
+    },
+    {
+      "start": 1535.96,
+      "end": 1538.26,
+      "text": "Speaker 1: the Sharp calls. Cleveland is a four and a half"
+    },
+    {
+      "start": 1538.32,
+      "end": 1541.649,
+      "text": "Speaker 1: point underdog at home. And when we talked about this"
+    },
+    {
+      "start": 1541.73,
+      "end": 1545.35,
+      "text": "Speaker 1: one on Tuesday, what we really said was, We wanted"
+    },
+    {
+      "start": 1545.38,
+      "end": 1548.669,
+      "text": "Speaker 1: to hold off because we wanted to back Cleveland, but"
+    },
+    {
+      "start": 1548.71,
+      "end": 1551.23,
+      "text": "Speaker 1: we thought this number might get to five. So there"
+    },
+    {
+      "start": 1551.29,
+      "end": 1556.76,
+      "text": "Speaker 1: is a five lingering out there in the market right now."
+    },
+    {
+      "start": 1556.78,
+      "end": 1560.98,
+      "text": "Speaker 1: I don't know about you. I have not bet the"
+    },
+    {
+      "start": 1561.02,
+      "end": 1564.76,
+      "text": "Speaker 1: Browns yet, even though the five is there, even though"
+    },
+    {
+      "start": 1565.26,
+      "end": 1568.55,
+      "text": "Speaker 1: Deshaun is back, even though we like betting the Browns"
+    },
+    {
+      "start": 1569.42,
+      "end": 1575.04,
+      "text": "Speaker 1: at home. I've just really been hesitant to do it."
+    },
+    {
+      "start": 1575.58,
+      "end": 1577.58,
+      "text": "Speaker 1: And then I got this stat from our friends at"
+    },
+    {
+      "start": 1577.619,
+      "end": 1582.619,
+      "text": "Speaker 1: Killer Sports. If we're talking about games beyond six weeks"
+    },
+    {
+      "start": 1583.18,
+      "end": 1588.0,
+      "text": "Speaker 1: of the season, favorites that are below 500, facing a"
+    },
+    {
+      "start": 1588.04,
+      "end": 1594.919,
+      "text": "Speaker 1: team that is above 500, 70% against the spread in"
+    },
+    {
+      "start": 1594.94,
+      "end": 1603.47,
+      "text": "Speaker 1: the Killer Sports database, going back a it's one of"
+    },
+    {
+      "start": 1603.51,
+      "end": 1605.689,
+      "text": "Speaker 1: the reasons why I haven't been able to put my"
+    },
+    {
+      "start": 1605.73,
+      "end": 1607.93,
+      "text": "Speaker 1: finger on it, but I have been hesitant and we're"
+    },
+    {
+      "start": 1607.97,
+      "end": 1612.389,
+      "text": "Speaker 1: seeing that in sharp calls where the, the opinions are"
+    },
+    {
+      "start": 1612.41,
+      "end": 1612.929,
+      "text": "Speaker 1: pretty split."
+    },
+    {
+      "start": 1615.73,
+      "end": 1617.65,
+      "text": "Speaker 2: Totally fair. I'm not, I'm not going to beg people"
+    },
+    {
+      "start": 1617.69,
+      "end": 1619.71,
+      "text": "Speaker 2: here to bet this one in the sense that we've"
+    },
+    {
+      "start": 1619.73,
+      "end": 1621.21,
+      "text": "Speaker 2: talked a little bit about it. Like this is just"
+    },
+    {
+      "start": 1621.25,
+      "end": 1624.42,
+      "text": "Speaker 2: a total mismatch up front, Texas defensive line compared to"
+    },
+    {
+      "start": 1624.43,
+      "end": 1627.52,
+      "text": "Speaker 2: the Browns offensive line. And, you know, we've seen this year,"
+    },
+    {
+      "start": 1627.56,
+      "end": 1631.73,
+      "text": "Speaker 2: like Deshaun Watson has been heavily pressured and, A lot"
+    },
+    {
+      "start": 1631.79,
+      "end": 1634.27,
+      "text": "Speaker 2: of texts and messages I got yesterday was just Munkin"
+    },
+    {
+      "start": 1635.23,
+      "end": 1637.21,
+      "text": "Speaker 2: weirdly wouldn't commit to if it was going to be"
+    },
+    {
+      "start": 1637.23,
+      "end": 1640.79,
+      "text": "Speaker 2: Shador Sanders or Deshaun Watson, which I thought was very bizarre."
+    },
+    {
+      "start": 1642.15,
+      "end": 1646.54,
+      "text": "Speaker 2: Hasn't Deshaun Watson, who was 5-2 as a starter this year,"
+    },
+    {
+      "start": 1646.78,
+      "end": 1648.96,
+      "text": "Speaker 2: earned that right to be the starting quarterback in this game,"
+    },
+    {
+      "start": 1649.14,
+      "end": 1653.96,
+      "text": "Speaker 2: not Shador? So maybe we don't understand Munkin's playing with"
+    },
+    {
+      "start": 1653.98,
+      "end": 1656.699,
+      "text": "Speaker 2: Deshaun's head because he knows that's the motivation Deshaun Watson needs."
+    },
+    {
+      "start": 1656.74,
+      "end": 1659.33,
+      "text": "Speaker 2: Who knows? I'm not going to. Same thing about that."
+    },
+    {
+      "start": 1659.35,
+      "end": 1660.79,
+      "text": "Speaker 2: I just had a lot of messages about it, and"
+    },
+    {
+      "start": 1660.81,
+      "end": 1663.93,
+      "text": "Speaker 2: I'm sure fans have seen that stuff. So I just"
+    },
+    {
+      "start": 1664.65,
+      "end": 1666.55,
+      "text": "Speaker 2: totally get it. All the hesitation this week is going"
+    },
+    {
+      "start": 1666.57,
+      "end": 1668.189,
+      "text": "Speaker 2: to be on the Browns. I don't know who's going"
+    },
+    {
+      "start": 1668.21,
+      "end": 1670.89,
+      "text": "Speaker 2: to be backing the Browns other than the pros, right?"
+    },
+    {
+      "start": 1670.91,
+      "end": 1673.28,
+      "text": "Speaker 2: It's just the pros are going to back them here."
+    },
+    {
+      "start": 1673.3,
+      "end": 1676.919,
+      "text": "Speaker 2: I told you that crazy stat since 2023, the Browns"
+    },
+    {
+      "start": 1677.0,
+      "end": 1679.0,
+      "text": "Speaker 2: at home. Think about how terrible all these teams have"
+    },
+    {
+      "start": 1679.02,
+      "end": 1681.78,
+      "text": "Speaker 2: been the last two years or three years, I should say."
+    },
+    {
+      "start": 1681.88,
+      "end": 1686.78,
+      "text": "Speaker 2: They're 19-9 against the spread at home. So that's what"
+    },
+    {
+      "start": 1686.8,
+      "end": 1688.66,
+      "text": "Speaker 2: I talked about. Yeah, but it's what I've talked about"
+    },
+    {
+      "start": 1688.68,
+      "end": 1692.07,
+      "text": "Speaker 2: where it's like they play better at home, especially defensively,"
+    },
+    {
+      "start": 1692.71,
+      "end": 1695.709,
+      "text": "Speaker 2: and they tend to always be a free point to"
+    },
+    {
+      "start": 1695.73,
+      "end": 1698.55,
+      "text": "Speaker 2: two points of value at home because they're usually coming"
+    },
+    {
+      "start": 1698.59,
+      "end": 1700.649,
+      "text": "Speaker 2: off a non-cover and a loss. Now, they did cover"
+    },
+    {
+      "start": 1700.67,
+      "end": 1703.149,
+      "text": "Speaker 2: last week, but they are coming off a loss. And"
+    },
+    {
+      "start": 1703.23,
+      "end": 1705.44,
+      "text": "Speaker 2: usually the general public just does not trust the Browns."
+    },
+    {
+      "start": 1705.46,
+      "end": 1708.0,
+      "text": "Speaker 2: They usually want to stay away. On the flip side,"
+    },
+    {
+      "start": 1708.02,
+      "end": 1712.859,
+      "text": "Speaker 2: Houston's coming off a 20-point win. So it's not that"
+    },
+    {
+      "start": 1713.28,
+      "end": 1716.57,
+      "text": "Speaker 2: shocking to see that. It's about– 85% of the money"
+    },
+    {
+      "start": 1716.609,
+      "end": 1719.37,
+      "text": "Speaker 2: in most places right now are on the Texans. It's"
+    },
+    {
+      "start": 1719.39,
+      "end": 1722.21,
+      "text": "Speaker 2: just the public can't get enough of it. They're hammering them."
+    },
+    {
+      "start": 1722.27,
+      "end": 1725.35,
+      "text": "Speaker 2: It's like you said, they're looking at this team that"
+    },
+    {
+      "start": 1726.57,
+      "end": 1730.56,
+      "text": "Speaker 2: they feel like they should be 5-3 or 5-4, not"
+    },
+    {
+      "start": 1730.6,
+      "end": 1734.08,
+      "text": "Speaker 2: the Browns. Houston, you're right, that's the most shocking part,"
+    },
+    {
+      "start": 1734.1,
+      "end": 1737.18,
+      "text": "Speaker 2: seeing them just sitting there with just three wins. I've"
+    },
+    {
+      "start": 1737.22,
+      "end": 1739.18,
+      "text": "Speaker 2: talked about it. You go through their schedule, they don't"
+    },
+    {
+      "start": 1739.22,
+      "end": 1741.96,
+      "text": "Speaker 2: blow teams out. They blew out a really bad team"
+    },
+    {
+      "start": 1741.98,
+      "end": 1744.65,
+      "text": "Speaker 2: last week, but The Browns aren't a bad team that's"
+    },
+    {
+      "start": 1744.67,
+      "end": 1746.8,
+      "text": "Speaker 2: quit on the season. They're a team that in every game,"
+    },
+    {
+      "start": 1746.82,
+      "end": 1748.78,
+      "text": "Speaker 2: they're highly competitive and they fight every game. Are they"
+    },
+    {
+      "start": 1748.82,
+      "end": 1751.68,
+      "text": "Speaker 2: due for a blowout? Sure. I mean, if you're banking"
+    },
+    {
+      "start": 1751.72,
+      "end": 1754.28,
+      "text": "Speaker 2: on that, then take Houston minus six and a half,"
+    },
+    {
+      "start": 1754.34,
+      "end": 1756.5,
+      "text": "Speaker 2: take them minus nine and a half, like bet, bet"
+    },
+    {
+      "start": 1756.52,
+      "end": 1758.02,
+      "text": "Speaker 2: all the wacky numbers you want to, if you're really"
+    },
+    {
+      "start": 1758.04,
+      "end": 1760.84,
+      "text": "Speaker 2: going to back Easton here. But someone like me, I'm,"
+    },
+    {
+      "start": 1762.02,
+      "end": 1764.1,
+      "text": "Speaker 2: I just, I think this will be another close game"
+    },
+    {
+      "start": 1764.12,
+      "end": 1765.68,
+      "text": "Speaker 2: with the Sean Watson has the ball in the fourth"
+    },
+    {
+      "start": 1765.72,
+      "end": 1767.69,
+      "text": "Speaker 2: quarter to get us either the cover at four and"
+    },
+    {
+      "start": 1767.73,
+      "end": 1770.51,
+      "text": "Speaker 2: a half or potentially the win. So it's like, another"
+    },
+    {
+      "start": 1770.53,
+      "end": 1772.39,
+      "text": "Speaker 2: week of me taking the number at four and a"
+    },
+    {
+      "start": 1772.43,
+      "end": 1774.04,
+      "text": "Speaker 2: half and probably taking a little on the money line"
+    },
+    {
+      "start": 1774.06,
+      "end": 1776.7,
+      "text": "Speaker 2: with this Browns team. They're just, you can't quantify what"
+    },
+    {
+      "start": 1776.72,
+      "end": 1778.54,
+      "text": "Speaker 2: they've been this year. And it's really been a Watson"
+    },
+    {
+      "start": 1778.77,
+      "end": 1780.88,
+      "text": "Speaker 2: fourth quarter comeback. I, do believe he was in that"
+    },
+    {
+      "start": 1780.92,
+      "end": 1782.84,
+      "text": "Speaker 2: Saints game. He would have probably found a way to"
+    },
+    {
+      "start": 1782.88,
+      "end": 1785.219,
+      "text": "Speaker 2: win that game. It's just what he's done. And you"
+    },
+    {
+      "start": 1785.24,
+      "end": 1787.13,
+      "text": "Speaker 2: can't say that short and do the same, right? Short"
+    },
+    {
+      "start": 1787.15,
+      "end": 1788.83,
+      "text": "Speaker 2: put him literally in an exact scenario where they should"
+    },
+    {
+      "start": 1788.85,
+      "end": 1791.29,
+      "text": "Speaker 2: have won that game. They lost by a two-point conversion"
+    },
+    {
+      "start": 1791.31,
+      "end": 1793.11,
+      "text": "Speaker 2: at the end of the game. That's really been the"
+    },
+    {
+      "start": 1793.15,
+      "end": 1796.45,
+      "text": "Speaker 2: Browns MO this year. So, I, I, it's, it's not"
+    },
+    {
+      "start": 1796.49,
+      "end": 1797.99,
+      "text": "Speaker 2: one of my favorite dogs. Like we've talked to these"
+    },
+    {
+      "start": 1798.01,
+      "end": 1800.53,
+      "text": "Speaker 2: other dogs. I love more obviously like Dallas and Pittsburgh"
+    },
+    {
+      "start": 1800.57,
+      "end": 1803.33,
+      "text": "Speaker 2: and even the Falcons. Maybe I can convince you on"
+    },
+    {
+      "start": 1803.35,
+      "end": 1805.25,
+      "text": "Speaker 2: these other favorites to get in the contest, but we"
+    },
+    {
+      "start": 1805.27,
+      "end": 1807.73,
+      "text": "Speaker 2: can't find a, find a fifth team to put in."
+    },
+    {
+      "start": 1807.76,
+      "end": 1810.52,
+      "text": "Speaker 2: I promise people I'm going to pitch and chat on"
+    },
+    {
+      "start": 1810.54,
+      "end": 1813.1,
+      "text": "Speaker 2: this Browns team. Cause it's just, it's gross. It's ugly,"
+    },
+    {
+      "start": 1813.14,
+      "end": 1815.92,
+      "text": "Speaker 2: but it's just, you consistently have to take this Browns"
+    },
+    {
+      "start": 1815.94,
+      "end": 1817.48,
+      "text": "Speaker 2: team at home until they're a great team in the"
+    },
+    {
+      "start": 1817.52,
+      "end": 1820.62,
+      "text": "Speaker 2: future where they're everyone's all over them. Every time we"
+    },
+    {
+      "start": 1820.64,
+      "end": 1822.78,
+      "text": "Speaker 2: get the Browns here at home, We're getting a free"
+    },
+    {
+      "start": 1822.82,
+      "end": 1824.88,
+      "text": "Speaker 2: point or two just because everyone in the general public"
+    },
+    {
+      "start": 1824.9,
+      "end": 1826.74,
+      "text": "Speaker 2: hates this team. That's just the way it is. And"
+    },
+    {
+      "start": 1827.46,
+      "end": 1828.76,
+      "text": "Speaker 2: I looked at the same thing here where this probably"
+    },
+    {
+      "start": 1828.78,
+      "end": 1830.88,
+      "text": "Speaker 2: should be three and a half. Let's now get up"
+    },
+    {
+      "start": 1830.9,
+      "end": 1834.0,
+      "text": "Speaker 2: to five. Maybe if we're lucky, this keeps going up."
+    },
+    {
+      "start": 1834.02,
+      "end": 1837.12,
+      "text": "Speaker 2: Maybe we get six and a half. I just don't"
+    },
+    {
+      "start": 1837.16,
+      "end": 1839.3,
+      "text": "Speaker 2: know who's betting this Browns team to stop the train here."
+    },
+    {
+      "start": 1839.38,
+      "end": 1841.5,
+      "text": "Speaker 2: So I get why you haven't bet it yet. I"
+    },
+    {
+      "start": 1841.54,
+      "end": 1843.07,
+      "text": "Speaker 2: bet it, but I'm like you. I'm going to be"
+    },
+    {
+      "start": 1843.09,
+      "end": 1844.41,
+      "text": "Speaker 2: very patient on this one so you can get a"
+    },
+    {
+      "start": 1844.43,
+      "end": 1844.87,
+      "text": "Speaker 2: better number."
+    },
+    {
+      "start": 1845.95,
+      "end": 1850.63,
+      "text": "Speaker 1: One more stat for you. The Texans this week are"
+    },
+    {
+      "start": 1850.75,
+      "end": 1858.63,
+      "text": "Speaker 1: one of– two luck rankings sides by a very wide margin."
+    },
+    {
+      "start": 1860.49,
+      "end": 1867.32,
+      "text": "Speaker 1: So one more, I didn't even know that until late yesterday,"
+    },
+    {
+      "start": 1867.58,
+      "end": 1870.1,
+      "text": "Speaker 1: early this morning when I was looking through all the"
+    },
+    {
+      "start": 1870.12,
+      "end": 1873.54,
+      "text": "Speaker 1: final research and I was still like trying to figure"
+    },
+    {
+      "start": 1873.58,
+      "end": 1875.1,
+      "text": "Speaker 1: out how to bet the Browns. And then I saw this,"
+    },
+    {
+      "start": 1875.18,
+      "end": 1879.17,
+      "text": "Speaker 1: I'm like, Jesus Christ, how do I, how do I,"
+    },
+    {
+      "start": 1880.76,
+      "end": 1884.219,
+      "text": "Speaker 1: How do I manage that information now? It's a tricky one."
+    },
+    {
+      "start": 1885.8,
+      "end": 1888.2,
+      "text": "Speaker 1: I'd be curious if this one ends up in the"
+    },
+    {
+      "start": 1888.24,
+      "end": 1895.19,
+      "text": "Speaker 1: final five. Jags minus 10.5 at Tennessee. Look, in this spot,"
+    },
+    {
+      "start": 1896.01,
+      "end": 1899.35,
+      "text": "Speaker 1: I alluded to this on Tuesday, Liam Cohn and Trevor"
+    },
+    {
+      "start": 1899.37,
+      "end": 1903.86,
+      "text": "Speaker 1: Lawrence have been dominant. They've won. They've won by margin."
+    },
+    {
+      "start": 1904.1,
+      "end": 1907.32,
+      "text": "Speaker 1: They've won big. They have not been a team that"
+    },
+    {
+      "start": 1907.64,
+      "end": 1911.97,
+      "text": "Speaker 1: falls prey to traps anymore. And as competitive as the"
+    },
+    {
+      "start": 1912.03,
+      "end": 1916.39,
+      "text": "Speaker 1: Titans have been, this number has still moved from 9.5"
+    },
+    {
+      "start": 1916.39,
+      "end": 1925.42,
+      "text": "Speaker 1: to 10.5. I know there's going to be some sentiment"
+    },
+    {
+      "start": 1926.06,
+      "end": 1930.84,
+      "text": "Speaker 1: to bet the Titans here. I don't believe we share"
+    },
+    {
+      "start": 1930.88,
+      "end": 1931.54,
+      "text": "Speaker 1: that sentiment."
+    },
+    {
+      "start": 1935.9,
+      "end": 1938.26,
+      "text": "Speaker 2: I'm with you on the Jags. It's just a game where,"
+    },
+    {
+      "start": 1938.98,
+      "end": 1942.37,
+      "text": "Speaker 2: because it is so big, it's never going to be easy."
+    },
+    {
+      "start": 1942.57,
+      "end": 1944.34,
+      "text": "Speaker 2: We're always going to be fearful of getting back door."
+    },
+    {
+      "start": 1944.38,
+      "end": 1946.58,
+      "text": "Speaker 2: And we're really going to need so big, the Jags"
+    },
+    {
+      "start": 1946.6,
+      "end": 1948.0,
+      "text": "Speaker 2: to do what they've done this year, which is they"
+    },
+    {
+      "start": 1948.02,
+      "end": 1950.16,
+      "text": "Speaker 2: have blown out bad teams, which, you know, we talk"
+    },
+    {
+      "start": 1950.18,
+      "end": 1952.92,
+      "text": "Speaker 2: all the time. Like that's why they're viewed as the"
+    },
+    {
+      "start": 1952.94,
+      "end": 1955.36,
+      "text": "Speaker 2: Superbowl Kennedy team. But that's the fear right now is"
+    },
+    {
+      "start": 1956.54,
+      "end": 1959.72,
+      "text": "Speaker 2: you're basically back at a team that, you know, they"
+    },
+    {
+      "start": 1959.74,
+      "end": 1963.56,
+      "text": "Speaker 2: blow out the Colts 42 to seven and they just"
+    },
+    {
+      "start": 1963.58,
+      "end": 1966.87,
+      "text": "Speaker 2: blew out the Ravens 33 to 10. So you want"
+    },
+    {
+      "start": 1966.89,
+      "end": 1969.65,
+      "text": "Speaker 2: to bet, bet three straight blowouts, Chad, is that what"
+    },
+    {
+      "start": 1969.67,
+      "end": 1972.46,
+      "text": "Speaker 2: we're doing here? So, I'm with you. I'm going to"
+    },
+    {
+      "start": 1972.52,
+      "end": 1975.1,
+      "text": "Speaker 2: do it. I'm betting it. But we're basically saying this"
+    },
+    {
+      "start": 1975.2,
+      "end": 1979.11,
+      "text": "Speaker 2: is like the top two team in the AFC. That's"
+    },
+    {
+      "start": 1979.12,
+      "end": 1980.57,
+      "text": "Speaker 2: what that bet really is saying."
+    },
+    {
+      "start": 1980.59,
+      "end": 1982.13,
+      "text": "Speaker 1: That's honest to God what it is."
+    },
+    {
+      "start": 1982.39,
+      "end": 1985.17,
+      "text": "Speaker 2: You're betting a team to blow out a team three"
+    },
+    {
+      "start": 1985.21,
+      "end": 1988.57,
+      "text": "Speaker 2: straight weeks of blowing teams out. It doesn't matter how"
+    },
+    {
+      "start": 1988.61,
+      "end": 1990.15,
+      "text": "Speaker 2: bad the teams are you're playing against. We talk all"
+    },
+    {
+      "start": 1990.17,
+      "end": 1993.39,
+      "text": "Speaker 2: the time. It's still the NFL. These are still highly paid,"
+    },
+    {
+      "start": 1993.57,
+      "end": 1998.57,
+      "text": "Speaker 2: highly competitive guys you're blowing out week to week. Colts, Ravens."
+    },
+    {
+      "start": 2000.56,
+      "end": 2002.72,
+      "text": "Speaker 2: I would say they're on the same field as this"
+    },
+    {
+      "start": 2002.74,
+      "end": 2005.66,
+      "text": "Speaker 2: Tennessee team. They're all terrible. You want to say Cam"
+    },
+    {
+      "start": 2005.7,
+      "end": 2009.01,
+      "text": "Speaker 2: Ward is better than Daniel Jones or whatever these teams"
+    },
+    {
+      "start": 2009.05,
+      "end": 2011.87,
+      "text": "Speaker 2: are putting out there, it's like, is he that much better?"
+    },
+    {
+      "start": 2012.43,
+      "end": 2015.93,
+      "text": "Speaker 2: Tennessee has been very competitive these last couple weeks. Aren't"
+    },
+    {
+      "start": 2015.95,
+      "end": 2018.37,
+      "text": "Speaker 2: they due for a letdown game? Or are they really"
+    },
+    {
+      "start": 2018.41,
+      "end": 2021.6,
+      "text": "Speaker 2: that team right now? I know Silas had the guys playing."
+    },
+    {
+      "start": 2021.62,
+      "end": 2024.88,
+      "text": "Speaker 2: I gave you those stats. They barely lost to Cincinnati."
+    },
+    {
+      "start": 2024.9,
+      "end": 2027.88,
+      "text": "Speaker 2: They barely lost to Cleveland. They beat the Colts. They've"
+    },
+    {
+      "start": 2027.9,
+      "end": 2031.26,
+      "text": "Speaker 2: been highly competitive, but You know, when they play true"
+    },
+    {
+      "start": 2031.44,
+      "end": 2034.84,
+      "text": "Speaker 2: great defenses, that's where they've been terrible Tennessee this year, right?"
+    },
+    {
+      "start": 2034.86,
+      "end": 2039.23,
+      "text": "Speaker 2: Like Houston absolutely dominated when they played Houston. The Jacks"
+    },
+    {
+      "start": 2039.25,
+      "end": 2042.89,
+      "text": "Speaker 2: are a great defense. We talked about it. Like they're"
+    },
+    {
+      "start": 2042.91,
+      "end": 2044.75,
+      "text": "Speaker 2: one of the best run defenses, and I know they've"
+    },
+    {
+      "start": 2044.77,
+      "end": 2048.13,
+      "text": "Speaker 2: had injuries. They went on, you know, they lost a de-tackle."
+    },
+    {
+      "start": 2048.15,
+      "end": 2049.29,
+      "text": "Speaker 2: They went on and got a de-tackle."
+    },
+    {
+      "start": 2049.57,
+      "end": 2050.39,
+      "text": "Speaker 1: Two de-tackles."
+    },
+    {
+      "start": 2050.85,
+      "end": 2054.17,
+      "text": "Speaker 2: Yeah, two de-tackles. They're worried about the safety position. I"
+    },
+    {
+      "start": 2054.73,
+      "end": 2056.469,
+      "text": "Speaker 2: can't say enough how great Jesse Bates is. They went"
+    },
+    {
+      "start": 2056.51,
+      "end": 2059.35,
+      "text": "Speaker 2: on and got– a top four, top five safety in"
+    },
+    {
+      "start": 2059.39,
+      "end": 2062.83,
+      "text": "Speaker 2: this league, and Jesse Bates, who's a ball hawk. You know,"
+    },
+    {
+      "start": 2062.85,
+      "end": 2065.489,
+      "text": "Speaker 2: a lot of moving parts, I get it, where it's like, yeah,"
+    },
+    {
+      "start": 2065.55,
+      "end": 2066.989,
+      "text": "Speaker 2: maybe I'm more comfortable if these guys are at a"
+    },
+    {
+      "start": 2067.01,
+      "end": 2070.83,
+      "text": "Speaker 2: couple starts under them, but the base is there. Like,"
+    },
+    {
+      "start": 2070.85,
+      "end": 2072.43,
+      "text": "Speaker 2: the unit they already have is there. Those guys will"
+    },
+    {
+      "start": 2072.45,
+      "end": 2073.89,
+      "text": "Speaker 2: be able to bring in, I think they'll step right"
+    },
+    {
+      "start": 2073.91,
+      "end": 2076.39,
+      "text": "Speaker 2: into that defense and stay where they're at, which is"
+    },
+    {
+      "start": 2076.41,
+      "end": 2078.31,
+      "text": "Speaker 2: one of the best run defense in all of football. So,"
+    },
+    {
+      "start": 2079.15,
+      "end": 2081.85,
+      "text": "Speaker 2: you see this Tennessee team, if Pollard can't do it,"
+    },
+    {
+      "start": 2081.85,
+      "end": 2085.07,
+      "text": "Speaker 2: and if it's all on Cam Ward, you're dead. You can't."
+    },
+    {
+      "start": 2085.48,
+      "end": 2087.819,
+      "text": "Speaker 2: be 100% all on Cam Ward being the guy for"
+    },
+    {
+      "start": 2087.86,
+      "end": 2090.859,
+      "text": "Speaker 2: you in these type of games. So if you come"
+    },
+    {
+      "start": 2090.9,
+      "end": 2093.58,
+      "text": "Speaker 2: in Sunday morning, Chad, and you're like, hey, I still"
+    },
+    {
+      "start": 2093.6,
+      "end": 2096.06,
+      "text": "Speaker 2: love the Jags. Can we get there? Is the favor"
+    },
+    {
+      "start": 2096.08,
+      "end": 2098.509,
+      "text": "Speaker 2: we're putting in there? I could be tugged into it."
+    },
+    {
+      "start": 2098.76,
+      "end": 2101.029,
+      "text": "Speaker 2: I'm drinking the Kool-Aid right now so much on this"
+    },
+    {
+      "start": 2101.05,
+      "end": 2103.71,
+      "text": "Speaker 2: Jaguars team, the flip side Tennessee. I just feel like"
+    },
+    {
+      "start": 2103.73,
+      "end": 2106.85,
+      "text": "Speaker 2: they're so due for a letdown game. And we've already"
+    },
+    {
+      "start": 2106.89,
+      "end": 2110.25,
+      "text": "Speaker 2: seen where this Jags team, they can get out early."
+    },
+    {
+      "start": 2110.43,
+      "end": 2113.25,
+      "text": "Speaker 2: They can get up 10-0 or 14-0 on this Tennessee team."
+    },
+    {
+      "start": 2113.83,
+      "end": 2115.709,
+      "text": "Speaker 2: And it really is all on Cam Ward to pass"
+    },
+    {
+      "start": 2115.73,
+      "end": 2118.15,
+      "text": "Speaker 2: them out of it in the first half. Oh, my God."
+    },
+    {
+      "start": 2118.69,
+      "end": 2120.05,
+      "text": "Speaker 2: That's our dream, dream scenario."
+    },
+    {
+      "start": 2120.09,
+      "end": 2121.93,
+      "text": "Speaker 1: They will not take their foot off the gas."
+    },
+    {
+      "start": 2122.19,
+      "end": 2124.44,
+      "text": "Speaker 2: Yeah. So I'm with you. I like the Jags here."
+    },
+    {
+      "start": 2124.45,
+      "end": 2126.759,
+      "text": "Speaker 2: It's just the fear is we could have got the"
+    },
+    {
+      "start": 2126.76,
+      "end": 2128.819,
+      "text": "Speaker 2: 9.5 and now it's up to 10.5. So that's a"
+    },
+    {
+      "start": 2128.98,
+      "end": 2131.4,
+      "text": "Speaker 2: little bit of it. But overall, we're both betting on"
+    },
+    {
+      "start": 2131.42,
+      "end": 2132.84,
+      "text": "Speaker 2: this to be a blow and not so much a"
+    },
+    {
+      "start": 2132.84,
+      "end": 2133.52,
+      "text": "Speaker 2: 10-point win."
+    },
+    {
+      "start": 2134.16,
+      "end": 2137.279,
+      "text": "Speaker 1: Simon, the game we've been waiting for is Minnesota-Green Bay."
+    },
+    {
+      "start": 2137.32,
+      "end": 2141.55,
+      "text": "Speaker 1: Green Bay is now a three-point favorite. Kirk Cousins back"
+    },
+    {
+      "start": 2141.61,
+      "end": 2145.76,
+      "text": "Speaker 1: in Minnesota. How do you like– That, the line move"
+    },
+    {
+      "start": 2145.8,
+      "end": 2150.57,
+      "text": "Speaker 1: from five and a half down to three. Jordan Love"
+    },
+    {
+      "start": 2150.63,
+      "end": 2156.67,
+      "text": "Speaker 1: has been as hot and as accurate as any quarterback"
+    },
+    {
+      "start": 2156.73,
+      "end": 2159.33,
+      "text": "Speaker 1: in the NFL this year. Leading the league in total yardage."
+    },
+    {
+      "start": 2159.95,
+      "end": 2166.22,
+      "text": "Speaker 1: Most passing yards and second most completions of passes longer"
+    },
+    {
+      "start": 2166.239,
+      "end": 2173.89,
+      "text": "Speaker 1: than 20 yards. Against the Blitz, his EPA... is over 16,"
+    },
+    {
+      "start": 2173.88,
+      "end": 2177.83,
+      "text": "Speaker 1: that's second best in the NFL. And by the way,"
+    },
+    {
+      "start": 2178.05,
+      "end": 2181.65,
+      "text": "Speaker 1: like the Vikings for all their dominance in just about"
+    },
+    {
+      "start": 2181.69,
+      "end": 2188.19,
+      "text": "Speaker 1: every category, the one category where they are less than dominant,"
+    },
+    {
+      "start": 2188.43,
+      "end": 2193.87,
+      "text": "Speaker 1: meaning they're 10th in the league, is EPA and Yards"
+    },
+    {
+      "start": 2193.93,
+      "end": 2198.33,
+      "text": "Speaker 1: Allowed on passes of 20 plus yards, which totally makes sense."
+    },
+    {
+      "start": 2198.61,
+      "end": 2202.48,
+      "text": "Speaker 1: They are blitzing 75% of the time. A lot of"
+    },
+    {
+      "start": 2202.5,
+      "end": 2206.92,
+      "text": "Speaker 1: their guys are on islands and they're going to be"
+    },
+    {
+      "start": 2207.48,
+      "end": 2213.75,
+      "text": "Speaker 1: susceptible and vulnerable to longer passes downfield. I'm not knocking"
+    },
+    {
+      "start": 2213.77,
+      "end": 2216.13,
+      "text": "Speaker 1: them for that, but they happen to be vulnerable to"
+    },
+    {
+      "start": 2216.15,
+      "end": 2221.27,
+      "text": "Speaker 1: the one thing that Jordan Love has been dominant doing"
+    },
+    {
+      "start": 2221.31,
+      "end": 2224.32,
+      "text": "Speaker 1: this year, both throwing downfield and doing it against the blitz."
+    },
+    {
+      "start": 2226.42,
+      "end": 2230.04,
+      "text": "Speaker 1: The Packers may not have a running game. And that"
+    },
+    {
+      "start": 2230.1,
+      "end": 2234.839,
+      "text": "Speaker 1: is what the Vikings have really been vulnerable to late"
+    },
+    {
+      "start": 2234.88,
+      "end": 2237.239,
+      "text": "Speaker 1: in these games because they're so exhausted from having to"
+    },
+    {
+      "start": 2237.28,
+      "end": 2242.68,
+      "text": "Speaker 1: carry the offense. So doesn't three just feel like it's"
+    },
+    {
+      "start": 2242.7,
+      "end": 2245.6,
+      "text": "Speaker 1: the right number at this point? Like you're not getting"
+    },
+    {
+      "start": 2245.62,
+      "end": 2247.399,
+      "text": "Speaker 1: the hook at three and a half. You're not getting"
+    },
+    {
+      "start": 2247.42,
+      "end": 2250.359,
+      "text": "Speaker 1: the two and a half. Why would anyone bet this"
+    },
+    {
+      "start": 2250.4,
+      "end": 2255.0,
+      "text": "Speaker 1: game with confidence on either side if the number is three?"
+    },
+    {
+      "start": 2257.739,
+      "end": 2259.58,
+      "text": "Speaker 2: I would say the confidence for me would be Green"
+    },
+    {
+      "start": 2259.62,
+      "end": 2261.52,
+      "text": "Speaker 2: Bay at the three because I feel like that's when"
+    },
+    {
+      "start": 2261.56,
+      "end": 2263.44,
+      "text": "Speaker 2: it's shifted to being a Green Bay number. But three"
+    },
+    {
+      "start": 2263.46,
+      "end": 2267.02,
+      "text": "Speaker 2: and a half, anything above that, obviously Vikings. We've been"
+    },
+    {
+      "start": 2267.04,
+      "end": 2268.96,
+      "text": "Speaker 2: at it every week. It's just you have that great"
+    },
+    {
+      "start": 2268.98,
+      "end": 2271.22,
+      "text": "Speaker 2: of a defense. You're getting the hook with the points."
+    },
+    {
+      "start": 2271.93,
+      "end": 2273.81,
+      "text": "Speaker 2: If you just get anything in your quarterback position, you"
+    },
+    {
+      "start": 2273.83,
+      "end": 2276.629,
+      "text": "Speaker 2: should be in the position to cover that number. That"
+    },
+    {
+      "start": 2276.67,
+      "end": 2279.47,
+      "text": "Speaker 2: defense keeps you in so many formable, great positions, especially"
+    },
+    {
+      "start": 2279.51,
+      "end": 2282.95,
+      "text": "Speaker 2: short fields, all of it. We can't say enough about"
+    },
+    {
+      "start": 2282.989,
+      "end": 2285.68,
+      "text": "Speaker 2: how great this Vikings defense has been. The biggest one"
+    },
+    {
+      "start": 2285.7,
+      "end": 2287.1,
+      "text": "Speaker 2: for me is just the fact that Green Bay has"
+    },
+    {
+      "start": 2287.12,
+      "end": 2289.899,
+      "text": "Speaker 2: already lost to Minnesota. I mean, we know the deal, right?"
+    },
+    {
+      "start": 2290.46,
+      "end": 2293.819,
+      "text": "Speaker 2: Being someone in your division twice, it's so tough. It"
+    },
+    {
+      "start": 2293.9,
+      "end": 2298.5,
+      "text": "Speaker 2: really is. Especially where, you know, Kirk is stepping in."
+    },
+    {
+      "start": 2298.8,
+      "end": 2301.54,
+      "text": "Speaker 2: He knows the system. He knows all that. It's got"
+    },
+    {
+      "start": 2301.56,
+      "end": 2303.84,
+      "text": "Speaker 2: to be a little bit of an adjustment going from"
+    },
+    {
+      "start": 2304.5,
+      "end": 2307.359,
+      "text": "Speaker 2: Kubiak offense back to KOC's offense. I know they could"
+    },
+    {
+      "start": 2307.9,
+      "end": 2309.7,
+      "text": "Speaker 2: change all the terminology. It's not going to be that"
+    },
+    {
+      "start": 2309.8,
+      "end": 2312.49,
+      "text": "Speaker 2: much different. But at the same time, there is a difference."
+    },
+    {
+      "start": 2312.68,
+      "end": 2315.54,
+      "text": "Speaker 2: And people are just immediately saying, well, And never mind,"
+    },
+    {
+      "start": 2315.82,
+      "end": 2317.68,
+      "text": "Speaker 2: they're putting this in as Kirk's been here all year. Like,"
+    },
+    {
+      "start": 2317.7,
+      "end": 2319.68,
+      "text": "Speaker 2: that's what this line movement says to me, where people"
+    },
+    {
+      "start": 2319.719,
+      "end": 2322.049,
+      "text": "Speaker 2: are just, oh, problems are solved. The Vikings got the"
+    },
+    {
+      "start": 2322.07,
+      "end": 2324.93,
+      "text": "Speaker 2: quarterback now. It's all good. Where it's like, are they?"
+    },
+    {
+      "start": 2325.17,
+      "end": 2327.069,
+      "text": "Speaker 2: And aren't they going against a really good defense? Like,"
+    },
+    {
+      "start": 2327.09,
+      "end": 2329.39,
+      "text": "Speaker 2: Green Bay, as much hate as I get at the"
+    },
+    {
+      "start": 2329.43,
+      "end": 2330.529,
+      "text": "Speaker 2: beginning of the year, I thought they were going to"
+    },
+    {
+      "start": 2330.55,
+      "end": 2333.279,
+      "text": "Speaker 2: be a terrible defense without Parsons. They've been great this year,"
+    },
+    {
+      "start": 2333.38,
+      "end": 2335.799,
+      "text": "Speaker 2: especially in the secondary. Like, their safeties have been playing"
+    },
+    {
+      "start": 2335.82,
+      "end": 2336.62,
+      "text": "Speaker 2: at such a high level."
+    },
+    {
+      "start": 2336.78,
+      "end": 2337.46,
+      "text": "Speaker 1: Yeah."
+    },
+    {
+      "start": 2338.42,
+      "end": 2341.009,
+      "text": "Speaker 2: You know. I told you, like, the reason I really"
+    },
+    {
+      "start": 2341.03,
+      "end": 2342.37,
+      "text": "Speaker 2: want to fade Green Bay is because they're coming off"
+    },
+    {
+      "start": 2342.39,
+      "end": 2343.799,
+      "text": "Speaker 2: their best game of the year. Like, you just saw"
+    },
+    {
+      "start": 2343.82,
+      "end": 2345.5,
+      "text": "Speaker 2: with the Bears. The Bears had played their best game"
+    },
+    {
+      "start": 2345.52,
+      "end": 2349.259,
+      "text": "Speaker 2: of the year on the road. Came home, you know,"
+    },
+    {
+      "start": 2349.42,
+      "end": 2351.4,
+      "text": "Speaker 2: Caleb came out through two touchdowns and all of a"
+    },
+    {
+      "start": 2351.4,
+      "end": 2353.68,
+      "text": "Speaker 2: sudden couldn't stop laying eggs. And that's just the way"
+    },
+    {
+      "start": 2353.739,
+      "end": 2357.14,
+      "text": "Speaker 2: football is, right? It's really hard to stay so great,"
+    },
+    {
+      "start": 2357.18,
+      "end": 2358.859,
+      "text": "Speaker 2: especially when you're coming off the high of highs, having"
+    },
+    {
+      "start": 2358.88,
+      "end": 2361.45,
+      "text": "Speaker 2: a huge win. That was a huge win for the"
+    },
+    {
+      "start": 2361.489,
+      "end": 2363.569,
+      "text": "Speaker 2: Green Bay. They went to New England in a game that,"
+    },
+    {
+      "start": 2363.65,
+      "end": 2365.07,
+      "text": "Speaker 2: you know, they're a three and a half point dog"
+    },
+    {
+      "start": 2365.77,
+      "end": 2369.969,
+      "text": "Speaker 2: and they blew them out 45 to 27. Like, that's a, like,"
+    },
+    {
+      "start": 2370.01,
+      "end": 2372.009,
+      "text": "Speaker 2: we said, a perfect game from Jordan love."
+    },
+    {
+      "start": 2372.05,
+      "end": 2374.93,
+      "text": "Speaker 1: And by the way, 45 to 27 is, is closer"
+    },
+    {
+      "start": 2374.969,
+      "end": 2376.049,
+      "text": "Speaker 1: than the score really was."
+    },
+    {
+      "start": 2376.61,
+      "end": 2380.009,
+      "text": "Speaker 2: Yeah. And it's a game where Jordan love, you can"
+    },
+    {
+      "start": 2380.05,
+      "end": 2382.68,
+      "text": "Speaker 2: keep thinking he's gonna have a letdown game. And like you,"
+    },
+    {
+      "start": 2382.78,
+      "end": 2385.2,
+      "text": "Speaker 2: you look at the season they've had this year and"
+    },
+    {
+      "start": 2385.8,
+      "end": 2389.06,
+      "text": "Speaker 2: you know, like Chad said, Jordan love, uh, He's great"
+    },
+    {
+      "start": 2389.08,
+      "end": 2391.62,
+      "text": "Speaker 2: at these 50-50 balls, and that's the weakness of the Vikings."
+    },
+    {
+      "start": 2391.64,
+      "end": 2393.52,
+      "text": "Speaker 2: That's another point to this Green Bay team where it's"
+    },
+    {
+      "start": 2393.54,
+      "end": 2396.1,
+      "text": "Speaker 2: like exactly what the Packers want to do. That's the"
+    },
+    {
+      "start": 2396.219,
+      "end": 2399.18,
+      "text": "Speaker 2: one area you can really attack this Vikings team. It"
+    },
+    {
+      "start": 2399.219,
+      "end": 2401.52,
+      "text": "Speaker 2: does stink they don't have a run game, but I"
+    },
+    {
+      "start": 2401.56,
+      "end": 2403.339,
+      "text": "Speaker 2: saw a little bit from Caleb Johnson last week where"
+    },
+    {
+      "start": 2403.36,
+      "end": 2405.62,
+      "text": "Speaker 2: it's like maybe they found something with him in the"
+    },
+    {
+      "start": 2405.66,
+      "end": 2407.7,
+      "text": "Speaker 2: run game. He's a big bruiser, and maybe that's what"
+    },
+    {
+      "start": 2407.739,
+      "end": 2410.839,
+      "text": "Speaker 2: they need in Green Bay. It's like, okay, we're not"
+    },
+    {
+      "start": 2410.9,
+      "end": 2412.5,
+      "text": "Speaker 2: good to run the ball, but at least we can"
+    },
+    {
+      "start": 2412.52,
+      "end": 2416.14,
+      "text": "Speaker 2: wear out these defenders. If that's all he's doing, that's"
+    },
+    {
+      "start": 2416.2,
+      "end": 2419.08,
+      "text": "Speaker 2: great because that's going to be more– advantageous Jordan Love"
+    },
+    {
+      "start": 2419.1,
+      "end": 2420.84,
+      "text": "Speaker 2: in the passing game where it's like if these corners"
+    },
+    {
+      "start": 2420.86,
+      "end": 2422.879,
+      "text": "Speaker 2: are going to step up and now tackle a big"
+    },
+    {
+      "start": 2422.94,
+      "end": 2425.34,
+      "text": "Speaker 2: running back, that's going to wear them down into the"
+    },
+    {
+      "start": 2425.39,
+      "end": 2427.85,
+      "text": "Speaker 2: fourth quarter where that makes even better for the receivers"
+    },
+    {
+      "start": 2427.89,
+      "end": 2430.87,
+      "text": "Speaker 2: playing against a worn-down cornerback. So, yeah, it's just about"
+    },
+    {
+      "start": 2430.91,
+      "end": 2432.35,
+      "text": "Speaker 2: the number for me. If it was three and a half,"
+    },
+    {
+      "start": 2432.61,
+      "end": 2435.28,
+      "text": "Speaker 2: I could have been sold on taking this Viking side,"
+    },
+    {
+      "start": 2435.34,
+      "end": 2437.94,
+      "text": "Speaker 2: but maybe it's a game we'll just avoid for our contest."
+    },
+    {
+      "start": 2437.96,
+      "end": 2439.38,
+      "text": "Speaker 2: But as we're sitting here right now, it's like the"
+    },
+    {
+      "start": 2439.4,
+      "end": 2442.14,
+      "text": "Speaker 2: few favorites I do like, I kind of love Green"
+    },
+    {
+      "start": 2442.18,
+      "end": 2444.66,
+      "text": "Speaker 2: Bay now that it's down to minus three. And we'll"
+    },
+    {
+      "start": 2444.68,
+      "end": 2446.74,
+      "text": "Speaker 2: see Polymark. It might move them minus two and a half."
+    },
+    {
+      "start": 2446.82,
+      "end": 2449.299,
+      "text": "Speaker 2: Then it's like, oh, my God. Now I really like"
+    },
+    {
+      "start": 2449.34,
+      "end": 2452.29,
+      "text": "Speaker 2: Green Bay. I'm getting them at home against Kirk Cousins'"
+    },
+    {
+      "start": 2452.33,
+      "end": 2455.049,
+      "text": "Speaker 2: first start for Minnesota at two and a half with"
+    },
+    {
+      "start": 2455.09,
+      "end": 2459.83,
+      "text": "Speaker 2: Jordan Love, the MVP considered frontrunner right now. A game"
+    },
+    {
+      "start": 2459.85,
+      "end": 2462.33,
+      "text": "Speaker 2: they need to win individually because they've already lost to Minnesota."
+    },
+    {
+      "start": 2462.989,
+      "end": 2465.21,
+      "text": "Speaker 2: I mean, that's too much a pass-off for me at"
+    },
+    {
+      "start": 2465.29,
+      "end": 2467.589,
+      "text": "Speaker 2: that point for Green Bay. And we'll say– A line"
+    },
+    {
+      "start": 2467.69,
+      "end": 2468.609,
+      "text": "Speaker 2: I need to follow all week."
+    },
+    {
+      "start": 2469.09,
+      "end": 2472.87,
+      "text": "Speaker 1: If– If we needed to make a choice and Green"
+    },
+    {
+      "start": 2472.89,
+      "end": 2475.17,
+      "text": "Speaker 1: Bay was one of the options for our final five,"
+    },
+    {
+      "start": 2476.21,
+      "end": 2478.169,
+      "text": "Speaker 1: I'd be much more inclined to put in Green Bay"
+    },
+    {
+      "start": 2478.21,
+      "end": 2482.59,
+      "text": "Speaker 1: than take the Minnesota side in this game. So I"
+    },
+    {
+      "start": 2482.61,
+      "end": 2485.07,
+      "text": "Speaker 1: agree with you on that. If it came down to"
+    },
+    {
+      "start": 2485.11,
+      "end": 2488.67,
+      "text": "Speaker 1: Green Bay and Jacksonville, I'd probably take Green Bay before"
+    },
+    {
+      "start": 2488.69,
+      "end": 2492.469,
+      "text": "Speaker 1: I would take Jacksonville. Let's talk about Carolina for a"
+    },
+    {
+      "start": 2492.469,
+      "end": 2494.99,
+      "text": "Speaker 1: second because clearly I was wrong. Carolina is a two"
+    },
+    {
+      "start": 2495.01,
+      "end": 2497.08,
+      "text": "Speaker 1: and a half point underdog on the road in New Orleans."
+    },
+    {
+      "start": 2497.7,
+      "end": 2501.68,
+      "text": "Speaker 1: I was wrong in my analysis from a professional betting"
+    },
+    {
+      "start": 2502.46,
+      "end": 2506.2,
+      "text": "Speaker 1: market point of view. I liked Carolina at plus one"
+    },
+    {
+      "start": 2506.239,
+      "end": 2508.22,
+      "text": "Speaker 1: and a half. I thought the line was going to flip."
+    },
+    {
+      "start": 2508.94,
+      "end": 2511.46,
+      "text": "Speaker 1: It's actually gone in the same direction. You hinted at"
+    },
+    {
+      "start": 2511.52,
+      "end": 2516.58,
+      "text": "Speaker 1: that on Tuesday. It was confirmed with sharp calls and"
+    },
+    {
+      "start": 2516.76,
+      "end": 2520.67,
+      "text": "Speaker 1: any analysis you've done in the past 48 hours. I"
+    },
+    {
+      "start": 2521.07,
+      "end": 2523.529,
+      "text": "Speaker 1: don't understand why this line moved. I don't understand why"
+    },
+    {
+      "start": 2523.61,
+      "end": 2527.29,
+      "text": "Speaker 1: people aren't backing Carolina. Clearly, that's a square play because"
+    },
+    {
+      "start": 2527.31,
+      "end": 2530.21,
+      "text": "Speaker 1: that's where the money is and it's moved in it's"
+    },
+    {
+      "start": 2530.23,
+      "end": 2531.83,
+      "text": "Speaker 1: where the bets are and it's moved in the direction"
+    },
+    {
+      "start": 2531.85,
+      "end": 2535.39,
+      "text": "Speaker 1: of the saints anyways so what am i missing."
+    },
+    {
+      "start": 2535.13,
+      "end": 2538.29,
+      "text": "Speaker 2: Here you know i had a couple people up to"
+    },
+    {
+      "start": 2538.31,
+      "end": 2540.87,
+      "text": "Speaker 2: the show uh mostly fans of the show just sending"
+    },
+    {
+      "start": 2540.89,
+      "end": 2543.05,
+      "text": "Speaker 2: me all the charts about we talk all the time"
+    },
+    {
+      "start": 2543.09,
+      "end": 2545.52,
+      "text": "Speaker 2: there's certain teams in certain divisions that just own teams"
+    },
+    {
+      "start": 2545.58,
+      "end": 2549.5,
+      "text": "Speaker 2: in their division the saints own carolina and they have"
+    },
+    {
+      "start": 2549.54,
+      "end": 2552.299,
+      "text": "Speaker 2: for years now and i mean you think about how"
+    },
+    {
+      "start": 2552.36,
+      "end": 2554.82,
+      "text": "Speaker 2: horrible the quarterback position has been for the saints chad"
+    },
+    {
+      "start": 2555.4,
+      "end": 2556.859,
+      "text": "Speaker 2: let me just take it for the last five times"
+    },
+    {
+      "start": 2556.88,
+      "end": 2561.7,
+      "text": "Speaker 2: they've played so last year they played In December, with Chuck, obviously,"
+    },
+    {
+      "start": 2562.16,
+      "end": 2566.42,
+      "text": "Speaker 2: the Saints beat Carolina 20-17. And last year they went"
+    },
+    {
+      "start": 2566.44,
+      "end": 2567.719,
+      "text": "Speaker 2: to Carolina, they won 17-7. Then in 2024 when they"
+    },
+    {
+      "start": 2567.78,
+      "end": 2571.14,
+      "text": "Speaker 2: were at Carolina, they lost 23-22. And that same year"
+    },
+    {
+      "start": 2571.18,
+      "end": 2572.62,
+      "text": "Speaker 2: when they played Carolina at home, they won 47-10. Jesus."
+    },
+    {
+      "start": 2572.64,
+      "end": 2573.71,
+      "text": "Speaker 2: And then in 2023 at home, the Saints won 28-6."
+    },
+    {
+      "start": 2573.7,
+      "end": 2575.859,
+      "text": "Speaker 2: So it's just a long run. That's crazy. I know."
+    },
+    {
+      "start": 2588.93,
+      "end": 2593.29,
+      "text": "Speaker 1: It's like when we talked about the Cardinals having that"
+    },
+    {
+      "start": 2593.469,
+      "end": 2595.37,
+      "text": "Speaker 1: edge on the Cowboys. That makes no sense."
+    },
+    {
+      "start": 2595.45,
+      "end": 2596.87,
+      "text": "Speaker 2: Yeah, yeah. Or I was going to say Seattle just"
+    },
+    {
+      "start": 2597.07,
+      "end": 2598.17,
+      "text": "Speaker 2: owns the Cardinals."
+    },
+    {
+      "start": 2598.489,
+      "end": 2598.89,
+      "text": "Speaker 1: That's right."
+    },
+    {
+      "start": 2599.25,
+      "end": 2603.37,
+      "text": "Speaker 2: You're right. Weird teams don't match up well with certain teams."
+    },
+    {
+      "start": 2603.77,
+      "end": 2606.61,
+      "text": "Speaker 2: And I had a bunch of fans say to me,"
+    },
+    {
+      "start": 2606.67,
+      "end": 2608.09,
+      "text": "Speaker 2: does that mess with your head? I was like, it"
+    },
+    {
+      "start": 2608.11,
+      "end": 2610.54,
+      "text": "Speaker 2: does now. I didn't know that. So now that you"
+    },
+    {
+      "start": 2610.56,
+      "end": 2612.6,
+      "text": "Speaker 2: put that in my head, yeah, that matters. The Saints"
+    },
+    {
+      "start": 2613.3,
+      "end": 2618.219,
+      "text": "Speaker 2: clearly match up well with this Panthers team, whatever it is, player-wise. Yeah."
+    },
+    {
+      "start": 2619.09,
+      "end": 2622.029,
+      "text": "Speaker 2: the coaching staffs have changed the quarterback has changed this"
+    },
+    {
+      "start": 2622.11,
+      "end": 2624.629,
+      "text": "Speaker 2: is going back three years now or like it's just"
+    },
+    {
+      "start": 2625.21,
+      "end": 2627.299,
+      "text": "Speaker 2: those type of things don't really make sense where it's"
+    },
+    {
+      "start": 2627.32,
+      "end": 2629.86,
+      "text": "Speaker 2: like why are they blowing them out more often than"
+    },
+    {
+      "start": 2629.88,
+      "end": 2633.04,
+      "text": "Speaker 2: not the Saints blow up the Panthers so I talked"
+    },
+    {
+      "start": 2633.1,
+      "end": 2635.06,
+      "text": "Speaker 2: about where it feels like the Panthers I'm treating them"
+    },
+    {
+      "start": 2635.1,
+      "end": 2637.18,
+      "text": "Speaker 2: as if they're coming off a win I know everyone"
+    },
+    {
+      "start": 2637.2,
+      "end": 2640.469,
+      "text": "Speaker 2: else isn't treating that way but that Denver game was"
+    },
+    {
+      "start": 2640.489,
+      "end": 2644.41,
+      "text": "Speaker 2: so egregious the referees all this nonsense that I priced"
+    },
+    {
+      "start": 2644.43,
+      "end": 2646.15,
+      "text": "Speaker 2: them as if they'd won because that's the way I"
+    },
+    {
+      "start": 2646.19,
+      "end": 2647.83,
+      "text": "Speaker 2: view those type of games, right? I don't try to"
+    },
+    {
+      "start": 2647.87,
+      "end": 2649.509,
+      "text": "Speaker 2: price them as if they lost, even though they did."
+    },
+    {
+      "start": 2650.27,
+      "end": 2652.33,
+      "text": "Speaker 2: The general public has priced them as if they lost, right?"
+    },
+    {
+      "start": 2652.37,
+      "end": 2654.63,
+      "text": "Speaker 2: And that's why they are coming in so heavy on Carolina."
+    },
+    {
+      "start": 2654.95,
+      "end": 2658.359,
+      "text": "Speaker 2: And flip side of the Saints, overtime game, emotional win."
+    },
+    {
+      "start": 2658.38,
+      "end": 2661.62,
+      "text": "Speaker 2: You're expecting a letdown spot here. And that's why you've"
+    },
+    {
+      "start": 2661.66,
+      "end": 2664.279,
+      "text": "Speaker 2: seen so much money coming on Carolina. But I just"
+    },
+    {
+      "start": 2664.36,
+      "end": 2665.52,
+      "text": "Speaker 2: knew the pros were going to take a side of"
+    },
+    {
+      "start": 2665.56,
+      "end": 2667.74,
+      "text": "Speaker 2: the Saints here. Well, the Saints do play better at home."
+    },
+    {
+      "start": 2668.82,
+      "end": 2671.62,
+      "text": "Speaker 2: As bad as they've looked this year, you know, as"
+    },
+    {
+      "start": 2671.64,
+      "end": 2674.649,
+      "text": "Speaker 2: bad as Shook has looked, The offense is getting better"
+    },
+    {
+      "start": 2674.67,
+      "end": 2677.029,
+      "text": "Speaker 2: in the sense that he's gotten all his weapons back,"
+    },
+    {
+      "start": 2677.75,
+      "end": 2680.23,
+      "text": "Speaker 2: the wide receiver position, but also Shook's using his legs finally,"
+    },
+    {
+      "start": 2680.27,
+      "end": 2683.77,
+      "text": "Speaker 2: which has been a big difference. So, yeah, just matchup-wise,"
+    },
+    {
+      "start": 2684.95,
+      "end": 2686.97,
+      "text": "Speaker 2: maybe I could give in to it. There's obviously other"
+    },
+    {
+      "start": 2687.01,
+      "end": 2688.94,
+      "text": "Speaker 2: favorites I like more in betting this week, but it's"
+    },
+    {
+      "start": 2688.98,
+      "end": 2691.44,
+      "text": "Speaker 2: another team where Sunday we come around here, I am"
+    },
+    {
+      "start": 2691.46,
+      "end": 2693.18,
+      "text": "Speaker 2: going to have a decent amount of money probably on"
+    },
+    {
+      "start": 2693.2,
+      "end": 2695.77,
+      "text": "Speaker 2: the Saints. It's just I think we're both just slow, too,"
+    },
+    {
+      "start": 2695.78,
+      "end": 2698.52,
+      "text": "Speaker 2: because we both love the Panthers, and it's like just"
+    },
+    {
+      "start": 2698.58,
+      "end": 2701.6,
+      "text": "Speaker 2: something feels wrong about betting the Saints here, but you"
+    },
+    {
+      "start": 2701.7,
+      "end": 2703.52,
+      "text": "Speaker 2: look at underlying numbers and this is a great match"
+    },
+    {
+      "start": 2703.56,
+      "end": 2706.91,
+      "text": "Speaker 2: for the Saints team. And yeah, maybe it's a game"
+    },
+    {
+      "start": 2706.93,
+      "end": 2709.45,
+      "text": "Speaker 2: we can just avoid because obviously we don't know what"
+    },
+    {
+      "start": 2709.469,
+      "end": 2711.41,
+      "text": "Speaker 2: to do with it. But yeah, I can tell people"
+    },
+    {
+      "start": 2712.09,
+      "end": 2714.91,
+      "text": "Speaker 2: very strongly the pros are all over the Saints team."
+    },
+    {
+      "start": 2714.93,
+      "end": 2717.33,
+      "text": "Speaker 2: The public is very, very much all over this Panthers team."
+    },
+    {
+      "start": 2719.05,
+      "end": 2723.63,
+      "text": "Speaker 1: Feels like it's got a sharp versus square vibe to it."
+    },
+    {
+      "start": 2724.1,
+      "end": 2726.6,
+      "text": "Speaker 1: San Francisco at Dallas. Dallas is a four and a"
+    },
+    {
+      "start": 2726.64,
+      "end": 2731.31,
+      "text": "Speaker 1: half point underdog. This was Simon Says presented by Polymarket,"
+    },
+    {
+      "start": 2731.37,
+      "end": 2735.969,
+      "text": "Speaker 1: the Cowboys were trading around 53% at four and a half. Look,"
+    },
+    {
+      "start": 2736.03,
+      "end": 2738.39,
+      "text": "Speaker 1: it's moving. So people should have grabbed it when we"
+    },
+    {
+      "start": 2738.43,
+      "end": 2741.07,
+      "text": "Speaker 1: talked about it on Tuesday. It's at four in some places."
+    },
+    {
+      "start": 2741.51,
+      "end": 2743.839,
+      "text": "Speaker 1: If you want to trade the four and a half"
+    },
+    {
+      "start": 2743.88,
+      "end": 2746.7,
+      "text": "Speaker 1: of prediction markets, it is going to be more expensive"
+    },
+    {
+      "start": 2746.719,
+      "end": 2750.0,
+      "text": "Speaker 1: to play the Cowboys. I know it's crazy to say"
+    },
+    {
+      "start": 2750.02,
+      "end": 2752.62,
+      "text": "Speaker 1: that a wide out is a key reason why you'd"
+    },
+    {
+      "start": 2752.66,
+      "end": 2757.14,
+      "text": "Speaker 1: want to back the wide out not playing is a"
+    },
+    {
+      "start": 2757.18,
+      "end": 2759.989,
+      "text": "Speaker 1: key reason why you would back the other side. But"
+    },
+    {
+      "start": 2760.05,
+      "end": 2764.17,
+      "text": "Speaker 1: Mike Evans isn't playing, and this Niners team, despite what"
+    },
+    {
+      "start": 2764.21,
+      "end": 2767.51,
+      "text": "Speaker 1: they did last week, is just a different team without"
+    },
+    {
+      "start": 2767.55,
+      "end": 2770.89,
+      "text": "Speaker 1: Mike Evans. And I don't know that Keenan Allen is"
+    },
+    {
+      "start": 2770.95,
+      "end": 2775.77,
+      "text": "Speaker 1: going to be the answer to their problems not having"
+    },
+    {
+      "start": 2775.83,
+      "end": 2779.57,
+      "text": "Speaker 1: Mike Evans. And I do like what the Cowboys offense"
+    },
+    {
+      "start": 2779.61,
+      "end": 2782.959,
+      "text": "Speaker 1: can consistently do. The defense is the problem, we know."
+    },
+    {
+      "start": 2783.7,
+      "end": 2785.62,
+      "text": "Speaker 1: We don't know the Joey Porter status. We don't know"
+    },
+    {
+      "start": 2785.64,
+      "end": 2789.84,
+      "text": "Speaker 1: the George Pickens status. But we do know that the professionals..."
+    },
+    {
+      "start": 2789.79,
+      "end": 2791.069,
+      "text": "Speaker 1: are going to be in the Cowboys at four and"
+    },
+    {
+      "start": 2791.09,
+      "end": 2792.71,
+      "text": "Speaker 1: a half. And so are we."
+    },
+    {
+      "start": 2794.43,
+      "end": 2796.01,
+      "text": "Speaker 2: Yeah. And like the way you thought about the Browns"
+    },
+    {
+      "start": 2796.29,
+      "end": 2798.16,
+      "text": "Speaker 2: burning us, not that I feel like the Cowboys are"
+    },
+    {
+      "start": 2798.18,
+      "end": 2800.53,
+      "text": "Speaker 2: going to burn us. We see it a thousand miles away,"
+    },
+    {
+      "start": 2800.55,
+      "end": 2804.319,
+      "text": "Speaker 2: how this could go, right? The 49ers are just one"
+    },
+    {
+      "start": 2804.34,
+      "end": 2805.58,
+      "text": "Speaker 2: of the best teams in football right now. And they're"
+    },
+    {
+      "start": 2805.6,
+      "end": 2807.16,
+      "text": "Speaker 2: just so well coached on the flip side."
+    },
+    {
+      "start": 2807.9,
+      "end": 2808.719,
+      "text": "Speaker 1: The Cowboys are not."
+    },
+    {
+      "start": 2809.08,
+      "end": 2812.1,
+      "text": "Speaker 2: Yes. Sean, I was not that guy. They have stupid penalties."
+    },
+    {
+      "start": 2812.12,
+      "end": 2814.359,
+      "text": "Speaker 2: Like I, I totally, I got so many messages about"
+    },
+    {
+      "start": 2814.38,
+      "end": 2815.799,
+      "text": "Speaker 2: this game. They're like, why are you doing this to us?"
+    },
+    {
+      "start": 2815.86,
+      "end": 2818.37,
+      "text": "Speaker 2: And I, it really is about playing the number. but"
+    },
+    {
+      "start": 2818.39,
+      "end": 2820.569,
+      "text": "Speaker 2: this is another game where fans sent me the head"
+    },
+    {
+      "start": 2820.59,
+      "end": 2824.59,
+      "text": "Speaker 2: to head records. I didn't realize that the 49ers have owned,"
+    },
+    {
+      "start": 2825.13,
+      "end": 2829.049,
+      "text": "Speaker 2: owned the Cowboys. And, but my memory for us is"
+    },
+    {
+      "start": 2829.07,
+      "end": 2832.49,
+      "text": "Speaker 2: just like, you know, one of my best, best fondest"
+    },
+    {
+      "start": 2832.51,
+      "end": 2837.42,
+      "text": "Speaker 2: memories is us fading. Obviously this Cowboys team on the"
+    },
+    {
+      "start": 2837.78,
+      "end": 2840.4,
+      "text": "Speaker 2: 49ers in the playoffs. Yes. And I think the 49ers"
+    },
+    {
+      "start": 2840.44,
+      "end": 2842.72,
+      "text": "Speaker 2: won like 19 to 12 or something like that. Somewhere,"
+    },
+    {
+      "start": 2842.84,
+      "end": 2845.19,
+      "text": "Speaker 2: somewhere around that. But it was just, No one believed"
+    },
+    {
+      "start": 2845.27,
+      "end": 2847.19,
+      "text": "Speaker 2: in them. We loved the 49ers. We loved the under"
+    },
+    {
+      "start": 2847.21,
+      "end": 2849.65,
+      "text": "Speaker 2: in that game and both hit. Like Dak and that offense,"
+    },
+    {
+      "start": 2849.77,
+      "end": 2851.09,
+      "text": "Speaker 2: it was at that time, I think they were like"
+    },
+    {
+      "start": 2851.11,
+      "end": 2853.43,
+      "text": "Speaker 2: the number one and number two scoring offense in football."
+    },
+    {
+      "start": 2853.89,
+      "end": 2859.3,
+      "text": "Speaker 2: They could do nothing. And obviously they played in 2024."
+    },
+    {
+      "start": 2859.3,
+      "end": 2861.04,
+      "text": "Speaker 2: Same thing that people are going to remember. I think"
+    },
+    {
+      "start": 2861.06,
+      "end": 2862.98,
+      "text": "Speaker 2: it was 24. Or maybe no, maybe that was the"
+    },
+    {
+      "start": 2863.02,
+      "end": 2865.64,
+      "text": "Speaker 2: playoff game I was thinking of where Dak famously didn't"
+    },
+    {
+      "start": 2865.66,
+      "end": 2867.34,
+      "text": "Speaker 2: spike the ball. You remember he ran the ball up"
+    },
+    {
+      "start": 2867.38,
+      "end": 2867.7,
+      "text": "Speaker 2: the middle?"
+    },
+    {
+      "start": 2867.719,
+      "end": 2867.92,
+      "text": "Speaker 1: Oh, yeah."
+    },
+    {
+      "start": 2867.94,
+      "end": 2869.86,
+      "text": "Speaker 2: The referee got in the way. Yes, yes, yes, yes."
+    },
+    {
+      "start": 2870.04,
+      "end": 2872.8,
+      "text": "Speaker 2: Antonio Romo was just like in disgust and shock. It"
+    },
+    {
+      "start": 2872.82,
+      "end": 2875.11,
+      "text": "Speaker 2: was just like, I don't know, Jim. I don't know"
+    },
+    {
+      "start": 2875.13,
+      "end": 2876.39,
+      "text": "Speaker 2: if they're going to get there, and they didn't. They"
+    },
+    {
+      "start": 2876.41,
+      "end": 2877.99,
+      "text": "Speaker 2: didn't get there. They didn't spike the ball, and they"
+    },
+    {
+      "start": 2878.01,
+      "end": 2879.07,
+      "text": "Speaker 2: lost that game that way."
+    },
+    {
+      "start": 2879.34,
+      "end": 2880.98,
+      "text": "Speaker 1: That was a great Tony Romo, by the way."
+    },
+    {
+      "start": 2881.62,
+      "end": 2884.0,
+      "text": "Speaker 2: Yeah, we miss you, Tony. I don't know what to"
+    },
+    {
+      "start": 2884.02,
+      "end": 2885.52,
+      "text": "Speaker 2: do with it because it just feels like to me"
+    },
+    {
+      "start": 2885.54,
+      "end": 2888.5,
+      "text": "Speaker 2: it feels too easy with the Cowboys where it's such"
+    },
+    {
+      "start": 2888.54,
+      "end": 2890.759,
+      "text": "Speaker 2: a big number, and we've had so many opportunities with"
+    },
+    {
+      "start": 2890.78,
+      "end": 2893.61,
+      "text": "Speaker 2: this Cowboys team that we know how terrible their defense is,"
+    },
+    {
+      "start": 2893.62,
+      "end": 2896.09,
+      "text": "Speaker 2: but Dak and this offense, they've been good this year."
+    },
+    {
+      "start": 2896.12,
+      "end": 2898.109,
+      "text": "Speaker 2: They've been putting up points every week. Every week they're"
+    },
+    {
+      "start": 2898.13,
+      "end": 2901.529,
+      "text": "Speaker 2: so competitive in all these games, and the games they"
+    },
+    {
+      "start": 2901.57,
+      "end": 2904.35,
+      "text": "Speaker 2: got blown out in– Green Bay, a very good team."
+    },
+    {
+      "start": 2904.37,
+      "end": 2907.41,
+      "text": "Speaker 2: They lost by 10. Tampa, we obviously all know that"
+    },
+    {
+      "start": 2907.45,
+      "end": 2909.589,
+      "text": "Speaker 2: Thursday night game, they had nothing going on. They lost"
+    },
+    {
+      "start": 2909.63,
+      "end": 2913.25,
+      "text": "Speaker 2: by eight. So they've struggled against good defense. I don't know,"
+    },
+    {
+      "start": 2913.65,
+      "end": 2916.17,
+      "text": "Speaker 2: you know, that's probably my only hang up here. It's like,"
+    },
+    {
+      "start": 2916.23,
+      "end": 2917.969,
+      "text": "Speaker 2: you know, 49ers are just like those other two teams."
+    },
+    {
+      "start": 2917.989,
+      "end": 2920.69,
+      "text": "Speaker 2: They have really good defenses that obviously could stop Dak."
+    },
+    {
+      "start": 2920.73,
+      "end": 2923.069,
+      "text": "Speaker 2: But I just, I see a number this big on"
+    },
+    {
+      "start": 2923.09,
+      "end": 2927.37,
+      "text": "Speaker 2: a Dallas team that they're just so desperate. Like that"
+    },
+    {
+      "start": 2928.21,
+      "end": 2930.25,
+      "text": "Speaker 2: win against the Colts, they should have lost that game"
+    },
+    {
+      "start": 2930.27,
+      "end": 2931.95,
+      "text": "Speaker 2: in a thousand ways. We talked about that. They, they,"
+    },
+    {
+      "start": 2932.84,
+      "end": 2935.28,
+      "text": "Speaker 2: They had double the amount of yards than that Colts team,"
+    },
+    {
+      "start": 2935.44,
+      "end": 2937.859,
+      "text": "Speaker 2: and they only won by four because they had so"
+    },
+    {
+      "start": 2937.88,
+      "end": 2940.82,
+      "text": "Speaker 2: many stupid turnovers, so many penalties. As much as a"
+    },
+    {
+      "start": 2940.84,
+      "end": 2942.64,
+      "text": "Speaker 2: good win that was, it was such a sloppy one"
+    },
+    {
+      "start": 2942.68,
+      "end": 2945.54,
+      "text": "Speaker 2: that it makes total sense why no one's backing this"
+    },
+    {
+      "start": 2945.56,
+      "end": 2948.93,
+      "text": "Speaker 2: Cowboys team, right? It's all 49ers money. So that's why"
+    },
+    {
+      "start": 2949.41,
+      "end": 2951.49,
+      "text": "Speaker 2: people ask about this betting market, why it's just so"
+    },
+    {
+      "start": 2951.489,
+      "end": 2954.14,
+      "text": "Speaker 2: much 49ers money. People just do not like this Cowboys team."
+    },
+    {
+      "start": 2954.14,
+      "end": 2956.509,
+      "text": "Speaker 2: They're totally off by that. like they're just that game"
+    },
+    {
+      "start": 2956.55,
+      "end": 2959.279,
+      "text": "Speaker 2: last week them not covering against the Colts that left"
+    },
+    {
+      "start": 2959.36,
+      "end": 2961.1,
+      "text": "Speaker 2: that left a bad taste in a lot of the"
+    },
+    {
+      "start": 2961.14,
+      "end": 2964.319,
+      "text": "Speaker 2: public's mouth betting on this team so yeah we know"
+    },
+    {
+      "start": 2964.36,
+      "end": 2966.96,
+      "text": "Speaker 2: it's a big number but I'm just I keep thinking"
+    },
+    {
+      "start": 2966.98,
+      "end": 2970.98,
+      "text": "Speaker 2: about Dak and this team this offense at home I"
+    },
+    {
+      "start": 2971.0,
+      "end": 2973.28,
+      "text": "Speaker 2: think they're always another opportunity back through this number especially"
+    },
+    {
+      "start": 2973.3,
+      "end": 2975.7,
+      "text": "Speaker 2: at four and a half and You've seen some shops"
+    },
+    {
+      "start": 2975.76,
+      "end": 2978.15,
+      "text": "Speaker 2: move to four, three and a half. So I'm not alone."
+    },
+    {
+      "start": 2978.57,
+      "end": 2982.049,
+      "text": "Speaker 2: There's other pros betting this with me. It's just I'm"
+    },
+    {
+      "start": 2982.09,
+      "end": 2983.79,
+      "text": "Speaker 2: having a tough time trying to convince the fans to"
+    },
+    {
+      "start": 2983.81,
+      "end": 2986.79,
+      "text": "Speaker 2: do it. I've had so much pushback from different people"
+    },
+    {
+      "start": 2986.83,
+      "end": 2989.049,
+      "text": "Speaker 2: listening to the show. I totally get the pushback, but"
+    },
+    {
+      "start": 2989.63,
+      "end": 2991.049,
+      "text": "Speaker 2: this is what we do here. We try to bet"
+    },
+    {
+      "start": 2991.07,
+      "end": 2992.85,
+      "text": "Speaker 2: against the best teams on football just because we think"
+    },
+    {
+      "start": 2992.87,
+      "end": 2995.069,
+      "text": "Speaker 2: they're a little overvalued. And that's how we feel here"
+    },
+    {
+      "start": 2995.09,
+      "end": 2997.41,
+      "text": "Speaker 2: with the 49ers team. They feel like they're just like"
+    },
+    {
+      "start": 2997.43,
+      "end": 2999.21,
+      "text": "Speaker 2: last week. Same kind of feeling we had last week"
+    },
+    {
+      "start": 2999.31,
+      "end": 3001.55,
+      "text": "Speaker 2: with them, and it obviously burned us against the Raiders"
+    },
+    {
+      "start": 3001.59,
+      "end": 3004.129,
+      "text": "Speaker 2: where if we had known, like Chad said, the Raiders"
+    },
+    {
+      "start": 3004.17,
+      "end": 3007.969,
+      "text": "Speaker 2: had Four turnovers start the second half. Yes, totally would"
+    },
+    {
+      "start": 3007.989,
+      "end": 3010.43,
+      "text": "Speaker 2: have been out. We would have stayed away 100%. Same"
+    },
+    {
+      "start": 3010.45,
+      "end": 3013.42,
+      "text": "Speaker 2: thing with Dallas. If Dak lays an egg, we get"
+    },
+    {
+      "start": 3013.46,
+      "end": 3016.58,
+      "text": "Speaker 2: burned here. I never saw that coming, honestly. This feels"
+    },
+    {
+      "start": 3016.6,
+      "end": 3018.72,
+      "text": "Speaker 2: like exactly the type of match where Dak should do well,"
+    },
+    {
+      "start": 3019.2,
+      "end": 3021.219,
+      "text": "Speaker 2: especially pushing the ball downfield. Now, we don't know if"
+    },
+    {
+      "start": 3021.28,
+      "end": 3023.96,
+      "text": "Speaker 2: Pickens is going to play, but if Pickens comes back"
+    },
+    {
+      "start": 3024.3,
+      "end": 3027.14,
+      "text": "Speaker 2: and Joey Porter gets cleared, I really do think this"
+    },
+    {
+      "start": 3027.16,
+      "end": 3029.56,
+      "text": "Speaker 2: will be three and a half by kickoff at most shops."
+    },
+    {
+      "start": 3030.02,
+      "end": 3031.66,
+      "text": "Speaker 2: Those two guys coming back, I think, is all that's"
+    },
+    {
+      "start": 3031.68,
+      "end": 3032.98,
+      "text": "Speaker 2: going to be partial to the reason this line will"
+    },
+    {
+      "start": 3033.02,
+      "end": 3033.379,
+      "text": "Speaker 2: move down."
+    },
+    {
+      "start": 3035.82,
+      "end": 3038.27,
+      "text": "Speaker 1: Last game we got to talk about. Sunday Night Football."
+    },
+    {
+      "start": 3039.03,
+      "end": 3042.97,
+      "text": "Speaker 1: Pittsburgh's visiting Cincinnati. The line is still three and a half."
+    },
+    {
+      "start": 3043.71,
+      "end": 3050.86,
+      "text": "Speaker 1: This was officially Chad's choice. I don't see any reason"
+    },
+    {
+      "start": 3050.94,
+      "end": 3055.259,
+      "text": "Speaker 1: why we're not going to continue to be in on"
+    },
+    {
+      "start": 3055.32,
+      "end": 3061.54,
+      "text": "Speaker 1: this Steelers team. Surprised the number's still hanging around at"
+    },
+    {
+      "start": 3061.64,
+      "end": 3067.149,
+      "text": "Speaker 1: three and a half. Given the fact that there's so"
+    },
+    {
+      "start": 3067.25,
+      "end": 3072.99,
+      "text": "Speaker 1: much enthusiasm for the Bengals, Joe Burrow is officially now"
+    },
+    {
+      "start": 3073.01,
+      "end": 3077.97,
+      "text": "Speaker 1: the leader in the clubhouse for MVP. But it's hard"
+    },
+    {
+      "start": 3078.03,
+      "end": 3080.63,
+      "text": "Speaker 1: not to be impressed with how well coached the Steelers"
+    },
+    {
+      "start": 3080.67,
+      "end": 3085.819,
+      "text": "Speaker 1: team is, both defensively and offensively. And the Bengals have"
+    },
+    {
+      "start": 3085.88,
+      "end": 3089.8,
+      "text": "Speaker 1: been making their hay and moving ahead in the standings"
+    },
+    {
+      "start": 3090.04,
+      "end": 3092.9,
+      "text": "Speaker 1: and getting Joe Burrow to be the MVP's leading candidate."
+    },
+    {
+      "start": 3093.83,
+      "end": 3098.549,
+      "text": "Speaker 1: by destroying teams that are not nearly as good on"
+    },
+    {
+      "start": 3098.67,
+      "end": 3103.089,
+      "text": "Speaker 1: either side of the ball as the Pittsburgh Steelers. So"
+    },
+    {
+      "start": 3103.14,
+      "end": 3106.02,
+      "text": "Speaker 1: why is this line not moved yet? Why, why is"
+    },
+    {
+      "start": 3106.06,
+      "end": 3106.98,
+      "text": "Speaker 1: it still a three and a half?"
+    },
+    {
+      "start": 3109.1,
+      "end": 3111.14,
+      "text": "Speaker 2: Like, why are there pros on the Bengals side as well?"
+    },
+    {
+      "start": 3111.62,
+      "end": 3114.439,
+      "text": "Speaker 1: Yeah. Like I expected this line to get, to get"
+    },
+    {
+      "start": 3114.48,
+      "end": 3118.5,
+      "text": "Speaker 1: to three more quickly and it hasn't gotten there and"
+    },
+    {
+      "start": 3118.52,
+      "end": 3119.45,
+      "text": "Speaker 1: that would make me happier."
+    },
+    {
+      "start": 3120.41,
+      "end": 3121.41,
+      "text": "Speaker 2: Yeah. I feel like I'm going to be at the"
+    },
+    {
+      "start": 3121.45,
+      "end": 3123.39,
+      "text": "Speaker 2: sports book. I'm going to be like that, uh, Did"
+    },
+    {
+      "start": 3123.43,
+      "end": 3125.47,
+      "text": "Speaker 2: you see that video of that guy, Hegstaff, getting yelled"
+    },
+    {
+      "start": 3125.51,
+      "end": 3127.259,
+      "text": "Speaker 2: at by that military guy yesterday or no?"
+    },
+    {
+      "start": 3127.84,
+      "end": 3128.7,
+      "text": "Speaker 1: Yes, I saw that."
+    },
+    {
+      "start": 3128.739,
+      "end": 3129.92,
+      "text": "Speaker 2: I feel like that's going to be me in the"
+    },
+    {
+      "start": 3129.94,
+      "end": 3132.48,
+      "text": "Speaker 2: sports book being like, you know what you're supposed to"
+    },
+    {
+      "start": 3132.52,
+      "end": 3136.18,
+      "text": "Speaker 2: do here. You're supposed to take. But we didn't even"
+    },
+    {
+      "start": 3136.219,
+      "end": 3139.29,
+      "text": "Speaker 2: say it. Veterans Day was yesterday. God bless America. God"
+    },
+    {
+      "start": 3139.33,
+      "end": 3141.969,
+      "text": "Speaker 2: bless our military. We love you guys. Anyone listening to"
+    },
+    {
+      "start": 3142.01,
+      "end": 3143.83,
+      "text": "Speaker 2: us abroad, thank you so much for everything you do."
+    },
+    {
+      "start": 3143.89,
+      "end": 3146.049,
+      "text": "Speaker 2: And we are so appreciative of everything you guys do"
+    },
+    {
+      "start": 3146.09,
+      "end": 3147.71,
+      "text": "Speaker 2: for our country, us civilians."
+    },
+    {
+      "start": 3147.83,
+      "end": 3148.509,
+      "text": "Speaker 1: Well said."
+    },
+    {
+      "start": 3148.53,
+      "end": 3150.54,
+      "text": "Speaker 2: Well said. That's why I feel like I'm going to"
+    },
+    {
+      "start": 3150.56,
+      "end": 3151.52,
+      "text": "Speaker 2: be in the sports book, though. I'm going to be"
+    },
+    {
+      "start": 3151.54,
+      "end": 3152.739,
+      "text": "Speaker 2: yelling at guys when they go up to the window"
+    },
+    {
+      "start": 3152.76,
+      "end": 3154.919,
+      "text": "Speaker 2: and they're bending the bangles. It's like, you are not"
+    },
+    {
+      "start": 3154.94,
+      "end": 3157.6,
+      "text": "Speaker 2: supposed to be doing that decorum. You're supposed to respect"
+    },
+    {
+      "start": 3157.62,
+      "end": 3161.07,
+      "text": "Speaker 2: the Pittsburgh Steelers. Like, this is who we back. If"
+    },
+    {
+      "start": 3161.09,
+      "end": 3163.41,
+      "text": "Speaker 2: this was Tomlin, that was my whole point with you."
+    },
+    {
+      "start": 3163.43,
+      "end": 3165.53,
+      "text": "Speaker 2: If this was Tomlin, you would have been all over this."
+    },
+    {
+      "start": 3166.27,
+      "end": 3168.69,
+      "text": "Speaker 2: This is a Tomlin spot with his Pittsburgh team. This"
+    },
+    {
+      "start": 3168.73,
+      "end": 3170.279,
+      "text": "Speaker 2: was always a spot we would always play with them"
+    },
+    {
+      "start": 3170.3,
+      "end": 3172.58,
+      "text": "Speaker 2: where it's like you have them as a dog in"
+    },
+    {
+      "start": 3172.6,
+      "end": 3176.58,
+      "text": "Speaker 2: the division off rest. Like, they're coming off a bye"
+    },
+    {
+      "start": 3176.62,
+      "end": 3178.83,
+      "text": "Speaker 2: week facing a team off an international game. So, I'm"
+    },
+    {
+      "start": 3178.85,
+      "end": 3180.95,
+      "text": "Speaker 2: like you. I don't get this one. I also don't"
+    },
+    {
+      "start": 3180.969,
+      "end": 3183.81,
+      "text": "Speaker 2: get the public sentiment where they're hammering this Bengals team where,"
+    },
+    {
+      "start": 3184.37,
+      "end": 3186.35,
+      "text": "Speaker 2: you know, as much love as, like, we are giving"
+    },
+    {
+      "start": 3186.43,
+      "end": 3190.58,
+      "text": "Speaker 2: to Joe Burrow. Like, we are, you know. Joe Burrow"
+    },
+    {
+      "start": 3190.64,
+      "end": 3196.42,
+      "text": "Speaker 2: being the MVP, I don't want to diminish it, but"
+    },
+    {
+      "start": 3197.739,
+      "end": 3201.29,
+      "text": "Speaker 2: let's be honest here. It's... I gave up that record."
+    },
+    {
+      "start": 3201.31,
+      "end": 3204.29,
+      "text": "Speaker 2: He's beating up bad teams, which, A, respect to him."
+    },
+    {
+      "start": 3204.31,
+      "end": 3206.89,
+      "text": "Speaker 2: We want guys to do that. Pittsburgh is not a"
+    },
+    {
+      "start": 3206.95,
+      "end": 3210.45,
+      "text": "Speaker 2: bad team. They have a good defense. When Rodgers, sometimes"
+    },
+    {
+      "start": 3210.469,
+      "end": 3212.339,
+      "text": "Speaker 2: it's only for a half. When Rodgers is in his groove,"
+    },
+    {
+      "start": 3212.45,
+      "end": 3217.959,
+      "text": "Speaker 2: this is a very competitive, high-scoring offense. Before their bye week,"
+    },
+    {
+      "start": 3218.06,
+      "end": 3222.02,
+      "text": "Speaker 2: they blew out Cleveland. They beat Cleveland 27-6, something like that."
+    },
+    {
+      "start": 3222.76,
+      "end": 3226.68,
+      "text": "Speaker 2: This is a team that they're not just eking out"
+    },
+    {
+      "start": 3226.719,
+      "end": 3228.7,
+      "text": "Speaker 2: these wins. They've been really competitive this year in this"
+    },
+    {
+      "start": 3229.02,
+      "end": 3232.04,
+      "text": "Speaker 2: Pittsburgh team. It's another one where I don't really get"
+    },
+    {
+      "start": 3232.08,
+      "end": 3236.17,
+      "text": "Speaker 2: it where even when you go through the head-to-head record"
+    },
+    {
+      "start": 3236.31,
+      "end": 3239.17,
+      "text": "Speaker 2: when they play each other every year, obviously this is"
+    },
+    {
+      "start": 3239.23,
+      "end": 3242.45,
+      "text": "Speaker 2: what Tomlin was coaching, when they had Mason Rudolph for"
+    },
+    {
+      "start": 3242.469,
+      "end": 3244.65,
+      "text": "Speaker 2: the quarterback position and it was Joe Burrow playing, it"
+    },
+    {
+      "start": 3244.67,
+      "end": 3247.77,
+      "text": "Speaker 2: was always like a three-point game. It was always highly competitive,"
+    },
+    {
+      "start": 3247.79,
+      "end": 3250.36,
+      "text": "Speaker 2: and it's just because Pittsburgh, they always have this defense,"
+    },
+    {
+      "start": 3250.38,
+      "end": 3253.5,
+      "text": "Speaker 2: the highest-paid defense in all of football. They have all"
+    },
+    {
+      "start": 3253.54,
+      "end": 3256.88,
+      "text": "Speaker 2: these gamers defensively that tend to give Joe Burrow problems."
+    },
+    {
+      "start": 3256.9,
+      "end": 3260.609,
+      "text": "Speaker 2: The first time they played this year were you know,"
+    },
+    {
+      "start": 3260.83,
+      "end": 3264.45,
+      "text": "Speaker 2: we got burned, obviously. Joe Burrow was leading them down"
+    },
+    {
+      "start": 3264.489,
+      "end": 3268.37,
+      "text": "Speaker 2: the field to hopefully win that game for Cincinnati. Got strip-sacked, right? Like,"
+    },
+    {
+      "start": 3268.41,
+      "end": 3270.509,
+      "text": "Speaker 2: kind of stupid turnover. That was the ballgame. They lost"
+    },
+    {
+      "start": 3270.57,
+      "end": 3273.31,
+      "text": "Speaker 2: by three. It's the same thing here, where it's like,"
+    },
+    {
+      "start": 3273.43,
+      "end": 3275.21,
+      "text": "Speaker 2: me and you might lose, Chad. I don't think we're"
+    },
+    {
+      "start": 3275.23,
+      "end": 3276.45,
+      "text": "Speaker 2: going to lose by more than a field goal. Like,"
+    },
+    {
+      "start": 3276.469,
+      "end": 3278.27,
+      "text": "Speaker 2: to me, this feels like a very, very highly competitive"
+    },
+    {
+      "start": 3278.29,
+      "end": 3281.23,
+      "text": "Speaker 2: game that should be very close, where Pittsburgh could easily"
+    },
+    {
+      "start": 3281.27,
+      "end": 3284.61,
+      "text": "Speaker 2: win this game as well, once again. They have everything"
+    },
+    {
+      "start": 3284.65,
+      "end": 3286.38,
+      "text": "Speaker 2: working in their way. They have the rest, and they"
+    },
+    {
+      "start": 3286.39,
+      "end": 3291.609,
+      "text": "Speaker 2: have a team that matches up well on that defensive line. Like,"
+    },
+    {
+      "start": 3291.67,
+      "end": 3294.65,
+      "text": "Speaker 2: this is... We talked about with this Bengals team, the"
+    },
+    {
+      "start": 3294.67,
+      "end": 3296.23,
+      "text": "Speaker 2: offensive line has been much better, and you've seen it"
+    },
+    {
+      "start": 3296.25,
+      "end": 3299.31,
+      "text": "Speaker 2: now where, you know, they played against Atlanta, which Atlanta"
+    },
+    {
+      "start": 3299.35,
+      "end": 3300.95,
+      "text": "Speaker 2: does have a pretty good pass rush, but they could"
+    },
+    {
+      "start": 3300.969,
+      "end": 3303.68,
+      "text": "Speaker 2: not get to them in that second half. Joe lit"
+    },
+    {
+      "start": 3303.7,
+      "end": 3306.86,
+      "text": "Speaker 2: them up. Tennessee, you threw three really bad picks, but"
+    },
+    {
+      "start": 3306.88,
+      "end": 3309.38,
+      "text": "Speaker 2: you saw without, you know, Jeffrey Simmons pushing up the"
+    },
+    {
+      "start": 3309.42,
+      "end": 3311.98,
+      "text": "Speaker 2: middle or whatever it was, it was just Joe, other"
+    },
+    {
+      "start": 3312.0,
+      "end": 3314.56,
+      "text": "Speaker 2: than those three picks, he was able to put up"
+    },
+    {
+      "start": 3314.56,
+      "end": 3317.58,
+      "text": "Speaker 2: 43 points against that Tennessee team. Like, when he has time..."
+    },
+    {
+      "start": 3317.69,
+      "end": 3319.27,
+      "text": "Speaker 2: He obviously can light up teams. We don't think he'll"
+    },
+    {
+      "start": 3319.29,
+      "end": 3321.759,
+      "text": "Speaker 2: have time here against his Pittsburgh team. So this is"
+    },
+    {
+      "start": 3322.06,
+      "end": 3323.84,
+      "text": "Speaker 2: just like a lot of these dogs this week. Immediately"
+    },
+    {
+      "start": 3323.88,
+      "end": 3325.259,
+      "text": "Speaker 2: my eyes went right to it when it popped on"
+    },
+    {
+      "start": 3325.28,
+      "end": 3328.239,
+      "text": "Speaker 2: the board. I'm like you where I'd obviously feel better"
+    },
+    {
+      "start": 3328.28,
+      "end": 3330.04,
+      "text": "Speaker 2: if this had gone to three. We knew the pros"
+    },
+    {
+      "start": 3330.08,
+      "end": 3332.009,
+      "text": "Speaker 2: would be with us, but I'm not shocked to see"
+    },
+    {
+      "start": 3332.03,
+      "end": 3334.509,
+      "text": "Speaker 2: the pros on the Bengals side just because they've been"
+    },
+    {
+      "start": 3334.53,
+      "end": 3335.75,
+      "text": "Speaker 2: playing at such a high level and they have so"
+    },
+    {
+      "start": 3335.79,
+      "end": 3337.37,
+      "text": "Speaker 2: much faith right now in Joe Burrell and this offense."
+    },
+    {
+      "start": 3337.41,
+      "end": 3340.09,
+      "text": "Speaker 2: But I am so shocked as just the general public"
+    },
+    {
+      "start": 3340.13,
+      "end": 3343.37,
+      "text": "Speaker 2: being so confident in this Bengals team where Why don't"
+    },
+    {
+      "start": 3343.39,
+      "end": 3345.29,
+      "text": "Speaker 2: they believe in Pittsburgh? Pittsburgh has been good to them."
+    },
+    {
+      "start": 3345.45,
+      "end": 3349.049,
+      "text": "Speaker 2: Like if you've just been randomly backing Pittsburgh, they cover"
+    },
+    {
+      "start": 3349.07,
+      "end": 3352.33,
+      "text": "Speaker 2: for you against Cleveland. They cover for you against New"
+    },
+    {
+      "start": 3352.37,
+      "end": 3354.85,
+      "text": "Speaker 2: Orleans and they cover against Tampa and they cover against"
+    },
+    {
+      "start": 3354.89,
+      "end": 3358.029,
+      "text": "Speaker 2: the Colts. So they've covered four straight games. So maybe"
+    },
+    {
+      "start": 3358.07,
+      "end": 3360.489,
+      "text": "Speaker 2: we're buying at the peak of the Pittsburgh. Maybe that's"
+    },
+    {
+      "start": 3360.75,
+      "end": 3362.299,
+      "text": "Speaker 2: the part we're missing here, but I disagree."
+    },
+    {
+      "start": 3362.32,
+      "end": 3362.91,
+      "text": "Speaker 1: Yeah."
+    },
+    {
+      "start": 3362.93,
+      "end": 3364.91,
+      "text": "Speaker 2: I still think they're being undervalued by the general public."
+    },
+    {
+      "start": 3365.05,
+      "end": 3369.51,
+      "text": "Speaker 1: I do too. I feel like people are not recognizing the,"
+    },
+    {
+      "start": 3370.5,
+      "end": 3373.65,
+      "text": "Speaker 1: in-season adjustments that have been made. I think people's perception"
+    },
+    {
+      "start": 3373.67,
+      "end": 3376.87,
+      "text": "Speaker 1: of the Steelers is still early in the year, Aaron"
+    },
+    {
+      "start": 3376.93,
+      "end": 3380.53,
+      "text": "Speaker 1: Rodgers struggling, not being able to throw the ball downfield,"
+    },
+    {
+      "start": 3381.45,
+      "end": 3384.71,
+      "text": "Speaker 1: this defense not playing as well as it could have."
+    },
+    {
+      "start": 3384.75,
+      "end": 3387.49,
+      "text": "Speaker 1: There was a primetime game where you had Aaron Rodgers"
+    },
+    {
+      "start": 3387.55,
+      "end": 3390.72,
+      "text": "Speaker 1: yelling at Mike McCarthy. And then in the next shot,"
+    },
+    {
+      "start": 3390.78,
+      "end": 3394.74,
+      "text": "Speaker 1: you had TJ Watt yelling at Patrick Graham, the defensive coordinator."
+    },
+    {
+      "start": 3395.71,
+      "end": 3397.489,
+      "text": "Speaker 1: But I think those are the images people have of"
+    },
+    {
+      "start": 3397.51,
+      "end": 3399.97,
+      "text": "Speaker 1: this team, and it's not the reality of what we've seen."
+    },
+    {
+      "start": 3400.75,
+      "end": 3403.489,
+      "text": "Speaker 1: They're just smart. The value of the veterans is that"
+    },
+    {
+      "start": 3403.51,
+      "end": 3406.969,
+      "text": "Speaker 1: they're smart players. And so the mistakes are limited on"
+    },
+    {
+      "start": 3407.01,
+      "end": 3410.9,
+      "text": "Speaker 1: this team. So, yeah, I'm not uncomfortable backing this one"
+    },
+    {
+      "start": 3410.94,
+      "end": 3411.279,
+      "text": "Speaker 1: at all."
+    },
+    {
+      "start": 3411.3,
+      "end": 3413.279,
+      "text": "Speaker 2: And if you want to wait for the four, I"
+    },
+    {
+      "start": 3413.32,
+      "end": 3417.3,
+      "text": "Speaker 2: totally get it. Because like I've talked about, this is every–"
+    },
+    {
+      "start": 3417.36,
+      "end": 3419.96,
+      "text": "Speaker 2: when I go to the sports books on Sunday morning,"
+    },
+    {
+      "start": 3421.1,
+      "end": 3423.4,
+      "text": "Speaker 2: after a week like the public just had, it's going"
+    },
+    {
+      "start": 3423.42,
+      "end": 3425.34,
+      "text": "Speaker 2: to be a line out the door. So this is"
+    },
+    {
+      "start": 3425.38,
+      "end": 3427.319,
+      "text": "Speaker 2: another game where I just– I think the public, they"
+    },
+    {
+      "start": 3427.34,
+      "end": 3428.98,
+      "text": "Speaker 2: like the Bengals so much they're going to keep betting it."
+    },
+    {
+      "start": 3429.59,
+      "end": 3433.17,
+      "text": "Speaker 2: If the Bucs have a bad day again come Sunday,"
+    },
+    {
+      "start": 3433.83,
+      "end": 3435.569,
+      "text": "Speaker 2: this will easily– I mean, just like the Bucs. The"
+    },
+    {
+      "start": 3435.61,
+      "end": 3438.55,
+      "text": "Speaker 2: Bucs got up to plus 6.5, plus 7, even though"
+    },
+    {
+      "start": 3438.57,
+      "end": 3440.41,
+      "text": "Speaker 2: at one point they got all the way down to minus–"
+    },
+    {
+      "start": 3440.6,
+      "end": 3444.1,
+      "text": "Speaker 2: plus 5.5, right, against the Bears. So much money came"
+    },
+    {
+      "start": 3444.18,
+      "end": 3445.6,
+      "text": "Speaker 2: in because they had won all day. They bumped it"
+    },
+    {
+      "start": 3445.62,
+      "end": 3447.56,
+      "text": "Speaker 2: all the way up to 7.5, up to 7. You"
+    },
+    {
+      "start": 3447.58,
+      "end": 3449.02,
+      "text": "Speaker 2: might be able to get the same here with Pittsburgh,"
+    },
+    {
+      "start": 3449.04,
+      "end": 3451.38,
+      "text": "Speaker 2: like the– What I'm looking at right now, the splits,"
+    },
+    {
+      "start": 3451.5,
+      "end": 3454.1,
+      "text": "Speaker 2: it's just so much money on the Bengals. Like you"
+    },
+    {
+      "start": 3454.12,
+      "end": 3456.42,
+      "text": "Speaker 2: could easily– I mean obviously the pros like me are"
+    },
+    {
+      "start": 3457.04,
+      "end": 3459.82,
+      "text": "Speaker 2: holding their resistance on this Pittsburgh side. But would it"
+    },
+    {
+      "start": 3459.86,
+      "end": 3461.19,
+      "text": "Speaker 2: not be shocking if we could see this number get"
+    },
+    {
+      "start": 3461.21,
+      "end": 3462.69,
+      "text": "Speaker 2: up to plus four? All right."
+    },
+    {
+      "start": 3464.35,
+      "end": 3467.83,
+      "text": "Speaker 1: I think if we were narrowing it down right now, Atlanta, Pittsburgh,"
+    },
+    {
+      "start": 3468.73,
+      "end": 3475.15,
+      "text": "Speaker 1: Dallas would definitely be in. I think we'll have some."
+    },
+    {
+      "start": 3475.09,
+      "end": 3478.5,
+      "text": "Speaker 2: Other– Jags and Green Bay potentially are going to be in."
+    },
+    {
+      "start": 3478.52,
+      "end": 3481.31,
+      "text": "Speaker 2: We have a lot of favorites hanging on the outside."
+    },
+    {
+      "start": 3482.23,
+      "end": 3485.77,
+      "text": "Speaker 1: Jags and Green Bay are both on the list for sure."
+    },
+    {
+      "start": 3485.79,
+      "end": 3497.2,
+      "text": "Speaker 1: For our underdog, Ron Robin. I'm looking at Dallas. I'm"
+    },
+    {
+      "start": 3497.26,
+      "end": 3501.54,
+      "text": "Speaker 1: looking at Pittsburgh. I'm looking in Atlanta. I'm not afraid"
+    },
+    {
+      "start": 3501.6,
+      "end": 3502.72,
+      "text": "Speaker 1: to put Cleveland in there."
+    },
+    {
+      "start": 3503.41,
+      "end": 3506.05,
+      "text": "Speaker 2: I know. We're both a little weary about it right now. Hopefully,"
+    },
+    {
+      "start": 3506.07,
+      "end": 3508.56,
+      "text": "Speaker 2: I'll have more confidence come Sunday, but I won't lie."
+    },
+    {
+      "start": 3508.58,
+      "end": 3511.08,
+      "text": "Speaker 2: That stat you get from Killer Stats does scare the"
+    },
+    {
+      "start": 3511.12,
+      "end": 3511.44,
+      "text": "Speaker 2: shit out of me."
+    },
+    {
+      "start": 3511.44,
+      "end": 3512.46,
+      "text": "Speaker 1: Killer Sports, yeah."
+    },
+    {
+      "start": 3512.9,
+      "end": 3516.0,
+      "text": "Speaker 2: That's literally a 70% hit rate. That's pretty good. Yeah."
+    },
+    {
+      "start": 3516.2,
+      "end": 3518.04,
+      "text": "Speaker 1: And it's not like we have a consensus from the"
+    },
+    {
+      "start": 3518.1,
+      "end": 3519.22,
+      "text": "Speaker 1: professional community either."
+    },
+    {
+      "start": 3519.64,
+      "end": 3521.18,
+      "text": "Speaker 2: No, it's split. Yeah."
+    },
+    {
+      "start": 3521.82,
+      "end": 3523.61,
+      "text": "Speaker 1: Should we stick with Dallas, Pittsburgh, Atlanta?"
+    },
+    {
+      "start": 3524.91,
+      "end": 3525.99,
+      "text": "Speaker 2: Yeah. Okay."
+    },
+    {
+      "start": 3527.63,
+      "end": 3530.53,
+      "text": "Speaker 1: What about our favorites, Ron Robin? Want to take the"
+    },
+    {
+      "start": 3530.59,
+      "end": 3534.65,
+      "text": "Speaker 1: Jags down to Two and a half? Jags down to"
+    },
+    {
+      "start": 3534.67,
+      "end": 3535.27,
+      "text": "Speaker 1: two and a half?"
+    },
+    {
+      "start": 3535.29,
+      "end": 3537.77,
+      "text": "Speaker 2: Let's leave the value. Let's leave some meat on that bone."
+    },
+    {
+      "start": 3537.79,
+      "end": 3539.35,
+      "text": "Speaker 2: Let's take him down to five and a half. Just"
+    },
+    {
+      "start": 3539.37,
+      "end": 3541.78,
+      "text": "Speaker 2: get him under six because we've seen so many stupid"
+    },
+    {
+      "start": 3541.78,
+      "end": 3544.37,
+      "text": "Speaker 2: misstructure points. I'm always– used to be six and a half."
+    },
+    {
+      "start": 3544.37,
+      "end": 3546.62,
+      "text": "Speaker 2: Now we have to do five and a half because kickers–"
+    },
+    {
+      "start": 3546.62,
+      "end": 3549.24,
+      "text": "Speaker 2: I don't know what, what's happened, but yeah."
+    },
+    {
+      "start": 3549.78,
+      "end": 3553.86,
+      "text": "Speaker 1: Five and a half for the Jags, Green Bay minus three. Yeah."
+    },
+    {
+      "start": 3553.88,
+      "end": 3558.03,
+      "text": "Speaker 2: I love it. And well, is this, is this our"
+    },
+    {
+      "start": 3558.07,
+      "end": 3562.19,
+      "text": "Speaker 2: money line around Robin? Yes. Yeah. Yeah. Yeah. I'm sorry."
+    },
+    {
+      "start": 3562.29,
+      "end": 3563.47,
+      "text": "Speaker 1: Green Bay."
+    },
+    {
+      "start": 3563.61,
+      "end": 3567.97,
+      "text": "Speaker 2: Yeah. I mean, it's, it's super cheap, but don't we"
+    },
+    {
+      "start": 3567.99,
+      "end": 3571.96,
+      "text": "Speaker 2: have to do Colts money line? I know people hate"
+    },
+    {
+      "start": 3571.98,
+      "end": 3573.28,
+      "text": "Speaker 2: it so much, but I keep saying it. I just"
+    },
+    {
+      "start": 3573.32,
+      "end": 3576.62,
+      "text": "Speaker 2: can't imagine Miami beating the Colts with their back-to-corner. It's"
+    },
+    {
+      "start": 3576.64,
+      "end": 3578.66,
+      "text": "Speaker 2: not going to happen. Both teams are terrible, we know."
+    },
+    {
+      "start": 3579.58,
+      "end": 3581.02,
+      "text": "Speaker 2: We've already missed the best number on the Colts. At"
+    },
+    {
+      "start": 3581.04,
+      "end": 3582.38,
+      "text": "Speaker 2: least we're getting the money line in there and some"
+    },
+    {
+      "start": 3582.4,
+      "end": 3585.98,
+      "text": "Speaker 2: type of bets. If people really want to get big"
+    },
+    {
+      "start": 3586.0,
+      "end": 3588.72,
+      "text": "Speaker 2: with those favorites, you could do Seattle's money line. You"
+    },
+    {
+      "start": 3588.74,
+      "end": 3590.68,
+      "text": "Speaker 2: could do Rams' money line. The Rams might be playing"
+    },
+    {
+      "start": 3590.7,
+      "end": 3596.63,
+      "text": "Speaker 2: a third-string quarterback for Arizona. Matt Mitchell's Buffalo Bills. I"
+    },
+    {
+      "start": 3596.67,
+      "end": 3599.34,
+      "text": "Speaker 2: do think Josh Allen... as much as they love and"
+    },
+    {
+      "start": 3599.36,
+      "end": 3602.4,
+      "text": "Speaker 2: won that game, he's, to me, he's raging. Like this"
+    },
+    {
+      "start": 3602.48,
+      "end": 3603.9,
+      "text": "Speaker 2: is the type of game he takes out all that"
+    },
+    {
+      "start": 3603.98,
+      "end": 3606.34,
+      "text": "Speaker 2: rage from the Vikings they just put on this Jets team."
+    },
+    {
+      "start": 3606.42,
+      "end": 3609.34,
+      "text": "Speaker 3: He has a sense of freshness and bravado, which men"
+    },
+    {
+      "start": 3609.39,
+      "end": 3613.03,
+      "text": "Speaker 3: are always eager to feel and to which they often respond."
+    },
+    {
+      "start": 3613.55,
+      "end": 3615.33,
+      "text": "Speaker 2: One of the worst defenses we've seen this year, right?"
+    },
+    {
+      "start": 3615.37,
+      "end": 3618.87,
+      "text": "Speaker 2: This Jets defense can't stop anything. So that's another one"
+    },
+    {
+      "start": 3618.89,
+      "end": 3621.03,
+      "text": "Speaker 2: that jumps out if you want to throw in a team."
+    },
+    {
+      "start": 3621.07,
+      "end": 3622.85,
+      "text": "Speaker 2: You take them down two and a half, you can"
+    },
+    {
+      "start": 3622.89,
+      "end": 3624.169,
+      "text": "Speaker 2: do that easily with the Bills this week."
+    },
+    {
+      "start": 3624.99,
+      "end": 3627.31,
+      "text": "Speaker 1: Give me your biggest bets right now. Pull up those"
+    },
+    {
+      "start": 3627.41,
+      "end": 3629.07,
+      "text": "Speaker 1: pants and be a man."
+    },
+    {
+      "start": 3629.09,
+      "end": 3633.02,
+      "text": "Speaker 2: I think people can probably tell, like, that Dallas game,"
+    },
+    {
+      "start": 3633.28,
+      "end": 3637.04,
+      "text": "Speaker 2: big bets. Pittsburgh, big bet. Obviously took a big position"
+    },
+    {
+      "start": 3637.08,
+      "end": 3639.56,
+      "text": "Speaker 2: on Seattle. You mean you joked about that was a"
+    },
+    {
+      "start": 3639.58,
+      "end": 3643.26,
+      "text": "Speaker 2: big miss by me not giving up Fernando Mendoza 20-1 rookie,"
+    },
+    {
+      "start": 3643.3,
+      "end": 3644.89,
+      "text": "Speaker 2: even though we knew Kirk was probably going to be traded."
+    },
+    {
+      "start": 3645.03,
+      "end": 3646.95,
+      "text": "Speaker 2: That was probably my biggest regret from Tuesday's show, not"
+    },
+    {
+      "start": 3646.97,
+      "end": 3650.25,
+      "text": "Speaker 2: giving up Fernando Mendoza. But, yeah, Seattle, big, big money."
+    },
+    {
+      "start": 3650.29,
+      "end": 3653.07,
+      "text": "Speaker 2: As long as they win and cover under six, that'll"
+    },
+    {
+      "start": 3653.09,
+      "end": 3656.0,
+      "text": "Speaker 2: be a nice payday for me. Colts, obviously, minus two"
+    },
+    {
+      "start": 3656.02,
+      "end": 3658.85,
+      "text": "Speaker 2: and a half would be a nice payday. Come Sunday,"
+    },
+    {
+      "start": 3660.45,
+      "end": 3662.75,
+      "text": "Speaker 2: I could see Green Bay, especially if they dip to"
+    },
+    {
+      "start": 3662.77,
+      "end": 3664.27,
+      "text": "Speaker 2: two and a half, be my bigger bets. And if"
+    },
+    {
+      "start": 3664.33,
+      "end": 3667.65,
+      "text": "Speaker 2: I get totally clear, Jared Goff's all good. Might take"
+    },
+    {
+      "start": 3667.67,
+      "end": 3670.97,
+      "text": "Speaker 2: a big position, 930 in the morning on that Lions team."
+    },
+    {
+      "start": 3671.01,
+      "end": 3672.55,
+      "text": "Speaker 2: I just really love that match for them as well."
+    },
+    {
+      "start": 3673.54,
+      "end": 3677.44,
+      "text": "Speaker 1: I do too. I'm starting to like this Lions team"
+    },
+    {
+      "start": 3677.48,
+      "end": 3681.98,
+      "text": "Speaker 1: a lot. I think they're sneaky better than people are"
+    },
+    {
+      "start": 3682.0,
+      "end": 3684.45,
+      "text": "Speaker 1: giving them credit for. Similar to the Steelers, I think"
+    },
+    {
+      "start": 3684.49,
+      "end": 3686.55,
+      "text": "Speaker 1: the impression is how bad their defense was early in"
+    },
+    {
+      "start": 3686.59,
+      "end": 3689.47,
+      "text": "Speaker 1: the year. And we talked about this on Tuesday. They're"
+    },
+    {
+      "start": 3689.51,
+      "end": 3694.34,
+      "text": "Speaker 1: just getting better. They're blitzing less. They're improving so much"
+    },
+    {
+      "start": 3694.38,
+      "end": 3697.48,
+      "text": "Speaker 1: more since Brian Bratch came back. In every metric, they"
+    },
+    {
+      "start": 3697.58,
+      "end": 3700.06,
+      "text": "Speaker 1: are flipping the script. Where they were worst in the league,"
+    },
+    {
+      "start": 3700.08,
+      "end": 3703.51,
+      "text": "Speaker 1: they're now top 10 in the league. So I think"
+    },
+    {
+      "start": 3703.55,
+      "end": 3709.95,
+      "text": "Speaker 1: it's an impressive team, especially in the running game. Simon,"
+    },
+    {
+      "start": 3710.07,
+      "end": 3713.72,
+      "text": "Speaker 1: in sharp versus square... I'm six and three. You're seven"
+    },
+    {
+      "start": 3713.76,
+      "end": 3720.58,
+      "text": "Speaker 1: and two. But you have won six straight weeks. So"
+    },
+    {
+      "start": 3720.62,
+      "end": 3721.64,
+      "text": "Speaker 1: you get to go first."
+    },
+    {
+      "start": 3722.42,
+      "end": 3724.54,
+      "text": "Speaker 2: And let the record roll. Technically, it's seven straight because"
+    },
+    {
+      "start": 3724.56,
+      "end": 3726.04,
+      "text": "Speaker 2: I did give it to Atlanta. But I was such"
+    },
+    {
+      "start": 3726.06,
+      "end": 3727.86,
+      "text": "Speaker 2: a gentleman. I took them out just because not enough"
+    },
+    {
+      "start": 3727.88,
+      "end": 3729.99,
+      "text": "Speaker 2: people would hear that show when Atlanta beat Green Bay."
+    },
+    {
+      "start": 3733.63,
+      "end": 3735.19,
+      "text": "Speaker 2: I don't know what to do. I try to do"
+    },
+    {
+      "start": 3735.21,
+      "end": 3737.97,
+      "text": "Speaker 2: a favorite every week. And this week's a little tougher"
+    },
+    {
+      "start": 3737.99,
+      "end": 3740.35,
+      "text": "Speaker 2: with the favorites because so much line's moved."
+    },
+    {
+      "start": 3742.88,
+      "end": 3744.16,
+      "text": "Speaker 1: Well, you're talking about Green Bay."
+    },
+    {
+      "start": 3744.65,
+      "end": 3748.29,
+      "text": "Speaker 2: Yeah. I'm trying to decide if I want to do"
+    },
+    {
+      "start": 3748.33,
+      "end": 3752.85,
+      "text": "Speaker 2: them or the Lions. Because obviously the Lions is a"
+    },
+    {
+      "start": 3752.89,
+      "end": 3762.86,
+      "text": "Speaker 2: better number. Sheesh. I can't believe I'm going to go international. No, no, no."
+    },
+    {
+      "start": 3762.88,
+      "end": 3764.62,
+      "text": "Speaker 2: Pull me back in. I'm going to do Green Bay"
+    },
+    {
+      "start": 3764.66,
+      "end": 3765.18,
+      "text": "Speaker 2: minus three."
+    },
+    {
+      "start": 3765.62,
+      "end": 3766.1,
+      "text": "Speaker 1: Wow."
+    },
+    {
+      "start": 3766.6,
+      "end": 3768.43,
+      "text": "Speaker 2: The international part is scaring me off a little bit."
+    },
+    {
+      "start": 3769.51,
+      "end": 3772.45,
+      "text": "Speaker 1: Wow. I was so ready to write down that I'm"
+    },
+    {
+      "start": 3772.49,
+      "end": 3775.89,
+      "text": "Speaker 1: taking Green Bay and I was feeling good. I'm like,"
+    },
+    {
+      "start": 3776.05,
+      "end": 3778.43,
+      "text": "Speaker 1: thank freaking God. He's going to take Detroit on this"
+    },
+    {
+      "start": 3778.87,
+      "end": 3780.03,
+      "text": "Speaker 1: and I get to take Green Bay."
+    },
+    {
+      "start": 3782.51,
+      "end": 3784.03,
+      "text": "Speaker 2: Now you got to take, now you got to take"
+    },
+    {
+      "start": 3784.07,
+      "end": 3784.55,
+      "text": "Speaker 2: the Lions."
+    },
+    {
+      "start": 3784.95,
+      "end": 3786.21,
+      "text": "Speaker 1: I got to take the Lions."
+    },
+    {
+      "start": 3786.31,
+      "end": 3787.33,
+      "text": "Speaker 2: No, you can take it wherever you want."
+    },
+    {
+      "start": 3787.65,
+      "end": 3789.74,
+      "text": "Speaker 1: Part of me, well, look, I came down to the Lions,"
+    },
+    {
+      "start": 3789.8,
+      "end": 3790.32,
+      "text": "Speaker 1: but also."
+    },
+    {
+      "start": 3791.64,
+      "end": 3793.3,
+      "text": "Speaker 2: Take the Jags, stand on business."
+    },
+    {
+      "start": 3793.84,
+      "end": 3797.48,
+      "text": "Speaker 1: Well, or take the Panthers. That's really standing on business."
+    },
+    {
+      "start": 3797.84,
+      "end": 3798.5,
+      "text": "Speaker 2: That'd be crazy."
+    },
+    {
+      "start": 3799.07,
+      "end": 3799.93,
+      "text": "Speaker 1: That is crazy."
+    },
+    {
+      "start": 3799.95,
+      "end": 3803.43,
+      "text": "Speaker 2: Oh, God."
+    },
+    {
+      "start": 3804.63,
+      "end": 3810.81,
+      "text": "Speaker 1: All right. You know what? Give me the lines. Give"
+    },
+    {
+      "start": 3810.85,
+      "end": 3812.23,
+      "text": "Speaker 1: me the lines minus two and a half."
+    },
+    {
+      "start": 3812.25,
+      "end": 3814.189,
+      "text": "Speaker 2: There you go."
+    },
+    {
+      "start": 3816.47,
+      "end": 3820.33,
+      "text": "Speaker 1: Our Discord grouper of the week this week."
+    },
+    {
+      "start": 3821.31,
+      "end": 3825.57,
+      "text": "Speaker 2: Buy my book. Buy my book. Buy my book."
+    },
+    {
+      "start": 3827.18,
+      "end": 3830.9,
+      "text": "Speaker 1: The Discord grouper of the week. is going to be"
+    },
+    {
+      "start": 3830.92,
+      "end": 3839.47,
+      "text": "Speaker 1: a teaser, six point teaser. Buffalo down to minus one"
+    },
+    {
+      "start": 3839.51,
+      "end": 3844.85,
+      "text": "Speaker 1: and a half and Seattle down to minus and a half."
+    },
+    {
+      "start": 3845.75,
+      "end": 3850.89,
+      "text": "Speaker 1: So that is our six point teaser. Go pre-order the book, chadmillman.com."
+    },
+    {
+      "start": 3851.39,
+      "end": 3854.27,
+      "text": "Speaker 1: If the Bills, the Chiefs or the Bears win the"
+    },
+    {
+      "start": 3854.31,
+      "end": 3857.11,
+      "text": "Speaker 1: Super Bowl, which is looking more and more like a possibility,"
+    },
+    {
+      "start": 3857.82,
+      "end": 3860.66,
+      "text": "Speaker 1: You're getting refunded your entire purchase price. Plus, you get"
+    },
+    {
+      "start": 3860.7,
+      "end": 3864.46,
+      "text": "Speaker 1: a bonus chapter and you get an invite to the Discord, chadmillman.com."
+    },
+    {
+      "start": 3864.7,
+      "end": 3865.06,
+      "text": "Speaker 2: Pre-order."
+    },
+    {
+      "start": 3866.82,
+      "end": 3870.93,
+      "text": "Speaker 1: I think that covers it, buddy. Did I miss anything?"
+    },
+    {
+      "start": 3871.82,
+      "end": 3874.61,
+      "text": "Speaker 2: No. I mean, only other thing I'd say, one week"
+    },
+    {
+      "start": 3874.62,
+      "end": 3877.57,
+      "text": "Speaker 2: from today, Grand Theft Auto 6 comes out. Other than that,"
+    },
+    {
+      "start": 3877.71,
+      "end": 3878.51,
+      "text": "Speaker 2: we've covered all the news."
+    },
+    {
+      "start": 3878.99,
+      "end": 3882.11,
+      "text": "Speaker 1: That is, we got it all. We've run the gamut"
+    },
+    {
+      "start": 3882.37,
+      "end": 3885.83,
+      "text": "Speaker 1: from the Secretary of War. To Grand Theft Auto."
+    },
+    {
+      "start": 3886.01,
+      "end": 3888.37,
+      "text": "Speaker 2: That was another message I got. How happy is Kyler"
+    },
+    {
+      "start": 3888.41,
+      "end": 3890.83,
+      "text": "Speaker 2: Murray that Kirk came in? Kyler's like, oh my God,"
+    },
+    {
+      "start": 3890.87,
+      "end": 3892.11,
+      "text": "Speaker 2: now I get to just play."
+    },
+    {
+      "start": 3891.79,
+      "end": 3893.07,
+      "text": "Speaker 1: Grand Theft Auto. Now I get to just spend all"
+    },
+    {
+      "start": 3893.09,
+      "end": 3893.73,
+      "text": "Speaker 1: my time playing GTA."
+    },
+    {
+      "start": 3893.89,
+      "end": 3896.35,
+      "text": "Speaker 2: I don't got to worry about looking at the film anymore,"
+    },
+    {
+      "start": 3896.59,
+      "end": 3898.59,
+      "text": "Speaker 2: studying the playbook. I am out the door. As soon"
+    },
+    {
+      "start": 3898.64,
+      "end": 3900.04,
+      "text": "Speaker 2: as practice ends, I am out the door."
+    },
+    {
+      "start": 3900.48,
+      "end": 3903.48,
+      "text": "Speaker 1: Getting on my video game. All right. We'll be back"
+    },
+    {
+      "start": 3903.54,
+      "end": 3906.46,
+      "text": "Speaker 1: on Sunday morning with our final NFL bets. We'll give"
+    },
+    {
+      "start": 3906.52,
+      "end": 3910.78,
+      "text": "Speaker 1: out our official five picks for the free $ 25, 000 Pick'Em contest."
+    },
+    {
+      "start": 3910.8,
+      "end": 3913.63,
+      "text": "Speaker 1: This has been Sharper Square. presented by Polymarket. We're part"
+    },
+    {
+      "start": 3913.65,
+      "end": 3916.93,
+      "text": "Speaker 1: of the Volume Podcast Network. Watch or listen on YouTube"
+    },
+    {
+      "start": 3916.95,
+      "end": 3920.93,
+      "text": "Speaker 1: at Sharper Square. Like this video, subscribe to the channel,"
+    },
+    {
+      "start": 3920.95,
+      "end": 3925.58,
+      "text": "Speaker 1: download us from Spotify, Apple Pods, wherever you get your pods, rate, review, subscribe,"
+    },
+    {
+      "start": 3925.62,
+      "end": 3927.8,
+      "text": "Speaker 1: leave us five stars, say whatever you want. Feedback is"
+    },
+    {
+      "start": 3927.82,
+      "end": 3931.09,
+      "text": "Speaker 1: a gift until Sunday, 11 a.m. Eastern. Love you."
+    },
+    {
+      "start": 3931.1,
+      "end": 3936.66,
+      "text": "Speaker 3: There are depictions of the field goal uprights on the scoreboard."
+    },
+    {
+      "start": 3937.18,
+      "end": 3941.22,
+      "text": "Speaker 3: That is a foul for unsportsmanlike conduct against Miami."
+    },
+    {
+      "start": 3942.01,
+      "end": 3944.5,
+      "text": "Speaker 1: Methodist is to the goal."
+    },
+    {
+      "start": 3944.56,
+      "end": 3945.2,
+      "text": "Speaker 2: Wow."
+    },
+    {
+      "start": 3946.26,
+      "end": 3949.79,
+      "text": "Speaker 3: So on the video board, they had pictures of like"
+    },
+    {
+      "start": 3949.99,
+      "end": 3951.5,
+      "text": "Speaker 3: four field goal posts."
+    }
+  ]
+}
