@@ -91,8 +91,8 @@ def match(candidate,events,now,published):
   for comp in e.get("competitions",[]):
    try:
     start=iso(comp.get("date") or e["date"])
-    if not now<start<=published+dt.timedelta(days=8):continue
-    if comp.get("status",e.get("status",{})).get("type",{}).get("state")!="pre":continue
+    if not published<start<=published+dt.timedelta(days=8):continue
+    if comp.get("status",e.get("status",{})).get("type",{}).get("state") not in ("pre","in","post"):continue
     teams=comp["competitors"]
     if len(teams)!=2:continue
     for i,x in enumerate(teams):
@@ -109,10 +109,10 @@ def semantic(p):
  return (p.get("source"),p.get("date"),norm(p.get("team","")),norm(p.get("opponent","")),"spreads" if market in ("spread","spreads") else market,p.get("line"))
 def merge(data,episode,calls,now):
  source=episode["source"];day=episode["date"];guid=episode["guid"]
- if source not in SOURCES or day!=now.astimezone(ET).date().isoformat():return False
+ if source not in SOURCES or not review_window(day,now):return False
  # Do not replace or modify an already reviewed episode (including manually verified records).
  previous=next((e for e in data.get("episodes",[]) if e.get("source")==source),None)
- if previous and (previous.get("date","")>=day or previous.get("guid")==guid):return False
+ historical=bool(previous and previous.get("date","")>=day)
  allprior=data.get("pendingPicks",[])+data.get("history",[])
  keys={semantic(p) for p in allprior};ids={p.get("id") for p in allprior}
  unique=[]
@@ -121,13 +121,22 @@ def merge(data,episode,calls,now):
   if c["id"] in ids or k in keys:continue
   unique.append(c);keys.add(k);ids.add(c["id"])
  if not unique:return False
- if previous:
+ if previous and not historical:
   archive=data.setdefault("episodeArchive",[])
   if not any(e.get("source")==source and e.get("date")==previous.get("date") and e.get("url")==previous.get("url") for e in archive):archive.append(previous)
  new={"source":source,"date":day,"guid":guid,"publishedAt":episode["publishedAt"],"title":episode["title"],"url":episode["sourceUrl"],"status":"Explicit declarations published · full episode review pending","summary":"Conservative automatic extraction of explicit, schedule-matched spread declarations. Other selections, speaker attribution and reasoning require full transcript review.","calls":unique}
- data["episodes"]=[e for e in data.get("episodes",[]) if e.get("source")!=source]+[new]
+ if historical:
+  if previous.get("guid")==guid:
+   previous.setdefault("calls",[]).extend(unique)
+  else:
+   archive=data.setdefault("episodeArchive",[])
+   existing=next((e for e in archive if e.get("guid")==guid),None)
+   if existing:existing.setdefault("calls",[]).extend(unique)
+   else:archive.append(new)
+ else:
+  data["episodes"]=[e for e in data.get("episodes",[]) if e.get("source")!=source]+[new]
  data.setdefault("pendingPicks",[]).extend(dict(c,status="pending") for c in unique)
- data.setdefault("feedResearch",{})[source]={"checkedAt":now.isoformat(),"episodeGuid":guid,"status":"Initial explicit selections published; full transcript review pending"}
+ if not historical:data.setdefault("feedResearch",{})[source]={"checkedAt":now.isoformat(),"episodeGuid":guid,"status":"Initial explicit selections published; full transcript review pending"}
  data["asOf"]=now.isoformat()
  return True
 def write_snapshot(root,data):
@@ -153,11 +162,11 @@ def main(root,transcript_root,queue_path):
    if guid in queue:queue[guid]["activeBackfill"]=False
    continue
   prior=queue.get(guid,{})
-  if prior.get("transcriptVersion")==version and prior.get("candidateVersion")==3:
+  if prior.get("transcriptVersion")==version and prior.get("candidateVersion")==4 and prior.get("autoPrepared",0)>0:
    prior["activeBackfill"]=True
    continue
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=3
+  item["candidateVersion"]=4
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -170,9 +179,6 @@ def main(root,transcript_root,queue_path):
   item["declarations"]=declarations(ep)
   item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item
-  if ep["date"]!=now.astimezone(ET).date().isoformat():continue
-  prev=next((x for x in data.get("episodes",[]) if x.get("source")==ep["source"]),None)
-  if prev and prev.get("date","")>=ep["date"]:continue
   candidates=item["declarations"]
   item["explicitCandidates"]=len(candidates)
   if not candidates:continue
@@ -201,7 +207,7 @@ def main(root,transcript_root,queue_path):
    key=hashlib.sha256(f"{guid}|{sport}|{event}|{team}|{c['line']}".encode()).hexdigest()[:20]
    calls.append({"id":"AUTO-"+key,"selection":f"{team} {c['line']:+g}","source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":"spreads","team":team,"opponent":opp,"line":c["line"],"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":None,"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"scheduleUrl":url,"eventId":event,"evidenceStatus":"Explicit publisher transcript declaration; independent schedule match; full contextual review pending","provenance":"Publisher transcript; no inferred price, stake, speaker or reasoning"})
   if merge(data,ep,calls,now):
-   changed=True;item["autoPrepared"]=len(next(e for e in data["episodes"] if e.get("guid")==guid)["calls"])
+   changed=True;item["autoPrepared"]=len(calls)
  queue_path.parent.mkdir(parents=True,exist_ok=True)
  queue_path.write_text(json.dumps(queue,indent=2)+"\n",encoding="utf-8")
  if changed:write_snapshot(root,data)
