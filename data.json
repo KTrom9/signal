@@ -1193,7 +1193,10 @@
           "type": "Reported podcast pick",
           "reason": "Stronger schedule and an offensive matchup advantage.",
           "sourceUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros/episodes/top-3-bets-for-tuesday-ncaa-basketball-best-bets-amp-nhl-picks-today",
-          "timestamp": "05:22"
+          "timestamp": "05:22",
+          "startTime": "2026-12-16T02:00:00Z",
+          "gameDate": "2026-12-15",
+          "scheduleUrl": "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl"
         },
         {
           "selection": "NC State -1",
@@ -1206,7 +1209,10 @@
           "type": "Reported podcast pick",
           "reason": "Offensive efficiency and three-point shooting advantage.",
           "sourceUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros/episodes/top-3-bets-for-tuesday-ncaa-basketball-best-bets-amp-nhl-picks-today",
-          "timestamp": "07:43"
+          "timestamp": "07:43",
+          "startTime": "2026-12-16T00:00:00Z",
+          "gameDate": "2026-12-15",
+          "scheduleUrl": "https://goheels.com/news/2026/12/14/mens-basketball-to-meet-nc-state-in-greensboro"
         },
         {
           "selection": "New Jersey Devils -1.5 (+110 quoted)",
@@ -1219,7 +1225,10 @@
           "type": "Reported podcast pick",
           "reason": "Prior matchup results and home/road performance.",
           "sourceUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros/episodes/top-3-bets-for-tuesday-ncaa-basketball-best-bets-amp-nhl-picks-today",
-          "timestamp": "08:41"
+          "timestamp": "08:41",
+          "startTime": "2026-12-16T00:00:00Z",
+          "gameDate": "2026-12-15",
+          "scheduleUrl": "https://www.nhl.com/rangers/news/topic/pregame-notes/rangers-at-devils-pregame-notes-12-15-26"
         }
       ]
     },
@@ -1599,7 +1608,8 @@
       "scheduleUrl": "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl",
       "reportedUnits": null,
       "status": "pending",
-      "provenance": "Previously published reported podcast selection; game date independently confirmed. Original stake and unquoted prices not inferred."
+      "provenance": "Previously published reported podcast selection; game date independently confirmed. Original stake and unquoted prices not inferred.",
+      "startTime": "2026-12-16T02:00:00Z"
     },
     {
       "selection": "NC State -1",
@@ -1621,7 +1631,8 @@
       "scheduleUrl": "https://goheels.com/news/2026/12/14/mens-basketball-to-meet-nc-state-in-greensboro",
       "reportedUnits": null,
       "status": "pending",
-      "provenance": "Previously published reported podcast selection; game date independently confirmed. Original stake and unquoted prices not inferred."
+      "provenance": "Previously published reported podcast selection; game date independently confirmed. Original stake and unquoted prices not inferred.",
+      "startTime": "2026-12-16T00:00:00Z"
     },
     {
       "selection": "New Jersey Devils -1.5 (+110 quoted)",
@@ -1640,10 +1651,11 @@
       "handicapper": "Matt Perrault",
       "date": "2026-12-15",
       "gameDate": "2026-12-15",
-      "scheduleUrl": "https://www.nhl.com/devils/news/topic/game-day/njd-vs-nyr/12-15-2026/2026020539/preview-2026020539",
+      "scheduleUrl": "https://www.nhl.com/rangers/news/topic/pregame-notes/rangers-at-devils-pregame-notes-12-15-26",
       "reportedUnits": null,
       "status": "pending",
-      "provenance": "Previously published reported podcast selection; game date independently confirmed. Original stake and unquoted prices not inferred."
+      "provenance": "Previously published reported podcast selection; game date independently confirmed. Original stake and unquoted prices not inferred.",
+      "startTime": "2026-12-16T00:00:00Z"
     },
     {
       "team": "Buffalo Bills",
