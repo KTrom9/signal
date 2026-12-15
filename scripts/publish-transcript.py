@@ -50,6 +50,33 @@ def declarations(episode):
   if p is not None and abs(p)<100:continue
   found.append({"alias":name,"line":line,"quotedPrice":p,"seconds":max(0,int(stamp))})
  return found
+# Broad conversational cues are private review leads, never automatic selections.
+# Include nearby context and keep all full transcripts accessible to reviewers.
+REVIEW_CUE=re.compile(r"\b(?:give me|i(?:'ll| will) (?:lay|take|play|bet|ride)|i(?:'m| am) (?:taking|playing|betting|laying|going with)|we(?:'re| are) (?:taking|playing|betting|laying|going with)|(?:my|our|the) (?:official |best )?(?:picks?|bets?|plays?|selections?|card)|pick of the day|plays for (?:us|today)|(?:over|under|plus|minus)\s+(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b))\b",re.I)
+def review_leads(episode):
+ if episode.get("complete") is not True:return []
+ rows=episode.get("segments",[])
+ hits=[]
+ for i,row in enumerate(rows):
+  # Cues can cross segment boundaries; record offsets rather than republishing transcript text.
+  phrase=" ".join(str(x.get("text","")) for x in rows[i:i+2])
+  if REVIEW_CUE.search(phrase):hits.append(i)
+ # Merge overlapping evidence windows without dropping their cue indexes.
+ windows=[]
+ for i in hits:
+  lo=max(0,i-3);hi=min(len(rows)-1,i+4)
+  if windows and lo<=windows[-1]["endIndex"]:
+   windows[-1]["endIndex"]=max(hi,windows[-1]["endIndex"])
+   windows[-1]["cueIndexes"].append(i)
+  else:windows.append({"startIndex":lo,"endIndex":hi,"cueIndexes":[i]})
+ for w in windows:
+  w["startSeconds"]=rows[w["startIndex"]].get("start")
+  w["endSeconds"]=rows[w["endIndex"]].get("end")
+  w["status"]="candidate_only_context_review_required"
+ return windows
+def review_window(day,now):
+ today=now.astimezone(ET).date()
+ return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
 def schedule(sport,day):
  end=day+dt.timedelta(days=7)
  url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode({"dates":day.strftime("%Y%m%d")+"-"+end.strftime("%Y%m%d"),"groups":50,"limit":500})
@@ -121,9 +148,25 @@ def main(root,transcript_root,queue_path):
   if not guid or ep.get("source") not in SOURCES or ep.get("complete") is not True:continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
-  if queue.get(guid,{}).get("transcriptVersion")==version and queue.get(guid,{}).get("candidateVersion")==2:continue
+  active=review_window(ep["date"],now)
+  if not active:
+   if guid in queue:queue[guid]["activeBackfill"]=False
+   continue
+  prior=queue.get(guid,{})
+  if prior.get("transcriptVersion")==version and prior.get("candidateVersion")==3:
+   prior["activeBackfill"]=True
+   continue
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=2
+  item["candidateVersion"]=3
+  item["activeBackfill"]=True
+  item["priority"]=ep.get("priority",0)
+  item["reviewLeads"]=review_leads(ep)
+  item["reviewLeadCount"]=len(item["reviewLeads"])
+  reviewed=(data.get("episodeReviews") or {}).get(guid,{})
+  if reviewed.get("transcriptVersion")==version:
+   item["state"]="announced_card_reviewed_unresolved" if reviewed.get("unresolved") else "announced_card_reviewed"
+   item["verifiedIds"]=reviewed.get("verifiedIds",[])
+   item["unresolved"]=reviewed.get("unresolved",[])
   item["declarations"]=declarations(ep)
   item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item

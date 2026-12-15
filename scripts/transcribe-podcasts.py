@@ -15,7 +15,11 @@ FEEDS={
 CHUNK=1080
 OVERLAP=10
 MAX_BYTES=110*1024*1024
-BACKFILL_START="2026-11-16"
+BACKFILL_DAYS=60
+
+def in_window(row,now):
+ day=now.astimezone(ET_ZONE).date()
+ return (day-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()<=row.get("date","")<=day.isoformat()
 def read_url(url,limit):
  if urllib.parse.urlparse(url).scheme!="https": raise ValueError("HTTPS required")
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
@@ -35,7 +39,7 @@ def nowiso(): return dt.datetime.now(UTC).isoformat()
 def read_feed(source,url,now):
  root=ET.fromstring(read_url(url,12*1024*1024))
  rows=[]
- floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=89)).isoformat()
+ floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
  for item in root.findall("./channel/item"):
   title=(item.findtext("title") or "").strip()
   try:
@@ -85,7 +89,8 @@ def choose_next(ready,state,now,partial):
           0 if partial(r) else 1,
           "" if isfresh else state["lastAttempt"].get(r["source"],""),
           -dt.datetime.fromisoformat(r["publishedAt"]).timestamp())
- return min(ready,key=rank) if ready else None
+ eligible=[r for r in ready if in_window(r,now)]
+ return min(eligible,key=rank) if eligible else None
 
 def discover(now=None):
  now=now or dt.datetime.now(UTC)
@@ -154,8 +159,9 @@ def save_publisher(row,published):
 
 def batch_publisher(state,now,fetch=publisher_transcript,max_items=50):
  cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
- rows=[r for r in state["episodes"].values() if r.get("transcriptLinks") and not complete(r) and (not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat())]
- rows.sort(key=lambda r:(r["date"]<cutoff,-dt.datetime.fromisoformat(r["publishedAt"]).timestamp(),r.get("priority",0)))
+ rows=[r for r in state["episodes"].values() if in_window(r,now) and r.get("transcriptLinks") and not complete(r) and (not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat())]
+ fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
+ rows.sort(key=lambda r:(0 if r["date"]>=fresh else 1 if r["date"]>=cutoff else 2,r.get("priority",0),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
  deadline=time.monotonic()+180
  count=0
  with ThreadPoolExecutor(max_workers=4) as pool:
@@ -231,7 +237,7 @@ def main():
   return
  if not candidate.exists(): return
  row=load(candidate,{})
- if complete(row):return
+ if complete(row) or not in_window(row,dt.datetime.now(UTC)):return
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
  current=state["episodes"][row["id"]]
  try:

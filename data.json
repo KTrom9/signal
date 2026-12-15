@@ -1813,12 +1813,12 @@
       "Sharp or Square original audio validation",
       "Boomer and Valenti remaining episodes, ambiguous calls and individual speaker attribution"
     ],
-    "notes": "Original historical records retained. Publisher batches prioritize new episodes and the existing 30-day backlog. Complete transcripts remain queued for full contextual review and verified score reconciliation; unreviewed candidates are not counted as historical results.",
+    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5–10 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
     "coverageStatus": "partial",
-    "inventoryStatus": "192 episodes discovered; 54 complete transcripts; 3 additional announced Daily Juice cards reviewed",
-    "targetStart": "2026-09-17",
+    "inventoryStatus": "60-day active window: 124 episodes discovered, 54 complete transcripts; older archive retained",
+    "targetStart": "2026-10-17",
     "targetEnd": "2026-12-15",
-    "targetDays": 90
+    "targetDays": 60
   },
   "feedResearch": {
     "Kickoff with Boomer and Valenti": {

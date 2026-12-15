@@ -71,4 +71,19 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(d["episodeArchive"],[prior])
   self.assertFalse(self.q.merge(d,ep,[c],now))
 
+ def test_60_day_cutoff_and_retention(self):
+  now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
+  old={"source":"The Daily Juice","date":"2026-10-16","publishedAt":"2026-10-16T06:00:00+00:00"}
+  edge=dict(old,date="2026-10-17",publishedAt="2026-10-17T06:00:00+00:00")
+  self.assertFalse(p.in_window(old,now))
+  self.assertTrue(p.in_window(edge,now))
+  self.assertIs(p.choose_next([old,edge],{"lastAttempt":{}},now,lambda r:False),edge)
+  self.assertEqual(len([old,edge]),2)
+  self.assertFalse(self.q.review_window(old["date"],now))
+  self.assertTrue(self.q.review_window(edge["date"],now))
+ def test_conversational_review_leads_not_auto_picks(self):
+  ep={"complete":True,"model":"publisher transcript","segments":[{"start":0,"end":2,"text":"We talked about last week."},{"start":2,"end":4,"text":"Give me"},{"start":4,"end":6,"text":"Utah State plus six."},{"start":6,"end":8,"text":"I'll lay it with the Vols."},{"start":8,"end":10,"text":"Our plays for today."}]}
+  self.assertTrue(self.q.review_leads(ep))
+  self.assertEqual(self.q.declarations(ep),[])
+  self.assertEqual(self.q.review_leads(dict(ep,complete=False)),[])
 if __name__=="__main__":unittest.main()
