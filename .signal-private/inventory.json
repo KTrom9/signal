@@ -1575,8 +1575,9 @@
       "guid": "8sTtFJMKxbo7xDE9e0jLDKxAhX5ujdku",
       "eligible": true,
       "priority": 0,
-      "state": "queued",
-      "transcriptLinks": []
+      "state": "transcribed",
+      "transcriptLinks": [],
+      "lastAttempt": "2026-12-15T23:35:33.112747+00:00"
     },
     "1b3b62302803f401960d7041": {
       "id": "1b3b62302803f401960d7041",
@@ -5076,23 +5077,23 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-15T21:52:56.059721+00:00",
+      "checkedAt": "2026-12-15T23:35:33.112747+00:00",
       "discovered": 58
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-15T21:52:56.059721+00:00",
+      "checkedAt": "2026-12-15T23:35:33.112747+00:00",
       "discovered": 34
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-15T21:52:56.059721+00:00",
+      "checkedAt": "2026-12-15T23:35:33.112747+00:00",
       "discovered": 32
     }
   },
   "lastAttempt": {
     "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
     "The Daily Juice": "2026-12-15T20:58:25.412222+00:00",
-    "Kickoff with Boomer and Valenti": "2026-12-15T21:52:56.059721+00:00"
+    "Kickoff with Boomer and Valenti": "2026-12-15T23:35:33.112747+00:00"
   }
 }
