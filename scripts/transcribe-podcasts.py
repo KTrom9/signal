@@ -53,16 +53,22 @@ def next_episode():
 
 def transcribe(row):
     from faster_whisper import WhisperModel
-    import av
+    import subprocess
+    import numpy as np
     with tempfile.TemporaryDirectory() as tmp:
         audio = pathlib.Path(tmp) / "episode.audio"
         audio.write_bytes(read_url(row["audioUrl"], LIMIT))
-        with av.open(str(audio)) as media:
-            duration = media.duration
-            if duration is None or duration > 25 * 60 * av.time_base:
-                raise ValueError("Audio exceeds dedicated segment duration limit")
+        # Decode independently of PyAV's changing av.open API. Limit the decoded duration.
+        pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(audio),
+                              "-map", "0:a:0", "-t", "1501", "-ac", "1", "-ar", "16000",
+                              "-f", "f32le", "pipe:1"], check=True, capture_output=True,
+                             timeout=90).stdout
+        samples = np.frombuffer(pcm, dtype="<f4").copy()
+        if not 0 < samples.size <= 1500 * 16000:
+            raise ValueError("Audio missing or exceeds dedicated segment duration limit")
+        print("Decoded audio seconds:", round(samples.size / 16000, 1), flush=True)
         model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
-        segments, info = model.transcribe(str(audio), language="en", beam_size=3, vad_filter=True,
+        segments, info = model.transcribe(samples, language="en", beam_size=3, vad_filter=True,
                                            condition_on_previous_text=False)
         text = [{"start":round(s.start,2),"end":round(s.end,2),"text":s.text.strip(),
                  "avgLogprob":round(s.avg_logprob,3)} for s in segments if s.text.strip()]
