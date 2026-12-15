@@ -1,7 +1,7 @@
-import {put} from '@vercel/blob';
+import {put,get} from '@vercel/blob';
 import {timingSafeEqual} from 'node:crypto';
 import data from '../data.json' with {type:'json'};
-import {activePicks,allowedSlot,slotPath,normalizeSharp,sharpRequest,matchQuotes} from '../lib/market-intelligence.js';
+import {activePicks,allowedSlot,slotPath,normalizeSharp,sharpRequest,matchQuotes,priorSlotTimes,privateComparisons} from '../lib/market-intelligence.js';
 const opts={access:'private',addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60};
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 async function request(url,key){
@@ -39,6 +39,11 @@ export default async function handler(req,res){
   }
   const finished=Date.now(),quotes=matchQuotes(picks,normalizeSharp(rows,finished));
   const snapshot={status:'available',provider:'SharpAPI',fetchedAt:new Date(finished).toISOString(),delaySeconds:60,partial,quotes};
+  const previous=await Promise.all(priorSlotTimes(now).map(async at=>{
+   try{const r=await get(slotPath(at),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;}catch{return null;}
+  }));
+  snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
+  console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(quotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
   await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:true,ifMatch:reservation.etag});
   return res.status(200).json({status:'saved',count:quotes.length,fetchedAt:snapshot.fetchedAt,partial,provider:'SharpAPI',tier:'free'});
  }catch(err){console.warn('Signal SharpAPI collection blocked:',String(err.message).slice(0,100));return res.status(503).json({status:'unavailable',reason:'Free-tier validation, provider response or storage failed'});}

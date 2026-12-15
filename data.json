@@ -1557,7 +1557,7 @@
     "status": "partial",
     "start": "2026-11-15",
     "end": "2026-12-14",
-    "oddsCollection": "SharpAPI scheduled; free-tier validation required",
+    "oddsCollection": "SharpAPI free tier verified; native half-hour peak schedule configured",
     "unresolved": [
       "Remaining Daily Juice episodes and exact teaser terms",
       "Sharp or Square original audio validation",
@@ -1565,7 +1565,7 @@
     ],
     "notes": "Original historical records retained. Publisher batches prioritize new episodes and the existing 30-day backlog. Complete transcripts remain queued for full contextual review and verified score reconciliation; unreviewed candidates are not counted as historical results.",
     "coverageStatus": "partial",
-    "inventoryStatus": "90-day feed discovery and bounded publisher batches configured",
+    "inventoryStatus": "192 discovered; 54 complete transcripts at last private inventory check; historical review in progress",
     "targetStart": "2026-09-17",
     "targetEnd": "2026-12-15",
     "targetDays": 90
