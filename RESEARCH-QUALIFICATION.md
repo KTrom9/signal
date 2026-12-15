@@ -1,6 +1,6 @@
 # Phase 5 — Research qualification and private QA intake
 
-No new source is authorized. Registry lifecycle: candidate → validation → QA → active; hold is a fail-closed screening state. Two prior promotional concerns are held; five candidates need evidence-based requalification. These are internal screening decisions, not accusations of misconduct. Existing three podcast feeds and all production jobs remain unchanged.
+No new source is authorized. Registry lifecycle: candidate → validation → QA → active; hold is a fail-closed screening state. Seven prior candidates are held following publishing-channel promotion screening; Eric Wright is in validation only. These are internal screening decisions, not accusations of misconduct. Existing three podcast feeds and all production jobs remain unchanged.
 
 ## Source qualification
 Before QA, document identity, freely accessible source, public losing-day recaps, pregame evidence, and independence from selling picks, premium memberships and promotional products/affiliate activity. Set approved HTTPS origins only after manual validation. Owner approval of publication is separate from following. Candidates are never activated through the UI.
@@ -15,3 +15,6 @@ First qualify one written source. Observe seven days with at least five verified
 
 ## Tests
 Vercel build executes existing market, preference, personalized view, profile, research gate tests and release syntax/seed consistency. Preview build is the deployment authority; no new GitHub Actions.
+
+## Screening audit — 2026-12-15
+Evidence links are recorded in the registry. Channel promotion does not prove individual compensation. Eric Wright's historical losing record is self-reported. No activation, scheduler modification, production publishing or data import is authorized. Existing podcast backfill stays outside this change.
