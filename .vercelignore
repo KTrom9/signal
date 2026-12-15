@@ -1,4 +1,7 @@
 .signal-private/
 .github/
-scripts/
+scripts/*
+!scripts/test-market-intelligence.mjs
+!scripts/check-release.mjs
 CLOUD-TRANSCRIPTION.md
+MARKET-INTELLIGENCE.md
