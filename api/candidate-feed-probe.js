@@ -1,0 +1,2 @@
+import {feeds,probe} from '../lib/candidate-feed-probe.js';
+export default async function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).json({error:'Read only'});if(process.env.VERCEL_ENV!=='preview')return res.status(404).json({error:'QA only'});res.setHeader('Cache-Control','public, max-age=900, s-maxage=3600');return res.status(200).json({checkedAt:new Date().toISOString(),validationOnly:true,feeds:await Promise.all(feeds.map(s=>probe(s)))});}
