@@ -12,11 +12,5 @@
         }
       ]
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/collect-odds",
-      "schedule": "0 15 * * *"
-    }
   ]
 }
