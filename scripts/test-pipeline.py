@@ -44,4 +44,30 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(len(p.published_segments(raw)),2)
  def test_reject_nontranscript(self):
   self.assertEqual(p.published_segments(b"<html>Not found</html>"),[])
+
+ q=module("immediate","publish-transcript.py")
+ def test_immediate_explicit_only(self):
+  ep={"model":"publisher transcript","complete":True,"segments":[{"start":12,"text":"Speaker 1: My pick is the Buffalo Bills minus 2.5 (-110)."},{"start":18,"text":"Speaker 2: I might bet the Jets minus 3."},{"start":25,"text":"Speaker 1: Last week I bet the Bills minus 2.5."},{"start":30,"text":"Speaker 1: I took the Bears plus 3 if the weather improves."}]}
+  self.assertEqual(self.q.declarations(ep),[{"alias":"Buffalo Bills","line":-2.5,"quotedPrice":-110,"seconds":12}])
+  self.assertEqual(self.q.declarations(dict(ep,complete=False)),[])
+  self.assertEqual(self.q.declarations(dict(ep,model="faster-whisper")),[])
+ def test_immediate_unique_match(self):
+  now=self.q.iso("2026-12-15T20:00:00Z")
+  e={"id":"1","competitions":[{"date":"2026-12-20T18:00:00Z","status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
+  events=[("NFL",e,"https://example.invalid")]
+  c={"alias":"Buffalo Bills","line":-2.5}
+  self.assertEqual(self.q.match(c,events,now,now)[2:4],("Buffalo Bills","Chicago Bears"))
+  self.assertIsNone(self.q.match(c,events+events,now,now))
+ def test_immediate_merge_preserves_records(self):
+  now=self.q.iso("2026-12-15T20:00:00Z")
+  prior={"source":"Sharp or Square","date":"2026-12-14","url":"https://example.invalid/old","calls":[{"selection":"old"}]}
+  d={"episodes":[prior],"history":[{"id":"historical"}],"pendingPicks":[{"id":"pending"}]}
+  ep={"source":"Sharp or Square","date":"2026-12-15","guid":"new","publishedAt":"2026-12-15T18:00:00Z","title":"NFL preview","sourceUrl":"https://example.invalid/new"}
+  c={"id":"new-pick","source":"Sharp or Square","date":"2026-12-15","team":"Buffalo Bills","opponent":"Chicago Bears","market":"spreads","line":-2.5}
+  self.assertTrue(self.q.merge(d,ep,[c,c],now))
+  self.assertEqual(len(d["pendingPicks"]),2)
+  self.assertEqual(d["history"],[{"id":"historical"}])
+  self.assertEqual(d["episodeArchive"],[prior])
+  self.assertFalse(self.q.merge(d,ep,[c],now))
+
 if __name__=="__main__":unittest.main()

@@ -17,6 +17,7 @@ on:
       - '.github/workflows/signal-transcription.yml'
       - 'scripts/score-candidates.py'
       - 'scripts/test-pipeline.py'
+      - 'scripts/publish-transcript.py'
 permissions:
   contents: write
 concurrency:
@@ -43,7 +44,7 @@ jobs:
             git switch -c signal-transcripts
           fi
           mkdir -p /tmp/signal-pipeline
-          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -66,6 +67,12 @@ jobs:
             python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_version())'
             python /tmp/signal-pipeline/transcribe-podcasts.py
           fi
+      - name: Extract explicit declarations immediately and queue full review
+        if: success()
+        run: |
+          git fetch origin main
+          git worktree add --detach /tmp/signal-publish FETCH_HEAD
+          python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Preserve private queue, scores and transcripts
         if: always()
         run: |
@@ -75,4 +82,13 @@ jobs:
               git commit -m 'Archive unreviewed Signal machine transcript'
               git push origin HEAD:refs/heads/signal-transcripts
             fi
+          fi
+      - name: Publish verified subset without another schedule
+        if: success()
+        run: |
+          if test -d /tmp/signal-publish && ! git -C /tmp/signal-publish diff --quiet -- data.json index.html; then
+            git -C /tmp/signal-publish add data.json index.html
+            git -C /tmp/signal-publish commit -m 'Publish explicit podcast selections; contextual review pending'
+            # Non-force push: if another publisher changed main, leave the full private transcript for recovery.
+            git -C /tmp/signal-publish push origin HEAD:refs/heads/main
           fi
