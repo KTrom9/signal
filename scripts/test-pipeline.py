@@ -47,10 +47,11 @@ class PipelineTests(unittest.TestCase):
 
  q=module("immediate","publish-transcript.py")
  def test_immediate_explicit_only(self):
-  ep={"model":"publisher transcript","complete":True,"segments":[{"start":12,"text":"Speaker 1: My pick is the Buffalo Bills minus 2.5 (-110)."},{"start":18,"text":"Speaker 2: I might bet the Jets minus 3."},{"start":25,"text":"Speaker 1: Last week I bet the Bills minus 2.5."},{"start":30,"text":"Speaker 1: I took the Bears plus 3 if the weather improves."}]}
+  ep={"model":"publisher transcript","complete":True,"segments":[{"start":12,"text":"Speaker 1: My pick is the Buffalo Bills minus 2.5 (-110)."},{"start":16,"text":"Speaker 1: That is the official selection."},{"start":18,"text":"Speaker 2: I might bet the Jets minus 3."},{"start":25,"text":"Speaker 1: Last week I bet the Bills minus 2.5."},{"start":30,"text":"Speaker 1: I took the Bears plus 3 if the weather improves."}]}
   self.assertEqual(self.q.declarations(ep),[{"alias":"Buffalo Bills","line":-2.5,"quotedPrice":-110,"seconds":12}])
   self.assertEqual(self.q.declarations(dict(ep,complete=False)),[])
   self.assertEqual(self.q.declarations(dict(ep,model="faster-whisper")),[])
+  self.assertEqual(self.q.declarations({"model":"publisher transcript","complete":True,"segments":[{"start":1,"text":"My pick is the Bills minus 3. Only if the quarterback plays."}]}),[])
  def test_immediate_unique_match(self):
   now=self.q.iso("2026-12-15T20:00:00Z")
   e={"id":"1","competitions":[{"date":"2026-12-20T18:00:00Z","status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}

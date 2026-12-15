@@ -8,7 +8,7 @@ LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketb
 SOURCES={"The Daily Juice","Sharp or Square","Kickoff with Boomer and Valenti"}
 # Narrow direct, first-person, signed full-game spread declarations only.
 # Other markets and indirect language go to the full-review queue, never inferred.
-DECLARATION=re.compile(r"^(?:my (?:official |best )?(?:pick|bet|play) is|i (?:already )?(?:bet|played|took)|i(?:'m| am) taking)\s+(?:the\s+)?(.+?)\s+(?:at\s+)?(minus|plus|[+-])\s*(\d{1,2}(?:\.\d+)?)(?:\s*(?:points?))?(?:\s*\(?([+-]\d{3,4})\)?)?(?:\s+because\s+[^.!?]+)?[.!]?$",re.I)
+DECLARATION=re.compile(r"^(?:my (?:official |best )?(?:pick|bet|play) is)\s+(?:the\s+)?(.+?)\s+(?:at\s+)?(minus|plus|[+-])\s*(\d{1,2}(?:\.\d+)?)(?:\s*(?:points?))?(?:\s*\(?([+-]\d{3,4})\)?)?(?:\s+because\s+[^.!?]+)?[.!]?$",re.I)
 EXCLUDED=re.compile(r"\b(if|unless|maybe|might|would|could|lean|consider|assuming|wait|yesterday|last week|last night|last game|teaser|tease|parlay|first half|second half|quarter|period|prop|alternate|team total|regulation|not|quote|said)\b",re.I)
 def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
@@ -35,8 +35,11 @@ def sentences(segments):
 def declarations(episode):
  if episode.get("model")!="publisher transcript" or episode.get("complete") is not True:return []
  found=[]
- for stamp,s in sentences(episode.get("segments",[])):
-  if EXCLUDED.search(s):continue
+ rows=list(sentences(episode.get("segments",[])))
+ for i,(stamp,s) in enumerate(rows):
+  # A condition or correction in the adjacent sentence is not a verified selection.
+  context=" ".join(x[1] for x in rows[max(0,i-1):i+2])
+  if EXCLUDED.search(context):continue
   m=DECLARATION.fullmatch(s)
   if not m:continue
   name,sign,value,price=m.groups()
@@ -68,7 +71,7 @@ def match(candidate,events,now,published):
     for i,x in enumerate(teams):
      team=x["team"];other=teams[1-i]["team"]
      # Do not use city-only aliases or abbreviations for automatic release.
-     names={norm(team.get(k,"")) for k in ("displayName","shortDisplayName","name")}-{""}
+     names={norm(team.get("displayName",""))}-{""}
      if norm(candidate["alias"]) not in names:continue
      if not team.get("displayName") or not other.get("displayName") or not e.get("id"):continue
      matches.append((sport,str(e["id"]),team["displayName"],other["displayName"],start,url))
@@ -103,7 +106,8 @@ def merge(data,episode,calls,now):
 def write_snapshot(root,data):
  root=pathlib.Path(root);path=root/"index.html";html=path.read_text(encoding="utf-8")
  a=html.index("const SEED=")+len("const SEED=");b=html.index("; let d=SEED",a)
- json.loads(html[a:b]) # Never overwrite an unrecognized embedded snapshot.
+ old=json.loads(html[a:b]) # Never overwrite an unrecognized embedded snapshot.
+ if old!=json.loads((root/"data.json").read_text(encoding="utf-8")):raise ValueError("Published seed/data mismatch")
  payload=json.dumps(data,ensure_ascii=True,separators=(",",":")).replace("<",r"\u003c")
  (root/"data.json").write_text(json.dumps(data,ensure_ascii=True,indent=2)+"\n",encoding="utf-8")
  path.write_text(html[:a]+payload+html[b:],encoding="utf-8")
@@ -118,7 +122,7 @@ def main(root,transcript_root,queue_path):
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
   if queue.get(guid,{}).get("transcriptVersion")==version:continue
-  item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPublished":0,"reviewedAt":None}
+  item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
   queue[guid]=item
   if ep["date"]!=now.astimezone(ET).date().isoformat():continue
   prev=next((x for x in data.get("episodes",[]) if x.get("source")==ep["source"]),None)
@@ -151,7 +155,7 @@ def main(root,transcript_root,queue_path):
    key=hashlib.sha256(f"{guid}|{sport}|{event}|{team}|{c['line']}".encode()).hexdigest()[:20]
    calls.append({"id":"AUTO-"+key,"selection":f"{team} {c['line']:+g}","source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":"spreads","team":team,"opponent":opp,"line":c["line"],"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":None,"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"scheduleUrl":url,"eventId":event,"evidenceStatus":"Explicit publisher transcript declaration; independent schedule match; full contextual review pending","provenance":"Publisher transcript; no inferred price, stake, speaker or reasoning"})
   if merge(data,ep,calls,now):
-   changed=True;item["autoPublished"]=len(next(e for e in data["episodes"] if e.get("guid")==guid)["calls"])
+   changed=True;item["autoPrepared"]=len(next(e for e in data["episodes"] if e.get("guid")==guid)["calls"])
  queue_path.parent.mkdir(parents=True,exist_ok=True)
  queue_path.write_text(json.dumps(queue,indent=2)+"\n",encoding="utf-8")
  if changed:write_snapshot(root,data)
