@@ -11,7 +11,25 @@
       "guid": "c4ba8107-af2c-4c98-acce-b52100690d22",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c4ba8107-af2c-4c98-acce-b52100690d22/transcript?format=SubRip&t=1797316166",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c4ba8107-af2c-4c98-acce-b52100690d22/transcript?format=WebVTT&t=1797316166",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c4ba8107-af2c-4c98-acce-b52100690d22/transcript?format=TextWithTimestamps&t=1797316166",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c4ba8107-af2c-4c98-acce-b52100690d22/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "94fb6e0b328801f3bea210d1": {
       "id": "94fb6e0b328801f3bea210d1",
@@ -24,7 +42,25 @@
       "guid": "2e6400c4-e004-49ae-a49a-b520006a8db8",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/2e6400c4-e004-49ae-a49a-b520006a8db8/transcript?format=SubRip&t=1797230031",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/2e6400c4-e004-49ae-a49a-b520006a8db8/transcript?format=WebVTT&t=1797230031",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/2e6400c4-e004-49ae-a49a-b520006a8db8/transcript?format=TextWithTimestamps&t=1797230031",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/2e6400c4-e004-49ae-a49a-b520006a8db8/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "04231d6427da9454d157d7d8": {
       "id": "04231d6427da9454d157d7d8",
@@ -37,7 +73,25 @@
       "guid": "f96ffd37-279b-4dc0-b15c-b51f00630ba3",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f96ffd37-279b-4dc0-b15c-b51f00630ba3/transcript?format=SubRip&t=1797142127",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f96ffd37-279b-4dc0-b15c-b51f00630ba3/transcript?format=WebVTT&t=1797142127",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f96ffd37-279b-4dc0-b15c-b51f00630ba3/transcript?format=TextWithTimestamps&t=1797142127",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f96ffd37-279b-4dc0-b15c-b51f00630ba3/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "5e25c3a322bb4d783ed313eb": {
       "id": "5e25c3a322bb4d783ed313eb",
@@ -50,7 +104,25 @@
       "guid": "c37c6313-9c7d-42bf-937b-b51e005c2ad1",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c37c6313-9c7d-42bf-937b-b51e005c2ad1/transcript?format=SubRip&t=1797054061",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c37c6313-9c7d-42bf-937b-b51e005c2ad1/transcript?format=WebVTT&t=1797054061",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c37c6313-9c7d-42bf-937b-b51e005c2ad1/transcript?format=TextWithTimestamps&t=1797054061",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c37c6313-9c7d-42bf-937b-b51e005c2ad1/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "7c095942c63e02ab4c434620": {
       "id": "7c095942c63e02ab4c434620",
@@ -63,7 +135,25 @@
       "guid": "20caac96-c5b0-4c14-af73-b51d006b1259",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/20caac96-c5b0-4c14-af73-b51d006b1259/transcript?format=SubRip&t=1796971018",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/20caac96-c5b0-4c14-af73-b51d006b1259/transcript?format=WebVTT&t=1796971018",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/20caac96-c5b0-4c14-af73-b51d006b1259/transcript?format=TextWithTimestamps&t=1796971018",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/20caac96-c5b0-4c14-af73-b51d006b1259/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "4d75e8ddc09453db9c4bb470": {
       "id": "4d75e8ddc09453db9c4bb470",
@@ -76,7 +166,25 @@
       "guid": "388e5d12-c751-49b4-adce-b51c00706345",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/388e5d12-c751-49b4-adce-b51c00706345/transcript?format=SubRip&t=1796885664",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/388e5d12-c751-49b4-adce-b51c00706345/transcript?format=WebVTT&t=1796885664",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/388e5d12-c751-49b4-adce-b51c00706345/transcript?format=TextWithTimestamps&t=1796885664",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/388e5d12-c751-49b4-adce-b51c00706345/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "e74dc84014aab65b8758e53e": {
       "id": "e74dc84014aab65b8758e53e",
@@ -89,7 +197,25 @@
       "guid": "95c6ea5b-94fe-4897-b4d0-b51b005fb758",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/95c6ea5b-94fe-4897-b4d0-b51b005fb758/transcript?format=SubRip&t=1796795477",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/95c6ea5b-94fe-4897-b4d0-b51b005fb758/transcript?format=WebVTT&t=1796795477",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/95c6ea5b-94fe-4897-b4d0-b51b005fb758/transcript?format=TextWithTimestamps&t=1796795477",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/95c6ea5b-94fe-4897-b4d0-b51b005fb758/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "d21775db0ad4de6e6747f6bd": {
       "id": "d21775db0ad4de6e6747f6bd",
@@ -102,7 +228,25 @@
       "guid": "93632415-d989-46c6-ae3c-b51a006f578e",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/93632415-d989-46c6-ae3c-b51a006f578e/transcript?format=SubRip&t=1796712465",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/93632415-d989-46c6-ae3c-b51a006f578e/transcript?format=WebVTT&t=1796712465",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/93632415-d989-46c6-ae3c-b51a006f578e/transcript?format=TextWithTimestamps&t=1796712465",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/93632415-d989-46c6-ae3c-b51a006f578e/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "64778770d8c96ef5c0cda638": {
       "id": "64778770d8c96ef5c0cda638",
@@ -115,7 +259,25 @@
       "guid": "9a73c222-bba6-44b6-b0f0-b519007209a7",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9a73c222-bba6-44b6-b0f0-b519007209a7/transcript?format=SubRip&t=1796634052",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9a73c222-bba6-44b6-b0f0-b519007209a7/transcript?format=WebVTT&t=1796634052",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9a73c222-bba6-44b6-b0f0-b519007209a7/transcript?format=TextWithTimestamps&t=1796634052",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9a73c222-bba6-44b6-b0f0-b519007209a7/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "fc8b1a3dcfe0cab8dc863610": {
       "id": "fc8b1a3dcfe0cab8dc863610",
@@ -128,7 +290,25 @@
       "guid": "91a139f2-f97f-4ce0-9a40-b51800610c63",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/91a139f2-f97f-4ce0-9a40-b51800610c63/transcript?format=SubRip&t=1796634164",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/91a139f2-f97f-4ce0-9a40-b51800610c63/transcript?format=WebVTT&t=1796634164",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/91a139f2-f97f-4ce0-9a40-b51800610c63/transcript?format=TextWithTimestamps&t=1796634164",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/91a139f2-f97f-4ce0-9a40-b51800610c63/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "b9cfd25a374c08cf0656abe1": {
       "id": "b9cfd25a374c08cf0656abe1",
@@ -141,7 +321,25 @@
       "guid": "92ee11f8-2c14-422f-8847-b5170078b827",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/92ee11f8-2c14-422f-8847-b5170078b827/transcript?format=SubRip&t=1796632673",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/92ee11f8-2c14-422f-8847-b5170078b827/transcript?format=WebVTT&t=1796632673",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/92ee11f8-2c14-422f-8847-b5170078b827/transcript?format=TextWithTimestamps&t=1796632673",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/92ee11f8-2c14-422f-8847-b5170078b827/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "3c89849a643ecfe71b0e934f": {
       "id": "3c89849a643ecfe71b0e934f",
@@ -154,7 +352,25 @@
       "guid": "d53b5c65-9816-4c36-9b8f-b5160076b820",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d53b5c65-9816-4c36-9b8f-b5160076b820/transcript?format=SubRip&t=1796368610",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d53b5c65-9816-4c36-9b8f-b5160076b820/transcript?format=WebVTT&t=1796368610",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d53b5c65-9816-4c36-9b8f-b5160076b820/transcript?format=TextWithTimestamps&t=1796368610",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d53b5c65-9816-4c36-9b8f-b5160076b820/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "ed47b9cfff2103a4b2914ae4": {
       "id": "ed47b9cfff2103a4b2914ae4",
@@ -167,7 +383,25 @@
       "guid": "8845c809-ab65-4c72-8352-b515006a365a",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8845c809-ab65-4c72-8352-b515006a365a/transcript?format=SubRip&t=1796279361",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8845c809-ab65-4c72-8352-b515006a365a/transcript?format=WebVTT&t=1796279361",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8845c809-ab65-4c72-8352-b515006a365a/transcript?format=TextWithTimestamps&t=1796279361",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8845c809-ab65-4c72-8352-b515006a365a/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "28e46e83dc90844c22385f0e": {
       "id": "28e46e83dc90844c22385f0e",
@@ -180,7 +414,25 @@
       "guid": "469c98cc-691c-4bbe-aec1-b514005f1927",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/469c98cc-691c-4bbe-aec1-b514005f1927/transcript?format=SubRip&t=1796190484",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/469c98cc-691c-4bbe-aec1-b514005f1927/transcript?format=WebVTT&t=1796190484",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/469c98cc-691c-4bbe-aec1-b514005f1927/transcript?format=TextWithTimestamps&t=1796190484",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/469c98cc-691c-4bbe-aec1-b514005f1927/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "bd67add01285bc8ff2489e1e": {
       "id": "bd67add01285bc8ff2489e1e",
@@ -193,7 +445,25 @@
       "guid": "1eecd62e-df0f-4888-921f-b51300727de5",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1eecd62e-df0f-4888-921f-b51300727de5/transcript?format=SubRip&t=1796108300",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1eecd62e-df0f-4888-921f-b51300727de5/transcript?format=WebVTT&t=1796108300",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1eecd62e-df0f-4888-921f-b51300727de5/transcript?format=TextWithTimestamps&t=1796108300",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1eecd62e-df0f-4888-921f-b51300727de5/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "2df3b25dffaa61d9a09a0e99": {
       "id": "2df3b25dffaa61d9a09a0e99",
@@ -206,7 +476,25 @@
       "guid": "ddd4a7e8-7186-4515-ac9e-b5120060d466",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ddd4a7e8-7186-4515-ac9e-b5120060d466/transcript?format=SubRip&t=1796018045",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ddd4a7e8-7186-4515-ac9e-b5120060d466/transcript?format=WebVTT&t=1796018045",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ddd4a7e8-7186-4515-ac9e-b5120060d466/transcript?format=TextWithTimestamps&t=1796018045",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ddd4a7e8-7186-4515-ac9e-b5120060d466/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "a6a7e8117b4b01701e0e9056": {
       "id": "a6a7e8117b4b01701e0e9056",
@@ -219,7 +507,25 @@
       "guid": "34e5bc8b-ec0d-40a1-8e6f-b511006f2950",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/34e5bc8b-ec0d-40a1-8e6f-b511006f2950/transcript?format=SubRip&t=1795934765",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/34e5bc8b-ec0d-40a1-8e6f-b511006f2950/transcript?format=WebVTT&t=1795934765",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/34e5bc8b-ec0d-40a1-8e6f-b511006f2950/transcript?format=TextWithTimestamps&t=1795934765",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/34e5bc8b-ec0d-40a1-8e6f-b511006f2950/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "e32ba40362c9deab6bddb3f5": {
       "id": "e32ba40362c9deab6bddb3f5",
@@ -232,7 +538,25 @@
       "guid": "f059d2b9-ade6-4c1f-a2d8-b510007be9e0",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f059d2b9-ade6-4c1f-a2d8-b510007be9e0/transcript?format=SubRip&t=1795851158",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f059d2b9-ade6-4c1f-a2d8-b510007be9e0/transcript?format=WebVTT&t=1795851158",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f059d2b9-ade6-4c1f-a2d8-b510007be9e0/transcript?format=TextWithTimestamps&t=1795851158",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/f059d2b9-ade6-4c1f-a2d8-b510007be9e0/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "88c9953559e784c34d330329": {
       "id": "88c9953559e784c34d330329",
@@ -245,7 +569,25 @@
       "guid": "b5a9f437-8897-4ad4-920c-b50d004aaf7f",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b5a9f437-8897-4ad4-920c-b50d004aaf7f/transcript?format=SubRip&t=1795582536",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b5a9f437-8897-4ad4-920c-b50d004aaf7f/transcript?format=WebVTT&t=1795582536",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b5a9f437-8897-4ad4-920c-b50d004aaf7f/transcript?format=TextWithTimestamps&t=1795582536",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b5a9f437-8897-4ad4-920c-b50d004aaf7f/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "8bad8f3c1ea4a49de9abf6cd": {
       "id": "8bad8f3c1ea4a49de9abf6cd",
@@ -258,7 +600,25 @@
       "guid": "75842df3-c409-4264-b750-b50c00751a9c",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/75842df3-c409-4264-b750-b50c00751a9c/transcript?format=SubRip&t=1795504177",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/75842df3-c409-4264-b750-b50c00751a9c/transcript?format=WebVTT&t=1795504177",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/75842df3-c409-4264-b750-b50c00751a9c/transcript?format=TextWithTimestamps&t=1795504177",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/75842df3-c409-4264-b750-b50c00751a9c/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "4c83a8ef898c0224ae732d9c": {
       "id": "4c83a8ef898c0224ae732d9c",
@@ -271,7 +631,25 @@
       "guid": "7a8a2933-cf14-45e9-ac48-b50b0079d5a4",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7a8a2933-cf14-45e9-ac48-b50b0079d5a4/transcript?format=SubRip&t=1795418849",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7a8a2933-cf14-45e9-ac48-b50b0079d5a4/transcript?format=WebVTT&t=1795418849",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7a8a2933-cf14-45e9-ac48-b50b0079d5a4/transcript?format=TextWithTimestamps&t=1795418849",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7a8a2933-cf14-45e9-ac48-b50b0079d5a4/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "7be4216bbe7a3c403c624bc5": {
       "id": "7be4216bbe7a3c403c624bc5",
@@ -284,7 +662,25 @@
       "guid": "0ccbae60-d55a-491a-a0d2-b50a0088a05a",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0ccbae60-d55a-491a-a0d2-b50a0088a05a/transcript?format=SubRip&t=1795335553",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0ccbae60-d55a-491a-a0d2-b50a0088a05a/transcript?format=WebVTT&t=1795335553",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0ccbae60-d55a-491a-a0d2-b50a0088a05a/transcript?format=TextWithTimestamps&t=1795335553",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0ccbae60-d55a-491a-a0d2-b50a0088a05a/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "09a0c7a6ae68502471cd50b7": {
       "id": "09a0c7a6ae68502471cd50b7",
@@ -297,7 +693,25 @@
       "guid": "73d6b4ec-084b-4e3d-ab79-b509007219f3",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/73d6b4ec-084b-4e3d-ab79-b509007219f3/transcript?format=SubRip&t=1795244204",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/73d6b4ec-084b-4e3d-ab79-b509007219f3/transcript?format=WebVTT&t=1795244204",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/73d6b4ec-084b-4e3d-ab79-b509007219f3/transcript?format=TextWithTimestamps&t=1795244204",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/73d6b4ec-084b-4e3d-ab79-b509007219f3/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "81b920094d963bc05a9ac452": {
       "id": "81b920094d963bc05a9ac452",
@@ -310,7 +724,25 @@
       "guid": "8d069a41-13c2-4c44-b771-b508006300bb",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8d069a41-13c2-4c44-b771-b508006300bb/transcript?format=SubRip&t=1795154562",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8d069a41-13c2-4c44-b771-b508006300bb/transcript?format=WebVTT&t=1795154562",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8d069a41-13c2-4c44-b771-b508006300bb/transcript?format=TextWithTimestamps&t=1795154562",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/8d069a41-13c2-4c44-b771-b508006300bb/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "9fb1a23d287c9fa5eaeb45de": {
       "id": "9fb1a23d287c9fa5eaeb45de",
@@ -323,7 +755,25 @@
       "guid": "48aca890-8fae-498c-aba6-b50700728e5e",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/48aca890-8fae-498c-aba6-b50700728e5e/transcript?format=SubRip&t=1795071928",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/48aca890-8fae-498c-aba6-b50700728e5e/transcript?format=WebVTT&t=1795071928",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/48aca890-8fae-498c-aba6-b50700728e5e/transcript?format=TextWithTimestamps&t=1795071928",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/48aca890-8fae-498c-aba6-b50700728e5e/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "368b35f605e9705e5282840d": {
       "id": "368b35f605e9705e5282840d",
@@ -336,7 +786,25 @@
       "guid": "7656e844-d6b7-4288-9145-b506006d9066",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7656e844-d6b7-4288-9145-b506006d9066/transcript?format=SubRip&t=1794984131",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7656e844-d6b7-4288-9145-b506006d9066/transcript?format=WebVTT&t=1794984131",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7656e844-d6b7-4288-9145-b506006d9066/transcript?format=TextWithTimestamps&t=1794984131",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7656e844-d6b7-4288-9145-b506006d9066/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "638f8e751f18d382f31e004d": {
       "id": "638f8e751f18d382f31e004d",
@@ -349,7 +817,25 @@
       "guid": "e5ad7d06-8f92-4b43-9f85-b505006c208f",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/e5ad7d06-8f92-4b43-9f85-b505006c208f/transcript?format=SubRip&t=1794897312",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/e5ad7d06-8f92-4b43-9f85-b505006c208f/transcript?format=WebVTT&t=1794897312",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/e5ad7d06-8f92-4b43-9f85-b505006c208f/transcript?format=TextWithTimestamps&t=1794897312",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/e5ad7d06-8f92-4b43-9f85-b505006c208f/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "90d8a5de7525273ce57baa72": {
       "id": "90d8a5de7525273ce57baa72",
@@ -362,7 +848,25 @@
       "guid": "7b94718e-bc1d-4d53-a686-b5040058c19f",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7b94718e-bc1d-4d53-a686-b5040058c19f/transcript?format=SubRip&t=1794806680",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7b94718e-bc1d-4d53-a686-b5040058c19f/transcript?format=WebVTT&t=1794806680",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7b94718e-bc1d-4d53-a686-b5040058c19f/transcript?format=TextWithTimestamps&t=1794806680",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7b94718e-bc1d-4d53-a686-b5040058c19f/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "0fdd427f0177004c1e681efb": {
       "id": "0fdd427f0177004c1e681efb",
@@ -375,8 +879,26 @@
       "guid": "0dbebeb2-e63e-4682-acb5-b52101254827",
       "eligible": true,
       "priority": 0,
-      "state": "partial",
-      "lastAttempt": "2026-12-15T19:20:20.767605+00:00"
+      "state": "transcribed",
+      "lastAttempt": "2026-12-15T20:15:16.098746+00:00",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0dbebeb2-e63e-4682-acb5-b52101254827/transcript?format=SubRip&t=1797357638",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0dbebeb2-e63e-4682-acb5-b52101254827/transcript?format=WebVTT&t=1797357638",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0dbebeb2-e63e-4682-acb5-b52101254827/transcript?format=TextWithTimestamps&t=1797357638",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/0dbebeb2-e63e-4682-acb5-b52101254827/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "13670d92f4a4d88ba41b2e75": {
       "id": "13670d92f4a4d88ba41b2e75",
@@ -389,7 +911,25 @@
       "guid": "1285c0c1-b7b9-4022-a3d4-b5200014bef0",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1285c0c1-b7b9-4022-a3d4-b5200014bef0/transcript?format=SubRip&t=1797265063",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1285c0c1-b7b9-4022-a3d4-b5200014bef0/transcript?format=WebVTT&t=1797265063",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1285c0c1-b7b9-4022-a3d4-b5200014bef0/transcript?format=TextWithTimestamps&t=1797265063",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/1285c0c1-b7b9-4022-a3d4-b5200014bef0/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "2fda9f3d676a9ce40e41e5bd": {
       "id": "2fda9f3d676a9ce40e41e5bd",
@@ -402,7 +942,25 @@
       "guid": "7358ea47-ab55-4416-8358-b51f0112fca7",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7358ea47-ab55-4416-8358-b51f0112fca7/transcript?format=SubRip&t=1797180293",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7358ea47-ab55-4416-8358-b51f0112fca7/transcript?format=WebVTT&t=1797180293",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7358ea47-ab55-4416-8358-b51f0112fca7/transcript?format=TextWithTimestamps&t=1797180293",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/7358ea47-ab55-4416-8358-b51f0112fca7/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "a623d0df6806b61a6d7c470b": {
       "id": "a623d0df6806b61a6d7c470b",
@@ -415,7 +973,25 @@
       "guid": "85e88860-f3c2-4b1e-97d8-b51c012009d0",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/85e88860-f3c2-4b1e-97d8-b51c012009d0/transcript?format=SubRip&t=1796924584",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/85e88860-f3c2-4b1e-97d8-b51c012009d0/transcript?format=WebVTT&t=1796924584",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/85e88860-f3c2-4b1e-97d8-b51c012009d0/transcript?format=TextWithTimestamps&t=1796924584",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/85e88860-f3c2-4b1e-97d8-b51c012009d0/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "a92f5128428268b5922b0b33": {
       "id": "a92f5128428268b5922b0b33",
@@ -428,7 +1004,25 @@
       "guid": "d4c147c2-1132-42ce-8f53-b51a01391aad",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4c147c2-1132-42ce-8f53-b51a01391aad/transcript?format=SubRip&t=1796757220",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4c147c2-1132-42ce-8f53-b51a01391aad/transcript?format=WebVTT&t=1796757220",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4c147c2-1132-42ce-8f53-b51a01391aad/transcript?format=TextWithTimestamps&t=1796757220",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/d4c147c2-1132-42ce-8f53-b51a01391aad/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "9a4fa4a0c51806a857a96307": {
       "id": "9a4fa4a0c51806a857a96307",
@@ -441,7 +1035,25 @@
       "guid": "9297118f-223e-448e-9dd4-b51900189365",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9297118f-223e-448e-9dd4-b51900189365/transcript?format=SubRip&t=1796633716",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9297118f-223e-448e-9dd4-b51900189365/transcript?format=WebVTT&t=1796633716",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9297118f-223e-448e-9dd4-b51900189365/transcript?format=TextWithTimestamps&t=1796633716",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/9297118f-223e-448e-9dd4-b51900189365/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "1163a6ae337b59d50896f302": {
       "id": "1163a6ae337b59d50896f302",
@@ -454,7 +1066,25 @@
       "guid": "94ebfb66-5ef2-44c8-a246-b5180112d67e",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94ebfb66-5ef2-44c8-a246-b5180112d67e/transcript?format=SubRip&t=1796633473",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94ebfb66-5ef2-44c8-a246-b5180112d67e/transcript?format=WebVTT&t=1796633473",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94ebfb66-5ef2-44c8-a246-b5180112d67e/transcript?format=TextWithTimestamps&t=1796633473",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94ebfb66-5ef2-44c8-a246-b5180112d67e/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "7199ec5cd5c5834f28148b1b": {
       "id": "7199ec5cd5c5834f28148b1b",
@@ -467,7 +1097,25 @@
       "guid": "c256e078-3626-45ec-bf33-b5150120714d",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c256e078-3626-45ec-bf33-b5150120714d/transcript?format=SubRip&t=1796319746",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c256e078-3626-45ec-bf33-b5150120714d/transcript?format=WebVTT&t=1796319746",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c256e078-3626-45ec-bf33-b5150120714d/transcript?format=TextWithTimestamps&t=1796319746",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c256e078-3626-45ec-bf33-b5150120714d/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "cd18ef103416258cd4958af6": {
       "id": "cd18ef103416258cd4958af6",
@@ -480,7 +1128,25 @@
       "guid": "af3d43a8-d65a-4f89-beda-b5130133b3a1",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/af3d43a8-d65a-4f89-beda-b5130133b3a1/transcript?format=SubRip&t=1796153122",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/af3d43a8-d65a-4f89-beda-b5130133b3a1/transcript?format=WebVTT&t=1796153122",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/af3d43a8-d65a-4f89-beda-b5130133b3a1/transcript?format=TextWithTimestamps&t=1796153122",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/af3d43a8-d65a-4f89-beda-b5130133b3a1/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "da80011523a6454c9200ce32": {
       "id": "da80011523a6454c9200ce32",
@@ -493,7 +1159,25 @@
       "guid": "c83f1012-9eec-4b3c-8b8f-b5120018985c",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c83f1012-9eec-4b3c-8b8f-b5120018985c/transcript?format=SubRip&t=1796002380",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c83f1012-9eec-4b3c-8b8f-b5120018985c/transcript?format=WebVTT&t=1796002380",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c83f1012-9eec-4b3c-8b8f-b5120018985c/transcript?format=TextWithTimestamps&t=1796002380",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c83f1012-9eec-4b3c-8b8f-b5120018985c/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "b3f1b654c3f6d07d5fd40aa5": {
       "id": "b3f1b654c3f6d07d5fd40aa5",
@@ -506,7 +1190,25 @@
       "guid": "b7f2f207-1e58-48de-8f50-b5110111fa64",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b7f2f207-1e58-48de-8f50-b5110111fa64/transcript?format=SubRip&t=1795970398",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b7f2f207-1e58-48de-8f50-b5110111fa64/transcript?format=WebVTT&t=1795970398",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b7f2f207-1e58-48de-8f50-b5110111fa64/transcript?format=TextWithTimestamps&t=1795970398",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/b7f2f207-1e58-48de-8f50-b5110111fa64/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "4536d474005c55cc621d3960": {
       "id": "4536d474005c55cc621d3960",
@@ -519,7 +1221,25 @@
       "guid": "747d9e07-49fe-49fa-ad46-b50c0135ebda",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/747d9e07-49fe-49fa-ad46-b50c0135ebda/transcript?format=SubRip&t=1795547367",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/747d9e07-49fe-49fa-ad46-b50c0135ebda/transcript?format=WebVTT&t=1795547367",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/747d9e07-49fe-49fa-ad46-b50c0135ebda/transcript?format=TextWithTimestamps&t=1795547367",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/747d9e07-49fe-49fa-ad46-b50c0135ebda/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "44796c53d54dac42ae79756d": {
       "id": "44796c53d54dac42ae79756d",
@@ -532,7 +1252,25 @@
       "guid": "33fc8ab0-e527-416d-8b7d-b50b0018071c",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/33fc8ab0-e527-416d-8b7d-b50b0018071c/transcript?format=SubRip&t=1795397448",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/33fc8ab0-e527-416d-8b7d-b50b0018071c/transcript?format=WebVTT&t=1795397448",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/33fc8ab0-e527-416d-8b7d-b50b0018071c/transcript?format=TextWithTimestamps&t=1795397448",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/33fc8ab0-e527-416d-8b7d-b50b0018071c/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "f35a90c61fdab6d025de6253": {
       "id": "f35a90c61fdab6d025de6253",
@@ -545,7 +1283,25 @@
       "guid": "798828b9-c140-4d54-a90b-b50a01111f0e",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/798828b9-c140-4d54-a90b-b50a01111f0e/transcript?format=SubRip&t=1795365811",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/798828b9-c140-4d54-a90b-b50a01111f0e/transcript?format=WebVTT&t=1795365811",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/798828b9-c140-4d54-a90b-b50a01111f0e/transcript?format=TextWithTimestamps&t=1795365811",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/798828b9-c140-4d54-a90b-b50a01111f0e/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "9d0635e257be5bed62c4a2c8": {
       "id": "9d0635e257be5bed62c4a2c8",
@@ -558,7 +1314,25 @@
       "guid": "bebecbd2-9487-4078-a250-b507012494fc",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/bebecbd2-9487-4078-a250-b507012494fc/transcript?format=SubRip&t=1795110620",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/bebecbd2-9487-4078-a250-b507012494fc/transcript?format=WebVTT&t=1795110620",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/bebecbd2-9487-4078-a250-b507012494fc/transcript?format=TextWithTimestamps&t=1795110620",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/bebecbd2-9487-4078-a250-b507012494fc/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "616b8495c737dd01c9cadc69": {
       "id": "616b8495c737dd01c9cadc69",
@@ -571,7 +1345,25 @@
       "guid": "fc1c8de9-dda1-4c30-84b2-b5050136ce5f",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/fc1c8de9-dda1-4c30-84b2-b5050136ce5f/transcript?format=SubRip&t=1794941766",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/fc1c8de9-dda1-4c30-84b2-b5050136ce5f/transcript?format=WebVTT&t=1794941766",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/fc1c8de9-dda1-4c30-84b2-b5050136ce5f/transcript?format=TextWithTimestamps&t=1794941766",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/fc1c8de9-dda1-4c30-84b2-b5050136ce5f/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ]
     },
     "5ea0e8ce7c256534d599c44b": {
       "id": "5ea0e8ce7c256534d599c44b",
@@ -584,7 +1376,8 @@
       "guid": "VISOPmZMlgOwdN5kMSIX28rjlHj89dQI",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "ccca089b3bb3bb95426fc7b4": {
       "id": "ccca089b3bb3bb95426fc7b4",
@@ -597,7 +1390,8 @@
       "guid": "2fx3gNo6bxiRkDt0AgsS9B51Up3GeUsw",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "da6b3d09756aae77671fc9bb": {
       "id": "da6b3d09756aae77671fc9bb",
@@ -610,7 +1404,8 @@
       "guid": "q5b17PaEULY3BHMF1xJHYZ6AZ1nk6GD7",
       "eligible": true,
       "priority": 0,
-      "state": "transcribed"
+      "state": "transcribed",
+      "transcriptLinks": []
     },
     "3f395dd68336489197600446": {
       "id": "3f395dd68336489197600446",
@@ -623,7 +1418,8 @@
       "guid": "IcevAvbMVUO4cQhEA6PoAUtLN8CpLIzZ",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "88872c3fb99b0be6567f9439": {
       "id": "88872c3fb99b0be6567f9439",
@@ -636,7 +1432,8 @@
       "guid": "qu37g7M52AVos8NIThbpzPFPjWTEaGiy",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "5b8923354135f14b1d34a232": {
       "id": "5b8923354135f14b1d34a232",
@@ -649,7 +1446,8 @@
       "guid": "1d4agVRp3rKW7E71Ap7IFKr3rFgy8tI9",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "2a033b1ddaa09a02d431fe09": {
       "id": "2a033b1ddaa09a02d431fe09",
@@ -662,7 +1460,8 @@
       "guid": "fFJOXZSbiKF2i6FV4YLQegb7yZcfHw3a",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "b5d6e82ebf75fc7781be27d8": {
       "id": "b5d6e82ebf75fc7781be27d8",
@@ -675,7 +1474,8 @@
       "guid": "IoJB5FvZnz0nreOnI8OyK0uzjejkHbI2",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "a3a8a3615fceccd6101a47ac": {
       "id": "a3a8a3615fceccd6101a47ac",
@@ -688,7 +1488,8 @@
       "guid": "GGRD9pHMamWwRsytaUi3payMGB3cXZuR",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "a830d805d941bd2dc9d26d33": {
       "id": "a830d805d941bd2dc9d26d33",
@@ -701,7 +1502,8 @@
       "guid": "7Dh3NYywUvZb2IhrybBjeffOUgahhCyI",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "d36fb5c29796e1529bf87228": {
       "id": "d36fb5c29796e1529bf87228",
@@ -714,7 +1516,8 @@
       "guid": "o5quOW2G26qnfi83hKGo2ktO5rdUUGrB",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "5707563cd4f3a41ef2a1711d": {
       "id": "5707563cd4f3a41ef2a1711d",
@@ -727,7 +1530,8 @@
       "guid": "gF71mdpNvcloheReDTD9eNMM4kRyVFPr",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "84d48564734e5d54fce4990e": {
       "id": "84d48564734e5d54fce4990e",
@@ -740,7 +1544,8 @@
       "guid": "XwoFzJ5WQXO6P7kKPw7qMcUERglpjYpW",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "3f9d027546d73807dd5bc39c": {
       "id": "3f9d027546d73807dd5bc39c",
@@ -753,7 +1558,8 @@
       "guid": "AlfZ33G2e9JVAWao9V4szAOLWP3YX6Zo",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "7f25c4163076c210d1300e7d": {
       "id": "7f25c4163076c210d1300e7d",
@@ -766,7 +1572,8 @@
       "guid": "8sTtFJMKxbo7xDE9e0jLDKxAhX5ujdku",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     },
     "1b3b62302803f401960d7041": {
       "id": "1b3b62302803f401960d7041",
@@ -779,27 +1586,28 @@
       "guid": "5FDFYCWssjBUY9o9i4MKyc72eG5FFUjO",
       "eligible": true,
       "priority": 1,
-      "state": "queued"
+      "state": "queued",
+      "transcriptLinks": []
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-15T19:20:20.767605+00:00",
+      "checkedAt": "2026-12-15T20:15:16.098746+00:00",
       "discovered": 28
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-15T19:20:20.767605+00:00",
+      "checkedAt": "2026-12-15T20:15:16.098746+00:00",
       "discovered": 16
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-15T19:20:20.767605+00:00",
+      "checkedAt": "2026-12-15T20:15:16.098746+00:00",
       "discovered": 16
     }
   },
   "lastAttempt": {
-    "Sharp or Square": "2026-12-15T19:20:20.767605+00:00"
+    "Sharp or Square": "2026-12-15T20:15:16.098746+00:00"
   }
 }
