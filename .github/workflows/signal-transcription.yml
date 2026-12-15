@@ -28,7 +28,7 @@ jobs:
     # Fail closed until the repository owner confirms a zero-spend Actions budget.
     if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -58,7 +58,10 @@ jobs:
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Inventory all three feeds and select next audio chunk
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
+      - name: Batch retrieve up to 50 publisher transcripts
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher
       - name: Retrieve publisher transcript or continue one episode on CPU
+        continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
             python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0

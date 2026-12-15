@@ -121,13 +121,16 @@ def main(root,transcript_root,queue_path):
   if not guid or ep.get("source") not in SOURCES or ep.get("complete") is not True:continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
-  if queue.get(guid,{}).get("transcriptVersion")==version:continue
+  if queue.get(guid,{}).get("transcriptVersion")==version and queue.get(guid,{}).get("candidateVersion")==2:continue
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
+  item["candidateVersion"]=2
+  item["declarations"]=declarations(ep)
+  item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item
   if ep["date"]!=now.astimezone(ET).date().isoformat():continue
   prev=next((x for x in data.get("episodes",[]) if x.get("source")==ep["source"]),None)
   if prev and prev.get("date","")>=ep["date"]:continue
-  candidates=declarations(ep)
+  candidates=item["declarations"]
   item["explicitCandidates"]=len(candidates)
   if not candidates:continue
   # Search all relevant leagues, so an ambiguous team name never silently selects a sport.

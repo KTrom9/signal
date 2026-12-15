@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "node --test scripts/test-market-intelligence.mjs && node scripts/check-release.mjs",
   "outputDirectory": ".",
   "headers": [
     {
@@ -16,6 +16,17 @@
   "git": {
     "deploymentEnabled": {
       "signal-transcripts": false
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/collect-odds",
+      "schedule": "0 21 * * *"
+    }
+  ],
+  "functions": {
+    "api/collect-odds.js": {
+      "maxDuration": 120
     }
   }
 }

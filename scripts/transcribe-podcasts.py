@@ -2,6 +2,7 @@
 import argparse, datetime as dt, email.utils, hashlib, json, pathlib, re, tempfile, time
 import urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+from concurrent.futures import ThreadPoolExecutor
 UTC=dt.timezone.utc
 ET_ZONE=ZoneInfo("America/Detroit")
 BASE=pathlib.Path(".signal-private")
@@ -34,7 +35,7 @@ def nowiso(): return dt.datetime.now(UTC).isoformat()
 def read_feed(source,url,now):
  root=ET.fromstring(read_url(url,12*1024*1024))
  rows=[]
- floor=min(BACKFILL_START,(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat())
+ floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=89)).isoformat()
  for item in root.findall("./channel/item"):
   title=(item.findtext("title") or "").strip()
   try:
@@ -55,6 +56,7 @@ def read_feed(source,url,now):
   clip=re.search(r"/clips/([0-9a-f-]{36})/[0-9a-f-]{36}/([0-9a-f-]{36})/audio",audio,re.I)
   if source in ("The Daily Juice","Sharp or Square") and clip:
    links.append({"url":"https://api.omny.fm/orgs/"+clip.group(1)+"/clips/"+clip.group(2)+"/transcript?format=JSON","type":"application/json"})
+  eligible=eligible or bool(links)
   rows.append(dict(transcriptLinks=links,id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority))
  return rows
 def complete(row):
@@ -76,7 +78,7 @@ def choose_next(ready,state,now,partial):
  preferred=preferred_source(now)
  def rank(r):
   isfresh=r["date"]>=fresh
-  return (0 if isfresh else 1,
+  return (0 if isfresh else 1 if r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 2,
           0 if isfresh and r["source"]==preferred else 1,
           -dt.datetime.fromisoformat(r["publishedAt"]).timestamp() if isfresh else 0,
           r.get("priority",0),
@@ -144,14 +146,37 @@ def publisher_transcript(row):
    print("Published transcript unavailable:",type(err).__name__,flush=True)
  return None
 
+def save_publisher(row,published):
+ url,segments=published
+ path=ROOT/(row["id"]+".json")
+ save(path,{**row,"transcribedAt":nowiso(),"model":"publisher transcript","transcriptSource":url,"status":"machine_transcript_unreviewed","complete":True,"nextOffset":int(segments[-1]["end"]),"segments":segments})
+ print("Saved published transcript",row["id"],"segments",len(segments),flush=True)
+
+def batch_publisher(state,now,fetch=publisher_transcript,max_items=50):
+ cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
+ rows=[r for r in state["episodes"].values() if r.get("transcriptLinks") and not complete(r) and (not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat())]
+ rows.sort(key=lambda r:(r["date"]<cutoff,-dt.datetime.fromisoformat(r["publishedAt"]).timestamp(),r.get("priority",0)))
+ deadline=time.monotonic()+180
+ count=0
+ with ThreadPoolExecutor(max_workers=4) as pool:
+  for i in range(0,min(max_items,len(rows)),4):
+   if time.monotonic()>deadline:break
+   group=rows[i:min(i+4,max_items)]
+   for row,result in zip(group,pool.map(fetch,group)):
+    if result:
+     save_publisher(row,result);row["state"]="transcribed";row.pop("publisherRetryAfter",None);row.pop("retryAfter",None);count+=1
+    else:
+     row["publisherRetryAfter"]=(now+dt.timedelta(hours=6)).isoformat()
+   save(STATE,state)
+ print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
+ return count
+
 def transcribe(row):
  path=ROOT/(row["id"]+".json")
  old=load(path,{})
  published=publisher_transcript(row)
  if published:
-  url,segments=published
-  save(path,{**row,"transcribedAt":nowiso(),"model":"publisher transcript","transcriptSource":url,"status":"machine_transcript_unreviewed","complete":True,"nextOffset":int(segments[-1]["end"]),"segments":segments})
-  print("Saved published transcript",row["id"],"segments",len(segments),flush=True)
+  save_publisher(row,published)
   return True
  from faster_whisper import WhisperModel
  import subprocess,imageio_ffmpeg,numpy as np
@@ -188,15 +213,25 @@ def transcribe(row):
  return False
 
 def main():
- p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--batch-publisher",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");args=p.parse_args()
  candidate=pathlib.Path(args.candidate)
  if args.discover:
   row=discover()
   if row: save(candidate,row);print("Pending",row["source"],row["title"],flush=True)
   else: candidate.unlink(missing_ok=True);print("No eligible audio queued",flush=True)
   return
+ if args.batch_publisher:
+  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
+  now=dt.datetime.now(UTC)
+  batch_publisher(state,now)
+  ready=[r for r in state["episodes"].values() if r.get("audioUrl","").startswith("https://") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
+  row=choose_next(ready,state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
+  if row:save(candidate,row)
+  else:candidate.unlink(missing_ok=True)
+  return
  if not candidate.exists(): return
  row=load(candidate,{})
+ if complete(row):return
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
  current=state["episodes"][row["id"]]
  try:

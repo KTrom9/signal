@@ -1557,17 +1557,18 @@
     "status": "partial",
     "start": "2026-11-15",
     "end": "2026-12-14",
-    "oddsCollection": "paused",
+    "oddsCollection": "SharpAPI scheduled; free-tier validation required",
     "unresolved": [
       "Remaining Daily Juice episodes and exact teaser terms",
       "Sharp or Square original audio validation",
       "Boomer and Valenti remaining episodes, ambiguous calls and individual speaker attribution"
     ],
-    "notes": "47 existing provisional results preserved; pending picks tracked separately. Cloud inventory and transcription cover all three feeds with bounded chunks. No assumed podcast stake or historical odds. Pinnacle paused.",
+    "notes": "Original historical records retained. Publisher batches prioritize new episodes and the existing 30-day backlog. Complete transcripts remain queued for full contextual review and verified score reconciliation; unreviewed candidates are not counted as historical results.",
     "coverageStatus": "partial",
-    "inventoryStatus": "cloud discovery pending",
-    "targetStart": "2026-11-16",
-    "targetEnd": "2026-12-15"
+    "inventoryStatus": "90-day feed discovery and bounded publisher batches configured",
+    "targetStart": "2026-09-17",
+    "targetEnd": "2026-12-15",
+    "targetDays": 90
   },
   "feedResearch": {
     "Kickoff with Boomer and Valenti": {
