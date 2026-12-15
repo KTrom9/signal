@@ -54,12 +54,13 @@ def next_episode():
 def transcribe(row):
     from faster_whisper import WhisperModel
     import subprocess
+    import imageio_ffmpeg
     import numpy as np
     with tempfile.TemporaryDirectory() as tmp:
         audio = pathlib.Path(tmp) / "episode.audio"
         audio.write_bytes(read_url(row["audioUrl"], LIMIT))
         # Decode independently of PyAV's changing av.open API. Limit the decoded duration.
-        pcm = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(audio),
+        pcm = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-nostdin", "-v", "error", "-i", str(audio),
                               "-map", "0:a:0", "-t", "1501", "-ac", "1", "-ar", "16000",
                               "-f", "f32le", "pipe:1"], check=True, capture_output=True,
                              timeout=90).stdout

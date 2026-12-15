@@ -41,8 +41,8 @@ jobs:
       - name: Transcribe at most one episode on CPU
         run: |
           if test -f /tmp/signal-candidate.json; then
-            command -v ffmpeg
-            python -m pip install --disable-pip-version-check faster-whisper==1.2.1
+            python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
+            python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_version())'
             python /tmp/signal-transcribe.py
           fi
       - name: Preserve private transcript without publishing raw audio or text to main
