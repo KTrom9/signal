@@ -11,7 +11,7 @@
       "guid": "c4ba8107-af2c-4c98-acce-b52100690d22",
       "eligible": true,
       "priority": 0,
-      "state": "queued",
+      "state": "transcribed",
       "transcriptLinks": [
         {
           "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c4ba8107-af2c-4c98-acce-b52100690d22/transcript?format=SubRip&t=1797316166",
@@ -29,7 +29,8 @@
           "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/c4ba8107-af2c-4c98-acce-b52100690d22/transcript?format=JSON",
           "type": "application/json"
         }
-      ]
+      ],
+      "lastAttempt": "2026-12-15T20:34:45.118956+00:00"
     },
     "94fb6e0b328801f3bea210d1": {
       "id": "94fb6e0b328801f3bea210d1",
@@ -1593,21 +1594,22 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-15T20:15:16.098746+00:00",
+      "checkedAt": "2026-12-15T20:34:45.118956+00:00",
       "discovered": 28
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-15T20:15:16.098746+00:00",
+      "checkedAt": "2026-12-15T20:34:45.118956+00:00",
       "discovered": 16
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-15T20:15:16.098746+00:00",
+      "checkedAt": "2026-12-15T20:34:45.118956+00:00",
       "discovered": 16
     }
   },
   "lastAttempt": {
-    "Sharp or Square": "2026-12-15T20:15:16.098746+00:00"
+    "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
+    "The Daily Juice": "2026-12-15T20:34:45.118956+00:00"
   }
 }
