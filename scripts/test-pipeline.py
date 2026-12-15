@@ -23,4 +23,17 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(g.settle(dict(self.pick,market="Team total",direction="over",line=99),[self.event])["result"],"Win")
   self.assertIsNone(g.settle(dict(self.pick,market="First-half team total"),[self.event]))
  def test_all_sources(self):self.assertEqual(len(p.FEEDS),3)
+ def test_release_window_priority(self):
+  now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
+  def row(src,date,stamp,priority=0):
+   return {"source":src,"date":date,"publishedAt":stamp,"priority":priority}
+  old=row("Kickoff with Boomer and Valenti","2026-12-11","2026-12-11T15:01:00+00:00")
+  juice=row("The Daily Juice","2026-12-15","2026-12-15T06:31:00+00:00")
+  sharp=row("Sharp or Square","2026-12-15","2026-12-15T18:12:00+00:00")
+  self.assertEqual(p.preferred_source(now),"Sharp or Square")
+  self.assertIs(p.choose_next([old,juice,sharp],{"lastAttempt":{}},now,lambda r:False),sharp)
+  self.assertIs(p.choose_next([old,juice],{"lastAttempt":{}},now,lambda r:False),juice)
+  self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,11,16,0,tzinfo=p.UTC)),"Kickoff with Boomer and Valenti")
+  self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,14,2,17,tzinfo=p.UTC)),"Sharp or Square")
+  self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,15,7,0,tzinfo=p.UTC)),"The Daily Juice")
 if __name__=="__main__":unittest.main()

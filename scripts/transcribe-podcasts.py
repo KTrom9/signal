@@ -56,6 +56,29 @@ def complete(row):
  path=ROOT/(row["id"]+".json")
  obj=load(path,{})
  return obj.get("status")=="machine_transcript_unreviewed" and obj.get("complete",True)
+def preferred_source(now):
+ local=now.astimezone(ET_ZONE)
+ hour=local.hour
+ weekday=local.weekday()
+ if hour<6: return "The Daily Juice"
+ if weekday==4 and 9<=hour<=16: return "Kickoff with Boomer and Valenti"
+ if weekday in (1,3,6) and hour>=10: return "Sharp or Square"
+ return None
+
+def choose_next(ready,state,now,partial):
+ # Fresh releases outrank all backlog. During observed release windows prefer the expected feed.
+ fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
+ preferred=preferred_source(now)
+ def rank(r):
+  isfresh=r["date"]>=fresh
+  return (0 if isfresh else 1,
+          0 if isfresh and r["source"]==preferred else 1,
+          r.get("priority",0),
+          0 if partial(r) else 1,
+          "" if isfresh else state["lastAttempt"].get(r["source"],""),
+          -dt.datetime.fromisoformat(r["publishedAt"]).timestamp())
+ return min(ready,key=rank) if ready else None
+
 def discover(now=None):
  now=now or dt.datetime.now(UTC)
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
@@ -71,12 +94,9 @@ def discover(now=None):
  for row in state["episodes"].values():
   if complete(row): row["state"]="transcribed"
   elif not row["eligible"]: row["state"]="audio_unavailable"
-  elif row.get("state")!="failed": row["state"]="queued"
- fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
+  elif row.get("state")!="failed": row["state"]="partial" if (ROOT/(row["id"]+".json")).exists() else "queued"
  ready=[r for r in state["episodes"].values() if r.get("eligible") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
- # Rotate sources, prioritize fresh releases within each source, and finish partial chunks before stale starts.
- ready.sort(key=lambda r:(state["lastAttempt"].get(r["source"],""),0 if r["date"]>=fresh else 1,r.get("priority",0),0 if (ROOT/(r["id"]+".json")).exists() else 1,-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
- selected=ready[0] if ready else None
+ selected=choose_next(ready,state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
  if selected:
   state["lastAttempt"][selected["source"]]=now.isoformat()
   selected["lastAttempt"]=now.isoformat()
