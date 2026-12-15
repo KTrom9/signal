@@ -7,6 +7,7 @@ export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  if(!process.env.CRON_SECRET||!equal(String(req.headers.authorization||''),'Bearer '+process.env.CRON_SECRET))return res.status(401).json({error:'Unauthorized'});
+ if(process.env.SIGNAL_COLLECTION_ENABLED!=='true')return res.status(409).json({status:'paused',reason:'Podcast backfill in progress'});
  if(process.env.VERCEL_ENV!=='production'||!process.env.ODDS_API_KEY)return res.status(503).json({error:'Collector not configured'});
  const day=new Date().toISOString().slice(0,10);
  const lock='odds/attempts/'+day+'.json';
