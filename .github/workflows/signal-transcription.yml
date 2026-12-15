@@ -1,13 +1,15 @@
 name: Signal private podcast transcription
 on:
   schedule:
-    - cron: '17 10,22 * * *'
+    - cron: '17 10,16,22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'scripts/transcribe-podcasts.py'
       - '.github/workflows/signal-transcription.yml'
+      - 'scripts/score-candidates.py'
+      - 'scripts/test-pipeline.py'
 permissions:
   contents: write
 concurrency:
@@ -33,22 +35,29 @@ jobs:
           else
             git switch -c signal-transcripts
           fi
-          git show "${GITHUB_SHA}:scripts/transcribe-podcasts.py" > /tmp/signal-transcribe.py
+          mkdir -p /tmp/signal-pipeline
+          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           # Retain the current deploy exclusion in this private branch.
           git show "${GITHUB_SHA}:vercel.json" > vercel.json
-      - name: Detect unprocessed dedicated picks segment
-        run: python /tmp/signal-transcribe.py --discover
+      - name: Test score matching and pipeline safeguards
+        run: python /tmp/signal-pipeline/test-pipeline.py
+      - name: Collect completed-game score candidates
+        run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-pipeline/data.json
+      - name: Inventory all three feeds and select next audio chunk
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
       - name: Transcribe at most one episode on CPU
         run: |
           if test -f /tmp/signal-candidate.json; then
             python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
             python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_version())'
-            python /tmp/signal-transcribe.py
+            python /tmp/signal-pipeline/transcribe-podcasts.py
           fi
-      - name: Preserve private transcript without publishing raw audio or text to main
+      - name: Preserve private queue, scores and transcripts
+        if: always()
         run: |
-          if test -d .signal-private/transcripts; then
-            git add .signal-private/transcripts vercel.json
+          if test "$(git branch --show-current)" = signal-transcripts && test -d .signal-private; then
+            git add .signal-private vercel.json
             if ! git diff --cached --quiet; then
               git commit -m 'Archive unreviewed Signal machine transcript'
               git push origin HEAD:refs/heads/signal-transcripts

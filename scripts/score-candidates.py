@@ -1,0 +1,79 @@
+"""Collect deterministic final-score candidates for review. Never edits original picks or uses odds APIs."""
+import datetime as dt, json, pathlib, re, sys, urllib.request, urllib.parse
+from zoneinfo import ZoneInfo
+BASE=pathlib.Path(".signal-private")
+LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketball/nba","NCAAB":"basketball/mens-college-basketball","NHL":"hockey/nhl","MLB":"baseball/mlb"}
+ET=ZoneInfo("America/Detroit")
+def norm(x): return re.sub(r"[^a-z0-9]","",str(x).lower())
+def aliases(c):
+ t=c.get("team",{})
+ return {norm(t.get(k,"")) for k in ("abbreviation","displayName","shortDisplayName","name","location")} - {""}
+def num(x):
+ if isinstance(x,bool): raise ValueError("boolean is not a score")
+ v=float(x)
+ if not (0<=v<10000): raise ValueError("invalid score")
+ return v
+def matching_final(p,events):
+ found=[]
+ for e in events:
+  for c in e.get("competitions",[]):
+   status=c.get("status",e.get("status",{})).get("type",{})
+   if not status.get("completed") or status.get("state")!="post" or not str(status.get("name","")).startswith("STATUS_FINAL"): continue
+   try:
+    day=dt.datetime.fromisoformat(c.get("date",e.get("date","")).replace("Z","+00:00")).astimezone(ET).date().isoformat()
+   except (ValueError,AttributeError):continue
+   if day!=p["gameDate"]:continue
+   teams=c.get("competitors",[])
+   if len(teams)!=2:continue
+   a=[t for t in teams if norm(p["team"]) in aliases(t)]
+   b=[t for t in teams if norm(p["opponent"]) in aliases(t)]
+   if len(a)==1 and len(b)==1 and a[0] is not b[0]:found.append((e,c,a[0],b[0]))
+ return found[0] if len(found)==1 else None
+def settle(p,events):
+ match=matching_final(p,events)
+ if not match:return None
+ e,c,a,b=match
+ try:
+  score,opp=num(a["score"]),num(b["score"])
+  market=str(p.get("market","")).lower()
+  direction=str(p.get("direction","")).lower()
+  if "first" in market or "half" in market or "quarter" in market or "period" in market or "prop" in market or "regulation" in market:return None
+  line=p.get("line")
+  if market in ("spread","spreads","puck line","run line") and isinstance(line,(int,float)) and not isinstance(line,bool):margin=score+line-opp
+  elif market in ("moneyline","h2h"):margin=score-opp
+  elif market in ("total","totals","team total") and direction in ("over","under") and isinstance(line,(int,float)) and not isinstance(line,bool):
+   observed=score if market=="team total" else score+opp
+   margin=(observed-line)*(1 if direction=="over" else -1)
+  else:return None
+  result="Win" if margin>0 else "Loss" if margin<0 else "Push"
+  candidate={"id":p["id"],"gameDate":p["gameDate"],"score":score,"opponentScore":opp,"result":result,"eventId":e.get("id"),"scoreUrl":next((l["href"] for l in e.get("links",[]) if "href" in l),"https://www.espn.com/"),"status":"independent_score_candidate"}
+  if market in ("total","totals","team total"):candidate["observed"]=observed
+  return candidate
+ except (KeyError,TypeError,ValueError):return None
+def main(path):
+ d=json.loads(pathlib.Path(path).read_text())
+ pending=d.get("pendingPicks",[])
+ oldpath=BASE/"score-candidates.json"
+ old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
+ result=old.get("candidates",{})
+ errors=[];cache={}
+ today=dt.datetime.now(ET).date().isoformat()
+ for p in pending:
+  if p.get("id") in result or p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
+  key=(p["sport"],p["gameDate"])
+  if key not in cache:
+   url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[key[0]]+"/scoreboard?"+urllib.parse.urlencode({"dates":key[1].replace("-",""),"groups":50,"limit":500})
+   try:
+    req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
+    with urllib.request.urlopen(req,timeout=15) as res:
+     raw=res.read(12*1024*1024+1)
+     if len(raw)>12*1024*1024:raise ValueError("scoreboard too large")
+     cache[key]=json.loads(raw).get("events",[])
+   except Exception as ex:
+    errors.append({"sport":key[0],"date":key[1],"error":str(ex)[:200]});cache[key]=[]
+  candidate=settle(p,cache[key])
+  if candidate:result[p["id"]]=candidate
+ BASE.mkdir(parents=True,exist_ok=True)
+ oldpath.write_text(json.dumps({"checkedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"candidates":result,"errors":errors},indent=2)+"\n")
+ print("Score candidates",len(result),"errors",len(errors))
+if __name__=="__main__":main(sys.argv[1])
