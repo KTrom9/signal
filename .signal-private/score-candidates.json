@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T00:23:44.257848+00:00",
+  "checkedAt": "2026-12-16T00:32:59.241663+00:00",
   "candidates": {
     "AUTO-d8a39d749889bd3e53bf": {
       "id": "AUTO-d8a39d749889bd3e53bf",
@@ -413,6 +413,76 @@
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873007/cowboys-packers",
       "status": "independent_score_candidate",
       "observed": 36.0
+    },
+    "AUTO-b6708d4c51de9458b747": {
+      "id": "AUTO-b6708d4c51de9458b747",
+      "gameDate": "2026-12-05",
+      "score": 73.0,
+      "opponentScore": 78.0,
+      "result": "Loss",
+      "eventId": "401909497",
+      "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909497/nebraska-creighton",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-9f8712e123bf71b83cf6": {
+      "id": "AUTO-9f8712e123bf71b83cf6",
+      "gameDate": "2026-11-30",
+      "score": 101.0,
+      "opponentScore": 125.0,
+      "result": "Loss",
+      "eventId": "401910065",
+      "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401910065/celtics-mavericks",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-8f5e5d0c27deb7d98bd0": {
+      "id": "AUTO-8f5e5d0c27deb7d98bd0",
+      "gameDate": "2026-11-26",
+      "score": 10.0,
+      "opponentScore": 13.0,
+      "result": "Loss",
+      "eventId": "401873082",
+      "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873082/chiefs-bills",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-5a60bde8e0f8a1fbba6b": {
+      "id": "AUTO-5a60bde8e0f8a1fbba6b",
+      "gameDate": "2026-11-13",
+      "score": 14.0,
+      "opponentScore": 22.0,
+      "result": "Win",
+      "eventId": "401858526",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858526/illinois-ucla",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-4ecdd2781682cc8748a2": {
+      "id": "AUTO-4ecdd2781682cc8748a2",
+      "gameDate": "2026-11-15",
+      "score": 35.0,
+      "opponentScore": 10.0,
+      "result": "Win",
+      "eventId": "401873053",
+      "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873053/patriots-lions",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-feb6a69884c8c89a21ba": {
+      "id": "AUTO-feb6a69884c8c89a21ba",
+      "gameDate": "2026-11-04",
+      "score": 31.0,
+      "opponentScore": 30.0,
+      "result": "Loss",
+      "eventId": "401866455",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401866455/ball-state-umass",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-4e4131f02bdc86520c33": {
+      "id": "AUTO-4e4131f02bdc86520c33",
+      "gameDate": "2026-10-28",
+      "score": 114.0,
+      "opponentScore": 109.0,
+      "result": "Win",
+      "eventId": "401909884",
+      "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909884/76ers-pacers",
+      "status": "independent_score_candidate"
     }
   },
   "errors": []
