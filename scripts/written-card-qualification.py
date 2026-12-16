@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 class Article(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.blocks=[];self.links=[];self.meta={};self.current=None;self.ignored=0
+        self.blocks=[];self.links=[];self.meta={};self.current=None;self.ignored=0;self.byline_links=[];self.after_title=False;self.before_body=True;self.anchor=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag in ("script","style"):self.ignored+=1;return
@@ -21,15 +21,22 @@ class Article(HTMLParser):
         if tag=="meta":
             key=a.get("property") or a.get("name")
             if key and a.get("content"):self.meta[key]=a["content"]
-        if tag=="a" and a.get("href"):self.links.append(a["href"])
-        if tag in ("h1","h2","h3","h4","li"):
+        if tag=="a" and a.get("href"):
+            self.links.append(a["href"])
+            if self.after_title and self.before_body:self.anchor=[a["href"],[]]
+        if tag=="h1":self.after_title=True
+        if tag in ("h2","h3","h4","p") and self.after_title:self.before_body=False
+        if tag in ("h1","h2","h3","h4","li","p"):
             if self.current:self.flush()
             self.current=[tag,[]]
     def handle_endtag(self,tag):
         if tag in ("script","style"):
             self.ignored=max(0,self.ignored-1);return
+        if tag=="a" and self.anchor:
+            self.byline_links.append((self.anchor[0]," ".join("".join(self.anchor[1]).split())));self.anchor=None
         if not self.ignored and self.current and self.current[0]==tag:self.flush()
     def handle_data(self,data):
+        if self.anchor and not self.ignored:self.anchor[1].append(data)
         if self.current and not self.ignored:self.current[1].append(data)
     def flush(self):
         tag,parts=self.current
@@ -47,12 +54,17 @@ def date_from_url(url):
     try:return dt.date(*map(int,m.groups()))
     except ValueError:return None
 
-def allowed_article(url,base,probe,origins,now):
+def allowed_article(url,base,probe,origins,now,adapter=None):
     url=urllib.parse.urljoin(base,url)
     p=urllib.parse.urlsplit(url)
     url=urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,"",""))
     day=date_from_url(url)
-    if not probe.allowed(url,origins) or not day:return None
+    if not probe.allowed(url,origins):return None
+    if adapter=="single_author_article":
+        if re.fullmatch(r"/article/author/[^/]+/page/[1-4]/?",p.path):return url
+        if re.fullmatch(r"/(?:nfl|nba|ncaaf|ncaab|nhl|mlb|content)/[^/]+(?:/embed)?/?",p.path) and re.search(r"(?:prediction|picks?|best-bets)",p.path,re.I) and not re.search(r"(?:parlay|prop|futures|teaser)",p.path,re.I):return url.rstrip("/")
+        return None
+    if not day:return None
     if not now.astimezone(probe.ZONE).date()-dt.timedelta(days=59)<=day<=now.astimezone(probe.ZONE).date():return None
     if not re.search(r"(?:picks?|prediction|best-bets)",p.path,re.I):return None
     return url
@@ -79,6 +91,43 @@ def card_rows(article,show,extractor):
                      quotation=text[:240],context=text)
             out.append(c)
     return out
+
+def author_card_rows(article,show,extractor):
+    cfg=show["writtenCards"]
+    profiles=cfg["identityProfiles"]
+    def path(url):return urllib.parse.urlsplit(urllib.parse.urljoin("https://www.actionnetwork.com",url)).path.rstrip("/")
+    known={path(url):name for name,url in profiles.items()}
+    # Require exact author profile link AND displayed byline, confined to
+    # the article header. Multi-author or editorial bylines are unresolved.
+    authors=[(path(u),t) for u,t in article.byline_links if path(u).startswith("/article/author/") and t]
+    if len(set(authors))!=1:return []
+    url,name=authors[0]
+    if known.get(url)!=name:return []
+    rows=[];seen=set();active=False
+    title=next((v for tag,v in article.blocks if tag=="h1"),"")
+    for tag,text in article.blocks:
+        if re.search(r"^(?:about the author|top stories|related articles)",text,re.I):break
+        if tag.startswith("h"):
+            active=bool(re.search(r"\b(?:prediction|picks?)\b",text,re.I)) and not re.search(r"\b(?:odds|trends|props|parlay|preview)\b",text,re.I)
+            continue
+        if tag not in ("p","li"):continue
+        m=re.fullmatch(r"(?:pick|(?:[A-Za-z0-9 .&'’-]+ (?:vs\.?|at) [A-Za-z0-9 .&'’-]+ pick)):\s*([A-Za-z][A-Za-z0-9 .&'’-]{1,55}?)\s+([+-]\d{1,2}(?:\.\d+)?)(?:\s*\(([+-]\d{3,4})(?:,\s*[A-Za-z0-9 ]+)?\))?[.!]?",text,re.I)
+        if not m or (not active and not text.lower().startswith("pick:")):continue
+        team,line,price=m.groups()
+        if not re.search(r"\b"+re.escape(team)+r"\b",title,re.I):continue
+        if not re.search(r"\b(?:vs\.?|at)\b",title,re.I):continue
+        k=(team.casefold(),float(line))
+        if k in seen:continue
+        seen.add(k)
+        for c in extractor.declarations({"complete":True,"segments":[{"start":0,"text":"Give me "+team+" "+line}]}):
+            if c["market"]!="spreads":continue
+            c.update(verifiedSpeaker=name,speakerLabel=None,selectionIntent="published_named_prediction",attributionReason="publisher_named_card",
+                     attributionEvidence={"person":name,"method":"single_author_header_and_explicit_pick","profileUrl":profiles[name]},
+                     quotation=(name+": "+team+" "+line+(" ("+price+")" if price else ""))[:240],context=title+" "+text,conversationalEvidence=True)
+            if price:c["quotedPrice"]=int(price)
+            rows.append(c)
+    # A single-match article with conflicting line versions is held entirely.
+    return rows if len(rows)==1 else []
 
 def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
     grader=probe.module("score-candidates.py","grader")
@@ -111,7 +160,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                     if error:errors.append(url+": "+error);continue
                     pages[url]=article
                     for link in article.links:
-                        u=allowed_article(link,url,probe,origins,now)
+                        u=allowed_article(link,url,probe,origins,now,cfg.get("adapter"))
                         if u:discovered.add(u);next_urls.add(u)
             queue=sorted(next_urls-seen,reverse=True)
         profiles={}
@@ -120,11 +169,18 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 a=parse(probe.fetch(url,origins));profiles[name]=any(tag=="h1" and name.casefold() in text.casefold() for tag,text in a.blocks)
             except Exception:profiles[name]=False
         for url,article in pages.items():
-            leads=card_rows(article,show,extractor)
+            leads=author_card_rows(article,show,extractor) if cfg.get("adapter")=="single_author_article" else card_rows(article,show,extractor)
             if not leads:continue
             title=next((t for tag,t in article.blocks if tag=="h1"),"")
+            if cfg.get("adapter")=="single_author_article":
+                sport=urllib.parse.urlsplit(url).path.split("/")[1].upper()
+                if sport in ("NFL","NBA","NCAAF","NCAAB","NHL","MLB"):title=sport+" "+title
             # Only a timezone-aware publisher timestamp can establish pregame publication.
             raw=article.meta.get("article:published_time") or article.meta.get("og:published_time")
+            if cfg.get("adapter")=="single_author_article" and article.meta.get("article:modified_time"):
+                try:
+                    if extractor.iso(article.meta["article:modified_time"])>extractor.iso(raw):raw=article.meta["article:modified_time"]
+                except (ValueError,TypeError,AttributeError):raw=None
             try:
                 pub=extractor.iso(raw)
                 if pub.tzinfo is None or pub>now:raise ValueError("untrusted time")
@@ -166,4 +222,8 @@ def test(extractor):
     rows=card_rows(a,show,extractor)
     assert len(rows)==2 and {r["verifiedSpeaker"] for r in rows}=={"Example Analyst","Second Analyst"}
     assert all(r["selectionIntent"]=="published_named_prediction" for r in rows)
+    b=parse(b'<h1>NBA Hawks vs Blazers Prediction</h1><a href="/article/author/example">Example Analyst</a><h2>Hawks vs Blazers Prediction</h2><li>Hawks vs Blazers pick: Hawks +1.5 (-112)</li><h2>Odds</h2><li>Blazers -1.5</li>')
+    show["writtenCards"]["identityProfiles"]={"Example Analyst":"https://www.actionnetwork.com/article/author/example"}
+    a=author_card_rows(b,show,extractor)
+    assert len(a)==1 and a[0]["verifiedSpeaker"]=="Example Analyst" and a[0]["quotedPrice"]==-112
     print("Named card ownership fixtures passed")

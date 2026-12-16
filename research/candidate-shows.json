@@ -75,6 +75,29 @@
       "identityProfiles": {
         "Brandon Anderson": "https://www.actionnetwork.com/article/author/brandon-anderson",
         "Stuckey": "https://www.actionnetwork.com/article/author/george-stuckey"
+      },
+      "writtenCards": {
+        "adapter": "single_author_article",
+        "origins": [
+          "actionnetwork.com"
+        ],
+        "feedOrigins": [
+          "omnycontent.com"
+        ],
+        "identityProfiles": {
+          "Brandon Anderson": "https://www.actionnetwork.com/article/author/brandon-anderson",
+          "Stuckey": "https://www.actionnetwork.com/article/author/george-stuckey",
+          "Brandon Kravitz": "https://www.actionnetwork.com/article/author/brandon-kravitz"
+        },
+        "discoverySeeds": [
+          "https://www.actionnetwork.com/article/author/brandon-anderson",
+          "https://www.actionnetwork.com/article/author/george-stuckey",
+          "https://www.actionnetwork.com/article/author/brandon-kravitz",
+          "https://www.actionnetwork.com/nba/atlanta-hawks-vs-portland-trail-blazers-prediction-pick-odds-nba-saturday-december-12/embed",
+          "https://www.actionnetwork.com/nfl/denver-broncos-vs-new-york-jets-prediction-pick-odds-nfl-week-14-december-13",
+          "https://www.actionnetwork.com/content/orlando-magic-vs-philadelphia-76ers-prediction-pick-odds-nba-saturday-december-12/embed"
+        ],
+        "maxArticles": 90
       }
     },
     {
