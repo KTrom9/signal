@@ -325,7 +325,7 @@
           170
         ],
         "startSeconds": 588.62,
-        "endSeconds": 625.0,
+        "endSeconds": 625,
         "status": "candidate_only_context_review_required"
       }
     ],
@@ -336,7 +336,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -1.0,
+        "line": -1,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 605,
@@ -349,7 +349,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -12.0,
+        "line": -12,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 605,
@@ -497,7 +497,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -3.0,
+        "line": -3,
         "quotedPrice": -110,
         "reportedUnits": 1.1,
         "seconds": 591,
@@ -1093,7 +1093,7 @@
           262,
           263
         ],
-        "startSeconds": 859.0,
+        "startSeconds": 859,
         "endSeconds": 916.17,
         "status": "candidate_only_context_review_required"
       }
@@ -1772,7 +1772,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -2.0,
+        "line": -2,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 624,
@@ -1842,7 +1842,7 @@
           29
         ],
         "startSeconds": 88.63,
-        "endSeconds": 115.0,
+        "endSeconds": 115,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -1903,7 +1903,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 10.0,
+        "line": 10,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 738,
@@ -2257,7 +2257,7 @@
           595,
           596
         ],
-        "startSeconds": 1721.0,
+        "startSeconds": 1721,
         "endSeconds": 1750.41,
         "status": "candidate_only_context_review_required"
       },
@@ -2516,7 +2516,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -6.0,
+        "line": -6,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 1059,
@@ -2692,7 +2692,7 @@
           30,
           31
         ],
-        "startSeconds": 93.0,
+        "startSeconds": 93,
         "endSeconds": 121.12,
         "status": "candidate_only_context_review_required"
       },
@@ -3042,7 +3042,7 @@
           327,
           328
         ],
-        "startSeconds": 964.0,
+        "startSeconds": 964,
         "endSeconds": 988.77,
         "status": "candidate_only_context_review_required"
       },
@@ -3928,7 +3928,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -3.0,
+        "line": -3,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 592,
@@ -4045,7 +4045,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 2.0,
+        "line": 2,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 579,
@@ -4278,7 +4278,11 @@
         "quotation": "Packers plus two and a half on Wednesday.",
         "context": "That's FPPOD to get $ 25 free after you deposit just $ 10. So once again, our plays for today here for the Daily Juice for Thursday and Friday. Again, the full cards for when we are off. Packers plus two and a half on Wednesday. TCU plus 14 and a half on Thanksgiving. Iowa, Nebraska under 40 and a half on Black Friday.",
         "cardEvidence": true,
-        "reason": "no_unique_context_supported_event"
+        "reason": "independent_schedule_match_not_confirmed",
+        "contextualOpponent": "Los Angeles Rams",
+        "contextualGameDate": "2026-11-25",
+        "corroboratingTranscriptId": "8bad8f3c1ea4a49de9abf6cd",
+        "reviewNote": "Earlier same-source episode explicitly announces Packers +2.5 at Rams on Wednesday. Independent event ID/final score not yet confirmed."
       }
     ],
     "autoVerifiedIds": [
@@ -4693,7 +4697,7 @@
           204
         ],
         "startSeconds": 638.34,
-        "endSeconds": 663.0,
+        "endSeconds": 663,
         "status": "candidate_only_context_review_required"
       }
     ],
@@ -4704,7 +4708,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 5.0,
+        "line": 5,
         "quotedPrice": -110,
         "reportedUnits": null,
         "seconds": 299,
@@ -4728,13 +4732,16 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 5.0,
+        "line": 5,
         "quotedPrice": -110,
         "reportedUnits": null,
         "seconds": 299,
         "quotation": "Give me the Chargers plus five at minus 110.",
         "context": "Like, it's just been wild to watch how bad this team is, both offensively and defensively, dropping to 0-8. But now here's an opportunity on Monday Night Football with extra rest, a chance to go up against a backup quarterback in Kobe Brissett. I'm going to take the points. Give me the Chargers plus five at minus 110. Now, there are a couple of NBA games that I want to take a look at, but let's start with what the Boston Celtics have done. They're 11-2.",
-        "reason": "no_unique_context_supported_event"
+        "reason": "independent_schedule_match_not_confirmed",
+        "contextualOpponent": "Baltimore Ravens",
+        "contextualGameDate": "2026-11-16",
+        "reviewNote": "Original episode explicitly names Ravens vs Chargers on Monday night. Independent event ID/final score not yet confirmed."
       }
     ]
   },
@@ -4850,7 +4857,7 @@
         "opponentAlias": "Montreal",
         "market": "totals",
         "direction": "over",
-        "line": 6.0,
+        "line": 6,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 968,
@@ -5204,7 +5211,7 @@
           1025
         ],
         "startSeconds": 3056.04,
-        "endSeconds": 3090.0,
+        "endSeconds": 3090,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5393,7 +5400,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 10.0,
+        "line": 10,
         "quotedPrice": null,
         "reportedUnits": 1.1,
         "seconds": 661,
@@ -5795,7 +5802,7 @@
           97,
           98
         ],
-        "startSeconds": 317.0,
+        "startSeconds": 317,
         "endSeconds": 361.04,
         "status": "candidate_only_context_review_required"
       },
@@ -5878,7 +5885,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 7.0,
+        "line": 7,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 556,
@@ -5890,7 +5897,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 7.0,
+        "line": 7,
         "quotedPrice": -110,
         "reportedUnits": null,
         "seconds": 593,
@@ -5908,22 +5915,23 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
+    "unresolvedCandidates": [],
+    "existingMatches": 3,
+    "reviewResolutions": [
       {
+        "transcriptVersion": "2026-12-15T20:58:27.940382+00:00",
         "alias": "my Michael Penix",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 7.0,
-        "quotedPrice": -110,
-        "reportedUnits": null,
         "seconds": 593,
+        "market": "spreads",
+        "line": 7,
+        "direction": null,
         "quotation": "Give me my Michael Penix at plus seven at minus 110 for one.",
-        "context": "And the Niners may have given other teams a blueprint to follow here. Michael Penix is a dog on the road. I'll take the points. Give me my Michael Penix at plus seven at minus 110 for one. 1.1 units. Guys, a reminder that the Daily Juice podcast is being brought to you by our friends at Polymarket.",
-        "reason": "no_unique_context_supported_event"
+        "status": "already_recorded",
+        "selectionId": "AUTO-656b40e408b846c2db52",
+        "reason": "Same episode explicitly states Falcons +7 against Minnesota approximately 37 seconds before the quarterback reference; repeat, not a separate player prop.",
+        "reviewedBy": "contextual reconciliation"
       }
-    ],
-    "existingMatches": 2
+    ]
   },
   "d4c147c2-1132-42ce-8f53-b51a01391aad": {
     "source": "Sharp or Square",
@@ -6519,7 +6527,7 @@
         "reportedUnits": null,
         "seconds": 777,
         "quotation": "But I will take Wake Forest on the money line.",
-        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
+        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is– I would take UCLA– The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
       },
       {
         "alias": "Creighton Blue Jays",
@@ -6570,22 +6578,8 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Wake Forest",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 777,
-        "quotation": "But I will take Wake Forest on the money line.",
-        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA.",
-        "reason": "no_unique_context_supported_event"
-      }
-    ],
-    "existingMatches": 1,
+    "unresolvedCandidates": [],
+    "existingMatches": 2,
     "rejectedCandidates": [
       {
         "alias": "under in the SEC championship game in Wake Forest",
@@ -6604,6 +6598,21 @@
     ],
     "autoVerifiedIds": [
       "AUTO-b6708d4c51de9458b747"
+    ],
+    "reviewResolutions": [
+      {
+        "transcriptVersion": "2026-12-15T20:58:27.431859+00:00",
+        "alias": "Wake Forest",
+        "seconds": 777,
+        "market": "moneyline",
+        "line": null,
+        "direction": null,
+        "quotation": "But I will take Wake Forest on the money line.",
+        "status": "already_recorded",
+        "selectionId": "AUTO-d4699af7f16051ac9529",
+        "reason": "Identical transcript timestamp, team, market and quotation already in the stored record; not an additional selection. Original official-selection attribution remains subject to full-card review.",
+        "reviewedBy": "contextual reconciliation"
+      }
     ]
   },
   "1eecd62e-df0f-4888-921f-b51300727de5": {
@@ -7059,7 +7068,7 @@
           109
         ],
         "startSeconds": 353.33,
-        "endSeconds": 394.0,
+        "endSeconds": 394,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -7530,7 +7539,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 6.0,
+        "line": 6,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 856,
@@ -7542,7 +7551,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 6.0,
+        "line": 6,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 856,
@@ -7588,7 +7597,7 @@
           107,
           108
         ],
-        "startSeconds": 302.0,
+        "startSeconds": 302,
         "endSeconds": 386.8,
         "status": "candidate_only_context_review_required"
       },
@@ -7659,21 +7668,23 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
+    "unresolvedCandidates": [],
+    "reviewResolutions": [
       {
+        "transcriptVersion": "2026-12-15T20:58:27.602726+00:00",
         "alias": "Princeton",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -1.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
         "seconds": 716,
+        "market": "spreads",
+        "line": -1.5,
+        "direction": null,
         "quotation": "We are going with Princeton laying one and a half on the road against Vermont Rams plus two at home on Thursday night football against the Chiefs under 43 for Kansas City and Los Angeles and Blake Corum over 16 and a half receiving yards he",
-        "context": "And if you want to jump on your own opportunity to do this, well, you can make your own prediction by signing up at polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 bonus. Bonus plays again for today. We are going with Princeton laying one and a half on the road against Vermont Rams plus two at home on Thursday night football against the Chiefs under 43 for Kansas City and Los Angeles and Blake Corum over 16 and a half receiving yards here today. for the LA Rams. Let's keep it rolling for us here on a Thursday.",
-        "reason": "no_unique_context_supported_event"
+        "status": "already_recorded",
+        "selectionId": "AUTO-dd9da6f39594783cae35",
+        "reason": "Same closing declaration, timestamp, spread and opponent Vermont already stored.",
+        "reviewedBy": "contextual reconciliation"
       }
-    ]
+    ],
+    "existingMatches": 1
   },
   "798828b9-c140-4d54-a90b-b50a01111f0e": {
     "source": "Sharp or Square",
@@ -7944,7 +7955,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -2.0,
+        "line": -2,
         "quotedPrice": -110,
         "reportedUnits": null,
         "seconds": 672,
@@ -8938,7 +8949,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 4.0,
+        "line": 4,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 606,
@@ -9242,7 +9253,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -4.0,
+        "line": -4,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 3975,
@@ -9542,7 +9553,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 3.0,
+        "line": 3,
         "quotedPrice": -110,
         "reportedUnits": 1.1,
         "seconds": 469,
@@ -10299,21 +10310,23 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
+    "unresolvedCandidates": [],
+    "reviewResolutions": [
       {
+        "transcriptVersion": "2026-12-15T21:52:58.753470+00:00",
         "alias": "SMU",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -5.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
         "seconds": 584,
+        "market": "spreads",
+        "line": -5.5,
+        "direction": null,
         "quotation": "We're going with SMU laying 5.5 at home tonight.",
-        "context": "So download the Polymarket app today and use the code FPPOD when you sign up. That's F-P-P-O-D to get $ 25 for free after you deposit just $ 10. So our plays for today here on a Friday. We're going with SMU laying 5.5 at home tonight. We got Nebraska and Illinois with the under 50.5. And Arizona at home tonight laying 7 points tonight for our plays for us.",
-        "reason": "no_unique_context_supported_event"
+        "status": "already_recorded",
+        "selectionId": "AUTO-c3a11ccc2963a7df0609",
+        "reason": "Identical transcript quotation and timestamp already stored.",
+        "reviewedBy": "contextual reconciliation"
       }
-    ]
+    ],
+    "existingMatches": 1
   },
   "b6f943fc-88a5-4156-a250-b4f3005363d9": {
     "source": "The Daily Juice",
@@ -10704,7 +10717,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -3.0,
+        "line": -3,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 592,
@@ -11785,7 +11798,7 @@
         "opponentAlias": "Atlanta",
         "market": "totals",
         "direction": "over",
-        "line": 235.0,
+        "line": 235,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 608,
@@ -13226,7 +13239,7 @@
           123
         ],
         "startSeconds": 413.17,
-        "endSeconds": 446.0,
+        "endSeconds": 446,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -13673,7 +13686,7 @@
           66
         ],
         "startSeconds": 207.82,
-        "endSeconds": 232.0,
+        "endSeconds": 232,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -14124,7 +14137,7 @@
           157
         ],
         "startSeconds": 469.78,
-        "endSeconds": 499.0,
+        "endSeconds": 499,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -14465,7 +14478,7 @@
           153
         ],
         "startSeconds": 502.86,
-        "endSeconds": 561.0,
+        "endSeconds": 561,
         "status": "candidate_only_context_review_required"
       }
     ],
