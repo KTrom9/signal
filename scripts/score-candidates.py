@@ -73,6 +73,8 @@ def scoreboard_url(sport,day):
  if sport=="NCAAF":params["groups"]=80
  elif sport=="NCAAB":params["groups"]=50
  return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
+def next_scoreboard_day(day):
+ return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
 def main(path):
  d=json.loads(pathlib.Path(path).read_text())
  pending=d.get("pendingPicks",[])
@@ -96,6 +98,23 @@ def main(path):
    except Exception as ex:
     errors.append({"sport":key[0],"date":key[1],"error":str(ex)[:200]});cache[key]=[]
   candidate=settle(p,cache[key])
+  # A late Eastern game can appear in the following UTC date feed.
+  # Never change the pick's original game date or event identity.
+  if not candidate:
+   next_key=(key[0],next_scoreboard_day(key[1]))
+   if next_key not in cache:
+    try:
+     req=urllib.request.Request(scoreboard_url(*next_key),headers={"User-Agent":"SignalResearch/1.0"})
+     with urllib.request.urlopen(req,timeout=15) as res:
+      raw=res.read(12*1024*1024+1)
+      if len(raw)>12*1024*1024:raise ValueError("scoreboard too large")
+      cache[next_key]=json.loads(raw).get("events",[])
+    except Exception as ex:
+     errors.append({"sport":next_key[0],"date":next_key[1],"error":str(ex)[:200]});cache[next_key]=[]
+   extra=cache[next_key]
+   known={str(e.get("id")) for e in cache[key]}
+   cache[key]=cache[key]+[e for e in extra if str(e.get("id")) not in known]
+   candidate=settle(p,cache[key])
   if candidate:
    if candidate["scoreUrl"]=="https://www.espn.com/":candidate["scoreUrl"]=scoreboard_url(*key)
    result[p["id"]]=candidate

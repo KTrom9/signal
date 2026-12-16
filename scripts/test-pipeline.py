@@ -195,4 +195,14 @@ class PipelineTests(unittest.TestCase):
   c={"alias":"Packers","sportConstraint":["NFL"],"requirePair":True,"targetDay":self.q.day_hint({"quotation":"Packers plus two and a half on Wednesday."},pub)}
   self.assertIsNone(self.q.match(c,[("NFL",e,"url")],pub,pub))
   self.assertIsNotNone(self.q.match(dict(c,pairContext="Packers against Bears"),[("NFL",e,"url")],pub,pub))
+ def test_same_evidence_dedup(self):
+  c={"seconds":120,"market":"spreads","line":2.5,"direction":None,"quotation":"Give me the Packers plus two and a half."}
+  old={"transcriptId":"episode","transcriptVersion":"v","timestamp":"02:00","market":"spreads","line":2.5,"direction":None,"supportingQuotation":c["quotation"]}
+  self.assertTrue(self.q.same_evidence_record(c,old,"episode","v"))
+  self.assertFalse(self.q.same_evidence_record(dict(c,line=3),old,"episode","v"))
+  self.assertFalse(self.q.same_evidence_record(c,old,"different","v"))
+ def test_following_utc_day_keeps_eastern_date(self):
+  self.assertEqual(g.next_scoreboard_day("2026-11-25"),"2026-11-26")
+  self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
+  self.assertIsNone(g.settle(dict(self.pick,gameDate="2026-12-16"),[self.event]))
 if __name__=="__main__":unittest.main()

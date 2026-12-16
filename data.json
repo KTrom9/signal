@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T00:32:59.244966+00:00",
+  "asOf": "2026-12-16T00:35:32.066Z",
   "history": [
     {
       "id": "10-ATL",
@@ -433,7 +433,7 @@
       "market": "Total",
       "team": "SEA",
       "opponent": "DAL",
-      "selection": "Cowboys\u2013Seahawks Under 51.5",
+      "selection": "Cowboys–Seahawks Under 51.5",
       "line": 51.5,
       "direction": "under",
       "score": 36,
@@ -501,9 +501,9 @@
       "date": "2026-12-10",
       "sport": "NFL",
       "market": "Total",
-      "team": "MIN\u2013NE",
+      "team": "MIN–NE",
       "opponent": "",
-      "selection": "Vikings\u2013Patriots Under 40",
+      "selection": "Vikings–Patriots Under 40",
       "line": 40,
       "direction": "under",
       "score": 10,
@@ -720,7 +720,7 @@
       "market": "Total",
       "team": "MTL",
       "opponent": "EDM",
-      "selection": "Canadiens\u2013Oilers Over 6",
+      "selection": "Canadiens–Oilers Over 6",
       "line": 6,
       "direction": "over",
       "score": 4,
@@ -729,7 +729,7 @@
       "sourceUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros-1/episodes/monday-night-football-picks-amp-nba-best-bets-nfl-week-14-betting-predictions-1",
       "recapUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros/episodes/top-3-bets-for-tuesday-ncaa-basketball-best-bets-amp-nhl-picks-today",
       "scoreUrl": "https://www.wbal.com/scoreboard-roundup-12-14-26",
-      "reason": "Bonus NHL selection; host included the loss in his next-day 3\u20131 recap.",
+      "reason": "Bonus NHL selection; host included the loss in his next-day 3–1 recap.",
       "isBonus": true,
       "gameDate": "2026-12-14",
       "week": 14,
@@ -1139,7 +1139,7 @@
       "market": "Total",
       "team": "Los Angeles Kings",
       "opponent": "San Jose Sharks",
-      "selection": "Kings\u2013Sharks Over 6",
+      "selection": "Kings–Sharks Over 6",
       "line": 6,
       "direction": "over",
       "score": 6,
@@ -1196,7 +1196,7 @@
     {
       "id": "DJ-1210-RS-RUSH",
       "sport": "NFL",
-      "market": "Player prop \u2014 rushing yards",
+      "market": "Player prop — rushing yards",
       "team": "New England Patriots",
       "opponent": "Minnesota Vikings",
       "player": "Rhamondre Stevenson",
@@ -1460,7 +1460,7 @@
       "market": "spreads",
       "team": "Las Vegas Raiders",
       "opponent": "Los Angeles Chargers",
-      "line": -3.0,
+      "line": -3,
       "direction": null,
       "gameDate": "2026-12-13",
       "startTime": "2026-12-13T21:05:00+00:00",
@@ -1480,8 +1480,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 18.0,
-      "opponentScore": 41.0,
+      "score": 18,
+      "opponentScore": 41,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873118/chargers-raiders",
       "settledDate": "2026-12-13"
@@ -1516,8 +1516,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 52.0,
-      "opponentScore": 35.0,
+      "score": 52,
+      "opponentScore": 35,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873115/saints-panthers",
       "settledDate": "2026-12-13"
@@ -1552,8 +1552,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 23.0,
-      "opponentScore": 33.0,
+      "score": 23,
+      "opponentScore": 33,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873095/49ers-giants",
       "settledDate": "2026-12-06"
@@ -1568,7 +1568,7 @@
       "market": "spreads",
       "team": "Houston Texans",
       "opponent": "Pittsburgh Steelers",
-      "line": -2.0,
+      "line": -2,
       "direction": null,
       "gameDate": "2026-12-06",
       "startTime": "2026-12-07T01:20:00+00:00",
@@ -1588,8 +1588,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 10.0,
-      "opponentScore": 13.0,
+      "score": 10,
+      "opponentScore": 13,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873107/texans-steelers",
       "settledDate": "2026-12-06"
@@ -1624,8 +1624,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 23.0,
-      "opponentScore": 33.0,
+      "score": 23,
+      "opponentScore": 33,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873095/49ers-giants",
       "settledDate": "2026-12-06"
@@ -1660,8 +1660,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 19.0,
-      "opponentScore": 9.0,
+      "score": 19,
+      "opponentScore": 9,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873087/saints-bengals",
       "settledDate": "2026-11-29"
@@ -1676,7 +1676,7 @@
       "market": "spreads",
       "team": "Atlanta Falcons",
       "opponent": "Minnesota Vikings",
-      "line": 7.0,
+      "line": 7,
       "direction": null,
       "gameDate": "2026-11-29",
       "startTime": "2026-11-29T18:00:00+00:00",
@@ -1696,8 +1696,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 14.0,
-      "opponentScore": 28.0,
+      "score": 14,
+      "opponentScore": 28,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873084/falcons-vikings",
       "settledDate": "2026-11-29"
@@ -1712,7 +1712,7 @@
       "market": "spreads",
       "team": "Los Angeles Chargers",
       "opponent": "New York Jets",
-      "line": -3.0,
+      "line": -3,
       "direction": null,
       "gameDate": "2026-11-22",
       "startTime": "2026-11-22T21:05:00+00:00",
@@ -1732,8 +1732,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 24.0,
-      "opponentScore": 27.0,
+      "score": 24,
+      "opponentScore": 27,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873074/jets-chargers",
       "settledDate": "2026-11-22"
@@ -1768,8 +1768,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 2.0,
-      "opponentScore": 3.0,
+      "score": 2,
+      "opponentScore": 3,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nhl/game/_/gameId/401892740/canadiens-devils",
       "settledDate": "2026-11-18"
@@ -1804,8 +1804,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 30.0,
-      "opponentScore": 51.0,
+      "score": 30,
+      "opponentScore": 51,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873073/titans-cowboys",
       "settledDate": "2026-11-22"
@@ -1840,8 +1840,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 21.0,
-      "opponentScore": 13.0,
+      "score": 21,
+      "opponentScore": 13,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873062/seahawks-raiders",
       "settledDate": "2026-11-15"
@@ -1876,8 +1876,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 38.0,
-      "opponentScore": 18.0,
+      "score": 38,
+      "opponentScore": 18,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873064/steelers-bengals",
       "settledDate": "2026-11-15"
@@ -1912,8 +1912,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 3.0,
-      "opponentScore": 2.0,
+      "score": 3,
+      "opponentScore": 2,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nhl/game/_/gameId/401892629/golden-knights-bruins",
       "settledDate": "2026-11-02"
@@ -1948,8 +1948,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 0.0,
-      "opponentScore": 16.0,
+      "score": 0,
+      "opponentScore": 16,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873025/falcons-buccaneers",
       "settledDate": "2026-11-01"
@@ -1984,8 +1984,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 120.0,
-      "opponentScore": 132.0,
+      "score": 120,
+      "opponentScore": 132,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909894/kings-pelicans",
       "settledDate": "2026-10-29"
@@ -2000,7 +2000,7 @@
       "market": "spreads",
       "team": "Tampa Bay Buccaneers",
       "opponent": "Carolina Panthers",
-      "line": 3.0,
+      "line": 3,
       "direction": null,
       "gameDate": "2026-10-25",
       "startTime": "2026-10-25T17:00:00+00:00",
@@ -2020,8 +2020,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 43.0,
-      "opponentScore": 13.0,
+      "score": 43,
+      "opponentScore": 13,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873018/buccaneers-panthers",
       "settledDate": "2026-10-25"
@@ -2056,8 +2056,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 20.0,
-      "opponentScore": 29.0,
+      "score": 20,
+      "opponentScore": 29,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873017/49ers-falcons",
       "settledDate": "2026-10-25"
@@ -2092,8 +2092,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 107.0,
-      "opponentScore": 103.0,
+      "score": 107,
+      "opponentScore": 103,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909095/knicks-celtics",
       "settledDate": "2026-10-23"
@@ -2108,7 +2108,7 @@
       "market": "spreads",
       "team": "Denver Broncos",
       "opponent": "Arizona Cardinals",
-      "line": -4.0,
+      "line": -4,
       "direction": null,
       "gameDate": "2026-10-25",
       "startTime": "2026-10-25T20:05:00+00:00",
@@ -2128,8 +2128,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 30.0,
-      "opponentScore": 16.0,
+      "score": 30,
+      "opponentScore": 16,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873019/broncos-cardinals",
       "settledDate": "2026-10-25"
@@ -2144,7 +2144,7 @@
       "market": "totals",
       "team": "Atlanta Hawks",
       "opponent": "Orlando Magic",
-      "line": 235.0,
+      "line": 235,
       "direction": "over",
       "gameDate": "2026-10-21",
       "startTime": "2026-10-21T23:00:00+00:00",
@@ -2164,12 +2164,12 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 132.0,
-      "opponentScore": 125.0,
+      "score": 132,
+      "opponentScore": 125,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909834/hawks-magic",
       "settledDate": "2026-10-21",
-      "observed": 257.0
+      "observed": 257
     },
     {
       "id": "AUTO-0a593660ff373bfcf1f6",
@@ -2201,8 +2201,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 24.0,
-      "opponentScore": 27.0,
+      "score": 24,
+      "opponentScore": 27,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401862844/navy-army",
       "settledDate": "2026-12-12"
@@ -2237,8 +2237,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 34.0,
-      "opponentScore": 31.0,
+      "score": 34,
+      "opponentScore": 31,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858318/wake-forest-miami",
       "settledDate": "2026-12-05"
@@ -2273,8 +2273,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 34.0,
-      "opponentScore": 31.0,
+      "score": 34,
+      "opponentScore": 31,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858318/wake-forest-miami",
       "settledDate": "2026-12-05"
@@ -2289,7 +2289,7 @@
       "market": "spreads",
       "team": "North Dakota State Bison",
       "opponent": "New Mexico Lobos",
-      "line": 10.0,
+      "line": 10,
       "direction": null,
       "gameDate": "2026-12-04",
       "startTime": "2026-12-05T02:00:00+00:00",
@@ -2309,8 +2309,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 27.0,
-      "opponentScore": 30.0,
+      "score": 27,
+      "opponentScore": 30,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401874049/n-dakota-st-new-mexico",
       "settledDate": "2026-12-04"
@@ -2345,8 +2345,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 38.0,
-      "opponentScore": 20.0,
+      "score": 38,
+      "opponentScore": 20,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873094/panthers-buccaneers",
       "settledDate": "2026-11-30"
@@ -2361,7 +2361,7 @@
       "market": "spreads",
       "team": "Cincinnati Bengals",
       "opponent": "Washington Commanders",
-      "line": -6.0,
+      "line": -6,
       "direction": null,
       "gameDate": "2026-11-23",
       "startTime": "2026-11-24T01:15:00+00:00",
@@ -2381,8 +2381,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 20.0,
-      "opponentScore": 22.0,
+      "score": 20,
+      "opponentScore": 22,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873078/bengals-commanders",
       "settledDate": "2026-11-23"
@@ -2397,7 +2397,7 @@
       "market": "spreads",
       "team": "Boston Celtics",
       "opponent": "Denver Nuggets",
-      "line": -2.0,
+      "line": -2,
       "direction": null,
       "gameDate": "2026-11-18",
       "startTime": "2026-11-19T02:30:00+00:00",
@@ -2417,8 +2417,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 101.0,
-      "opponentScore": 105.0,
+      "score": 101,
+      "opponentScore": 105,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401910015/celtics-nuggets",
       "settledDate": "2026-11-18"
@@ -2453,8 +2453,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 125.0,
-      "opponentScore": 118.0,
+      "score": 125,
+      "opponentScore": 118,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909301/jazz-rockets",
       "settledDate": "2026-11-13"
@@ -2489,8 +2489,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 3.0,
-      "opponentScore": 2.0,
+      "score": 3,
+      "opponentScore": 2,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nhl/game/_/gameId/401892707/predators-golden-knights",
       "settledDate": "2026-11-13"
@@ -2525,8 +2525,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 51.0,
-      "opponentScore": 28.0,
+      "score": 51,
+      "opponentScore": 28,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858288/virginia-tech-smu",
       "settledDate": "2026-11-06"
@@ -2561,8 +2561,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 112.0,
-      "opponentScore": 106.0,
+      "score": 112,
+      "opponentScore": 106,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909922/76ers-pistons",
       "settledDate": "2026-11-04"
@@ -2597,8 +2597,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 2.0,
-      "opponentScore": 3.0,
+      "score": 2,
+      "opponentScore": 3,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nhl/game/_/gameId/401892639/golden-knights-penguins",
       "settledDate": "2026-11-03"
@@ -2633,8 +2633,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 93.0,
-      "opponentScore": 109.0,
+      "score": 93,
+      "opponentScore": 109,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909916/celtics-rockets",
       "settledDate": "2026-11-02"
@@ -2669,8 +2669,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 35.0,
-      "opponentScore": 38.0,
+      "score": 35,
+      "opponentScore": 38,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858282/miami-north-carolina",
       "settledDate": "2026-10-31"
@@ -2685,7 +2685,7 @@
       "market": "spreads",
       "team": "Northwestern Wildcats",
       "opponent": "Oregon Ducks",
-      "line": 4.0,
+      "line": 4,
       "direction": null,
       "gameDate": "2026-10-31",
       "startTime": "2026-10-31T19:30:00+00:00",
@@ -2705,8 +2705,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 26.0,
-      "opponentScore": 34.0,
+      "score": 26,
+      "opponentScore": 34,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858505/northwestern-oregon",
       "settledDate": "2026-10-31"
@@ -2741,8 +2741,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 129.0,
-      "opponentScore": 117.0,
+      "score": 129,
+      "opponentScore": 117,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909881/heat-hawks",
       "settledDate": "2026-10-28"
@@ -2777,8 +2777,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 91.0,
-      "opponentScore": 104.0,
+      "score": 91,
+      "opponentScore": 104,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909889/nuggets-pelicans",
       "settledDate": "2026-10-28"
@@ -2813,12 +2813,12 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 13.0,
-      "opponentScore": 23.0,
+      "score": 13,
+      "opponentScore": 23,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873007/cowboys-packers",
       "settledDate": "2026-10-18",
-      "observed": 36.0
+      "observed": 36
     },
     {
       "id": "AUTO-b6708d4c51de9458b747",
@@ -2850,8 +2850,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 73.0,
-      "opponentScore": 78.0,
+      "score": 73,
+      "opponentScore": 78,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909497/nebraska-creighton",
       "settledDate": "2026-12-05"
@@ -2886,8 +2886,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 101.0,
-      "opponentScore": 125.0,
+      "score": 101,
+      "opponentScore": 125,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401910065/celtics-mavericks",
       "settledDate": "2026-11-30"
@@ -2922,8 +2922,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 10.0,
-      "opponentScore": 13.0,
+      "score": 10,
+      "opponentScore": 13,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873082/chiefs-bills",
       "settledDate": "2026-11-26"
@@ -2938,7 +2938,7 @@
       "market": "spreads",
       "team": "Illinois Fighting Illini",
       "opponent": "UCLA Bruins",
-      "line": 10.0,
+      "line": 10,
       "direction": null,
       "gameDate": "2026-11-13",
       "startTime": "2026-11-14T02:00:00+00:00",
@@ -2958,8 +2958,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 14.0,
-      "opponentScore": 22.0,
+      "score": 14,
+      "opponentScore": 22,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858526/illinois-ucla",
       "settledDate": "2026-11-13"
@@ -2994,8 +2994,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 35.0,
-      "opponentScore": 10.0,
+      "score": 35,
+      "opponentScore": 10,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873053/patriots-lions",
       "settledDate": "2026-11-15"
@@ -3010,7 +3010,7 @@
       "market": "spreads",
       "team": "Massachusetts Minutemen",
       "opponent": "Ball State Cardinals",
-      "line": -3.0,
+      "line": -3,
       "direction": null,
       "gameDate": "2026-11-04",
       "startTime": "2026-11-05T00:00:00+00:00",
@@ -3030,8 +3030,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 31.0,
-      "opponentScore": 30.0,
+      "score": 31,
+      "opponentScore": 30,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401866455/ball-state-umass",
       "settledDate": "2026-11-04"
@@ -3066,18 +3066,91 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 114.0,
-      "opponentScore": 109.0,
+      "score": 114,
+      "opponentScore": 109,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/nba/game/_/gameId/401909884/76ers-pacers",
       "settledDate": "2026-10-28"
+    },
+    {
+      "id": "DJ-20261125-NFL-green-bay-packers",
+      "selection": "Green Bay Packers +2.5",
+      "source": "The Daily Juice",
+      "date": "2026-11-24",
+      "episodeGuid": "b5a9f437-8897-4ad4-920c-b50d004aaf7f",
+      "sport": "NFL",
+      "market": "spreads",
+      "team": "Green Bay Packers",
+      "opponent": "Los Angeles Rams",
+      "line": 2.5,
+      "direction": null,
+      "gameDate": "2026-11-25",
+      "startTime": "2026-11-26T01:00:00Z",
+      "quotedPrice": null,
+      "reportedUnits": null,
+      "quotedBookmaker": null,
+      "handicapper": null,
+      "type": "Reported podcast selection",
+      "reason": null,
+      "timestamp": "15:22",
+      "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-wednesday-thanksgiving-nfl-picks-predictions",
+      "supportingQuotation": "Packers plus two and a half on Wednesday.",
+      "scheduleUrl": "https://www.nflschedule.org/games/401873079/green-bay-packers-at-los-angeles-rams",
+      "eventId": "401873079",
+      "transcriptId": "88c9953559e784c34d330329",
+      "transcriptVersion": "2026-12-15T20:58:27.941680+00:00",
+      "evidenceStatus": "Explicit transcript declaration; independently verified official team final",
+      "provenance": "Publisher transcript; contextual review and official team game result; no inferred price, stake, speaker or reasoning",
+      "score": 13,
+      "opponentScore": 26,
+      "result": "Loss",
+      "status": "settled",
+      "scoreUrl": "https://www.packers.com/news/in-game-updates-week-12-rams-2026",
+      "settledDate": "2026-11-25",
+      "corroboratingTranscriptId": "8bad8f3c1ea4a49de9abf6cd"
+    },
+    {
+      "id": "DJ-20261116-NFL-los-angeles-chargers",
+      "selection": "Los Angeles Chargers +5",
+      "source": "The Daily Juice",
+      "date": "2026-11-16",
+      "episodeGuid": "7b94718e-bc1d-4d53-a686-b5040058c19f",
+      "sport": "NFL",
+      "market": "spreads",
+      "team": "Los Angeles Chargers",
+      "opponent": "Baltimore Ravens",
+      "line": 5,
+      "direction": null,
+      "gameDate": "2026-11-16",
+      "startTime": "2026-11-17T01:15:00Z",
+      "quotedPrice": -110,
+      "reportedUnits": null,
+      "quotedBookmaker": null,
+      "handicapper": null,
+      "type": "Reported podcast selection",
+      "reason": null,
+      "timestamp": "04:59",
+      "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-monday-nfl-monday-night-football-nba-betting-predictions",
+      "supportingQuotation": "Give me the Chargers plus five at minus 110.",
+      "scheduleUrl": "https://www.nflschedule.org/games/401873065/los-angeles-chargers-at-baltimore-ravens",
+      "eventId": "401873065",
+      "transcriptId": "90d8a5de7525273ce57baa72",
+      "transcriptVersion": "2026-12-15T20:58:28.757417+00:00",
+      "evidenceStatus": "Explicit transcript declaration; independently verified official team final",
+      "provenance": "Publisher transcript; contextual review and official team game result; no inferred price, stake, speaker or reasoning",
+      "score": 23,
+      "opponentScore": 20,
+      "result": "Win",
+      "status": "settled",
+      "scoreUrl": "https://www.baltimoreravens.com/game-day/2026/reg-week10/chargers-at-ravens/scoring-summary",
+      "settledDate": "2026-11-16"
     }
   ],
   "live": [],
   "splits": [
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Moneyline",
       "selection": "SF 49ers",
       "price": -670,
@@ -3086,7 +3159,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Moneyline",
       "selection": "LA Chargers",
       "price": 487,
@@ -3095,7 +3168,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Spread",
       "selection": "SF 49ers -11.5",
       "price": -107,
@@ -3104,7 +3177,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Spread",
       "selection": "LA Chargers +11.5",
       "price": -112,
@@ -3113,7 +3186,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Total",
       "selection": "Over 49.5",
       "price": -116,
@@ -3122,7 +3195,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Total",
       "selection": "Under 49.5",
       "price": -103,
@@ -3142,7 +3215,7 @@
       "name": "The Daily Juice",
       "sport": "Multi-sport",
       "url": "https://www.bettingpros.com/the-daily-juice-podcast/",
-      "status": "9 graded selections \u00b7 3 current callouts",
+      "status": "9 graded selections · 3 current callouts",
       "note": "Partial archive; source excerpts and host recap, not all 30 daily cards. Missing bets including teaser legs are not graded."
     },
     {
@@ -3215,14 +3288,14 @@
     },
     {
       "source": "Sharp or Square",
-      "host": "Chad Millman \u00b7 Simon Hunter",
+      "host": "Chad Millman · Simon Hunter",
       "date": "2026-12-15",
       "publishedAt": "2026-12-15T18:12:05Z",
       "guid": "0dbebeb2-e63e-4682-acb5-b52101254827",
       "title": "NFL Week 15 betting preview: 49ers-Chargers, Bears-Bills and more",
       "summary": "Publisher transcript reviewed. Two named selections and one explicitly reported wager recorded; tentative discussion is excluded. Original prices and units were not stated for these records.",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-15-betting-preview-49ers-chargers-bears-bills-and-more",
-      "status": "Publisher transcript reviewed \u00b7 3 verified selection records",
+      "status": "Publisher transcript reviewed · 3 verified selection records",
       "calls": [
         {
           "team": "Buffalo Bills",
@@ -3254,7 +3327,7 @@
           "opponent": "Detroit Lions",
           "line": -3.5,
           "handicapper": "Simon Hunter",
-          "type": "Simon Says \u2014 official pick",
+          "type": "Simon Says — official pick",
           "timestamp": "15:02",
           "gameDate": "2026-12-20",
           "startTime": "2026-12-21T01:20:00Z",
@@ -3279,7 +3352,7 @@
           "opponent": "Cleveland Browns",
           "line": -2.5,
           "handicapper": "Chad Millman",
-          "type": "Chad's Choice \u2014 reported wager",
+          "type": "Chad's Choice — reported wager",
           "timestamp": "23:28",
           "gameDate": "2026-12-20",
           "startTime": "2026-12-20T18:00:00Z",
@@ -3303,12 +3376,12 @@
     },
     {
       "source": "Kickoff with Boomer and Valenti",
-      "host": "Boomer Esiason \u00b7 Mike Valenti",
+      "host": "Boomer Esiason · Mike Valenti",
       "date": "2026-12-11",
       "title": "NFL Week 14 Picks",
       "summary": "Distinct explicit ATS selections recovered from the dedicated picks segment. Individual speaker attribution, exact stakes and sportsbook prices remain unverified; ambiguous and conditional calls excluded.",
       "url": "https://podcasts.apple.com/us/podcast/nfl-week-14-picks-chiefs-bengals-49ers-rams-bears-dolphins/id1643228107?i=1000806977154",
-      "status": "Machine transcript reviewed \u00b7 historical results added",
+      "status": "Machine transcript reviewed · historical results added",
       "calls": [
         {
           "selection": "HOU -3.5",
@@ -3544,7 +3617,7 @@
       "Sharp or Square original audio validation",
       "Boomer and Valenti remaining episodes, ambiguous calls and individual speaker attribution"
     ],
-    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5\u201310 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
+    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5–10 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
     "coverageStatus": "partial",
     "inventoryStatus": "60-day active window: 124 episodes discovered, 54 complete transcripts; older archive retained",
     "targetStart": "2026-10-17",
@@ -3559,7 +3632,7 @@
         "date": "2026-12-12",
         "title": "NFL Week 14 picks & matchup angles",
         "url": "https://podcastrex.com/shows/the-sports-junkies/kickoff-with-boomer-esiason-and-mike-valenti-for-week-14-in-the-nfl",
-        "status": "Episode found \u00b7 picks pending"
+        "status": "Episode found · picks pending"
       }
     },
     "Sharp or Square": {
@@ -3671,7 +3744,7 @@
       "opponent": "Detroit Lions",
       "line": -3.5,
       "handicapper": "Simon Hunter",
-      "type": "Simon Says \u2014 official pick",
+      "type": "Simon Says — official pick",
       "timestamp": "15:02",
       "gameDate": "2026-12-20",
       "startTime": "2026-12-21T01:20:00Z",
@@ -3698,7 +3771,7 @@
       "opponent": "Cleveland Browns",
       "line": -2.5,
       "handicapper": "Chad Millman",
-      "type": "Chad's Choice \u2014 reported wager",
+      "type": "Chad's Choice — reported wager",
       "timestamp": "23:28",
       "gameDate": "2026-12-20",
       "startTime": "2026-12-20T18:00:00Z",
@@ -3724,7 +3797,7 @@
   "episodeArchive": [
     {
       "source": "Sharp or Square",
-      "host": "Chad Millman \u00b7 Simon Hunter",
+      "host": "Chad Millman · Simon Hunter",
       "date": "2026-12-14",
       "title": "Week 14 reactions & early Week 15 lines",
       "summary": "Week 14 recap and opening-line discussion. The third-party summary reports one early wager and three additional discussion items; full audio not checked.",
@@ -3776,7 +3849,7 @@
       "publishedAt": "2026-12-12T05:47:15+00:00",
       "title": "Top 4 Bets for Saturday | Army vs Navy Football Picks, UFC Predictions & College Basketball",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-saturday-army-vs-navy-football-picks-ufc-predictions-college-basketball",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -3854,7 +3927,7 @@
       "publishedAt": "2026-12-03T06:29:35+00:00",
       "title": "Thursday Best Bets | LA Rams Betting Preview, NFL Props & College Basketball",
       "url": "https://omny.fm/shows/the-daily-juice/thursday-best-bets-la-rams-betting-preview-nfl-props-college-basketball",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -3899,7 +3972,7 @@
       "publishedAt": "2026-12-01T06:58:38+00:00",
       "title": "Top 3 Bets for Tuesday | NBA Player Props, NHL Picks & College Basketball Prediction",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-tuesday-nba-player-props-nhl-picks-college-basketball-prediction",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -3944,7 +4017,7 @@
       "publishedAt": "2026-12-13T06:13:37+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 14 Best Bets & Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-14-best-bets-football-betting-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -3957,7 +4030,7 @@
           "market": "spreads",
           "team": "Las Vegas Raiders",
           "opponent": "Los Angeles Chargers",
-          "line": -3.0,
+          "line": -3,
           "direction": null,
           "gameDate": "2026-12-13",
           "startTime": "2026-12-13T21:05:00+00:00",
@@ -3989,7 +4062,7 @@
       "publishedAt": "2026-12-08T19:25:26+00:00",
       "title": "NFL WEEK 14 BETTING PREVIEW: Vikings-Patriots, Titans-Lions and more",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-14-betting-preview-vikings-patriots-titans-lions-and-more",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4034,7 +4107,7 @@
       "publishedAt": "2026-12-06T06:03:56+00:00",
       "title": "Top 4 Bets for Sunday | NFL Week 13 Best Bets & Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-13-best-bets-football-betting-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4080,7 +4153,7 @@
           "market": "spreads",
           "team": "Houston Texans",
           "opponent": "Pittsburgh Steelers",
-          "line": -2.0,
+          "line": -2,
           "direction": null,
           "gameDate": "2026-12-06",
           "startTime": "2026-12-07T01:20:00+00:00",
@@ -4112,7 +4185,7 @@
       "publishedAt": "2026-12-03T18:02:00+00:00",
       "title": "SHARP NFL Week 13 Bets: Bengals-Browns, Lions-Falcons and more",
       "url": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-13-bets-bengals-browns-lions-falcons-and-more",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4157,7 +4230,7 @@
       "publishedAt": "2026-11-29T06:46:20+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-12-best-bets-football-betting-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4203,7 +4276,7 @@
           "market": "spreads",
           "team": "Atlanta Falcons",
           "opponent": "Minnesota Vikings",
-          "line": 7.0,
+          "line": 7,
           "direction": null,
           "gameDate": "2026-11-29",
           "startTime": "2026-11-29T18:00:00+00:00",
@@ -4235,7 +4308,7 @@
       "publishedAt": "2026-11-22T08:19:27+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-12-best-bets-football-betting-analysis",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4248,7 +4321,7 @@
           "market": "spreads",
           "team": "Los Angeles Chargers",
           "opponent": "New York Jets",
-          "line": -3.0,
+          "line": -3,
           "direction": null,
           "gameDate": "2026-11-22",
           "startTime": "2026-11-22T21:05:00+00:00",
@@ -4280,7 +4353,7 @@
       "publishedAt": "2026-11-18T06:42:24+00:00",
       "title": "NBA, NHL & College Football Best Bets for Wednesday | Daily Juice Picks",
       "url": "https://omny.fm/shows/the-daily-juice/nba-nhl-college-football-best-bets-for-wednesday-daily-juice-picks",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4326,7 +4399,7 @@
           "market": "spreads",
           "team": "Boston Celtics",
           "opponent": "Denver Nuggets",
-          "line": -2.0,
+          "line": -2,
           "direction": null,
           "gameDate": "2026-11-18",
           "startTime": "2026-11-19T02:30:00+00:00",
@@ -4358,7 +4431,7 @@
       "publishedAt": "2026-11-17T18:57:35+00:00",
       "title": "NFL WEEK 11 BETTING PREVIEW: Colts-Texans, Dolphins-Bills and more",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-11-betting-preview-colts-texans-bucs-lions-and-more",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4403,7 +4476,7 @@
       "publishedAt": "2026-11-15T08:30:09+00:00",
       "title": "Top 4 Bets for Sunday | NFL Week 10 Picks & Football Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-10-picks-football-betting-analysis",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4481,7 +4554,7 @@
       "publishedAt": "2026-11-02T05:46:01+00:00",
       "title": "Top 3 Bets for Monday | NFL, NBA & NHL Picks",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-monday-nfl-nba-nhl-picks",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4559,7 +4632,7 @@
       "publishedAt": "2026-11-01T05:38:49+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Football Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-9-best-bets-football-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4604,7 +4677,7 @@
       "publishedAt": "2026-10-29T05:41:51+00:00",
       "title": "Top 4 Bets for Thursday | NFL Thursday Night Football & NBA Picks",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-thursday-nfl-thursday-night-football-nba-picks",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4649,7 +4722,7 @@
       "publishedAt": "2026-10-25T04:50:29+00:00",
       "title": "Sunday Football Betting Picks | 3 NFL Best Bets from The Daily Juice",
       "url": "https://omny.fm/shows/the-daily-juice/sunday-football-betting-picks-3-nfl-best-bets-from-the-daily-juice",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4662,7 +4735,7 @@
           "market": "spreads",
           "team": "Tampa Bay Buccaneers",
           "opponent": "Carolina Panthers",
-          "line": 3.0,
+          "line": 3,
           "direction": null,
           "gameDate": "2026-10-25",
           "startTime": "2026-10-25T17:00:00+00:00",
@@ -4727,7 +4800,7 @@
       "publishedAt": "2026-10-23T05:13:51+00:00",
       "title": "Top 3 Bets for Friday | NBA Player Props & College Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-friday-nba-player-props-college-football-betting-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4772,7 +4845,7 @@
       "publishedAt": "2026-10-22T17:07:04+00:00",
       "title": "SHARP NFL Week 7 Bets: 49ers-Falcons, Bucs-Panthers and more",
       "url": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-7-bets-49ers-falcons-bucs-panthers-and-more",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4785,7 +4858,7 @@
           "market": "spreads",
           "team": "Denver Broncos",
           "opponent": "Arizona Cardinals",
-          "line": -4.0,
+          "line": -4,
           "direction": null,
           "gameDate": "2026-10-25",
           "startTime": "2026-10-25T20:05:00+00:00",
@@ -4817,7 +4890,7 @@
       "publishedAt": "2026-10-21T05:19:08+00:00",
       "title": "Top 3 Bets for Wednesday | NHL Predictions, NBA Picks & Daily Juice Best Bets",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-wednesday-nhl-predictions-nba-picks-daily-juice-best-bets",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4830,7 +4903,7 @@
           "market": "totals",
           "team": "Atlanta Hawks",
           "opponent": "Orlando Magic",
-          "line": 235.0,
+          "line": 235,
           "direction": "over",
           "gameDate": "2026-10-21",
           "startTime": "2026-10-21T23:00:00+00:00",
@@ -4862,7 +4935,7 @@
       "publishedAt": "2026-12-05T07:30:35+00:00",
       "title": "College Football Championship Saturday | Best Bets, Picks & Predictions | Daily Juice",
       "url": "https://omny.fm/shows/the-daily-juice/college-football-championship-saturday-best-bets-picks-predictions-daily-juice",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4973,7 +5046,7 @@
       "publishedAt": "2026-12-04T07:17:09+00:00",
       "title": "Top 3 Bets for Friday | College Football Conference Championship Best Bets",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-friday-college-football-conference-championship-best-bets",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4986,7 +5059,7 @@
           "market": "spreads",
           "team": "North Dakota State Bison",
           "opponent": "New Mexico Lobos",
-          "line": 10.0,
+          "line": 10,
           "direction": null,
           "gameDate": "2026-12-04",
           "startTime": "2026-12-05T02:00:00+00:00",
@@ -5018,7 +5091,7 @@
       "publishedAt": "2026-11-30T05:54:19+00:00",
       "title": "Top 4 Bets for Monday | Monday Night Football Picks, NFL Player Props & Week 12 Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-monday-monday-night-football-picks-nfl-player-props-week-12-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5096,7 +5169,7 @@
       "publishedAt": "2026-11-23T07:27:45+00:00",
       "title": "Top 4 Bets for Monday | NFL Monday Night Football & CBB Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-monday-nfl-monday-night-football-cbb-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5109,7 +5182,7 @@
           "market": "spreads",
           "team": "Cincinnati Bengals",
           "opponent": "Washington Commanders",
-          "line": -6.0,
+          "line": -6,
           "direction": null,
           "gameDate": "2026-11-23",
           "startTime": "2026-11-24T01:15:00+00:00",
@@ -5141,7 +5214,7 @@
       "publishedAt": "2026-11-13T06:54:48+00:00",
       "title": "Top 3 Bets for Friday | CFB Predictions, NHL Picks & Sports Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-friday-cfb-predictions-nhl-picks-sports-betting-analysis",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5220,7 +5293,7 @@
           "market": "spreads",
           "team": "Illinois Fighting Illini",
           "opponent": "UCLA Bruins",
-          "line": 10.0,
+          "line": 10,
           "direction": null,
           "gameDate": "2026-11-13",
           "startTime": "2026-11-14T02:00:00+00:00",
@@ -5252,7 +5325,7 @@
       "publishedAt": "2026-11-06T05:59:32+00:00",
       "title": "Friday College Football Best Bets | 3 Picks to Start the Weekend Strong",
       "url": "https://omny.fm/shows/the-daily-juice/friday-college-football-best-bets-3-picks-to-start-the-weekend-strong",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5297,7 +5370,7 @@
       "publishedAt": "2026-11-04T06:46:22+00:00",
       "title": "College Football & NBA Picks for Wednesday | Daily Juice Best Bets",
       "url": "https://omny.fm/shows/the-daily-juice/college-football-nba-picks-for-wednesday-daily-juice-best-bets",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5343,7 +5416,7 @@
           "market": "spreads",
           "team": "Massachusetts Minutemen",
           "opponent": "Ball State Cardinals",
-          "line": -3.0,
+          "line": -3,
           "direction": null,
           "gameDate": "2026-11-04",
           "startTime": "2026-11-05T00:00:00+00:00",
@@ -5375,7 +5448,7 @@
       "publishedAt": "2026-11-03T06:17:25+00:00",
       "title": "Top 3 Bets for Tuesday | College Football & NHL Picks",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-tuesday-college-football-nhl-picks",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5420,7 +5493,7 @@
       "publishedAt": "2026-10-31T07:01:52+00:00",
       "title": "Top 4 Bets for Saturday | Halloween College Football Picks & Game Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-saturday-halloween-college-football-picks-game-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5466,7 +5539,7 @@
           "market": "spreads",
           "team": "Northwestern Wildcats",
           "opponent": "Oregon Ducks",
-          "line": 4.0,
+          "line": 4,
           "direction": null,
           "gameDate": "2026-10-31",
           "startTime": "2026-10-31T19:30:00+00:00",
@@ -5498,7 +5571,7 @@
       "publishedAt": "2026-10-28T05:01:13+00:00",
       "title": "Daily Juice Wednesday Best Bets | NBA & NHL Picks, Predictions & Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/daily-juice-wednesday-best-bets-nba-nhl-picks-predictions-betting-analysis",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5609,7 +5682,7 @@
       "publishedAt": "2026-10-18T04:58:13+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 6 Picks & Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-6-picks-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5654,7 +5727,7 @@
       "publishedAt": "2026-11-25T04:42:48+00:00",
       "title": "Top 4 Bets for Wednesday | Thanksgiving NFL Picks & Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-wednesday-thanksgiving-nfl-picks-predictions",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5689,6 +5762,43 @@
           "result": "Loss",
           "status": "settled",
           "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873082/chiefs-bills"
+        },
+        {
+          "id": "DJ-20261125-NFL-green-bay-packers",
+          "selection": "Green Bay Packers +2.5",
+          "source": "The Daily Juice",
+          "date": "2026-11-24",
+          "episodeGuid": "b5a9f437-8897-4ad4-920c-b50d004aaf7f",
+          "sport": "NFL",
+          "market": "spreads",
+          "team": "Green Bay Packers",
+          "opponent": "Los Angeles Rams",
+          "line": 2.5,
+          "direction": null,
+          "gameDate": "2026-11-25",
+          "startTime": "2026-11-26T01:00:00Z",
+          "quotedPrice": null,
+          "reportedUnits": null,
+          "quotedBookmaker": null,
+          "handicapper": null,
+          "type": "Reported podcast selection",
+          "reason": null,
+          "timestamp": "15:22",
+          "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-wednesday-thanksgiving-nfl-picks-predictions",
+          "supportingQuotation": "Packers plus two and a half on Wednesday.",
+          "scheduleUrl": "https://www.nflschedule.org/games/401873079/green-bay-packers-at-los-angeles-rams",
+          "eventId": "401873079",
+          "transcriptId": "88c9953559e784c34d330329",
+          "transcriptVersion": "2026-12-15T20:58:27.941680+00:00",
+          "evidenceStatus": "Explicit transcript declaration; independently verified official team final",
+          "provenance": "Publisher transcript; contextual review and official team game result; no inferred price, stake, speaker or reasoning",
+          "score": 13,
+          "opponentScore": 26,
+          "result": "Loss",
+          "status": "settled",
+          "scoreUrl": "https://www.packers.com/news/in-game-updates-week-12-rams-2026",
+          "settledDate": "2026-11-25",
+          "corroboratingTranscriptId": "8bad8f3c1ea4a49de9abf6cd"
         }
       ]
     },
@@ -5699,7 +5809,7 @@
       "publishedAt": "2026-11-12T18:23:37+00:00",
       "title": "SHARP NFL Week 10 Bets: Vikings-Packers, 49ers-Cowboys and more",
       "url": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-10-bets-49ers-cowboys-and-more",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5734,6 +5844,54 @@
           "result": "Win",
           "status": "settled",
           "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873053/patriots-lions"
+        }
+      ]
+    },
+    {
+      "source": "The Daily Juice",
+      "date": "2026-11-16",
+      "guid": "7b94718e-bc1d-4d53-a686-b5040058c19f",
+      "publishedAt": "2026-11-16T05:24:54+00:00",
+      "title": "Top 3 Bets for Monday | NFL Monday Night Football & NBA Betting Predictions",
+      "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-monday-nfl-monday-night-football-nba-betting-predictions",
+      "status": "Explicit declarations published · full episode review pending",
+      "summary": "Explicit, independently verified selections; full episode review pending.",
+      "calls": [
+        {
+          "id": "DJ-20261116-NFL-los-angeles-chargers",
+          "selection": "Los Angeles Chargers +5",
+          "source": "The Daily Juice",
+          "date": "2026-11-16",
+          "episodeGuid": "7b94718e-bc1d-4d53-a686-b5040058c19f",
+          "sport": "NFL",
+          "market": "spreads",
+          "team": "Los Angeles Chargers",
+          "opponent": "Baltimore Ravens",
+          "line": 5,
+          "direction": null,
+          "gameDate": "2026-11-16",
+          "startTime": "2026-11-17T01:15:00Z",
+          "quotedPrice": -110,
+          "reportedUnits": null,
+          "quotedBookmaker": null,
+          "handicapper": null,
+          "type": "Reported podcast selection",
+          "reason": null,
+          "timestamp": "04:59",
+          "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-monday-nfl-monday-night-football-nba-betting-predictions",
+          "supportingQuotation": "Give me the Chargers plus five at minus 110.",
+          "scheduleUrl": "https://www.nflschedule.org/games/401873065/los-angeles-chargers-at-baltimore-ravens",
+          "eventId": "401873065",
+          "transcriptId": "90d8a5de7525273ce57baa72",
+          "transcriptVersion": "2026-12-15T20:58:28.757417+00:00",
+          "evidenceStatus": "Explicit transcript declaration; independently verified official team final",
+          "provenance": "Publisher transcript; contextual review and official team game result; no inferred price, stake, speaker or reasoning",
+          "score": 23,
+          "opponentScore": 20,
+          "result": "Win",
+          "status": "settled",
+          "scoreUrl": "https://www.baltimoreravens.com/game-day/2026/reg-week10/chargers-at-ravens/scoring-summary",
+          "settledDate": "2026-11-16"
         }
       ]
     }

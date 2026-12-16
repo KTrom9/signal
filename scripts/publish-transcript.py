@@ -241,6 +241,13 @@ def candidate_rejection(c):
  if re.search(r"\b(?:not (?:laying|lay|taking|take|betting|bet|playing|play)|scratch that|take that back)\b",quote,re.I):return "conflicting_or_withdrawn_declaration"
  if re.search(r"\b(?:under|over|laying|minus|plus|championship game|pick of the day)\b",alias,re.I):return "malformed_team_or_market"
  return None
+def same_evidence_record(c,prior,transcript_id,version):
+ if prior.get("transcriptId")!=transcript_id or prior.get("transcriptVersion")!=version:return False
+ minute,second=divmod(c["seconds"],60)
+ if prior.get("timestamp")!=f"{minute:02}:{second:02}":return False
+ if str(prior.get("market","")).lower()!=c.get("market") or prior.get("line")!=c.get("line") or prior.get("direction")!=c.get("direction"):return False
+ quote=norm(prior.get("supportingQuotation",""))
+ return len(quote)>=20 and norm(c.get("quotation","")).startswith(quote)
 def candidate_key(c):
  return (norm(c.get("alias","")),norm(c.get("opponentAlias","")),c.get("market"),c.get("direction"),c.get("line"))
 def day_hint(c,published):
@@ -357,7 +364,9 @@ def main(root,transcript_root,queue_path):
    continue
   prior=queue.get(guid,{})
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
-  if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
+  due=prior.get("retryAfter")
+  retry_due=bool(prior.get("unresolvedCandidates") and due and iso(due)<=now)
+  if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
   evaluated+=1
@@ -372,6 +381,9 @@ def main(root,transcript_root,queue_path):
    item["state"]="announced_card_reviewed_unresolved" if reviewed.get("unresolved") else "announced_card_reviewed"
    item["verifiedIds"]=reviewed.get("verifiedIds",[])
    item["unresolved"]=reviewed.get("unresolved",[])
+  # Carry explicit contextual review decisions forward only for the unchanged
+  # transcript and an existing stable selection ID.
+  item["reviewResolutions"]=[x for x in prior.get("reviewResolutions",[]) if x.get("transcriptVersion")==version and x.get("selectionId") in existing_ids]
   item["declarations"]=declarations(ep)
   item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item
@@ -394,6 +406,13 @@ def main(root,transcript_root,queue_path):
   events=[];failures=[];event_keys=set();coverage={}
   for sport in sports:
    days=(4 if preview else 1) if ep["source"]=="The Daily Juice" else 8
+   # A local evening event may be indexed under the following UTC date.
+   # match() still requires the exact Eastern day and unique event.
+   if ep["source"]=="The Daily Juice":
+    pub=iso(ep["publishedAt"])
+    stated=[day_hint(c,pub) for c in candidates]
+    days=max([days]+[(d-pub.astimezone(ET).date()).days+1 for d in stated if d is not None])
+   days+=1
    for offset in range(days):
     day=dt.date.fromisoformat(ep["date"])+dt.timedelta(days=offset)
     key=(sport,day)
@@ -418,6 +437,10 @@ def main(root,transcript_root,queue_path):
   seen=set()
   transcript_rows=list(sentences(ep.get("segments",[])))
   for c in candidates:
+   resolved=next((x for x in item["reviewResolutions"] if x.get("alias")==c["alias"] and x.get("seconds")==c["seconds"] and x.get("market")==c["market"] and x.get("line")==c["line"] and x.get("quotation")==c["quotation"]),None)
+   if resolved or any(same_evidence_record(c,x,path.stem,version) for x in data.get("history",[])+data.get("pendingPicks",[])):
+    item["existingMatches"]=item.get("existingMatches",0)+1
+    continue
    reject=candidate_rejection(c)
    if reject:
     item.setdefault("rejectedCandidates",[]).append(dict(c,reason=reject));continue
@@ -495,6 +518,7 @@ def main(root,transcript_root,queue_path):
    if len({x["line"] for x in group})>1:
     item.setdefault("conflictingCandidates",[]).extend(group);continue
    calls.append(group[0])
+  if item.get("unresolvedCandidates"):item["retryAfter"]=(now+dt.timedelta(hours=24)).isoformat()
   if merge(data,ep,calls,now):
    changed=True;item["autoPrepared"]=len(calls);new_count+=len(calls)
    ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
