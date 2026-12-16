@@ -75,3 +75,138 @@
 #market .reference-market-card .signal-card-toggle .signal-compact-metric{font-size:11px}
 @media(max-width:600px){#today .reference-picks{grid-template-columns:minmax(0,1fr)}#today .reference-selection h3{font-size:19px}#today .reference-head{gap:7px}#market .reference-market-card{padding:12px}}
 @media(max-width:360px){#today .reference-selection h3{font-size:17px}#today .reference-body{padding:11px}#today .reference-stats strong{font-size:14px}#today .reference-stats>div{padding:0 6px}#market .reference-market-card{padding:10px}}
+
+/* Mobile reference pass — shared chrome and one-column content rhythm. */
+body{background:var(--ref-bg);color:var(--ref-fg);font-size:14px}
+header .wrap,main.wrap{width:100%;max-width:1060px;margin-inline:auto}
+header{background:#0c0f14;border-bottom:1px solid #303743}
+header .top{display:flex;align-items:center;gap:5px;height:68px;min-height:68px;padding:0}
+header .brand{display:flex;align-items:center;flex:1 1 auto;min-width:0;gap:7px;letter-spacing:-.25px;font-size:25px;line-height:1}
+header .brand:before{display:none}
+header .brand img{width:43px;height:auto;flex:none}
+header .brand-wordmark{min-width:0}
+header .brand small{font-size:7px;letter-spacing:.7px;margin-top:4px}
+header .signal-header-actions{display:flex;flex:none;gap:0;align-items:center}
+header .signal-icon-button,header #signalHeaderAccount{display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:6px;border:0;border-radius:7px;background:transparent;color:#f5f7fa}
+header .signal-icon-button svg{width:25px;height:25px}
+header #signalHeaderAccount{color:var(--ref-gold)!important}
+header .signal-searchbar{margin:0 0 12px;padding:0 12px;min-height:44px;border-radius:8px;background:#171c24;border:1px solid #414a57}
+header .signal-searchbar[hidden],#sourceSearch[hidden],#clearSourceSearch[hidden]{display:none!important}
+header .signal-searchbar input{font-size:16px}
+header .signal-menu-info{padding:12px 8px;color:var(--ref-sub);font-size:12px}
+header .signal-menu-info summary{color:var(--ref-fg);font-size:14px;cursor:pointer}
+header .signal-menu-info small{display:block;margin-top:8px}
+main .hero{display:block;padding:19px 0 9px;min-width:0}
+main .hero h1{font-size:27px;line-height:1.18;font-weight:780;letter-spacing:-.65px;margin:0 0 5px;overflow-wrap:anywhere}
+main .hero p,main .signal-board-summary{color:var(--ref-sub);font-size:13px;line-height:1.4;margin:0}
+main .hero p:empty{display:none}
+main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
+.signal-footer-info summary{cursor:pointer;color:#aeb7c4}
+.bottom-nav{padding-top:0;background:#10141af8;border-top:1px solid #343b45;box-shadow:none}
+.bottom-nav-inner{width:100%;max-width:760px;gap:0}
+.bottom-nav button{min-height:67px;padding:10px 1px 7px;font-size:11px;line-height:1.1;font-weight:650;border-radius:0;color:#c8cdd5;gap:4px}
+.bottom-nav .bottom-nav-icon{width:32px;height:30px;background:none;border-radius:0}
+.bottom-nav .bottom-nav-icon svg{width:26px;height:26px;stroke-width:1.75}
+.bottom-nav button.active .bottom-nav-icon{background:none;box-shadow:none}
+.bottom-nav button.active:after{inset:0 0 auto;height:3px;width:100%;border-radius:0;background:linear-gradient(90deg,#987032,#f2d68b,#d4af37)}
+#today .personal-scope,#history .personal-scope,#performance .personal-scope{background:none;border:0;padding:3px 0 7px;margin:0 0 5px;gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#today .personal-scope-buttons,#history .personal-scope-buttons,#performance .personal-scope-buttons{display:flex;flex:none;gap:6px;background:none;border:0;padding:0}
+#today .personal-scope-buttons button,#history .personal-scope-buttons button,#performance .personal-scope-buttons button,#today .signal-sport-pills button{min-height:34px;padding:6px 11px;border-radius:8px;border:1px solid #414957;background:#171c24;color:var(--ref-sub);font-size:12px;white-space:nowrap}
+#today .personal-scope-buttons button.active,#history .personal-scope-buttons button.active,#performance .personal-scope-buttons button.active,#today .signal-sport-pills button.active{background:#2a2418;border-color:#a18042;color:var(--ref-gold)}
+#today .personal-manage,#history .personal-manage,#performance .personal-manage{font-size:11px;flex:none}
+#today .reference-pick{border-radius:12px}
+#today .reference-source-mark{width:40px;height:40px;font-size:13px}
+#today .reference-head{grid-template-columns:40px minmax(0,1fr) auto}
+#today .reference-source b{font-size:15px}
+#today .reference-source small{font-size:12px}
+#today .reference-match{font-size:13px}
+#today .reference-quote{font-size:13px}
+#today .reference-stats strong{font-size:17px}
+#today .reference-stats small{font-size:10px}
+#today .reference-foot small,#today .reference-foot a{font-size:11px}
+#history .past-tray>summary{padding:13px 12px}
+#history .past-day-label b{font-size:15px}
+#history .past-day-label small{font-size:11px;color:var(--ref-sub)}
+#history .past-card.signal-collapsed .signal-compact-title{font-size:14px;line-height:1.3}
+#history .past-card.signal-collapsed .signal-compact-meta{font-size:12px;line-height:1.4}
+#history .past-card.signal-collapsed .signal-compact-metric{font-size:12px}
+#history .past-card:not(.signal-collapsed) .past-card-body h3{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+#performance .tracking-layout{gap:12px}
+#performance .performance-hero .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#performance .performance-hero .grid .card{padding:4px 5px;border-right:1px solid #303743}
+#performance .performance-hero .grid .card:last-child{border:0}
+#performance .performance-hero .stat{font-size:clamp(15px,4.3vw,25px);letter-spacing:-.65px}
+#performance .performance-hero .grid .card small{font-size:10px;color:var(--ref-sub)}
+#performance .calendar-card{padding:10px 0;border:0;background:transparent}
+#performance .cal-day{min-height:62px;padding:5px 2px}
+#performance .cal-day .cal-date{font-size:12px}
+#performance .cal-day .cal-units{font-size:clamp(10px,2.6vw,13px)}
+#performance .cal-day .cal-record{font-size:10px}
+#performance .cal-day.win,#performance .cal-day.loss{background:#171c24;border-color:#343c48}
+#performance .cal-day.win .cal-units{color:var(--ref-win)}
+#performance .cal-day.loss .cal-units{color:var(--ref-loss)}
+#performance .cal-day.no-data{background:#141920}
+#performance .cal-day.selected{outline:1px solid #e8c66a}
+#performance .cal-header h2{font-size:19px}
+#performance .signal-collapsed{border-color:#343b45;border-radius:10px}
+#performance .signal-collapsed .signal-card-toggle{min-height:62px;padding:12px!important}
+#performance .signal-collapsed .signal-compact-title{font-size:14px}
+#performance .signal-collapsed .signal-compact-metric{font-size:12px}
+#market .reference-market-card{padding:14px}
+#market .reference-market-heading h2{font-size:16px}
+#market .reference-matchup strong{font-size:18px}
+#market .signal-move-figures strong{font-size:16px;line-height:1.3}
+#market .signal-market-move>small{font-size:12px;color:var(--ref-sub)}
+#market .reference-market-card:not(.signal-collapsed)>.signal-card-toggle{min-height:28px}
+#market .reference-market-card:not(.signal-collapsed)>.signal-card-toggle .signal-toggle-label{display:none}
+#sources .source-library{background:none;border:0;padding:0;margin:0}
+#sources .signal-source-count small{color:var(--ref-sub);font-size:12px}
+#sources .source-tabs{display:flex;gap:7px;overflow-x:auto;background:none;padding:4px 0;margin:9px 0;border:0}
+#sources .source-tabs button{flex:none;padding:7px 12px;min-height:34px;border:1px solid #414957;background:#171c24;border-radius:8px;color:var(--ref-sub);font-size:12px;white-space:nowrap}
+#sources .source-tabs button.active{color:var(--ref-gold);background:#2a2418;border-color:#a18042}
+#sources .source-filters{display:flex;gap:7px;margin:6px 0 12px;align-items:flex-start}
+#sources .source-filters>*{flex:1;min-width:0}
+#sources .signal-source-info{margin:0 0 12px;font-size:11px;color:var(--ref-sub)}
+#sources .signal-source-info summary{cursor:pointer}
+#sources .signal-source-info p{font-size:12px}
+#sources .signal-source-filter-chip{background:#2a2418;border:1px solid #a18042;color:var(--ref-gold);font-size:12px;border-radius:7px;padding:6px 9px;margin-bottom:8px}
+#sources .source-person-grid{gap:12px}
+#sources .source-person-compact{position:relative;min-width:0;min-height:0;padding:13px!important;border-radius:11px!important}
+#sources .source-person-head{padding-right:24px;gap:10px}
+#sources .source-person-compact:not(.signal-collapsed)>.signal-card-toggle{position:absolute;right:5px;top:10px;width:27px;min-height:35px;padding:0!important;justify-content:center}
+#sources .source-person-compact:not(.signal-collapsed)>.signal-card-toggle .signal-toggle-label{display:none}
+#sources .source-person-compact.signal-collapsed>.signal-card-toggle{padding:7px!important}
+#sources .source-person-title strong{font-size:16px;overflow-wrap:anywhere}
+#sources .source-person-title small{font-size:12px}
+#sources .source-avatar{width:46px;height:46px}
+#sources .source-reference-metrics strong{font-size:19px}
+#sources .source-reference-metrics small{font-size:11px}
+#sources .source-reference-trend{display:block;min-height:0}
+#sources .source-reference-trend .source-spark{height:40px}
+#sources .source-actions{gap:8px;padding-top:2px}
+#sources .source-actions .profile-open,#sources .source-actions .source-evidence{font-size:12px}
+@media(max-width:850px),(pointer:coarse){
+ header .wrap,main.wrap{max-width:100%;padding-inline:14px}
+ #today .reference-picks,#today .podgrid,#history .past-card-grid,#performance .tracking-layout,#sources .source-person-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ #today .reference-selection h3{font-size:21px}
+ #performance .performance-hero .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #performance .performance-hero .stat{font-size:clamp(15px,4.3vw,24px)}
+ #performance .calendar-card{width:100%}
+ #sources .source-person-compact{width:100%}
+}
+@media(max-width:390px){
+ header .wrap,main.wrap{padding-inline:11px}
+ header .top{gap:2px;height:62px;min-height:62px}
+ header .brand{font-size:22px;gap:4px}
+ header .brand img{width:36px}
+ header .brand small{font-size:6px;letter-spacing:.4px}
+ header .signal-icon-button,header #signalHeaderAccount{width:40px;min-width:40px;height:44px;min-height:44px}
+ header .signal-icon-button svg{width:23px;height:23px}
+ main .hero h1{font-size:25px}
+ #today .reference-selection h3{font-size:19px}
+ #performance .performance-hero .stat{font-size:clamp(14px,4.2vw,17px)}
+ #performance .performance-hero .grid .card small{font-size:9px}
+ #performance .cal-day .cal-record{font-size:9px}
+ .bottom-nav button{font-size:10px}
+}
+@media(max-width:330px){header .brand small{display:none}header .brand img{width:31px}header .brand{font-size:20px}header .signal-icon-button,header #signalHeaderAccount{width:36px;min-width:36px}}
