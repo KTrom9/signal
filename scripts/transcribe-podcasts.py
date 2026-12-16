@@ -36,6 +36,9 @@ def save(path,value):
  tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  tmp.replace(path)
 def nowiso(): return dt.datetime.now(UTC).isoformat()
+def dedicated_picks_title(title):
+ # Accept both publisher title orders, not season-long futures chatter.
+ return bool(re.search(r"\b(?:NFL\s+)?Week\s+\d+\s+Picks\b|\bPicks\s+and\s+Preview\s+for\s+Week\s+\d+\b",title,re.I))
 def read_feed(source,url,now):
  root=ET.fromstring(read_url(url,12*1024*1024))
  rows=[]
@@ -54,7 +57,7 @@ def read_feed(source,url,now):
   key=hashlib.sha256(guid.encode()).hexdigest()[:24]
   eligible=bool(audio.startswith("https://"))
   # Full shows are retained in inventory. Dedicated segments take priority, not silently discarded.
-  priority=0 if source!="Kickoff with Boomer and Valenti" or re.search(r"\b(?:NFL\s+)?Week\s+\d+\s+Picks\b",title,re.I) else 1
+  priority=0 if source!="Kickoff with Boomer and Valenti" or dedicated_picks_title(title) else 1
   links=[{"url":n.get("url",""),"type":n.get("type","")} for n in item if n.tag.endswith("}transcript") and n.get("url","").startswith("https://")]
   # The published Omny clip ID is in the official enclosure path; do not assume arbitrary GUIDs are clip IDs.
   clip=re.search(r"/clips/([0-9a-f-]{36})/[0-9a-f-]{36}/([0-9a-f-]{36})/audio",audio,re.I)
@@ -82,7 +85,9 @@ def choose_next(ready,state,now,partial):
  preferred=preferred_source(now)
  def rank(r):
   isfresh=r["date"]>=fresh
-  return (0 if isfresh else 1 if r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 2,
+  return (0 if isfresh else 1,
+          0 if isfresh else r.get("priority",0),
+          0 if isfresh or r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 1,
           0 if isfresh and r["source"]==preferred else 1,
           -dt.datetime.fromisoformat(r["publishedAt"]).timestamp() if isfresh else 0,
           r.get("priority",0),

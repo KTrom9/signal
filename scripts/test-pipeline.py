@@ -36,6 +36,17 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,11,16,0,tzinfo=p.UTC)),"Kickoff with Boomer and Valenti")
   self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,14,2,17,tzinfo=p.UTC)),"Sharp or Square")
   self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,15,7,0,tzinfo=p.UTC)),"The Daily Juice")
+ def test_dedicated_backlog_before_discussion(self):
+  now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
+  self.assertTrue(p.dedicated_picks_title("NFL Week 10 Picks: Lions-Patriots"))
+  self.assertTrue(p.dedicated_picks_title("Picks and Preview for Week 8"))
+  self.assertFalse(p.dedicated_picks_title("Midseason Awards & Super Bowl Picks"))
+  dedicated={"source":"Kickoff with Boomer and Valenti","date":"2026-10-30","publishedAt":"2026-10-30T15:00:00+00:00","priority":0}
+  discussion=dict(dedicated,date="2026-12-11",publishedAt="2026-12-11T15:00:00+00:00",priority=1)
+  fresh=dict(discussion,date="2026-12-15",publishedAt="2026-12-15T15:00:00+00:00")
+  state={"lastAttempt":{}}
+  self.assertIs(p.choose_next([discussion,dedicated],state,now,lambda r:False),dedicated)
+  self.assertIs(p.choose_next([discussion,dedicated,fresh],state,now,lambda r:False),fresh)
  def test_publisher_word_segments(self):
   raw=b'{"segments":[{"speaker":0,"words":[{"start":1,"end":2,"text":"Hello"},{"start":2,"end":3,"text":"world"}]}]}'
   self.assertEqual(p.published_segments(raw),[{"start":1,"end":3,"text":"Hello world","speaker":0}])

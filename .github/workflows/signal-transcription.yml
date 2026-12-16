@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   database-validation:
-    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/supabase-live-integration' && github.event.head_commit.message != 'Signal bounded live reconciliation proof' }}
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/supabase-live-integration' && github.event.head_commit.message != 'Signal bounded live reconciliation proof' && github.event.head_commit.message != 'Signal bounded historical audio batch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -49,7 +49,7 @@ jobs:
         run: python scripts/verify-signal-db.py
   transcribe:
     # Fail closed until the repository owner confirms a zero-spend Actions budget.
-    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && github.event.head_commit.message == 'Signal bounded live reconciliation proof')) }}
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && (github.event.head_commit.message == 'Signal bounded live reconciliation proof' || github.event.head_commit.message == 'Signal bounded historical audio batch'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 28
     env:
@@ -87,13 +87,13 @@ jobs:
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Inventory all three feeds and select next audio chunk
-        if: github.event_name != 'push' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && github.event.head_commit.message == 'Signal bounded live reconciliation proof')
+        if: github.event_name != 'push' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && (github.event.head_commit.message == 'Signal bounded live reconciliation proof' || github.event.head_commit.message == 'Signal bounded historical audio batch'))
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
       - name: Batch retrieve up to 50 publisher transcripts
-        if: github.event_name != 'push' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && github.event.head_commit.message == 'Signal bounded live reconciliation proof')
+        if: github.event_name != 'push' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && (github.event.head_commit.message == 'Signal bounded live reconciliation proof' || github.event.head_commit.message == 'Signal bounded historical audio batch'))
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher
       - name: Retrieve publisher transcript or continue one episode on CPU
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || (github.event_name == 'push' && github.ref == 'refs/heads/qa/supabase-live-integration' && github.event.head_commit.message == 'Signal bounded historical audio batch')
         continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
