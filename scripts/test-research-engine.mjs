@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {registry,newQueue,eligible,applyObservation,reviewItem,qualificationStatus,prioritize} from '../lib/research-engine.js';
+const now=Date.parse('2026-12-15T20:00:00Z'),source={id:'person:test',stage:'qa',commercial:'clear',qaApproved:true,ownerApproved:false,approvedOrigins:['https://example.com'],qualification:{identity:true,freeAccess:true,publicLosses:true,pregameEvidence:true,commercialIndependent:true}};
+const pick={eventId:'nfl:123',sport:'NFL',market:'spread',selectionKey:'team-a',selection:'Team A -3',kind:'official_pick',explicit:true,eventVerified:true,startTime:'2026-12-16T00:00:00Z',line:-3,evidence:'My pick is Team A -3.'};
+const observation={personId:source.id,url:'https://example.com/posts/1',documentId:'1',channel:'written',publishedAt:'2026-12-15T18:00:00Z',capturedAt:'2026-12-15T19:00:00Z',access:'public-free',promotional:false,attributionVerified:true,excerpt:pick.evidence,selections:[pick]};
+assert.equal(registry.length,9);assert.equal(registry.filter(eligible).length,0);assert.equal(registry.filter(x=>x.stage==='hold').length,7);assert.equal(registry.some(x=>x.id==='person:alex-caruso'),false);
+assert.throws(()=>applyObservation(newQueue(),observation,now),/source_not_qualified/);assert.throws(()=>applyObservation(newQueue(),{...observation,url:'https://example.com.evil.test/a'},now,[source]),/source_url_not_approved/);
+assert.throws(()=>applyObservation(newQueue(),{...observation,promotional:true},now,[source]),/unqualified_evidence/);
+const q=newQueue(),a=applyObservation(q,observation,now,[source]);assert.equal(a.accepted,1);assert.equal(q.items.length,0);assert.equal(a.queue.items[0].reportedOdds,null);assert.equal(a.queue.items[0].reportedUnits,null);assert.equal(a.queue.items[0].mode,'pregame');
+assert.equal(applyObservation(a.queue,observation,now,[source]).status,'duplicate_document');
+const b=applyObservation(a.queue,{...observation,documentId:'2',url:'https://example.com/posts/2'},now,[source]);assert.equal(b.duplicates,1);assert.equal(b.queue.items.length,1);assert.equal(b.queue.items[0].evidence.length,2);
+const c=applyObservation(b.queue,{...observation,documentId:'3',selections:[{...pick,kind:'lean'},{...pick,explicit:false},{...pick,startTime:'2026-12-15T17:00:00Z'},{...pick,evidence:'invented'},{...pick,odds:0}]},now,[source]);assert.equal(c.rejected,5);
+const backfill=applyObservation(newQueue(),{...observation,publishedAt:'2026-12-14T18:00:00Z',selections:[{...pick,startTime:'2026-12-14T20:00:00Z'}]},now,[source]);assert.equal(backfill.queue.items[0].mode,'backfill');
+const reviewed=reviewItem(c.queue,{key:c.queue.items[0].key,decision:'pass',reason:'Source and event reviewed'},now);assert.equal(reviewed.items[0].status,'qa_verified');assert.equal(qualificationStatus(reviewed,source,now).publishAllowed,false);assert.equal(qualificationStatus(reviewed,source,now).ready,false);
+assert.equal(prioritize([{channel:'audio',publishedAt:'2026-12-15T00:00:00Z'},{channel:'written',publishedAt:'2026-12-15T00:00:00Z'},{channel:'publisher-transcript',publishedAt:'2026-12-01T00:00:00Z'}],now)[0].channel,'written');
+console.log('Research gates, evidence, duplicate and publication controls passed');

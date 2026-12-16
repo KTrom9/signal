@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs && node scripts/check-release.mjs",
+  "buildCommand": "node --test scripts/test-*.mjs && node scripts/check-release.mjs",
   "outputDirectory": ".",
   "headers": [
     {
@@ -17,7 +17,9 @@
     "deploymentEnabled": {
       "signal-transcripts": false,
       "qa/supabase-live-integration": false,
-      "qa/personalized-sources": false
+      "qa/personalized-sources": false,
+      "qa/consolidated-release": false,
+      "qa/supabase-intelligence": false
     }
   },
   "functions": {
