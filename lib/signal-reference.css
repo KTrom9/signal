@@ -260,3 +260,140 @@ main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
 #today .reference-pick .reference-selection.team-pair{align-items:center}
 #today .reference-pick .reference-selection h3{overflow-wrap:break-word}
 #market .reference-plot text{font-family:ui-monospace,Consolas,monospace}
+
+/* Reference phase: result trays, portfolio hierarchy, personality detail. */
+#history .past-tray{overflow:hidden;border-radius:12px}
+#history .past-tray>summary{padding:13px 14px;background:#171c24}
+#history .past-tray .past-day-total b{font-size:16px;font-variant-numeric:tabular-nums}
+#history .past-tray .signal-results-summary{background:#13161c;padding:12px 9px;gap:0}
+#history .signal-results-summary>div{border-right:1px solid #303743}
+#history .signal-results-summary>div:last-child{border:0}
+#history .signal-results-summary strong{font-size:clamp(18px,5vw,24px);line-height:1.2}
+#history .signal-results-summary small{font-size:11px}
+#history .past-card.signal-collapsed>.signal-card-toggle{min-height:72px;padding:12px!important;gap:8px}
+#history .result-compact-icon{display:none}
+#history .past-card.signal-collapsed .result-compact-icon{display:grid;place-items:center;width:33px;height:36px;flex:none}
+#history .result-compact-icon .signal-team-art{width:33px;height:34px;border-radius:7px}
+#history .result-compact-icon .signal-sport-icon{width:23px;height:23px}
+#history .past-card.signal-collapsed .signal-compact-content{gap:4px 6px}
+#history .past-card.signal-collapsed .signal-compact-title{font-size:15px;letter-spacing:-.2px}
+#history .past-card.signal-collapsed .signal-compact-meta{font-size:11px;color:var(--ref-sub);line-height:1.35}
+#history .past-card.signal-collapsed .signal-compact-metric{font:700 11px/1.3 ui-monospace,Consolas,monospace;padding:6px 7px}
+#history .past-card .past-mark.signal-portrait{border-radius:50%;border:1px solid #b69853}
+#history .past-card .past-score{background:#171c24;border:1px solid #343b45;border-radius:8px;padding:9px 10px}
+#history .past-card .past-score:empty{display:none}
+#history .past-card .past-scoreline{align-items:center;padding:6px 0}
+#history .past-card .past-scoreline+ .past-scoreline{border-top:1px solid #303743}
+#history .past-card .past-scoreline>span{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;overflow-wrap:anywhere}
+#history .past-card .past-scoreline .signal-team-art{width:24px;height:24px;border-radius:5px}
+#history .past-card .past-scoreline b{font-size:16px;font-variant-numeric:tabular-nums}
+#history .past-card .past-return{padding:10px 13px;background:#171c24;border-top:1px solid #303743}
+#history .past-card .past-return.win{background:#132720}#history .past-card .past-return.loss{background:#281b21}
+#history .past-card .past-return small{font-size:10px;line-height:1.3}
+#history .past-card .past-return strong{font-size:20px}
+#performance .performance-hero{background:linear-gradient(170deg,#191e26,#13161c 38%);border:1px solid #343d49;border-top:2px solid #c29d51}
+#performance .performance-hero .grid{margin-top:16px;margin-bottom:5px}
+#performance .performance-hero .stat{line-height:1.3}
+#performance .performance-hero #chart svg{display:block;width:100%;height:auto}
+#performance .cal-header{gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0 13px}
+#performance .cal-header>div:first-child{flex:1;min-width:0}
+#performance .cal-header h2{margin:0 0 3px;font-size:18px}
+#performance .cal-header>div:first-child small{font-size:11px;color:var(--ref-sub)}
+#performance .cal-header .cal-controls{gap:5px;flex:none;flex-wrap:nowrap}
+#performance .cal-header .cal-controls .btn{width:30px;min-width:30px;min-height:34px;padding:0;font-size:22px;background:#171c24;border-color:#343b45;color:var(--ref-sub)}
+#performance #calnet{font:750 14px/1.2 ui-monospace,Consolas,monospace;padding:8px 7px;background:#171c24;border:1px solid #343b45;border-radius:7px;white-space:nowrap}
+#performance .cal-grid{gap:5px}
+#performance .cal-grid .cal-day{min-height:64px;gap:4px}
+#performance .cal-grid .cal-day .cal-date{font-size:13px;color:var(--ref-fg)}
+#performance .cal-grid .cal-day.no-data .cal-date{color:#aeb7c4}
+#performance .cal-grid .cal-day .cal-record{color:var(--ref-sub)}
+#performance .cal-grid .cal-day.current{border-color:#8a7347}
+#performance .cal-detail{border:0;padding:0;margin-top:10px}
+#performance .reference-calendar-hint{font-size:11px;color:var(--ref-sub);display:block;text-align:center;padding:8px 0}
+#performance .track-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#performance .track-insight-grid .track-insight{background:#191f28;border:1px solid #343b45;border-radius:8px;padding:11px 10px;min-width:0}
+#performance .track-insight b{font-size:20px;font-weight:750;line-height:1.25;letter-spacing:-.25px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#performance .track-insight small{font-size:11px;color:var(--ref-sub);line-height:1.35}
+#performance .reference-insight-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid #343b45;padding:8px 0;margin:8px 0 14px}
+#performance .reference-insight-strip .track-insight{background:transparent;border:0;border-radius:0;padding:5px 10px}
+#performance .reference-insight-strip .track-insight+ .track-insight{border-left:1px solid #343b45}
+#performance .reference-insight-strip .track-insight b{font-size:16px}
+#performance .outcome-head{padding-top:2px;margin:10px 0}
+#performance .outcome-head h2{font-size:15px}
+#performance .outcome-flex{padding:6px 0 10px}
+#performance .outcome-legend .row{font-size:13px}
+#performance .card:not(.performance-hero,.calendar-card):not(.signal-collapsed)>.signal-card-toggle .signal-toggle-label{display:none}
+#sources .source-name-link{display:inline;padding:0;margin:0;border:0;background:none;color:var(--ref-fg);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+#sources .source-name-link>span{color:var(--ref-gold);font-size:19px;line-height:1}
+#sources .source-name-link:focus-visible{outline:2px solid var(--ref-gold);outline-offset:3px}
+#sources .source-person-compact .source-actions{justify-content:space-between;min-height:30px}
+#sources .source-person-compact .source-actions:empty{display:none}
+#sources .source-no-trend{color:var(--ref-sub);font-size:12px}
+#sources .source-person-compact .source-reference-metrics{padding-top:13px;padding-bottom:8px}
+#sources .source-person-compact .source-compact-trend{padding:5px 0 2px}
+#handicapperProfile{background:#0b0d11;border:1px solid #343b45;border-radius:13px;padding:16px;color:var(--ref-fg);width:min(620px,calc(100% - 16px));max-height:calc(100dvh - 24px)}
+#handicapperProfile .profile-head{background:#0b0d11;border-color:#303743;padding:10px 0;top:-16px}
+#handicapperProfile .profile-head h2{font-size:19px;line-height:1.2}
+#handicapperProfile .profile-head .btn{font-size:12px;min-height:36px}
+#handicapperProfile .profile-intro{padding:14px;gap:13px;background:#13161c;border:1px solid #343b45;border-radius:11px;margin-top:12px;align-items:center}
+#handicapperProfile .profile-intro>div{min-width:0}
+#handicapperProfile .profile-intro>div>strong{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+#handicapperProfile .profile-intro small{font-size:12px;color:var(--ref-sub)}
+#handicapperProfile .profile-intro a{font-size:11px;margin-top:8px;color:var(--ref-gold)}
+#handicapperProfile .profile-intro .source-avatar{width:60px;height:60px;border:1.5px solid #c6a35a}
+#handicapperProfile .profile-sports{display:flex;flex-wrap:wrap;gap:6px;color:var(--ref-sub);font-size:11px}
+#handicapperProfile .profile-periods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0}
+#handicapperProfile .profile-periods button{padding:8px 2px;min-height:35px;font-size:11px}
+#handicapperProfile .profile-primary-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#13161c;border:1px solid #343b45;border-radius:11px;padding:15px 5px;margin:12px 0 18px}
+#handicapperProfile .profile-primary-metrics>div{padding:0 5px;background:none;border:0;border-radius:0;text-align:center}
+#handicapperProfile .profile-primary-metrics>div+div{border-left:1px solid #343b45}
+#handicapperProfile .profile-primary-metrics strong{font:750 clamp(15px,4.3vw,23px)/1.2 ui-monospace,Consolas,monospace;color:var(--ref-fg);letter-spacing:-.4px;margin:0 0 5px}
+#handicapperProfile .profile-primary-metrics small{color:var(--ref-sub);font-size:10px;line-height:1.35}
+#handicapperProfile .green{color:var(--ref-win)!important}#handicapperProfile .red{color:var(--ref-loss)!important}
+#handicapperProfile .profile-section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px;gap:8px}
+#handicapperProfile .profile-section-title h3{font-size:15px;margin:0;color:var(--ref-fg)}
+#handicapperProfile .profile-section-title small{font-size:11px;color:var(--ref-sub)}
+#handicapperProfile .profile-breakdown-row{background:#13161c;border:1px solid #343b45;border-radius:9px;padding:11px;margin-bottom:7px}
+#handicapperProfile .profile-breakdown-heading,#handicapperProfile .profile-breakdown-caption{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#handicapperProfile .profile-breakdown-name{display:flex;align-items:center;gap:7px;min-width:0}
+#handicapperProfile .profile-breakdown-name b{font-size:14px;overflow-wrap:anywhere}
+#handicapperProfile .profile-breakdown-name svg{width:20px;height:20px}
+#handicapperProfile .profile-breakdown-heading>b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#handicapperProfile .profile-progress{height:7px;background:#323a46;border-radius:4px;margin:10px 0 6px;overflow:hidden}
+#handicapperProfile .profile-progress span{display:block;height:100%;background:#39d98a;border-radius:4px}
+#handicapperProfile .profile-breakdown-caption small{font-size:11px;color:var(--ref-sub)}
+#handicapperProfile .profile-pick{border:1px solid #343b45;background:#13161c;border-radius:8px;padding:0;margin:7px 0}
+#handicapperProfile .profile-pick summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px;cursor:pointer}
+#handicapperProfile .profile-pick summary::-webkit-details-marker{display:none}
+#handicapperProfile .profile-pick summary>div{flex:1;min-width:0}
+#handicapperProfile .profile-pick summary b,#handicapperProfile .profile-pick summary small{display:block}
+#handicapperProfile .profile-pick summary b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#handicapperProfile .profile-pick summary small{font-size:11px;color:var(--ref-sub);margin-bottom:3px}
+#handicapperProfile .profile-pick[open] summary>.signal-chevron{transform:rotate(180deg)}
+#handicapperProfile .profile-result{font-size:11px;font-weight:750;border-radius:5px;padding:5px 7px;background:#222831;color:#c8cdd5}
+#handicapperProfile .profile-result.win{color:#39d98a;background:#132a23}
+#handicapperProfile .profile-result.loss{color:#f87171;background:#301f25}
+#handicapperProfile .profile-pick-details{padding:0 12px 12px}
+#handicapperProfile .profile-pick-details p{font-size:13px;line-height:1.45;margin:0 0 9px;color:#e6e9ee}
+#handicapperProfile .profile-pick-details>small{display:block;margin:4px 0;font-size:11px;color:var(--ref-sub)}
+#handicapperProfile .profile-extra{border:1px solid #343b45;border-radius:8px;background:#13161c;margin-top:9px;padding:10px 12px}
+#handicapperProfile .profile-extra summary{font-size:13px;font-weight:700;cursor:pointer}
+#handicapperProfile .profile-extra .profile-breakdown-row{margin-top:8px}
+#handicapperProfile .profile-empty{font-size:12px;color:var(--ref-sub);padding:10px 0;margin:0}
+#handicapperProfile .profile-extra .muted{font-size:12px;line-height:1.5}
+@media(max-width:390px){
+ #history .past-card.signal-collapsed>.signal-card-toggle{gap:5px;padding:10px!important}
+ #history .past-card.signal-collapsed .signal-compact-title{font-size:14px}
+ #history .result-compact-icon{width:28px}
+ #history .result-compact-icon .signal-team-art{width:28px;height:30px}
+ #history .past-card.signal-collapsed .signal-compact-metric{font-size:10px;padding:5px}
+ #performance .cal-grid{gap:4px}
+ #performance .cal-grid .cal-day{min-height:59px}
+ #performance .cal-header h2{font-size:17px}
+ #performance .cal-header .cal-controls .btn{width:28px;min-width:28px}
+ #performance #calnet{font-size:13px;padding:7px 5px}
+ #handicapperProfile{padding:12px}
+ #handicapperProfile .profile-head{top:-12px}
+ #handicapperProfile .profile-intro{padding:11px;gap:10px}
+ #handicapperProfile .profile-primary-metrics strong{font-size:15px}
+}
