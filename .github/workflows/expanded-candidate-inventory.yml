@@ -1,0 +1,21 @@
+name: Expanded candidate inventory
+on:
+  push:
+    branches: [qa/candidate-qualification]
+    paths: ['scripts/probe-expanded-candidates.py', '.github/workflows/expanded-candidate-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/candidate-qualification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test parser
+        run: python scripts/probe-candidates.py --test
+      - name: Inspect public 60-day inventories without publication
+        run: python scripts/probe-expanded-candidates.py
