@@ -210,3 +210,43 @@ main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
  .bottom-nav button{font-size:10px}
 }
 @media(max-width:330px){header .brand small{display:none}header .brand img{width:31px}header .brand{font-size:20px}header .signal-icon-button,header #signalHeaderAccount{width:36px;min-width:36px}}
+
+/* Visual identity anchors, based on the approved five-screen reference. */
+.signal-team-art,.signal-portrait{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;flex:none}
+.signal-team-art{width:48px;height:48px;border-radius:9px;background:linear-gradient(145deg,color-mix(in srgb,var(--team-color) 24%,#151a21),#151a21 75%);border:1px solid #3a4350;color:#f5f7fa}
+.signal-identity-fallback{font-size:11px;font-weight:800;letter-spacing:.2px;z-index:0}
+.signal-identity-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:1;pointer-events:none}
+.signal-identity-image.loaded{opacity:1}
+.signal-identity-image[hidden]{display:none!important}
+.signal-portrait .signal-identity-image{object-fit:cover;background:#202630;border-radius:inherit}
+.signal-team-art .signal-identity-image{padding:3px;filter:drop-shadow(0 1px 1px #0009)}
+.signal-team-art:has(.signal-identity-image.loaded) .signal-identity-fallback,.signal-portrait:has(.signal-identity-image.loaded) .signal-identity-fallback{visibility:hidden}
+#today .reference-pick .reference-source-mark{border:1.5px solid #bc9954;box-shadow:0 0 0 2px #191d25}
+#today .reference-selection.team-pair{grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+#today .reference-selection.single-mark{grid-template-columns:auto minmax(0,1fr)}
+#today .reference-selection .signal-team-art{width:44px;height:44px}
+#today .reference-selection.team-pair h3{font-size:19px;letter-spacing:-.3px}
+#today .reference-match{line-height:1.35}
+#today .reference-stats{background:#141920}
+#today .reference-pick .signal-odds-pills{gap:7px}
+.signal-book-mark{display:inline-grid;place-items:center;min-width:20px;width:20px;height:19px;border-radius:4px;font:800 9px/1 system-ui,sans-serif;color:white;background:#323a44;flex:none}
+.signal-book-mark.dk{background:#38722b}
+.signal-book-mark.fd{background:#1560a2}
+#today .reference-pick .signal-odds-pill{display:inline-flex;align-items:center;gap:5px}
+#market .reference-matchup.team-pair{grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;text-align:center}
+#market .reference-matchup.team-pair strong{font-size:16px;line-height:1.25}
+#market .reference-matchup.team-pair small{font-size:11px}
+#market .reference-plot{margin:7px 0 0}
+#sources .source-avatar.signal-portrait{width:50px;height:50px;border:1.5px solid #c6a35a}
+#sources .source-person-title{min-width:0}
+#sources .source-follow{min-width:0;flex:none}
+#handicapperProfile .source-avatar.signal-portrait{width:58px;height:58px}
+@media(max-width:390px){
+ #today .reference-selection.team-pair{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+ #today .reference-selection .signal-team-art{width:40px;height:40px}
+ #today .reference-selection.team-pair h3{font-size:18px}
+ #today .reference-match{font-size:12px}
+ #market .reference-matchup.team-pair{grid-template-columns:40px minmax(0,1fr) 40px;gap:7px}
+ #market .reference-matchup .signal-team-art{width:40px;height:40px}
+ #sources .source-avatar.signal-portrait{width:44px;height:44px}
+}
