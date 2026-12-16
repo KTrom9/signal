@@ -4,7 +4,7 @@ Approved policy: retain temporary audio only while transcribing; retain full tra
 
 ## Read-only eligibility gate
 
-`scripts/transcript-retention.py` runs after successful database persistence in QA, using existing service credentials. It verifies an explicit full-episode review receipt (not announced-card review), same transcript ID/version, zero unresolved work, matching database review date, seven elapsed days, and all linked verified selection IDs present in the published view with original evidence. Zero-selection episodes require explicit reviewer confirmation. Missing evidence, timestamps or database links fail closed. Existing records without a full review date are held, not retroactively marked complete.
+`scripts/transcript-retention.py` runs after successful database persistence in the production workflow, using existing service credentials. It verifies an explicit full-episode review receipt (not announced-card review), same transcript ID/version, zero unresolved work, matching database review date, seven elapsed days, and all linked verified selection IDs present in the published view with original evidence. Zero-selection episodes require explicit reviewer confirmation. Missing evidence, timestamps or database links fail closed. Existing records without a full review date are held, not retroactively marked complete.
 
 ## Storage limitation and next steps
 
