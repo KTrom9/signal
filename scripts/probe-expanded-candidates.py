@@ -207,8 +207,14 @@ def test_full():
     show={"id":"fixture","name":"Fixture","people":["Example Analyst"],"transcriptOrigins":["example.org"]}
     row={"id":"a","link":"https://example.org/a","published":"2026-12-15T12:00:00+00:00","title":"NBA Best Bets","description":"","transcripts":[{"url":"https://example.org/captions"}]}
     raw=b"1\n00:00:01,000 --> 00:00:03,000\nExample Analyst: Give me the Lakers minus three against Boston tonight.\n\n2\n00:00:05,000 --> 00:00:06,000\nSpeaker 2: Maybe later.\n\n3\n00:00:10,000 --> 00:00:11,000\nSpeaker 2: Good luck.\n"
-    with patch.object(probe,"fetch",return_value=raw):
+    def fixture_retrieve(url,domains,**kwargs):
+        return probe._retrieval.retrieve(url,domains,**kwargs,fetcher=lambda *args:(raw,200,url,"application/x-subrip"),sleep=lambda _:None)
+    with patch.object(probe,"retrieve",side_effect=fixture_retrieve):
         record,leads=process_publication(show,row,extractor,transcriber)
+    assert record["retrievalAttempts"][0]["status"]=="readable"
+    with patch.object(probe,"retrieve",return_value=(None,{"status":"empty_response","attempts":1})):
+        failed,_=process_publication(show,row,extractor,transcriber)
+    assert failed["status"]=="transcript_unavailable" and failed["retrievalAttempts"][0]["status"]=="empty_response"
     assert record["status"]=="parsed_review_required" and record["candidates"] and "segments" not in record
     assert len(record["candidates"][0]["evidenceExcerpt"].split())<=20
     assert record["candidates"][0]["publicationStatus"]=="held_for_source_qualification"

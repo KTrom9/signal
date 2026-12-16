@@ -181,6 +181,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
         origins=tuple(cfg["origins"]);seen=set();pages={};errors=[];discovered=set();unreadable=[]
         # Existing RSS discovery provides episode landing pages; public article
         # links on those pages lead to individual named matchup cards.
+        feed_receipt={"status":"unavailable"}
         try:
             limit=min(48*1024*1024,int(cfg.get("feedMaxBytes",probe.LIMIT)))
             feed,feed_receipt=probe.retrieve(show["observedFeedUrl"],tuple(cfg["feedOrigins"]),kind="feed",limit=limit,decoder=lambda raw:probe.parse_feed(raw,now),validator=lambda parsed:"readable" if parsed[0] else "feed_identity_missing")
@@ -211,7 +212,10 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
         profiles={}
         for name,url in cfg["identityProfiles"].items():
             try:
-                a=pages.get(url) or parse(probe.fetch(url,origins));profiles[name]=any(tag=="h1" and name.casefold()==text.strip().casefold() for tag,text in a.blocks) or any(v.get("@type")=="Person" and v.get("name")==name and v.get("url")==url for v in structured_nodes(a))
+                a=pages.get(url)
+                if a is None and url in seen:profiles[name]=False;continue
+                if a is None:a=parse(probe.fetch(url,origins))
+                profiles[name]=any(tag=="h1" and name.casefold()==text.strip().casefold() for tag,text in a.blocks) or any(v.get("@type")=="Person" and v.get("name")==name and v.get("url")==url for v in structured_nodes(a))
             except Exception:profiles[name]=False
         for url,article in pages.items():
             leads=author_card_rows(article,show,extractor) if cfg.get("adapter")=="single_author_article" else card_rows(article,show,extractor)
@@ -242,7 +246,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 evidence.append(e)
             record={"sourceId":show["id"],"publicationUrl":url,"publishedAt":timestamp,"title":title,"candidates":evidence}
             work.append((record,leads,row))
-        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages)+sum(bool(x.get("httpStatus")==200) for x in unreadable),"readablePages":len(pages),"rssArticleLinks":len(rss_links),"retrievalFailures":unreadable,"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"unresolvedArticleUrls":sorted({x["url"] for x in unreadable}),"retrievalContract":"v1","profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
+        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages)+sum(bool(x.get("httpStatus")==200) for x in unreadable),"readablePages":len(pages),"rssArticleLinks":len(rss_links),"retrievalFailures":unreadable,"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"unresolvedArticleUrls":sorted({x["url"] for x in unreadable}),"retrievalContract":"v1","feedRetrieval":feed_receipt,"profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
     eligible=[x for x in work if x[2]["published"]]
     eligible.sort(key=lambda x:x[2]["published"],reverse=True)
     requests=verify_records(eligible,extractor,grader,now,max_requests=120)
