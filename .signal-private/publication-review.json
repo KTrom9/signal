@@ -839,6 +839,7 @@
     "reviewedAt": null,
     "candidateVersion": 9,
     "conversationalRevision": 1,
+    "contestCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -971,6 +972,62 @@
     "reviewResolutions": [],
     "declarations": [
       {
+        "alias": "Seattle",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1790,
+        "quotation": "We are on Seattle, minus 3.5",
+        "context": ", again, reminder, we put these in on Thursday. So anyone is welcome to do that. We did it so we can get something to leverage when it gets to Sunday. We are on Seattle, minus 3.5. We are on Indy, minus 2.5. We are on Atlanta. Plus three and a half. We are on the Cowboys, plus four and a half. And we are on Pittsburgh, plus three and a half. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Indy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1792,
+        "quotation": "We are on Indy, minus 2.5",
+        "context": ", again, reminder, we put these in on Thursday. So anyone is welcome to do that. We did it so we can get something to leverage when it gets to Sunday. We are on Seattle, minus 3.5. We are on Indy, minus 2.5. We are on Atlanta. Plus three and a half. We are on the Cowboys, plus four and a half. And we are on Pittsburgh, plus three and a half. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Cowboys",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1800,
+        "quotation": "We are on the Cowboys, plus four and a half",
+        "context": ", again, reminder, we put these in on Thursday. So anyone is welcome to do that. We did it so we can get something to leverage when it gets to Sunday. We are on Seattle, minus 3.5. We are on Indy, minus 2.5. We are on Atlanta. Plus three and a half. We are on the Cowboys, plus four and a half. And we are on Pittsburgh, plus three and a half. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Pittsburgh",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1803,
+        "quotation": "And we are on Pittsburgh, plus three and a half",
+        "context": ", again, reminder, we put these in on Thursday. So anyone is welcome to do that. We did it so we can get something to leverage when it gets to Sunday. We are on Seattle, minus 3.5. We are on Indy, minus 2.5. We are on Atlanta. Plus three and a half. We are on the Cowboys, plus four and a half. And we are on Pittsburgh, plus three and a half. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
         "alias": "Lions",
         "opponentAlias": null,
         "market": "spreads",
@@ -984,12 +1041,27 @@
         "conversationalEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 5,
     "scheduleCoverage": {
       "NFL": 26
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [
+      {
+        "alias": "Indy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1792,
+        "quotation": "We are on Indy, minus 2.5",
+        "context": ", again, reminder, we put these in on Thursday. So anyone is welcome to do that. We did it so we can get something to leverage when it gets to Sunday. We are on Seattle, minus 3.5. We are on Indy, minus 2.5. We are on Atlanta. Plus three and a half. We are on the Cowboys, plus four and a half. And we are on Pittsburgh, plus three and a half. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      },
       {
         "alias": "Lions",
         "opponentAlias": null,
@@ -1005,7 +1077,8 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "retryAfter": "2026-12-17T03:08:39.206609+00:00"
+    "existingMatches": 3,
+    "retryAfter": "2026-12-17T03:39:12.797878+00:00"
   },
   "1285c0c1-b7b9-4022-a3d4-b5200014bef0": {
     "source": "Sharp or Square",
@@ -1737,6 +1810,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "contestCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1869,9 +1943,118 @@
       }
     ],
     "reviewLeadCount": 10,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Cincy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1838,
+        "quotation": "Cincy plus two and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Jets",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1838,
+        "quotation": "Jets plus three and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Bills",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1842,
+        "quotation": "Bills minus two and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Jags",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1842,
+        "quotation": "Jags minus six and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Jets",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1872,
+        "quotation": "Jets plus three and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 5,
+    "scheduleCoverage": {
+      "NFL": 30
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Cincy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1838,
+        "quotation": "Cincy plus two and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      },
+      {
+        "alias": "Jags",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1842,
+        "quotation": "Jags minus six and a half",
+        "context": ", once again, Tennessee plus nine and a half. Cincy plus two and a half. Jets plus three and a half. Bills minus two and a half. Jags minus six and a half. We are chalky, chalky favorites today. In the primetime games on Sunday and Monday night. Simon, before we get out of here, what are your biggest bets as. Of right now on the numbers available so people can follow? If any. I mean, definitely Tennessee. I was betting that at 8.5, so happy to bet at 9.5. Saints, 5.5. Bills, obviously. Jags, we just talked about. Jets plus three and a half. I mean, Cleveland's minus three. It's super public, super chalk. I've thrown a little bit on that. Yeah. When we get off this call, I'll probably throw another little bet into the Chicago Bears. They're up to 16 and a half now. I was a little hesitant on that game because it might have been Malik Willis, which was a little scary at the time. But now it's Kyle, no doubt. Malik's not playing. We could put the Bears in. Yeah. You want to switch them in instead of the Jaguars? That's interesting. All right. Let me go back. Let me cancel out here. Beca",
+        "cardEvidence": true,
+        "contestCardEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "existingMatches": 3,
+    "retryAfter": "2026-12-17T03:39:12.797878+00:00"
   },
   "7656e844-d6b7-4288-9145-b506006d9066": {
     "source": "The Daily Juice",
@@ -8011,9 +8194,10 @@
     "transcriptId": "f35a90c61fdab6d025de6253",
     "transcriptVersion": "2026-12-15T20:58:28.299498+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "contestCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8149,9 +8333,92 @@
       }
     ],
     "reviewLeadCount": 11,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Tennessee",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1639,
+        "quotation": "We're going to go with Tennessee plus seven and a half",
+        "context": ". We're going to go with Tennessee plus seven and a half. We're going to go with Chicago. Minus 11.5. Again, these are contest lines. We're going to go with Pittsburgh, minus 3.5. The New York Giants, plus 6.5. And the Washington Commanders, plus 6.5. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Pittsburgh",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1645,
+        "quotation": "We're going to go with Pittsburgh, minus 3.5",
+        "context": ". We're going to go with Tennessee plus seven and a half. We're going to go with Chicago. Minus 11.5. Again, these are contest lines. We're going to go with Pittsburgh, minus 3.5. The New York Giants, plus 6.5. And the Washington Commanders, plus 6.5. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "New York Giants",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1649,
+        "quotation": "The New York Giants, plus 6.5",
+        "context": ". We're going to go with Tennessee plus seven and a half. We're going to go with Chicago. Minus 11.5. Again, these are contest lines. We're going to go with Pittsburgh, minus 3.5. The New York Giants, plus 6.5. And the Washington Commanders, plus 6.5. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Washington Commanders",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1649,
+        "quotation": "And the Washington Commanders, plus 6.5",
+        "context": ". We're going to go with Tennessee plus seven and a half. We're going to go with Chicago. Minus 11.5. Again, these are contest lines. We're going to go with Pittsburgh, minus 3.5. The New York Giants, plus 6.5. And the Washington Commanders, plus 6.5. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 4,
+    "scheduleCoverage": {
+      "NFL": 28
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "New York Giants",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1649,
+        "quotation": "The New York Giants, plus 6.5",
+        "context": ". We're going to go with Tennessee plus seven and a half. We're going to go with Chicago. Minus 11.5. Again, these are contest lines. We're going to go with Pittsburgh, minus 3.5. The New York Giants, plus 6.5. And the Washington Commanders, plus 6.5. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "existingMatches": 2,
+    "retryAfter": "2026-12-17T03:39:12.797878+00:00",
+    "autoVerifiedIds": [
+      "AUTO-dd35605422af2793d864"
+    ]
   },
   "91a139f2-f97f-4ce0-9a40-b51800610c63": {
     "source": "The Daily Juice",
@@ -8526,9 +8793,10 @@
     "transcriptId": "128157199beb8e401680880d",
     "transcriptVersion": "2026-12-15T21:52:58.728646+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 3,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "contestCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8712,9 +8980,62 @@
       }
     ],
     "reviewLeadCount": 15,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "New York Jets",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 10.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1640,
+        "quotation": "it's going to be the New York Jets plus 10.5 against the Kansas City Chiefs",
+        "context": ", it's going to be the New York Jets plus 10.5 against the Kansas City Chiefs. Las Vegas Raiders plus 10.5 against the San Francisco 49ers. Carolina minus 8.5. They're playing Arizona. I'm sorry, Seattle minus 8.5. They're playing Arizona. Carolina plus 2.5. And I guess we're doing the Bucs plus 6.5 against the Chicago Bears. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Las Vegas Raiders",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 10.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1643,
+        "quotation": "Las Vegas Raiders plus 10.5 against the San Francisco 49ers",
+        "context": ", it's going to be the New York Jets plus 10.5 against the Kansas City Chiefs. Las Vegas Raiders plus 10.5 against the San Francisco 49ers. Carolina minus 8.5. They're playing Arizona. I'm sorry, Seattle minus 8.5. They're playing Arizona. Carolina plus 2.5. And I guess we're doing the Bucs plus 6.5 against the Chicago Bears. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Bucs",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1663,
+        "quotation": "And I guess we're doing the Bucs plus 6.5 against the Chicago Bears",
+        "context": ", it's going to be the New York Jets plus 10.5 against the Kansas City Chiefs. Las Vegas Raiders plus 10.5 against the San Francisco 49ers. Carolina minus 8.5. They're playing Arizona. I'm sorry, Seattle minus 8.5. They're playing Arizona. Carolina plus 2.5. And I guess we're doing the Bucs plus 6.5 against the Chicago Bears. ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 28
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-e56587f943eb7c65a212",
+      "AUTO-af4b7a4b83350726df7d",
+      "AUTO-6d0b51b8b289758cf7ec"
+    ]
   },
   "4a0e4820-2a53-4278-91a9-b4fd00662eba": {
     "source": "The Daily Juice",
@@ -13144,9 +13465,10 @@
     "transcriptId": "c5e0581ca57ab3c1aa776425",
     "transcriptVersion": "2026-12-15T21:52:59.072691+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 5,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "contestCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13330,9 +13652,92 @@
       }
     ],
     "reviewLeadCount": 14,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Jets",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1664,
+        "quotation": "Jets minus two and a half",
+        "context": " to reiterate. Let me make sure I got it right here. Your picks. Final five to reiterate. Jets minus two and a half. Minnesota plus three and a half. Arizona plus 7.5. Baltimore plus 3.5. New England plus 7.5. So New England last one in. Browns last one out. Man, nutty morning. Listen, ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Minnesota",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1664,
+        "quotation": "Minnesota plus three and a half",
+        "context": " to reiterate. Let me make sure I got it right here. Your picks. Final five to reiterate. Jets minus two and a half. Minnesota plus three and a half. Arizona plus 7.5. Baltimore plus 3.5. New England plus 7.5. So New England last one in. Browns last one out. Man, nutty morning. Listen, ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Arizona",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1669,
+        "quotation": "Arizona plus 7.5",
+        "context": " to reiterate. Let me make sure I got it right here. Your picks. Final five to reiterate. Jets minus two and a half. Minnesota plus three and a half. Arizona plus 7.5. Baltimore plus 3.5. New England plus 7.5. So New England last one in. Browns last one out. Man, nutty morning. Listen, ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "Baltimore",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1669,
+        "quotation": "Baltimore plus 3.5",
+        "context": " to reiterate. Let me make sure I got it right here. Your picks. Final five to reiterate. Jets minus two and a half. Minnesota plus three and a half. Arizona plus 7.5. Baltimore plus 3.5. New England plus 7.5. So New England last one in. Browns last one out. Man, nutty morning. Listen, ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      },
+      {
+        "alias": "New England",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1676,
+        "quotation": "New England plus 7.5",
+        "context": " to reiterate. Let me make sure I got it right here. Your picks. Final five to reiterate. Jets minus two and a half. Minnesota plus three and a half. Arizona plus 7.5. Baltimore plus 3.5. New England plus 7.5. So New England last one in. Browns last one out. Man, nutty morning. Listen, ",
+        "cardEvidence": true,
+        "contestCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 5,
+    "scheduleCoverage": {
+      "NFL": 28
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-329375251aeeb373119d",
+      "AUTO-66f0cc96e23081bdcebf",
+      "AUTO-c1e391b89a664ba01919",
+      "AUTO-b5e7aae8dfa635bf11ac",
+      "AUTO-bf625f60d674167500ab"
+    ]
   },
   "993f8951-03f6-45ca-807d-b4f7006730dc": {
     "source": "The Daily Juice",
