@@ -8,6 +8,12 @@ class PipelineTests(unittest.TestCase):
  def setUp(self):
   self.pick={"id":"a","gameDate":"2026-12-15","sport":"NBA","team":"AAA","opponent":"BBB","market":"spreads","line":-3}
   self.event={"id":"e","date":"2026-12-16T01:00:00Z","competitions":[{"status":{"type":{"completed":True,"state":"post","name":"STATUS_FINAL"}},"competitors":[{"team":{"abbreviation":"AAA"},"score":"100"},{"team":{"abbreviation":"BBB"},"score":"97"}]}]}
+ def test_scoreboard_integrity(self):
+  self.assertEqual(g.combine_scoreboards([self.event],[self.event]),[self.event])
+  import copy
+  bad=copy.deepcopy(self.event);bad["competitions"][0]["competitors"][0]["score"]="101"
+  self.assertFalse(g.combine_scoreboards([self.event],[bad]))
+  with self.assertRaises(ValueError):g.checked_scoreboard({})
  def test_push(self):self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
  def test_win_loss(self):
   self.assertEqual(g.settle(dict(self.pick,line=-2),[self.event])["result"],"Win")
@@ -321,6 +327,20 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(report["reason"],"explicit_opponent_mismatch")
   self.assertIsNone(self.q.match(c,[("NFL",e,"url"),("NFL",dict(e,id="2"),"url")],pub,pub,report))
   self.assertEqual(report["reason"],"ambiguous_event_identity")
+ def test_duplicate_conflict_reconciliation(self):
+  a={"id":"a","source":"The Daily Juice","sport":"NFL","gameDate":"2026-11-15","team":"Bills","opponent":"Bears","market":"spreads","line":-3}
+  repeat=dict(a,id="b",date="2026-11-14")
+  changed=dict(a,id="c",line=-3.5)
+  opposite=dict(a,id="d",team="Bears",opponent="Bills",line=3)
+  independent=dict(opposite,id="e",source="Sharp or Square")
+  good,held,links=self.q.reconcile_calls([repeat,changed,opposite,independent],[a])
+  self.assertEqual([x["id"] for x in good],["e"])
+  self.assertEqual({x["id"] for x in held},{"c","d"})
+  self.assertEqual(links[0]["selectionId"],"a")
+  self.assertFalse(self.q.reconcile_calls([a,opposite],[])[0])
+  over=dict(a,market="totals",line=45.5,direction="over")
+  under=dict(over,id="under",direction="under")
+  self.assertEqual(self.q.collision(over,under),"conflict")
  def test_forward_date_requires_matchup(self):
   pub=self.q.iso("2026-11-25T04:42:48Z")
   self.assertEqual(self.q.day_hint({"quotation":"Packers plus two and a half on Wednesday."},pub).isoformat(),"2026-11-25")

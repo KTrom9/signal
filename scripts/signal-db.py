@@ -112,7 +112,7 @@ def pick_payload(p,revision,now,episode_ids):
 def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_leads=None):
  known_leads=known_leads or {}
  batch={"episodes":[],"processing":[],"candidates":[],"cues":[],"picks":[]}
- items=delta(data,baseline);published={p.get("episodeGuid") for p in items if p.get("episodeGuid")}
+ items=delta(data,baseline);published={p.get("episodeGuid") for p in data.get("history",[])+data.get("pendingPicks",[]) if p.get("episodeGuid")}
  episode_ids={}
  for eid,ep in inventory.get("episodes",{}).items():
   guid=ep.get("guid")
@@ -143,6 +143,26 @@ def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_
  for p in items:batch["picks"].append(pick_payload(p,revision,now,episode_ids))
  return batch
 
+def validate_batch(batch,baseline):
+ seen=set()
+ for entry in batch["picks"]:
+  s,g,ev=entry["selection"],entry["result"],entry["event"]
+  pid=s["id"]
+  if not pid or pid in seen or g["selection_id"]!=pid:raise ValueError("duplicate or mismatched batch ID")
+  seen.add(pid)
+  if pid not in baseline["db"]:
+   if s["verification_status"]!="explicit_transcript_schedule_match" or not all(s.get(k) for k in ("event_id","episode_id","team","opponent","schedule_url","supporting_quotation","game_date","start_time")):
+    raise ValueError("new record missing verified identity")
+   if ev["id"]!=s["event_id"] or s["team"]==s["opponent"]:raise ValueError("invalid event identity")
+  if g["result"]!="pending" and (not g["verification_url"] or not g["settled_date"] or (g["result"]!="void" and (g["score"] is None or g["opponent_score"] is None))):
+   raise ValueError("settlement evidence missing")
+def confirm_publication(batch,baseline,after):
+ current={p["id"]:p for p in after}
+ expected={k:v for k,v in baseline["db"].items() if v!="pending"}
+ expected.update({x["selection"]["id"]:x["result"]["result"] for x in batch["picks"]})
+ for pid,status in expected.items():
+  if pid not in current or current[pid]["result"]!=status:raise RuntimeError("database readback mismatch: "+pid)
+ return {"verified_records":len(expected),"published_records":len(current)}
 def persist(root):
  root=pathlib.Path(root);data=load(root/"data.json",{});baseline=load(BASELINE,None)
  if baseline is None:raise RuntimeError("Missing database baseline")
@@ -152,9 +172,12 @@ def persist(root):
  if not revision:raise RuntimeError("Missing source revision")
  known_leads={(x["episode_id"],x["candidate_key"]):[x["start_index"],x["end_index"],x["start_seconds"],x["end_seconds"]] for x in rows("extraction_candidates","episode_id,candidate_key,start_index,end_index,start_seconds,end_seconds","episode_id.asc,candidate_key.asc")}
  batch=build_batch(data,baseline,inventory,queue,revision,dt.datetime.now(dt.timezone.utc).isoformat(),known,known_leads)
+ validate_batch(batch,baseline)
  receipt=get_json("rpc/signal_ingest_batch",payload={"batch":batch})
  if not isinstance(receipt,dict) or "inserted" not in receipt or "settled" not in receipt:raise RuntimeError("Invalid database receipt")
- print("Signal database ingestion:",json.dumps(receipt),"episodes indexed:",len(batch["episodes"]),"private candidate references:",len(batch["candidates"]))
+ proof=confirm_publication(batch,baseline,rows("signal_published_picks","id,result"))
+ (BASE/"publication-receipt.json").write_text(json.dumps(dict(proof,receipt=receipt,source_revision=revision),indent=2)+"\n")
+ print("Signal database ingestion:",json.dumps(receipt),"readback:",json.dumps(proof),"episodes indexed:",len(batch["episodes"]),"private candidate references:",len(batch["candidates"]))
 
 if __name__=="__main__":
  action,root=sys.argv[1:]

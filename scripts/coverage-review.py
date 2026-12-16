@@ -30,17 +30,23 @@ def report(inventory,queue,data,today):
   stat["transcribed"]+=int(done)
   expected=expected_count(source,title)
   actual=len(by_guid.get(guid,set()))
+  linked=set(by_guid.get(guid,set()))
+  live_ids={p.get("id") for p in records}
+  linked.update(x.get("selectionId") for x in review.get("repeatLinks",[]) if x.get("selectionId") in live_ids)
+  reconciled=len(linked)
   flags=[]
   if not done:flags.append("transcript_missing_or_partial")
   else:
    if not review.get("evaluationComplete"):flags.append("extraction_incomplete")
    if review.get("state")!="full_review_complete":flags.append("full_context_review_pending")
    if any(review.get(k) for k in ("unresolved","unresolvedCandidates","conflictingCandidates","scheduleErrors","blocker")):flags.append("unresolved_evidence")
-   if expected is not None and actual<expected:flags.append("announced_count_requires_reconciliation")
-   if re.search(r"\b(?:bets?|picks?|predictions)\b",title,re.I) and not re.search(r"\breactions?\b",title,re.I) and actual==0:flags.append("selection_episode_without_linked_records")
+   if expected is not None and reconciled<expected:flags.append("announced_count_requires_reconciliation")
+   if re.search(r"\b(?:bets?|picks?|predictions)\b",title,re.I) and not re.search(r"\breactions?\b",title,re.I) and reconciled==0:flags.append("selection_episode_without_linked_records")
+  if review.get("conflictingCandidates"):flags.append("line_or_side_conflict")
+  if review.get("matchupVerification",{}).get("unresolved"):flags.append("matchup_verification_pending")
   if flags:
    stat["review_flags"]+=1
-   episodes.append({"episode_id":eid,"source":source,"date":ep["date"],"title":title,"expected_announced_count":expected,"linked_selection_count":actual,"review_leads":review.get("reviewLeadCount",0),"flags":flags})
+   episodes.append({"episode_id":eid,"source":source,"date":ep["date"],"title":title,"expected_announced_count":expected,"linked_selection_count":actual,"reconciled_selection_count":reconciled,"unresolved_reasons":review.get("matchupVerification",{}).get("reasons",{}),"conflict_count":len(review.get("conflictingCandidates",[])),"review_leads":review.get("reviewLeadCount",0),"flags":flags})
  episodes.sort(key=lambda e:(0 if dt.date.fromisoformat(e["date"]).weekday()>=5 else 1,e["date"],e["source"]))
  return {"window_start":dates[0],"window_end":dates[-1],"sources":sources,"game_dates_without_graded_records":[d for d in dates if d<today.isoformat() and not counts[d]],"review_queue":episodes,"note":"Counts are coverage signals, not proof of omissions. Unsupported markets, repeated picks, and future events may explain deficits."}
 def main():
@@ -49,6 +55,10 @@ def main():
  inventory=json.loads((private/"inventory.json").read_text())
  queue=json.loads((private/"publication-review.json").read_text())
  out=report(inventory,queue,data,dt.datetime.now(ET).date())
+ receipt=private/"publication-receipt.json"
+ out["publication_receipt"]=json.loads(receipt.read_text()) if receipt.exists() else None
+ score=private/"score-candidates.json"
+ out["settlement_review"]=json.loads(score.read_text()).get("unresolved",[]) if score.exists() else []
  (private/"coverage-review.json").write_text(json.dumps(out,indent=2)+"\n")
  print("Signal coverage audit:",json.dumps({"sources":out["sources"],"ungraded_dates":len(out["game_dates_without_graded_records"]),"flagged_episodes":len(out["review_queue"])}),flush=True)
 if __name__=="__main__":main()

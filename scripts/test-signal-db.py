@@ -13,6 +13,15 @@ class DatabaseBridgeTests(unittest.TestCase):
   b={"db":{"a":"win","b":"pending"},"baseline":{"a":{},"b":{}}}
   d={"history":[{"id":"a","result":"Loss"},{"id":"b","result":"Win"}],"pendingPicks":[{"id":"c"}]}
   self.assertEqual([p["id"] for p in db.delta(d,b)],["b","c"])
+ def test_readback_protects_existing_finals(self):
+  b={"db":{"a":"win","b":"pending"}}
+  batch={"picks":[{"selection":{"id":"b"},"result":{"result":"loss"}}]}
+  self.assertEqual(db.confirm_publication(batch,b,[{"id":"a","result":"win"},{"id":"b","result":"loss"}])["verified_records"],2)
+  with self.assertRaises(RuntimeError):db.confirm_publication(batch,b,[{"id":"a","result":"loss"},{"id":"b","result":"loss"}])
+  with self.assertRaises(RuntimeError):db.confirm_publication(batch,b,[{"id":"a","result":"win"}])
+ def test_batch_missing_evidence(self):
+  batch={"picks":[{"selection":{"id":"a","verification_status":"explicit_transcript_schedule_match"},"result":{"selection_id":"a","result":"pending"},"event":{}}]}
+  with self.assertRaises(ValueError):db.validate_batch(batch,{"db":{}})
  def test_metadata_normalized(self):
   d={"history":[],"pendingPicks":[]}
   b={"db":{},"baseline":{}}

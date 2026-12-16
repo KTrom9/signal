@@ -75,6 +75,23 @@ def scoreboard_url(sport,day):
  return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
 def next_scoreboard_day(day):
  return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
+def checked_scoreboard(payload):
+ if not isinstance(payload,dict) or not isinstance(payload.get("events"),list) or len(payload["events"])>=500:
+  raise ValueError("incomplete_scoreboard")
+ if any(not isinstance(e,dict) or not e.get("id") or not isinstance(e.get("competitions"),list) or not e["competitions"] for e in payload["events"]):
+  raise ValueError("invalid_scoreboard_identity")
+ return payload["events"]
+def combine_scoreboards(first,second):
+ # Identical repeated finals are fine; discrepant copies cannot settle.
+ grouped={}
+ for e in first+second:
+  grouped.setdefault(str(e["id"]),[]).append(e)
+ combined=[]
+ for group in grouped.values():
+  def signature(e):
+   return json.dumps([{"date":c.get("date",e.get("date")),"status":c.get("status",e.get("status",{})).get("type",{}),"teams":sorted([(x.get("team",{}).get("id") or x.get("team",{}).get("displayName"),x.get("score")) for x in c.get("competitors",[])],key=str)} for c in e["competitions"]],sort_keys=True)
+  if len({signature(e) for e in group})==1:combined.append(group[0])
+ return combined
 def main(path):
  d=json.loads(pathlib.Path(path).read_text())
  pending=d.get("pendingPicks",[])
@@ -82,50 +99,32 @@ def main(path):
  old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
  active_ids={p.get("id") for p in d.get("history",[])+pending}
  result={k:v for k,v in old.get("candidates",{}).items() if k in active_ids}
- errors=[];cache={}
+ errors=[];cache={};fresh={};unresolved=[]
  today=dt.datetime.now(ET).date().isoformat()
- for p in pending:
-  if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
-  key=(p["sport"],p["gameDate"])
+ def retrieve(key):
   if key not in cache:
-   url=scoreboard_url(*key)
    try:
-    req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
+    req=urllib.request.Request(scoreboard_url(*key),headers={"User-Agent":"SignalResearch/1.0"})
     with urllib.request.urlopen(req,timeout=15) as res:
      raw=res.read(12*1024*1024+1)
      if len(raw)>12*1024*1024:raise ValueError("scoreboard too large")
-     cache[key]=json.loads(raw).get("events",[])
+     cache[key]=checked_scoreboard(json.loads(raw))
    except Exception as ex:
-    errors.append({"sport":key[0],"date":key[1],"error":str(ex)[:200]});cache[key]=[]
-  candidate=settle(p,cache[key])
-  # A late Eastern game can appear in the following UTC date feed.
-  # Never change the pick's original game date or event identity.
-  if not candidate:
-   next_key=(key[0],next_scoreboard_day(key[1]))
-   if next_key not in cache:
-    try:
-     req=urllib.request.Request(scoreboard_url(*next_key),headers={"User-Agent":"SignalResearch/1.0"})
-     with urllib.request.urlopen(req,timeout=15) as res:
-      raw=res.read(12*1024*1024+1)
-      if len(raw)>12*1024*1024:raise ValueError("scoreboard too large")
-      cache[next_key]=json.loads(raw).get("events",[])
-    except Exception as ex:
-     errors.append({"sport":next_key[0],"date":next_key[1],"error":str(ex)[:200]});cache[next_key]=[]
-   extra=cache[next_key]
-   known={str(e.get("id")) for e in cache[key]}
-   cache[key]=cache[key]+[e for e in extra if str(e.get("id")) not in known]
-   candidate=settle(p,cache[key])
+    errors.append({"sport":key[0],"date":key[1],"error":str(ex)[:200]});cache[key]=None
+  return cache[key]
+ for p in pending:
+  if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
+  key=(p["sport"],p["gameDate"])
+  first=retrieve(key);second=retrieve((key[0],next_scoreboard_day(key[1])))
+  if first is None or second is None:
+   unresolved.append({"id":p["id"],"reason":"incomplete_scoreboard"});continue
+  candidate=settle(p,combine_scoreboards(first,second))
   if candidate:
    if candidate["scoreUrl"]=="https://www.espn.com/":candidate["scoreUrl"]=scoreboard_url(*key)
-   result[p["id"]]=candidate
+   result[p["id"]]=candidate;fresh[p["id"]]=candidate
+  else:unresolved.append({"id":p["id"],"reason":"no_unique_verified_final"})
  BASE.mkdir(parents=True,exist_ok=True)
- oldpath.write_text(json.dumps({"checkedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"candidates":result,"errors":errors},indent=2)+"\n")
- # Only freshly verified finals settle records; stale candidates are not trusted.
- fresh={}
- for p in pending:
-  key=(p.get("sport"),p.get("gameDate"))
-  c=settle(p,cache.get(key,[]))
-  if c:fresh[p["id"]]=result[p["id"]]
+ oldpath.write_text(json.dumps({"checkedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"candidates":result,"errors":errors,"unresolved":unresolved},indent=2)+"\n")
  if fresh:
   import importlib.util
   spec=importlib.util.spec_from_file_location("publisher",pathlib.Path(__file__).with_name("publish-transcript.py"))
@@ -134,4 +133,4 @@ def main(path):
   d["asOf"]=dt.datetime.now(dt.timezone.utc).isoformat()
   publisher.write_snapshot(pathlib.Path(path).parent,d)
  print("Score candidates",len(result),"newly settled",len(fresh),"errors",len(errors),flush=True)
-if __name__=="__main__":main(sys.argv[1])
+if __name__=="__main__":main(sys.argv[1:])

@@ -680,6 +680,33 @@ def semantic(p):
  team,opp=norm(p.get("team","")),norm(p.get("opponent",""))
  if market=="totals":team,opp=sorted((team,opp))
  return (p.get("source"),p.get("gameDate") or p.get("date"),p.get("sport"),team,opp,market,p.get("direction"),p.get("line"))
+CONFLICT_REVISION=1
+def matchup_market(p):
+ k=semantic(p)
+ return (k[0],k[1],k[2],tuple(sorted(k[3:5])),k[5])
+def collision(a,b):
+ # Independent sources may disagree. Team totals are distinct by team.
+ ka,kb=semantic(a),semantic(b)
+ if matchup_market(a)!=matchup_market(b):return None
+ if ka[5]=="team total" and ka[3]!=kb[3]:return None
+ if ka==kb:return "repeat"
+ if a.get("handicapper") and b.get("handicapper") and a["handicapper"]!=b["handicapper"]:return None
+ return "conflict"
+def reconcile_calls(calls,prior):
+ accepted=[];conflicts=[];repeats=[]
+ for c in calls:
+  same=next((x for x in prior if collision(c,x)=="repeat"),None)
+  if same:
+   repeats.append({"selectionId":same["id"],"candidateId":c["id"],"timestamp":c.get("timestamp"),"reason":"repeat_existing_selection"});continue
+  opposing=next((x for x in prior if collision(c,x)=="conflict"),None)
+  if opposing:
+   conflicts.append(dict(c,reason="changed_line_or_side_existing_selection",existingSelectionId=opposing["id"]));continue
+  peers=[x for x in calls if x is not c and collision(c,x)=="conflict"]
+  if peers:
+   conflicts.append(dict(c,reason="conflicting_unattributed_episode_declarations"));continue
+  if any(collision(c,x)=="repeat" for x in accepted):continue
+  accepted.append(c)
+ return accepted,conflicts,repeats
 def equivalent(a,b):
  ka,kb=semantic(a),semantic(b)
  if ka==kb:return True
@@ -759,7 +786,8 @@ def main(root,transcript_root,queue_path):
   contextual=contextual_declarations(ep)
   contextual_due=bool(contextual) and prior.get("contextReviewRevision")!=CONTEXT_REVIEW_REVISION
   matchup_due=bool(prior.get("unresolvedCandidates") or prior.get("scheduleErrors")) and prior.get("matchupRevision")!=MATCHUP_REVISION
-  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due or contextual_due or matchup_due
+  conflict_due=bool(prior.get("conflictingCandidates") or prior.get("unresolvedCandidates")) and prior.get("conflictRevision")!=CONFLICT_REVISION
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due or contextual_due or matchup_due or conflict_due
   if not contextual_due and prior.get("transcriptVersion")==version and prior.get("contextReviewRevision")!=CONTEXT_REVIEW_REVISION:
    prior["contextReviewRevision"]=CONTEXT_REVIEW_REVISION
    prior["contextualReview"]=contextual_receipt(ep,review_leads(ep),contextual)
@@ -770,6 +798,7 @@ def main(root,transcript_root,queue_path):
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
   item["candidateVersion"]=9
   item["matchupRevision"]=MATCHUP_REVISION
+  item["conflictRevision"]=CONFLICT_REVISION
   item["matchupVerification"]={"verified":0,"unresolved":0,"reasons":{},"receipts":[]}
   if repeated_card:item["repeatedCardRevision"]=1
   if conversational:item["conversationalRevision"]=1
@@ -934,25 +963,22 @@ def main(root,transcript_root,queue_path):
     call["type"]="Podcast matchup prediction"
    if c.get("contextualEvidence"):
     call["provenance"]+="; contextual second pass, explicit original market and independently matched event"
-   duplicate=False
+   canonical_prior=[]
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))
-    # Existing spread records include historical puck/run lines.
     if market in ("puck line","run line") and str(canonical.get("market","")).lower() in ("spread","spreads"):canonical["market"]=market
-    if semantic(canonical)==semantic(call):duplicate=True;break
-   if not duplicate:calls.append(call)
-   else:item.setdefault("existingMatches",0);item["existingMatches"]+=1
-  # Without explicit speaker attribution, conflicting lines in the same episode are unresolved.
-  groups={}
-  for call in calls:
-   k=semantic(call)[:-1]
-   groups.setdefault(k,[]).append(call)
-  calls=[]
-  for group in groups.values():
-   if len({x["line"] for x in group})>1:
-    item.setdefault("conflictingCandidates",[]).extend(group);continue
-   calls.append(group[0])
-  if item.get("unresolvedCandidates"):item["retryAfter"]=(now+dt.timedelta(hours=24)).isoformat()
+    canonical_prior.append(canonical)
+   checked,conflicts,repeats=reconcile_calls([call],canonical_prior)
+   calls.extend(checked)
+   item.setdefault("conflictingCandidates",[]).extend(conflicts)
+   item.setdefault("repeatLinks",[]).extend(repeats)
+   item["existingMatches"]=item.get("existingMatches",0)+len(repeats)
+  calls,conflicts,repeats=reconcile_calls(calls,[])
+  item.setdefault("conflictingCandidates",[]).extend(conflicts)
+  # Preserve known links across retries only while the original selection exists.
+  previous_links=[x for x in prior.get("repeatLinks",[]) if x.get("selectionId") in existing_ids]
+  item["repeatLinks"]=list({(x["selectionId"],x.get("timestamp")):x for x in previous_links+item.get("repeatLinks",[])}.values())
+  if item.get("unresolvedCandidates") or item.get("conflictingCandidates"):item["retryAfter"]=(now+dt.timedelta(hours=24)).isoformat()
   if merge(data,ep,calls,now):
    changed=True;item["autoPrepared"]=len(calls);new_count+=len(calls)
    ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}

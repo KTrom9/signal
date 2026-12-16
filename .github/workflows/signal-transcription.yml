@@ -65,6 +65,9 @@ jobs:
           python scripts/signal-db.py hydrate /tmp/signal-qa-replay
           python scripts/publish-transcript.py /tmp/signal-qa-replay /tmp/signal-qa-archive/.signal-private/transcripts /tmp/signal-qa-review.json
           python scripts/score-candidates.py /tmp/signal-qa-replay/data.json
+          cp /tmp/signal-qa-archive/.signal-private/inventory.json .signal-private/inventory.json
+          cp /tmp/signal-qa-review.json .signal-private/publication-review.json
+          python scripts/coverage-review.py /tmp/signal-qa-replay
           python - <<'PY'
           import json,collections
           from pathlib import Path
@@ -143,6 +146,9 @@ jobs:
       - name: Grade verified selections in the current publication snapshot
         if: success()
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
+      - name: Persist normalized intelligence without a deployment
+        if: success()
+        run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
       - name: Flag missing episode and game-date coverage
         if: success()
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
@@ -156,10 +162,6 @@ jobs:
               git push origin HEAD:refs/heads/signal-transcripts
             fi
           fi
-      - name: Persist normalized intelligence without a deployment
-        if: success()
-        run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
-
       - name: Audit transcript retention eligibility without deletion
         if: success()
         run: python /tmp/signal-pipeline/transcript-retention.py
