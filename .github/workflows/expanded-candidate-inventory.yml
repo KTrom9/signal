@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test parser
-        run: python scripts/probe-candidates.py --test
+      - name: Test parser and candidate attribution boundaries
+        run: |
+          python scripts/probe-candidates.py --test
+          python scripts/test-pipeline.py
       - name: Inspect public 60-day inventories without publication
         run: python scripts/probe-expanded-candidates.py

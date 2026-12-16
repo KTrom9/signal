@@ -57,8 +57,8 @@ def run(show, now, extractor):
                     cues=transcriber.published_segments(probe.fetch(url,HOSTS))
                     if len(cues)<3 or not all(c["end"]>=c["start"]>=0 and c["text"].strip() for c in cues):
                         sample["status"]="unsupported or incomplete";continue
-                    leads=extractor.declarations({"complete":True,"segments":cues})
-                    sample.update(status="parsed",transcriptSource=url,cues=len(cues),candidates=len(leads),speakerLabeledCues=sum(bool(c.get("speaker") or re.match(r"^Speaker\s+\d+:",c["text"],re.I)) for c in cues),reviewLeads=[{"seconds":c["seconds"],"alias":c["alias"],"market":c["market"],"line":c["line"],"direction":c["direction"]} for c in leads[:5]])
+                    leads=extractor.research_declarations({"complete":True,"segments":cues,"title":r["title"],"source":show["name"]},show["people"])
+                    sample.update(status="parsed",transcriptSource=url,cues=len(cues),candidates=len(leads),speakerVerified=any(c.get("verifiedSpeaker") for c in leads),speakerLabeledCues=sum(bool(c.get("speaker") or re.match(r"^Speaker\s+\d+:",c["text"],re.I)) for c in cues),reviewLeads=[{"seconds":c["seconds"],"alias":c["alias"],"market":c["market"],"line":c["line"],"direction":c["direction"],"verifiedSpeaker":c.get("verifiedSpeaker")} for c in leads[:5]])
                     break
                 except Exception as exc:
                     sample["status"]=type(exc).__name__+": "+str(exc)[:120]

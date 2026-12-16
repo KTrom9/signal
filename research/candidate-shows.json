@@ -13,7 +13,9 @@
       "role": "picks",
       "priority": 1,
       "evidence": "https://podcasts.apple.com/us/podcast/you-better-you-bet/id1477343994",
-      "active": false
+      "active": false,
+      "observedFeedUrl": "https://rss.amperwave.net/v2/feed/audacy/0c00ec031c6665734b6cbf5cb3619324",
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
     },
     {
       "id": "sgp",
@@ -26,7 +28,9 @@
       "role": "picks",
       "priority": 1,
       "evidence": "https://www.sportsgamblingpodcast.com/podcasts/sports-gambling-podcast/",
-      "active": false
+      "active": false,
+      "observedFeedUrl": "https://feeds.simplecast.com/MqvHchJZ",
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
     },
     {
       "id": "action",
@@ -39,7 +43,9 @@
       "role": "picks",
       "priority": 2,
       "evidence": "https://www.actionnetwork.com/general/betnow",
-      "active": false
+      "active": false,
+      "observedFeedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/390f52fb-437c-4290-bdaa-b3ec011d3fc8/2d9ae039-d4b2-4a37-8a77-b3ec011d3fce/podcast.rss",
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
     },
     {
       "id": "buckets",
@@ -52,7 +58,9 @@
       "role": "picks",
       "priority": 2,
       "evidence": "https://podcasts.apple.com/us/podcast/buckets/id1579362661",
-      "active": false
+      "active": false,
+      "observedFeedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8abd9bed-7526-4d83-8dbf-b3ec011d3fb0/083413d6-9987-45fa-9a36-b3ec011d3fb9/podcast.rss",
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
     },
     {
       "id": "favorites",
@@ -66,7 +74,9 @@
       "role": "picks",
       "priority": 2,
       "evidence": "https://podcasts.apple.com/us/podcast/the-favorites-sports-betting-podcast/id1293897220",
-      "active": false
+      "active": false,
+      "observedFeedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/f806745c-9af9-4941-bf75-ae3300346a6c/012b8953-dca4-461c-becc-ae3300346a7a/podcast.rss",
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
     },
     {
       "id": "simple",
@@ -90,7 +100,9 @@
       "role": "picks",
       "priority": 3,
       "evidence": "https://www.sharpfootballanalysis.com/",
-      "active": false
+      "active": false,
+      "observedFeedUrl": "https://feeds.simplecast.com/UiNmc8XS",
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
     },
     {
       "id": "btp",

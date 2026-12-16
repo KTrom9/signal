@@ -235,6 +235,39 @@ WEEKEND_PREFIX=re.compile(r"^(?:(?:on a (?:Saturday|Sunday)|today|and|so|the|we(
 CONTEST_FRAME=re.compile(r"\b(?:our final five|our picks are going to be)\b",re.I)
 CONTEST_END=re.compile(r"\b(?:give me your biggest bets|that's our show|that is our show|we will be back|we'll be back|those are our final five|our instant reactions)\b",re.I)
 CONTEST_PREFIX=re.compile(r"^(?:(?:and|then|the|again)[, ]+|(?:i think we(?:'re| are) doing|i guess we(?:'re| are) doing|we(?:'re| are) (?:on|doing|going to go with|going with)|we will go with)\s+)+",re.I)
+def research_declarations(episode, people):
+ # Candidate qualification uses the same production parser without authorizing
+ # a new source. Only exact named cue labels can support attribution; a numeric
+ # speaker ID or show membership is never an identity.
+ names={str(n).strip().casefold():str(n).strip() for n in people if str(n).strip()}
+ cues=[]
+ for seg in episode.get("segments",[]):
+  row=dict(seg);raw=str(row.get("text",""));label=str(row.get("speaker","")).strip()
+  prefix,sep,rest=raw.partition(":")
+  if sep and prefix.strip().casefold() in names:
+   # Conflicting explicit labels cannot establish ownership.
+   explicit=names[prefix.strip().casefold()]
+   if label.casefold() in names and names[label.casefold()]!=explicit:
+    row["speaker"]="conflicting";row["text"]=rest.strip()
+   else:row["speaker"]=explicit;row["text"]=rest.strip()
+  elif label.casefold() in names:row["speaker"]=names[label.casefold()]
+  cues.append(row)
+ ep=dict(episode,segments=cues)
+ rows=declarations(ep)
+ if ep.get("source") not in SOURCES and completed(ep):
+  rows.extend(conversational_declarations(ep,list(sentences(cues))))
+ out=[];seen=set()
+ for candidate in rows:
+  key=(candidate["seconds"],candidate["alias"],candidate["market"],candidate["line"],candidate.get("direction"))
+  if key in seen:continue
+  seen.add(key)
+  labels={str(s.get("speaker","")).strip().casefold() for s in cues if int(s.get("start",0))==candidate["seconds"]}
+  owner=names.get(next(iter(labels))) if len(labels)==1 else None
+  # Shared declarations are not personal selections.
+  if re.search(r"\b(?:we|our)\b",candidate.get("quotation",""),re.I):owner=None
+  out.append(dict(candidate,verifiedSpeaker=owner))
+ return out
+
 def contest_card_declarations(ep):
  if ep.get("source")!="Sharp or Square" or not re.search(r"\bFINAL NFL\b.*\bBets\b",ep.get("title",""),re.I):return []
  segs=ep.get("segments",[])

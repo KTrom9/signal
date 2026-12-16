@@ -77,6 +77,13 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(self.q.declarations(dict(ep,complete=False)),[])
   self.assertEqual(len(self.q.declarations(dict(ep,model="faster-whisper"))),1)
   self.assertEqual(self.q.declarations({"model":"publisher transcript","complete":True,"segments":[{"start":1,"text":"My pick is the Bills minus 3. Only if the quarterback plays."}]}),[])
+ def test_research_parser_named_and_anonymous(self):
+  ep={"title":"NBA Best Bets","source":"New channel","complete":True,"segments":[{"start":1,"text":"Example Analyst: I like the Lakers minus three against Boston."},{"start":10,"text":"Speaker 1: Give me the Bulls plus three."},{"start":20,"text":"Example Analyst: Our pick is the Knicks minus two."}]}
+  rows=self.q.research_declarations(ep,["Example Analyst"])
+  self.assertTrue(any(r["verifiedSpeaker"]=="Example Analyst" and r["line"]==-3 for r in rows))
+  self.assertTrue(any(r["line"]==3 and r["verifiedSpeaker"] is None for r in rows))
+  self.assertTrue(any(r["line"]==-2 and r["verifiedSpeaker"] is None for r in rows))
+  self.assertFalse(self.q.research_declarations(dict(ep,complete=False),["Example Analyst"]))
  def test_immediate_unique_match(self):
   now=self.q.iso("2026-12-15T20:00:00Z")
   e={"id":"1","competitions":[{"date":"2026-12-20T18:00:00Z","status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
