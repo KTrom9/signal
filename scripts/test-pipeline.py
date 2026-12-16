@@ -183,7 +183,7 @@ class PipelineTests(unittest.TestCase):
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
  def test_boomer_matchup_predictions(self):
-  ep={"source":"Kickoff with Boomer and Valenti","title":"NFL Week 10 Picks","complete":True,"segments":[{"start":10,"text":"Lions lay in two and a half against the Pats. I'll take the Lions. Give me the Lions."},{"start":90,"text":"Chiefs lay in three and a half at Atlanta. Give me Atlanta."},{"start":150,"text":"Bills laying seven and a half against the Jets. I'll take the Bills. I'll take the Jets."},{"start":200,"text":"Seattle lay in six and a half at the Raiders. I'll take Seattle if the quarterback plays."}]}
+  ep={"source":"Kickoff with Boomer and Valenti","title":"NFL Week 10 Picks","complete":True,"segments":[{"start":10,"text":"Lions lay in two and a half against the Pats. I'll take the Lions. Give me the Lions."},{"start":90,"text":"Chiefs lay in three and a half at Atlanta. Give me Atlanta."},{"start":150,"text":"Bills laying seven and a half against the Jets. I'll take the Bills. I'll take the jets."},{"start":200,"text":"Seattle lay in six and a half at the Raiders. I'll take Seattle if the quarterback plays."}]}
   rows=self.q.boomer_declarations(ep)
   self.assertEqual([(c["alias"],c["opponentAlias"],c["line"]) for c in rows],[("Lions","Pats",-2.5),("Atlanta","Chiefs",3.5)])
   self.assertTrue(all(c["reportedUnits"] is None and c["quotedPrice"] is None for c in rows))

@@ -101,7 +101,7 @@ def conversational_declarations(episode,rows):
 BOOMER_NAME=r"[A-Z][A-Za-z0-9'-]*(?:\s+[A-Z][A-Za-z0-9'-]*){0,2}"
 BOOMER_NUMBER=r"(?:\d+(?:\.\d+)?|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)(?:\s+and\s+(?:a\s+)?half)?)"
 BOOMER_HEADER=re.compile(rf"(?<![A-Za-z])(?:[Tt]he\s+)?({BOOMER_NAME})\s+(?i:are\s+)?(?i:laying|lay in|lay at|layin)\s+({BOOMER_NUMBER})\s*(?i:points?\s+)?(?i:against|at|in|to|,?\s*they go to take on|as they take on|as they travel to)\s+(?i:the\s+)?({BOOMER_NAME})(?=\s|[.,!?]|$)")
-BOOMER_TAKE=re.compile(rf"\b(?i:give me|i(?:'ll| will) take|i(?:'m| am) taking|i(?:'m| am| gonna) going to take|i(?:'m| am) gonna take|let's take)\s+(?i:the\s+)?({BOOMER_NAME})(?=\s|[.,!?]|$)")
+BOOMER_TAKE=re.compile(rf"\b(?i:give me|i(?:'ll| will) take|i(?:'m| am) taking|i(?:'m| am| gonna) going to take|i(?:'m| am) gonna take|let's take)\s+(?i:the\s+)?([A-Za-z0-9'-]+(?:\s+[A-Za-z0-9'-]+){{0,2}})(?=\s|[.,!?]|$)")
 def nfl_name(s):
  key=norm(s)
  for group in (("49ers","niners","sanfrancisco","sanfrancisco49ers"),("patriots","pats","newengland","newenglandpatriots"),("jags","jaguars","jacksonville","jacksonvillejaguars"),("bucs","buccaneers","tampabay","tampabaybuccaneers"),("chiefs","kansascity","kansascitychiefs"),("seahawks","seattle","seattleseahawks"),("raiders","lasvegas","lasvegasraiders"),("cowboys","dallas","dallascowboys"),("falcons","atlanta","atlantafalcons"),("chargers","bolts","losangeleschargers"),("jets","newyorkjets"),("giants","newyorkgiants"),("cardinals","cards","arizona","arizonacardinals"),("colts","indy","indianapolis","indianapoliscolts")):
@@ -134,12 +134,14 @@ def boomer_declarations(ep):
    hi=min([p for p in (local.find(".",m.end()),local.find("?",m.end()),local.find("!",m.end())) if p>=0] or [len(local)])
    clause=local[lo:hi]
    if BLOCK.search(clause) or RECOMMENDATION_BLOCK.search(clause) or re.search(r"\b(?:i guess|i think i would|no bet|wouldn't bet|not a bet|moneyline|money line|straight up|outright)\b",clause,re.I):continue
-   side=nfl_name(m[1])
-   if side not in (nfl_name(favorite),nfl_name(dog)):continue
+   names=m[1].split()
+   selected=next((" ".join(names[:j]) for j in range(len(names),0,-1) if nfl_name(" ".join(names[:j])) in (nfl_name(favorite),nfl_name(dog))),None)
+   if selected is None:continue
+   side=nfl_name(selected)
    # Explicit alternative line anywhere in the recommendation clause is held.
    if re.search(r"\b(?:minus|plus|laying|catching|getting)\s+\d",spoken(clause),re.I):continue
    team,opp,spread=(favorite,dog,-line) if side==nfl_name(favorite) else (dog,favorite,line)
-   choices.append({"alias":team,"opponentAlias":opp,"market":"spreads","direction":None,"line":spread,"quotedPrice":None,"reportedUnits":None,"seconds":stamp(frame.end()+m.start()),"quotation":m[0][:240],"context":(frame[0]+" | "+clause.strip())[:1500],"boomerPredictionEvidence":True})
+   choices.append({"alias":team,"opponentAlias":opp,"market":"spreads","direction":None,"line":spread,"quotedPrice":None,"reportedUnits":None,"seconds":stamp(frame.end()+m.start()),"quotation":local[m.start():m.start(1)+len(selected)][:240],"context":(frame[0]+" | "+clause.strip())[:1500],"boomerPredictionEvidence":True})
   # Conflicting host predictions require speaker review. Do not double-count
   # anonymous opposing selections as a single source's consensus.
   if choices and len({nfl_name(x["alias"]) for x in choices})==1:out.append(choices[0])
@@ -592,7 +594,7 @@ def main(root,transcript_root,queue_path):
   contest_card=contest_card_declarations(ep)
   contest_due=bool(contest_card) and prior.get("contestCardRevision")!=1
   boomer=boomer_declarations(ep)
-  boomer_due=bool(boomer) and prior.get("boomerPredictionRevision")!=1
+  boomer_due=bool(boomer) and prior.get("boomerPredictionRevision")!=2
   parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due
   if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
@@ -604,7 +606,7 @@ def main(root,transcript_root,queue_path):
   if conversational:item["conversationalRevision"]=1
   if weekend_card:item["weekendCardRevision"]=1
   if contest_card:item["contestCardRevision"]=1
-  if boomer:item["boomerPredictionRevision"]=1
+  if boomer:item["boomerPredictionRevision"]=2
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
