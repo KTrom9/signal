@@ -75,6 +75,40 @@ def fetch(url,domains,*,limit=DEFAULT_LIMIT,timeout=20):
     if payload is None:raise RetrievalError(receipt["status"],receipt)
     return payload
 
+def publication_routes(row,domains,max_routes=6):
+    """Primary publisher-advertised transcripts, then approved equivalent editions.
+    An alternative must be explicitly linked to this publication, not inferred from
+    a similar title. A separate episode/post remains independent evidence."""
+    import datetime as dt
+    def stamp(value):
+        try:
+            t=dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+            return t if t.tzinfo is not None else None
+        except (AttributeError,TypeError,ValueError):return None
+    out=[];seen=set()
+    def append(route):
+        if route["url"] not in seen and len(out)<max_routes:
+            seen.add(route["url"]);out.append(route)
+    for link in row.get("transcripts",[])[:3]:
+        if isinstance(link,dict) and isinstance(link.get("url"),str):
+            append({"url":link["url"],"domains":tuple(domains),"platform":"publisher_transcript","publicationUrl":row["link"],"publishedAt":row["published"],"relation":"publisher_advertised"})
+    for link in row.get("equivalentTranscripts",[])[:12]:
+        if not isinstance(link,dict) or link.get("accessStatus")!="approved" or link.get("publicationId")!=row["id"] or link.get("relation") not in ("publisher_linked_equivalent","reviewed_equivalent"):continue
+        url=link.get("url");source=link.get("publicationUrl");origins=link.get("approvedOrigins",[]);proof=link.get("relationEvidenceUrl")
+        original=stamp(row.get("published"));alternate=stamp(link.get("publishedAt"))
+        if not isinstance(origins,list) or not origins or not all(isinstance(d,str) and d for d in origins):continue
+        if not all(isinstance(v,str) for v in (url,source,proof)) or not allowed(url,origins) or not allowed(source,origins) or not allowed(proof,tuple(domains)+tuple(origins)) or not original or not alternate:continue
+        append({"url":url,"domains":tuple(origins),"platform":link.get("platform","equivalent_publication"),"publicationUrl":source,"publishedAt":max(original,alternate).isoformat(),"relation":link["relation"],"relationEvidenceUrl":proof})
+    return out
+
+def personality_routes(shows):
+    """Discovery routes only; a show roster never proves selection authorship."""
+    result={}
+    for show in shows:
+        for person in show.get("people",[]):
+            result.setdefault(person,[]).append({"sourceId":show["id"],"feed":show.get("observedFeedUrl"),"transcriptBackfill":bool(show.get("transcriptBackfill")),"websiteAccess":show.get("writtenCards",{}).get("websiteAccess",{}).get("status","not_reviewed")})
+    return result
+
 def test():
     import io
     from email.message import Message
@@ -98,6 +132,13 @@ def test():
         v,r=retrieve(url,origins,fetcher=unavailable,sleep=lambda _:None)
         assert len(calls)==(2 if status==503 else 1) and v is None
     assert not allowed("https://publisher.example.evil.test",origins)
-    print("Shared retrieval contract fixtures passed")
+    row={"id":"ep1","link":url,"published":"2026-12-15T12:00:00Z","transcripts":[{"url":url}],"equivalentTranscripts":[{"publicationId":"ep1","url":"https://captions.example/episode.vtt","publicationUrl":"https://captions.example/episode","relationEvidenceUrl":url,"publishedAt":"2026-12-15T14:00:00Z","approvedOrigins":["captions.example"],"platform":"creator_transcript","relation":"publisher_linked_equivalent","accessStatus":"approved"}]}
+    routes=publication_routes(row,origins)
+    assert len(routes)==2 and routes[1]["publishedAt"]=="2026-12-15T14:00:00+00:00"
+    for key,value in (("accessStatus","permission_required"),("publicationId","different"),("relation","similar_title"),("publishedAt",None),("approvedOrigins",["wrong.example"])):
+        bad=dict(row["equivalentTranscripts"][0],**{key:value})
+        assert len(publication_routes(dict(row,equivalentTranscripts=[bad]),origins))==1
+    assert len(personality_routes([{"id":"a","people":["Person"]},{"id":"b","people":["Person"]}])["Person"])==2
+    print("Shared retrieval and cross-platform route fixtures passed")
 
 if __name__=="__main__":test()

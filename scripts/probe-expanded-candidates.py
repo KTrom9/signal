@@ -84,24 +84,28 @@ def process_publication(show, row, extractor, transcriber):
     try:
         record["writtenLeadCount"]=probe.review_counts(row.get("description",""),extractor)
     except Exception as exc:record["errors"].append("description: "+type(exc).__name__)
-    if not row["transcripts"]:return record, []
+    routes=probe._retrieval.publication_routes(row,show["transcriptOrigins"])
+    if not routes:return record, []
     record["status"]="transcript_unavailable"
     record["retrievalAttempts"]=[]
-    for link in row["transcripts"][:3]:
-        url=link["url"]
+    for route in routes:
+        url=route["url"]
         try:
-            if not probe.allowed(url,tuple(show["transcriptOrigins"])):raise ValueError("Transcript origin requires review")
             def decode(raw):return hashlib.sha256(raw).hexdigest(),transcriber.published_segments(raw)
             def valid(pair):return "readable" if len(pair[1])>=3 and all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in pair[1]) else "unsupported_or_incomplete_transcript"
-            parsed,receipt=probe.retrieve(url,tuple(show["transcriptOrigins"]),kind="transcript",decoder=decode,validator=valid)
+            parsed,receipt=probe.retrieve(url,route["domains"],kind="transcript",decoder=decode,validator=valid)
+            receipt.update(platform=route["platform"],relation=route["relation"])
             record["retrievalAttempts"].append(receipt)
             if parsed is None:raise ValueError(receipt["status"])
             raw_hash,cues=parsed
             ep={"complete":True,"segments":cues,"title":row["title"],"source":show["name"]}
             leads=extractor.research_declarations(ep,show["people"])
             windows=extractor.research_review_windows(ep,show["people"])
+            evidence_row=dict(row,link=route["publicationUrl"],published=route["publishedAt"])
             record.update(status="parsed_review_required",transcriptUrl=url,transcriptHash=raw_hash,cueCount=len(cues),
-                          reviewLeadCount=len(windows),reviewWindows=windows,candidates=[bounded_candidate(c,show,row,url) for c in leads])
+                          retrievalRoute={k:v for k,v in route.items() if k!="domains"},
+                          evidencePublicationUrl=route["publicationUrl"],publishedAt=route["publishedAt"],
+                          reviewLeadCount=len(windows),reviewWindows=windows,candidates=[bounded_candidate(c,show,evidence_row,url) for c in leads])
             # Only bounded candidate fields/context remain in memory for the independent check.
             return record,leads
         except Exception as exc:
@@ -134,7 +138,7 @@ def verify_records(work,extractor,grader,now,max_requests=160):
             evidence["matchStatus"]="unresolved"
             if extractor.candidate_rejection(c):
                 evidence["matchStatus"]="rejected";evidence["matchReason"]=extractor.candidate_rejection(c);continue
-            options=event_options(c,row,extractor)
+            options=event_options(c,dict(row,published=evidence.get("publishedAt") or row["published"]),extractor)
             if not options:evidence["matchReason"]="league_ambiguous";continue
             sport,days,pub,opts=options
             missing=[(sport,day) for day in days if (sport,day) not in cache]
@@ -171,6 +175,7 @@ def full_transcripts(shows,now,extractor,output):
     transcriber=probe.module("transcribe-podcasts.py","transcriber")
     grader=probe.module("score-candidates.py","grader")
     work=[];sources=[];started=time.monotonic()
+    personality_routes=probe._retrieval.personality_routes(shows)
     for show in shows:
         if not show.get("transcriptBackfill"):continue
         report={"sourceId":show["id"],"feed":show["observedFeedUrl"],"status":"unavailable","publications":0,"advertisedTranscripts":0}
@@ -190,7 +195,7 @@ def full_transcripts(shows,now,extractor,output):
     for source in sources:
         rr=[r for r in records if r["sourceId"]==source["sourceId"]]
         cc=[c for r in rr for c in r["candidates"]]
-        source.update(processed=len(rr),parsed=sum(r["status"]=="parsed_review_required" for r in rr),failed=sum(r["status"]=="transcript_unavailable" for r in rr),
+        source.update(relatedPersonalitySources={name:[r for r in routes if r["sourceId"]!=source["sourceId"]] for name,routes in personality_routes.items() if any(r["sourceId"]==source["sourceId"] for r in routes)},processed=len(rr),parsed=sum(r["status"]=="parsed_review_required" for r in rr),failed=sum(r["status"]=="transcript_unavailable" for r in rr),
                       writtenLeads=sum(r["writtenLeadCount"] for r in rr),contextLeads=sum(r.get("reviewLeadCount",0) for r in rr),candidates=len(cc),
                       eventMatched=sum(c.get("matchStatus")=="independently_matched" for c in cc),provisionallyGraded=sum("provisionalGrade" in c for c in cc),
                       namedLabel=sum(bool(c.get("verifiedSpeaker")) for c in cc),personalWagerLeads=sum(c.get("selectionIntent")=="reported_personal_wager" for c in cc),sharedLeads=sum(c.get("selectionIntent")=="shared_recommendation" for c in cc),publishedSelections=0)
@@ -215,6 +220,15 @@ def test_full():
     with patch.object(probe,"retrieve",return_value=(None,{"status":"empty_response","attempts":1})):
         failed,_=process_publication(show,row,extractor,transcriber)
     assert failed["status"]=="transcript_unavailable" and failed["retrievalAttempts"][0]["status"]=="empty_response"
+    alternative={"publicationId":"a","url":"https://other.example/episode.vtt","publicationUrl":"https://other.example/episode","relationEvidenceUrl":"https://example.org/a","publishedAt":"2026-12-15T13:00:00Z","approvedOrigins":["other.example"],"platform":"creator_transcript","relation":"publisher_linked_equivalent","accessStatus":"approved"}
+    def fallback_retrieve(url,domains,**kwargs):
+        if "example.org" in url:return None,{"status":"access_restricted","attempts":1}
+        return fixture_retrieve(url,domains,**kwargs)
+    with patch.object(probe,"retrieve",side_effect=fallback_retrieve):
+        fallback,_=process_publication(show,dict(row,equivalentTranscripts=[alternative]),extractor,transcriber)
+    assert fallback["status"]=="parsed_review_required" and len(fallback["retrievalAttempts"])==2
+    assert fallback["candidates"][0]["publicationUrl"]==alternative["publicationUrl"]
+    assert fallback["candidates"][0]["publishedAt"]=="2026-12-15T13:00:00+00:00"
     assert record["status"]=="parsed_review_required" and record["candidates"] and "segments" not in record
     assert len(record["candidates"][0]["evidenceExcerpt"].split())<=20
     assert record["candidates"][0]["publicationStatus"]=="held_for_source_qualification"
