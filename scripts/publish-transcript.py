@@ -161,6 +161,8 @@ def declarations(episode):
  if episode.get("source")=="The Daily Juice":
   found.extend(closing_declarations(episode,rows))
   found.extend(weekend_card_declarations(episode))
+ if episode.get("source")=="Sharp or Square":
+  found.extend(contest_card_declarations(episode))
  if episode.get("source") in SOURCES:
   found.extend(conversational_declarations(episode,rows))
  return found
@@ -175,6 +177,50 @@ WEEKEND_CARD_FRAME=re.compile(r"\b(?:plays for today|(?:the|our) plays for today
 WEEKEND_CARD_STOP=re.compile(r"\b(?:i will talk|i'll talk|we will talk|my name is|you guys can follow|that takes us|a reminder that|a reminder|sign up|promo code|for our discord)\b",re.I)
 CARD_SKIP=re.compile(r"\b(?:hedge|futures?|last season|last week|not a play|sorry|rather|correction|i guess|if|maybe|would|could|first half|second half|quarter|period|teas(?:er|ing|e)|parlay|alternate)\b",re.I)
 WEEKEND_PREFIX=re.compile(r"^(?:(?:on a (?:Saturday|Sunday)|today|and|so|the|we(?:'re| are) (?:going with|going|playing|taking)|for today)[, ]+)+",re.I)
+# A final contest card is a published prediction, not proof of a personal wager.
+# Only use forward-looking final-bets episodes and explicit signed spreads.
+CONTEST_FRAME=re.compile(r"\b(?:our final five|our picks are going to be)\b",re.I)
+CONTEST_END=re.compile(r"\b(?:give me your biggest bets|that's our show|that is our show|we will be back|we'll be back|those are our final five|our instant reactions)\b",re.I)
+CONTEST_PREFIX=re.compile(r"^(?:(?:and|then|the|again)[, ]+|(?:i think we(?:'re| are) doing|i guess we(?:'re| are) doing|we(?:'re| are) (?:on|doing|going to go with|going with)|we will go with)\s+)+",re.I)
+def contest_card_declarations(ep):
+ if ep.get("source")!="Sharp or Square" or not re.search(r"\bFINAL NFL\b.*\bBets\b",ep.get("title",""),re.I):return []
+ segs=ep.get("segments",[])
+ if not segs:return []
+ pieces=[];offsets=[];n=0
+ for seg in segs:
+  raw=re.sub(r"^Speaker\s+\d+:\s*","",str(seg.get("text","")),flags=re.I).strip().replace("’","'")
+  if not raw:continue
+  offsets.append((n,float(seg.get("start",0))));pieces.append(raw);n+=len(raw)+1
+ text=" ".join(pieces)
+ def stamp(pos):return max(0,int(next((s for off,s in reversed(offsets) if off<=pos),0)))
+ frames=[m for m in CONTEST_FRAME.finditer(text) if stamp(m.start())>=segs[-1].get("start",0)*.6]
+ if not frames:return []
+ # "Those are our final five" is an ending, not a new declaration.
+ frames=[m for m in frames if not re.search(r"\bthose are\s*$",text[max(0,m.start()-18):m.start()],re.I)]
+ if not frames:return []
+ frame=frames[-1];start=frame.end();card=text[start:start+1100]
+ stop=CONTEST_END.search(card)
+ if stop:card=card[:stop.start()]
+ # Corrections require explicit named opponents. In ambiguous correction cards,
+ # independently stated complete matchups may still be recovered.
+ corrected=bool(re.search(r"\b(?:sorry|rather|correction|scratch that|take that back)\b",card,re.I))
+ result=[]
+ for m in re.finditer(r".+?(?:[.!?](?=\s|$)|$)",card):
+  original=m.group(0).strip(" ,.")
+  if not original or BLOCK.search(original) or re.search(r"\b(?:sorry|rather|correction|scratch|teaser|contest lines|who am i missing)\b",original,re.I):continue
+  clean=CONTEST_PREFIX.sub("",original).strip(" ,.")
+  # Handle the introductory frame in the same sentence.
+  clean=re.sub(r"^(?:it's going to be|here (?:are|is)|are going to be|going to be)\s+(?:the\s+)?","",clean,flags=re.I)
+  # If the team name is interrupted by a comma, remove only that punctuation.
+  clean=re.sub(r",\s*(?=(?:minus|plus|laying)\b)"," ",clean,flags=re.I)
+  if corrected and not re.search(r"\b(?:against|versus|vs\.?)\s+",clean,re.I):continue
+  parsed=declarations({"complete":True,"segments":[{"start":stamp(start+m.start()),"text":"Give me "+clean+"."}]})
+  for c in parsed:
+   if c["market"]!="spreads":continue
+   c.update(quotation=original[:240],context=card[:1500],cardEvidence=True,contestCardEvidence=True,reportedUnits=None,quotedPrice=None)
+   result.append(c)
+ return result
+
 def weekend_card_declarations(ep):
  # Narrow initial expansion to explicitly framed forward-looking Daily Juice cards.
  if ep.get("source")!="The Daily Juice" or not re.search(r"\b(?:Saturday|Sunday)\b",ep.get("title",""),re.I):return []
@@ -383,6 +429,7 @@ def match(candidate,events,now,published):
     start=iso(comp.get("date") or e["date"])
     if not published<start<=published+dt.timedelta(days=8):continue
     if candidate.get("targetDay") and start.astimezone(ET).date()!=candidate["targetDay"]:continue
+    if candidate.get("latestDay") and start.astimezone(ET).date()>candidate["latestDay"]:continue
     if comp.get("status",e.get("status",{})).get("type",{}).get("state") not in ("pre","in","post"):continue
     teams=comp["competitors"]
     if len(teams)!=2:continue
@@ -487,7 +534,9 @@ def main(root,transcript_root,queue_path):
   conversational_due=bool(conversational) and prior.get("conversationalRevision")!=1
   weekend_card=weekend_card_declarations(ep)
   weekend_due=bool(weekend_card) and prior.get("weekendCardRevision")!=1
-  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due
+  contest_card=contest_card_declarations(ep)
+  contest_due=bool(contest_card) and prior.get("contestCardRevision")!=1
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due
   if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
@@ -497,6 +546,7 @@ def main(root,transcript_root,queue_path):
   if repeated_card:item["repeatedCardRevision"]=1
   if conversational:item["conversationalRevision"]=1
   if weekend_card:item["weekendCardRevision"]=1
+  if contest_card:item["contestCardRevision"]=1
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -586,8 +636,10 @@ def main(root,transcript_root,queue_path):
    # Candidate-specific league can override a misleading episode title.
    # City-only names require a real opponent mention even with a league hint.
    opts=dict(c,cardContext=pair_context,pairContext=pair_context,localContext=local,context=c.get("context",""),sameDay=ep["source"]=="The Daily Juice",sportConstraint=candidate_constraint,requireContext=True,allowFuzzy=True,targetDay=target)
-   if c.get("conversationalEvidence") or c.get("weekendCardEvidence"):
+   if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
+   if c.get("contestCardEvidence"):
+    opts.update(sportConstraint=["NFL"],latestDay=pub.astimezone(ET).date()+dt.timedelta(days=1))
    if c.get("weekendCardEvidence") and len(title_hint)==1:
     opts["sportConstraint"]=sorted(title_hint)
    if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
@@ -631,6 +683,9 @@ def main(root,transcript_root,queue_path):
    call={"id":"AUTO-"+key,"selection":selection,"source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":market,"team":team,"opponent":opp,"line":line,"direction":direction,"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":c["reportedUnits"],"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"supportingQuotation":" ".join(c["quotation"].split()[:20]),"scheduleUrl":url,"eventId":event,"transcriptId":path.stem,"transcriptVersion":version,"evidenceStatus":"Explicit transcript declaration; independent schedule match","provenance":str(ep.get("model") or "Transcript")+"; no inferred price, stake, speaker or reasoning"}
    if c.get("conversationalEvidence"):
     call["provenance"]+="; explicit conversational recommendation, not proof of a wager"
+   if c.get("contestCardEvidence"):
+    call["provenance"]+="; final published contest selection, not a reported personal wager"
+    call["type"]="Published contest selection"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))

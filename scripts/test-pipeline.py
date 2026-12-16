@@ -182,6 +182,16 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_final_contest_card_recovers_named_lines(self):
+  ep={"source":"Sharp or Square","title":"FINAL NFL WEEK 9 Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Our final five, it's going to be the New York Jets plus 10.5 against the Kansas City Chiefs. Las Vegas Raiders plus 10.5 against the San Francisco 49ers. Carolina minus 8.5. I'm sorry, Seattle minus 8.5. And I guess we're doing the Bucs plus 6.5 against the Chicago Bears. That's our show."},{"start":100,"text":"Goodbye."}]}
+  rows=self.q.contest_card_declarations(ep)
+  self.assertEqual([(x["alias"],x["line"]) for x in rows],[("New York Jets",10.5),("Las Vegas Raiders",10.5),("Bucs",6.5)])
+  self.assertTrue(all(x["reportedUnits"] is None and x["quotedPrice"] is None for x in rows))
+ def test_contest_card_is_not_reaction_or_hypothesis(self):
+  ep={"source":"Sharp or Square","title":"FINAL NFL WEEK 8 Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Our final five are going. I think we're doing Minnesota plus three and a half. Baltimore plus three and a half. Miami plus seven and a half if the quarterback plays. Give me your biggest bets now."},{"start":100,"text":"Goodbye."}]}
+  self.assertEqual([(x["alias"],x["line"]) for x in self.q.contest_card_declarations(ep)],[("Minnesota",3.5),("Baltimore",3.5)])
+  ep["title"]="NFL Week 8 Reactions"
+  self.assertFalse(self.q.contest_card_declarations(ep))
  def test_weekend_card_recovers_spoken_lines(self):
   ep={"source":"The Daily Juice","title":"Saturday College Football Best Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Plays for today on a Saturday. We're going Iowa minus two and a half at home. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three."},{"start":100,"text":"I will talk to you guys later."}]}
   rows=self.q.weekend_card_declarations(ep)
