@@ -13,10 +13,12 @@ from concurrent.futures import ThreadPoolExecutor
 class Article(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.blocks=[];self.links=[];self.meta={};self.current=None;self.ignored=0;self.byline_links=[];self.after_title=False;self.before_body=True;self.anchor=None
+        self.blocks=[];self.links=[];self.meta={};self.current=None;self.ignored=0;self.byline_links=[];self.after_title=False;self.before_body=True;self.anchor=None;self.structured=[];self.ld=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
-        if tag in ("script","style"):self.ignored+=1;return
+        if tag in ("script","style"):
+            if tag=="script" and a.get("type","").lower()=="application/ld+json":self.ld=[]
+            self.ignored+=1;return
         if self.ignored:return
         if tag=="meta":
             key=a.get("property") or a.get("name")
@@ -31,11 +33,16 @@ class Article(HTMLParser):
             self.current=[tag,[]]
     def handle_endtag(self,tag):
         if tag in ("script","style"):
+            if tag=="script" and self.ld is not None:
+                try:self.structured.append(json.loads("".join(self.ld)))
+                except (ValueError,TypeError):pass
+                self.ld=None
             self.ignored=max(0,self.ignored-1);return
         if tag=="a" and self.anchor:
             self.byline_links.append((self.anchor[0]," ".join("".join(self.anchor[1]).split())));self.anchor=None
         if not self.ignored and self.current and self.current[0]==tag:self.flush()
     def handle_data(self,data):
+        if self.ld is not None:self.ld.append(data)
         if self.anchor and not self.ignored:self.anchor[1].append(data)
         if self.current and not self.ignored:self.current[1].append(data)
     def flush(self):
@@ -47,6 +54,20 @@ def parse(raw):
     a=Article();a.feed(raw.decode("utf-8",errors="replace"))
     if a.current:a.flush()
     return a
+
+def structured_nodes(article):
+    def walk(v):
+        if isinstance(v,list):
+            for x in v:yield from walk(x)
+        elif isinstance(v,dict):
+            yield v
+            for key in ("@graph","mainEntity","itemListElement","item"):
+                if key in v:yield from walk(v[key])
+    for v in article.structured:yield from walk(v)
+
+def structured_article(article):
+    rows=[v for v in structured_nodes(article) if v.get("@type") in ("Article","NewsArticle","BlogPosting") and isinstance(v.get("headline"),str)]
+    return rows[0] if len(rows)==1 else {}
 
 def date_from_url(url):
     m=re.search(r"/(\d{4})/(\d{2})/(\d{2})/",urllib.parse.urlsplit(url).path)
@@ -100,12 +121,21 @@ def author_card_rows(article,show,extractor):
     # Require exact author profile link AND displayed byline, confined to
     # the article header. Multi-author or editorial bylines are unresolved.
     authors=[(path(u),t) for u,t in article.byline_links if path(u).startswith("/article/author/") and t]
+    schema=structured_article(article)
+    if not authors and schema:
+        author=schema.get("author",[])
+        if isinstance(author,dict):author=[author]
+        if isinstance(author,list) and len(author)==1 and isinstance(author[0],dict):
+            a=author[0];u=a.get("url") or a.get("@id");n=a.get("name")
+            if isinstance(u,str) and isinstance(n,str) and urllib.parse.urlsplit(urllib.parse.urljoin("https://www.actionnetwork.com",u)).hostname in ("www.actionnetwork.com","actionnetwork.com"):authors=[(path(u),n)]
     if len(set(authors))!=1:return []
     url,name=authors[0]
     if known.get(url)!=name:return []
     rows=[];seen=set();active=False
-    title=next((v for tag,v in article.blocks if tag=="h1"),"")
-    for tag,text in article.blocks:
+    title=next((v for tag,v in article.blocks if tag=="h1"),schema.get("headline",""))
+    blocks=list(article.blocks)
+    if isinstance(schema.get("articleBody"),str):blocks.extend(("p",x.strip()) for x in schema["articleBody"].splitlines() if x.strip())
+    for tag,text in blocks:
         if re.search(r"^(?:about the author|top stories|related articles)",text,re.I):break
         if tag.startswith("h"):
             active=bool(re.search(r"\b(?:prediction|picks?)\b",text,re.I)) and not re.search(r"\b(?:odds|trends|props|parlay|preview)\b",text,re.I)
@@ -159,27 +189,28 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 for url,article,error in pool.map(fetch_page,queue):
                     if error:errors.append(url+": "+error);continue
                     pages[url]=article
-                    for link in article.links:
+                    for link in article.links+[v["url"] for v in structured_nodes(article) if isinstance(v.get("url"),str)]:
                         u=allowed_article(link,url,probe,origins,now,cfg.get("adapter"))
                         if u:discovered.add(u);next_urls.add(u)
             queue=sorted(next_urls-seen,reverse=True)
         profiles={}
         for name,url in cfg["identityProfiles"].items():
             try:
-                a=parse(probe.fetch(url,origins));profiles[name]=any(tag=="h1" and name.casefold() in text.casefold() for tag,text in a.blocks)
+                a=parse(probe.fetch(url,origins));profiles[name]=any(tag=="h1" and name.casefold()==text.strip().casefold() for tag,text in a.blocks) or any(v.get("@type")=="Person" and v.get("name")==name and v.get("url")==url for v in structured_nodes(a))
             except Exception:profiles[name]=False
         for url,article in pages.items():
             leads=author_card_rows(article,show,extractor) if cfg.get("adapter")=="single_author_article" else card_rows(article,show,extractor)
             if not leads:continue
-            title=next((t for tag,t in article.blocks if tag=="h1"),"")
+            title=next((t for tag,t in article.blocks if tag=="h1"),structured_article(article).get("headline",""))
             if cfg.get("adapter")=="single_author_article":
                 sport=urllib.parse.urlsplit(url).path.split("/")[1].upper()
                 if sport in ("NFL","NBA","NCAAF","NCAAB","NHL","MLB"):title=sport+" "+title
             # Only a timezone-aware publisher timestamp can establish pregame publication.
-            raw=article.meta.get("article:published_time") or article.meta.get("og:published_time")
-            if cfg.get("adapter")=="single_author_article" and article.meta.get("article:modified_time"):
+            raw=article.meta.get("article:published_time") or article.meta.get("og:published_time") or structured_article(article).get("datePublished")
+            modified=article.meta.get("article:modified_time") or structured_article(article).get("dateModified")
+            if cfg.get("adapter")=="single_author_article" and modified:
                 try:
-                    if extractor.iso(article.meta["article:modified_time"])>extractor.iso(raw):raw=article.meta["article:modified_time"]
+                    if extractor.iso(modified)>extractor.iso(raw):raw=modified
                 except (ValueError,TypeError,AttributeError):raw=None
             try:
                 pub=extractor.iso(raw)
@@ -196,7 +227,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 evidence.append(e)
             record={"sourceId":show["id"],"publicationUrl":url,"publishedAt":timestamp,"title":title,"candidates":evidence}
             work.append((record,leads,row))
-        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"profileMatches":profiles,"errors":errors})
+        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
     eligible=[x for x in work if x[2]["published"]]
     eligible.sort(key=lambda x:x[2]["published"],reverse=True)
     requests=verify_records(eligible,extractor,grader,now,max_requests=120)
@@ -226,4 +257,9 @@ def test(extractor):
     show["writtenCards"]["identityProfiles"]={"Example Analyst":"https://www.actionnetwork.com/article/author/example"}
     a=author_card_rows(b,show,extractor)
     assert len(a)==1 and a[0]["verifiedSpeaker"]=="Example Analyst" and a[0]["quotedPrice"]==-112
+    schema={"@type":"NewsArticle","headline":"NBA Hawks vs Blazers Prediction","author":{"name":"Example Analyst","url":"https://www.actionnetwork.com/article/author/example"},"articleBody":"Pick: Hawks +1.5 (-112)"}
+    b=parse(('<script type="application/ld+json">'+json.dumps(schema)+'</script>').encode())
+    assert len(author_card_rows(b,show,extractor))==1
+    schema["author"]=[schema["author"],{"name":"Other"}]
+    assert not author_card_rows(parse(('<script type="application/ld+json">'+json.dumps(schema)+'</script>').encode()),show,extractor)
     print("Named card ownership fixtures passed")
