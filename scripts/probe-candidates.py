@@ -21,27 +21,15 @@ UTC = dt.timezone.utc
 ZONE = ZoneInfo("America/Detroit")
 LIMIT = 12 * 1024 * 1024
 
-def allowed(url, domains):
-    p = urllib.parse.urlsplit(url)
-    host = p.hostname or ""
-    return p.scheme == "https" and p.username is None and p.password is None and p.port in (None, 443) and any(host == d or host.endswith("." + d) for d in domains)
+# All candidate adapters share bounded transport and typed retrieval receipts.
+_retrieval_spec=importlib.util.spec_from_file_location("signal_retrieval",pathlib.Path(__file__).with_name("retrieval-engine.py"))
+_retrieval=importlib.util.module_from_spec(_retrieval_spec)
+_retrieval_spec.loader.exec_module(_retrieval)
+allowed=_retrieval.allowed
+retrieve=_retrieval.retrieve
 
-def fetch(url, domains):
-    class Redirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, req, fp, code, msg, headers, newurl):
-            if not allowed(newurl, domains):
-                raise ValueError("Redirect outside publisher allowlist")
-            return super().redirect_request(req, fp, code, msg, headers, newurl)
-    if not allowed(url, domains):
-        raise ValueError("URL outside publisher allowlist")
-    req = urllib.request.Request(url, headers={"User-Agent": "SignalResearch/1.0 (public feed qualification)"})
-    with urllib.request.build_opener(Redirect()).open(req, timeout=20) as resp:
-        if not allowed(resp.geturl(), domains):
-            raise ValueError("Unexpected final origin")
-        raw = resp.read(LIMIT + 1)
-        if len(raw) > LIMIT:
-            raise ValueError("Response exceeds limit")
-        return raw
+def fetch(url,domains,*,limit=None):
+    return _retrieval.fetch(url,domains,limit=LIMIT if limit is None else limit)
 
 class Plain(HTMLParser):
     def __init__(self):

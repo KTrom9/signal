@@ -2,7 +2,7 @@ name: Expanded candidate inventory
 on:
   push:
     branches: [qa/candidate-qualification]
-    paths: ['scripts/probe-expanded-candidates.py', 'scripts/probe-candidates.py', 'scripts/written-card-qualification.py', 'scripts/persist-qualification-evidence.py', 'scripts/publish-qualified-written.py', 'scripts/verify-public-intelligence.py', 'research/candidate-shows.json', '.github/workflows/expanded-candidate-inventory.yml']
+    paths: ['scripts/probe-expanded-candidates.py', 'scripts/probe-candidates.py', 'scripts/retrieval-engine.py', 'scripts/written-card-qualification.py', 'scripts/persist-qualification-evidence.py', 'scripts/publish-qualified-written.py', 'scripts/verify-public-intelligence.py', 'research/candidate-shows.json', '.github/workflows/expanded-candidate-inventory.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,7 @@ jobs:
           persist-credentials: false
       - name: Test parser and candidate attribution boundaries
         run: |
+          python scripts/retrieval-engine.py
           python scripts/probe-candidates.py --test
           python scripts/test-pipeline.py
           python scripts/probe-expanded-candidates.py --test-full

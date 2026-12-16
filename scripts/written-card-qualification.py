@@ -181,30 +181,29 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
         origins=tuple(cfg["origins"]);seen=set();pages={};errors=[];discovered=set();unreadable=[]
         # Existing RSS discovery provides episode landing pages; public article
         # links on those pages lead to individual named matchup cards.
-        original_limit=probe.LIMIT
         try:
-            probe.LIMIT=min(48*1024*1024,int(cfg.get("feedMaxBytes",original_limit)))
-            _,rows=probe.parse_feed(probe.fetch(show["observedFeedUrl"],tuple(cfg["feedOrigins"])),now)
+            limit=min(48*1024*1024,int(cfg.get("feedMaxBytes",probe.LIMIT)))
+            feed,feed_receipt=probe.retrieve(show["observedFeedUrl"],tuple(cfg["feedOrigins"]),kind="feed",limit=limit,decoder=lambda raw:probe.parse_feed(raw,now),validator=lambda parsed:"readable" if parsed[0] else "feed_identity_missing")
+            if feed is None:raise ValueError(feed_receipt["status"])
+            _,rows=feed
         except Exception as exc:
             rows=[];errors.append("feed: "+type(exc).__name__+": "+str(exc)[:120])
-        finally:
-            probe.LIMIT=original_limit
         rss_links=feed_article_urls(rows,probe,origins,now,cfg.get("adapter"))
         discovered.update(rss_links)
         seeds=list(cfg["discoverySeeds"])+rss_links+[r["link"] for r in rows if probe.allowed(r["link"],origins)]
         def fetch_page(url):
-            try:return url,parse(probe.fetch(url,origins)),None
-            except Exception as exc:return url,None,type(exc).__name__+": "+str(exc)[:120]
+            article,receipt=probe.retrieve(url,origins,kind="article",decoder=parse,validator=retrieval_status if cfg.get("adapter") else None)
+            return url,article,receipt
         queue=list(dict.fromkeys(seeds));cap=int(cfg["maxArticles"])
         for depth in range(3):
             queue=[u for u in queue if u not in seen][:max(0,cap-len(seen))]
             if not queue:break
             seen.update(queue);next_urls=set()
             with ThreadPoolExecutor(max_workers=4) as pool:
-                for url,article,error in pool.map(fetch_page,queue):
-                    if error:errors.append(url+": "+error);continue
+                for url,article,receipt in pool.map(fetch_page,queue):
+                    if article is None:
+                        unreadable.append(receipt);continue
                     pages[url]=article
-                    if cfg.get("adapter") and retrieval_status(article)!="readable":unreadable.append({"url":url,"status":retrieval_status(article)})
                     for link in article.links+[v["url"] for v in structured_nodes(article) if isinstance(v.get("url"),str)]:
                         u=allowed_article(link,url,probe,origins,now,cfg.get("adapter"))
                         if u:discovered.add(u);next_urls.add(u)
@@ -243,7 +242,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 evidence.append(e)
             record={"sourceId":show["id"],"publicationUrl":url,"publishedAt":timestamp,"title":title,"candidates":evidence}
             work.append((record,leads,row))
-        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"readablePages":len(pages)-len(unreadable),"rssArticleLinks":len(rss_links),"retrievalFailures":unreadable,"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
+        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages)+sum(bool(x.get("httpStatus")==200) for x in unreadable),"readablePages":len(pages),"rssArticleLinks":len(rss_links),"retrievalFailures":unreadable,"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"unresolvedArticleUrls":sorted({x["url"] for x in unreadable}),"retrievalContract":"v1","profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
     eligible=[x for x in work if x[2]["published"]]
     eligible.sort(key=lambda x:x[2]["published"],reverse=True)
     requests=verify_records(eligible,extractor,grader,now,max_requests=120)

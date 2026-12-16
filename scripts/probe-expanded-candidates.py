@@ -29,12 +29,8 @@ def run(show, now, extractor):
         result.update(feed=feed,appleTitle=info.get("collectionName"))
         if not probe.allowed(feed,HOSTS):raise ValueError("Publisher origin requires approval")
         # Limit raised only for the known large Simplecast archive.
-        original_limit=probe.LIMIT
-        try:
-            if show["id"]=="sgp":probe.LIMIT=48*1024*1024
-            title, rows=probe.parse_feed(probe.fetch(feed,HOSTS),now)
-        finally:
-            probe.LIMIT=original_limit
+        limit=48*1024*1024 if show["id"]=="sgp" else probe.LIMIT
+        title, rows=probe.parse_feed(probe.fetch(feed,HOSTS,limit=limit),now)
         if not title:raise ValueError("Missing RSS channel title")
         a,b=norm(title),norm(info.get("collectionName",""))
         if not a or not b or not(a in b or b in a):raise ValueError("Feed title requires identity review")
@@ -62,7 +58,7 @@ def run(show, now, extractor):
                     if len(cues)<3 or not all(c["end"]>=c["start"]>=0 and c["text"].strip() for c in cues):
                         sample["status"]="unsupported or incomplete";continue
                     leads=extractor.research_declarations({"complete":True,"segments":cues,"title":r["title"],"source":show["name"]},show["people"])
-                    sample.update(status="parsed",transcriptSource=url,cues=len(cues),candidates=len(leads),speakerVerified=any(c.get("verifiedSpeaker") for c in leads),speakerLabeledCues=sum(bool(c.get("speaker") or re.match(r"^Speaker\s+\d+:",c["text"],re.I)) for c in cues),reviewLeads=[{"seconds":c["seconds"],"alias":c["alias"],"market":c["market"],"line":c["line"],"direction":c["direction"],"verifiedSpeaker":c.get("verifiedSpeaker","speakerLabel","selectionIntent","attributionReason","attributionEvidence")} for c in leads[:5]])
+                    sample.update(status="parsed",transcriptSource=url,cues=len(cues),candidates=len(leads),speakerVerified=any(c.get("verifiedSpeaker") for c in leads),speakerLabeledCues=sum(bool(c.get("speaker") or re.match(r"^Speaker\s+\d+:",c["text"],re.I)) for c in cues),reviewLeads=[{"seconds":c["seconds"],"alias":c["alias"],"market":c["market"],"line":c["line"],"direction":c["direction"],"verifiedSpeaker":c.get("verifiedSpeaker")} for c in leads[:5]])
                     break
                 except Exception as exc:
                     sample["status"]=type(exc).__name__+": "+str(exc)[:120]
@@ -90,17 +86,21 @@ def process_publication(show, row, extractor, transcriber):
     except Exception as exc:record["errors"].append("description: "+type(exc).__name__)
     if not row["transcripts"]:return record, []
     record["status"]="transcript_unavailable"
+    record["retrievalAttempts"]=[]
     for link in row["transcripts"][:3]:
         url=link["url"]
         try:
             if not probe.allowed(url,tuple(show["transcriptOrigins"])):raise ValueError("Transcript origin requires review")
-            raw=probe.fetch(url,tuple(show["transcriptOrigins"]))
-            cues=transcriber.published_segments(raw)
-            if len(cues)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in cues):raise ValueError("Unsupported or incomplete transcript")
+            def decode(raw):return hashlib.sha256(raw).hexdigest(),transcriber.published_segments(raw)
+            def valid(pair):return "readable" if len(pair[1])>=3 and all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in pair[1]) else "unsupported_or_incomplete_transcript"
+            parsed,receipt=probe.retrieve(url,tuple(show["transcriptOrigins"]),kind="transcript",decoder=decode,validator=valid)
+            record["retrievalAttempts"].append(receipt)
+            if parsed is None:raise ValueError(receipt["status"])
+            raw_hash,cues=parsed
             ep={"complete":True,"segments":cues,"title":row["title"],"source":show["name"]}
             leads=extractor.research_declarations(ep,show["people"])
             windows=extractor.research_review_windows(ep,show["people"])
-            record.update(status="parsed_review_required",transcriptUrl=url,transcriptHash=hashlib.sha256(raw).hexdigest(),cueCount=len(cues),
+            record.update(status="parsed_review_required",transcriptUrl=url,transcriptHash=raw_hash,cueCount=len(cues),
                           reviewLeadCount=len(windows),reviewWindows=windows,candidates=[bounded_candidate(c,show,row,url) for c in leads])
             # Only bounded candidate fields/context remain in memory for the independent check.
             return record,leads
