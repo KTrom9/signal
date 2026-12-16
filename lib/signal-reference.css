@@ -1,0 +1,77 @@
+
+/* Signal reference presentation. Dedicated components, scoped away from the legacy dashboard. */
+:root{--ref-bg:#0b0d11;--ref-card:#13161c;--ref-line:#303743;--ref-fg:#f5f7fa;--ref-sub:#c8cdd5;--ref-gold:#e8c66a;--ref-win:#39d98a;--ref-loss:#f87171}
+#today .reference-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px;align-items:start}
+#today .reference-pick{position:relative;min-width:0;isolation:isolate;background:linear-gradient(145deg,#171b23,#101318 82%);border:1px solid #353c48;border-radius:11px;padding:0;overflow:hidden}
+#today .reference-pick:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#79602e,#d4af37 35%,#f5da91 55%,#9f7734);pointer-events:none}
+#today .reference-pick>.signal-card-toggle{margin:0}
+#today .reference-pick:not(.signal-collapsed)>.signal-card-toggle{position:absolute;top:12px;right:7px;width:30px;min-height:34px;padding:0!important;justify-content:center;z-index:2}
+#today .reference-pick:not(.signal-collapsed)>.signal-card-toggle .signal-toggle-label{display:none}
+#today .reference-pick .reference-head{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:15px 39px 10px 13px;border-bottom:1px solid #303743}
+#today .reference-source-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:800;background:#25231e;border:1px solid #927442;color:var(--ref-gold)}
+#today .reference-source{min-width:0;line-height:1.35}
+#today .reference-source b{display:block;color:var(--ref-fg);font-size:14px;font-weight:750;overflow-wrap:anywhere}
+#today .reference-source small{display:block;font-size:11px;color:var(--ref-sub);overflow-wrap:anywhere}
+#today .reference-pick .signal-bookmark{width:30px;min-width:30px;min-height:34px;margin:0;padding:4px;background:none;border:0}
+#today .reference-body{padding:13px;min-width:0}
+#today .reference-selection{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;margin-bottom:10px}
+#today .reference-selection.no-icon{grid-template-columns:minmax(0,1fr)}
+#today .reference-sport{width:30px;height:32px;display:grid;place-items:center;background:#1e242d;border:1px solid #343c48;border-radius:7px}
+#today .reference-sport .signal-sport-icon{width:20px;height:20px}
+#today .reference-selection h3{font-size:clamp(17px,4.7vw,22px);font-weight:780;line-height:1.2;letter-spacing:-.4px;color:var(--ref-fg);margin:0 0 4px;overflow-wrap:anywhere;white-space:normal}
+#today .reference-match{font-size:12px;color:var(--ref-sub);line-height:1.45;overflow-wrap:anywhere}
+#today .reference-pick .reference-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));border:1px solid #353d49;border-radius:8px;padding:10px 0;margin:11px 0;gap:0}
+#today .reference-stats>div{min-width:0;padding:0 9px;border-right:1px solid #353d49}
+#today .reference-stats>div:last-child{border:0}
+#today .reference-stats small{display:block;color:var(--ref-sub);font-size:10px;text-transform:uppercase;letter-spacing:.3px;line-height:1.3}
+#today .reference-stats strong{display:block;font:750 16px/1.3 ui-monospace,Consolas,monospace;color:var(--ref-fg);margin-top:4px;overflow-wrap:anywhere}
+#today .reference-stats .green{color:var(--ref-win)}
+#today .reference-stats .red{color:var(--ref-loss)}
+#today .reference-pick .pick-market{margin:8px 0 10px}
+#today .reference-pick .signal-odds-pill{background:#1b222c;border:1px solid #3d4754;color:var(--ref-fg);font:600 11px/1.3 ui-monospace,Consolas,monospace;padding:6px 8px;border-radius:6px;max-width:100%}
+#today .reference-pick .signal-odds-pill.best{color:var(--ref-win);background:#142a24;border-color:#2a7857}
+#today .reference-quote{background:#1b2029;border-left:3px solid #c9a650;border-radius:6px;padding:9px 10px;margin:10px 0;color:#e7e9ed;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+#today .reference-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--ref-sub);font-size:11px}
+#today .reference-foot small{font-size:11px;color:var(--ref-sub);overflow-wrap:anywhere}
+#today .reference-foot a{color:var(--ref-gold);font-size:11px;font-weight:700}
+#today .reference-pick.signal-collapsed{padding:0!important}
+#today .reference-pick.signal-collapsed>.signal-card-toggle{position:static;width:100%;padding:13px!important;min-height:60px}
+#today .reference-empty{padding:17px 12px;color:var(--ref-sub);font-size:13px;text-align:center;border-top:1px solid var(--ref-line)}
+#today .signal-day-tray>summary{padding:6px 1px 9px}
+#today .signal-day-tray>summary b{font-size:12px;letter-spacing:.4px}
+#market .reference-market{display:grid;gap:12px;min-width:0}
+#market .reference-market-card{background:#13161c;border:1px solid #353d48;border-radius:10px;padding:13px;min-width:0}
+#market .reference-market-card[hidden]{display:none!important}
+#market .reference-market-card h2{font-size:15px;line-height:1.3;letter-spacing:0;margin:0;color:var(--ref-fg)}
+#market .reference-market-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+#market .reference-market-heading small{font-size:11px;color:var(--ref-sub)}
+#market .reference-matchup{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+#market .reference-matchup strong{font-size:17px;line-height:1.3;color:var(--ref-fg);display:block;overflow-wrap:anywhere}
+#market .reference-matchup small{display:block;color:var(--ref-sub);font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+#market .reference-matchup .signal-sport-icon{width:29px;height:29px}
+#market .reference-market-select{display:block;width:100%;margin-bottom:12px}
+#market .reference-market-select .signal-select-wrap{display:flex;width:100%}
+#market .reference-market-select .signal-select-button{min-height:40px;background:#191e26;font-size:13px}
+#market .reference-market-select .signal-select-list{max-height:220px}
+#market .reference-market-card .signal-move-figures{margin:12px 0 5px}
+#market .reference-market-card .signal-move-figures strong{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+#market .reference-market-card .signal-move-figures small{font-size:11px}
+#market .reference-market-card .signal-market-move{padding:0;border:0}
+#market .reference-plot{width:100%;height:auto;display:block;margin:8px 0}
+#market .reference-market-card .signal-quote-table{margin:0;table-layout:fixed;font-size:13px}
+#market .reference-market-card .signal-quote-table th{background:#202630}
+#market .reference-market-card .signal-quote-table td{padding:10px 6px}
+#market .reference-market-card .signal-quote-table th,#market .reference-market-card .signal-quote-table td{border-color:#303743}
+#market .reference-book{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+#market .reference-book-icon{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:5px;font-size:9px;font-weight:800;color:#fff;background:#343d4a}
+#market .reference-book-icon.dk{background:#326820}#market .reference-book-icon.fd{background:#155a9c}
+#market .reference-market-card .signal-split-row{padding:10px 0}
+#market .reference-market-card .signal-proportion{height:8px;border-radius:4px}
+#market .reference-market-card .signal-split-label{margin-top:9px}
+#market .reference-market-card .signal-market-empty{font-size:12px;color:var(--ref-sub);padding:0;margin:0}
+#market .reference-market-card .signal-card-toggle{padding:0 0 5px!important}
+#market .reference-market-card.signal-collapsed>.signal-card-toggle{padding:12px!important}
+#market .reference-market-card .signal-card-toggle .signal-compact-title{font-size:14px}
+#market .reference-market-card .signal-card-toggle .signal-compact-metric{font-size:11px}
+@media(max-width:600px){#today .reference-picks{grid-template-columns:minmax(0,1fr)}#today .reference-selection h3{font-size:19px}#today .reference-head{gap:7px}#market .reference-market-card{padding:12px}}
+@media(max-width:360px){#today .reference-selection h3{font-size:17px}#today .reference-body{padding:11px}#today .reference-stats strong{font-size:14px}#today .reference-stats>div{padding:0 6px}#market .reference-market-card{padding:10px}}
