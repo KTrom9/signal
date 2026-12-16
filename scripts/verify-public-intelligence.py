@@ -33,25 +33,26 @@ def main():
                 private=db.rows("qualification_evidence","evidence_id","evidence_id.asc")
                 receipt={"endpointStatus":200,"dataSource":data["dataSource"],"publicRows":len(records),"historicalRows":len(data["history"]),"pendingRows":len(data["pendingPicks"]),"privateEvidenceRows":len(private),"databaseParity":True,"duplicatePublicIds":0}
                 print("PUBLIC_READ_TEST "+json.dumps(receipt,sort_keys=True),flush=True)
-                if "--pilot" in sys.argv:
+                if "--pilot" in sys.argv or "--release" in sys.argv:
                     pilot=[p for p in records if p.get("handicapper") in ("Sean Green","Ryan Kramer")]
-                    assert len(pilot)==5 and all(p["id"].startswith("qualified:") for p in pilot)
-                    approved=db.rows("qualification_pilot_approvals","selection_key","selection_key.asc")
-                    assert {p["id"] for p in pilot}=={"qualified:"+a["selection_key"] for a in approved}
+                    approved=db.rows("qualification_pilot_approvals","selection_key,revoked_at","selection_key.asc")
+                    assert {p["id"] for p in pilot}=={"qualified:"+a["selection_key"] for a in approved if a.get("revoked_at") is None}
+                    assert len(pilot)==(116 if "--release" in sys.argv else 5)
                     stats={}
-                    for name,wins,losses in [("Sean Green",1,1),("Ryan Kramer",1,2)]:
+                    for name in ("Sean Green","Ryan Kramer"):
                         picks=[p for p in pilot if p["handicapper"]==name]
-                        assert all(str(p.get("result")).lower() in ("win","loss") and p.get("quotedPrice") is None and p.get("reportedUnits") is None and p.get("actualUnits") is None and p.get("sourceUrl") and p.get("scoreUrl") for p in picks)
-                        assert sum(str(p["result"]).lower()=="win" for p in picks)==wins
-                        assert sum(str(p["result"]).lower()=="loss" for p in picks)==losses
-                        units=sum(Decimal(str(p["simulatedUnits"])) for p in picks)
+                        assert all(str(p.get("result") or "pending").lower() in ("win","loss","push","pending") and p.get("quotedPrice") is None and p.get("reportedUnits") is None and p.get("actualUnits") is None and p.get("sourceUrl") for p in picks)
+                        outcomes=[str(p.get("result") or "pending").lower() for p in picks]
+                        wins,losses,pushes,pending=[outcomes.count(k) for k in ("win","loss","push","pending")]
+                        assert all(p.get("scoreUrl") for p in picks if str(p.get("result") or "pending").lower()!="pending")
+                        units=sum(Decimal(str(p["simulatedUnits"])) for p in picks if p.get("simulatedUnits") is not None)
                         assert abs(units-(Decimal(wins)*Decimal(100)/Decimal(110)-losses))<Decimal("0.000001")
                         daily=db.get_json("signal_performance_daily",{"handicapper":"eq."+name})
-                        assert sum(int(x["wins"]) for x in daily)==wins and sum(int(x["losses"]) for x in daily)==losses
+                        assert [sum(int(x[k]) for x in daily) for k in ("wins","losses","pushes","pending")]==[wins,losses,pushes,pending]
                         assert sum(int(x["actual_count"]) for x in daily)==0
-                        assert abs(sum(Decimal(str(x["simulated_units"])) for x in daily)-units)<Decimal("0.000001")
-                        stats[name]={"wins":wins,"losses":losses,"simulatedUnits":round(float(units),4),"actualUnits":None}
-                    print("PILOT_PUBLIC_TEST "+json.dumps({"verifiedSelections":len(pilot),"allSettled":True,"individualStats":stats},sort_keys=True),flush=True)
+                        assert abs(sum(Decimal(str(x["simulated_units"] or 0)) for x in daily)-units)<Decimal("0.000001")
+                        stats[name]={"wins":wins,"losses":losses,"pushes":pushes,"pending":pending,"simulatedUnits":round(float(units),4),"actualUnits":None}
+                    print("SCOPED_PUBLIC_TEST "+json.dumps({"verifiedSelections":len(pilot),"individualStats":stats},sort_keys=True),flush=True)
                 return
         if attempt<2:time.sleep(16)
     raise RuntimeError("Public website and Supabase read model diverged")

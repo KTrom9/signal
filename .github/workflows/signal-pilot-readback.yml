@@ -19,4 +19,4 @@ jobs:
         env:
           SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
           SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/verify-public-intelligence.py --pilot
+        run: python scripts/verify-public-intelligence.py --release
