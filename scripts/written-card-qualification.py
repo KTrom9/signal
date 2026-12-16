@@ -159,13 +159,26 @@ def author_card_rows(article,show,extractor):
     # A single-match article with conflicting line versions is held entirely.
     return rows if len(rows)==1 else []
 
+def retrieval_status(article):
+    if structured_article(article) or any(t=="h1" and v for t,v in article.blocks):return "readable"
+    if not article.blocks and not article.links and not article.structured:return "empty_or_unreadable_response"
+    return "unsupported_page_structure"
+
+def feed_article_urls(rows,probe,origins,now,adapter):
+    urls=set()
+    for row in rows:
+        for link in row.get("articleLinks",[])+re.findall(r'https://[^\s<>"\']+',row.get("description",""))[:100]:
+            u=allowed_article(link.rstrip(".,);"),row["link"],probe,origins,now,adapter)
+            if u:urls.add(u)
+    return sorted(urls)
+
 def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
     grader=probe.module("score-candidates.py","grader")
     work=[];summaries=[]
     for show in shows:
         cfg=show.get("writtenCards")
         if not cfg:continue
-        origins=tuple(cfg["origins"]);seen=set();pages={};errors=[];discovered=set()
+        origins=tuple(cfg["origins"]);seen=set();pages={};errors=[];discovered=set();unreadable=[]
         # Existing RSS discovery provides episode landing pages; public article
         # links on those pages lead to individual named matchup cards.
         original_limit=probe.LIMIT
@@ -176,7 +189,9 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
             rows=[];errors.append("feed: "+type(exc).__name__+": "+str(exc)[:120])
         finally:
             probe.LIMIT=original_limit
-        seeds=list(cfg["discoverySeeds"])+[r["link"] for r in rows if probe.allowed(r["link"],origins)]
+        rss_links=feed_article_urls(rows,probe,origins,now,cfg.get("adapter"))
+        discovered.update(rss_links)
+        seeds=list(cfg["discoverySeeds"])+rss_links+[r["link"] for r in rows if probe.allowed(r["link"],origins)]
         def fetch_page(url):
             try:return url,parse(probe.fetch(url,origins)),None
             except Exception as exc:return url,None,type(exc).__name__+": "+str(exc)[:120]
@@ -189,6 +204,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 for url,article,error in pool.map(fetch_page,queue):
                     if error:errors.append(url+": "+error);continue
                     pages[url]=article
+                    if cfg.get("adapter") and retrieval_status(article)!="readable":unreadable.append({"url":url,"status":retrieval_status(article)})
                     for link in article.links+[v["url"] for v in structured_nodes(article) if isinstance(v.get("url"),str)]:
                         u=allowed_article(link,url,probe,origins,now,cfg.get("adapter"))
                         if u:discovered.add(u);next_urls.add(u)
@@ -196,7 +212,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
         profiles={}
         for name,url in cfg["identityProfiles"].items():
             try:
-                a=parse(probe.fetch(url,origins));profiles[name]=any(tag=="h1" and name.casefold()==text.strip().casefold() for tag,text in a.blocks) or any(v.get("@type")=="Person" and v.get("name")==name and v.get("url")==url for v in structured_nodes(a))
+                a=pages.get(url) or parse(probe.fetch(url,origins));profiles[name]=any(tag=="h1" and name.casefold()==text.strip().casefold() for tag,text in a.blocks) or any(v.get("@type")=="Person" and v.get("name")==name and v.get("url")==url for v in structured_nodes(a))
             except Exception:profiles[name]=False
         for url,article in pages.items():
             leads=author_card_rows(article,show,extractor) if cfg.get("adapter")=="single_author_article" else card_rows(article,show,extractor)
@@ -227,7 +243,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 evidence.append(e)
             record={"sourceId":show["id"],"publicationUrl":url,"publishedAt":timestamp,"title":title,"candidates":evidence}
             work.append((record,leads,row))
-        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
+        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"readablePages":len(pages)-len(unreadable),"rssArticleLinks":len(rss_links),"retrievalFailures":unreadable,"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"profileMatches":profiles,"pageDiagnostics":[{"url":u,"headings":sum(t=="h1" for t,_ in a.blocks),"links":len(a.links),"structuredNodes":sum(1 for _ in structured_nodes(a)),"hasArticle":bool(structured_article(a))} for u,a in list(pages.items())[:6]] if cfg.get("adapter") else [],"errors":errors})
     eligible=[x for x in work if x[2]["published"]]
     eligible.sort(key=lambda x:x[2]["published"],reverse=True)
     requests=verify_records(eligible,extractor,grader,now,max_requests=120)
@@ -245,7 +261,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
            "uniqueMatchedPersonSelections":len(groups),"repeatEvidence":sum(len(g)-1 for g in groups.values()),"scoreboardRequests":requests,"publishedSelections":0}
     pathlib.Path(output).write_text(json.dumps({"asOf":now.isoformat(),"mode":"qualification_only","sources":summaries,"totals":total,"publications":[r for r,_,_ in work]},indent=2)+"\n")
     print("WRITTEN_CARD_TOTAL "+json.dumps(total),flush=True)
-    for s in summaries:print("WRITTEN_CARD_SOURCE "+json.dumps({**{k:v for k,v in s.items() if k!="pendingArticleUrls"},"errors":s["errors"][:5],"errorCount":len(s["errors"])}),flush=True)
+    for s in summaries:print("WRITTEN_CARD_SOURCE "+json.dumps({**{k:v for k,v in s.items() if k!="pendingArticleUrls"},"errors":s["errors"][:5],"errorCount":len(s["errors"]),"retrievalFailures":s["retrievalFailures"][:6],"retrievalFailureCount":len(s["retrievalFailures"])}),flush=True)
 
 def test(extractor):
     show={"writtenCards":{"headings":["Our Picks"],"identityProfiles":{"Example Analyst":"https://example.org/person","Second Analyst":"https://example.org/second"}}}
@@ -262,4 +278,6 @@ def test(extractor):
     assert len(author_card_rows(b,show,extractor))==1
     schema["author"]=[schema["author"],{"name":"Other"}]
     assert not author_card_rows(parse(('<script type="application/ld+json">'+json.dumps(schema)+'</script>').encode()),show,extractor)
+    assert retrieval_status(parse(b"<html><script>void 0</script></html>"))=="empty_or_unreadable_response"
+    assert retrieval_status(parse(b"<h1>Article</h1>"))=="readable"
     print("Named card ownership fixtures passed")

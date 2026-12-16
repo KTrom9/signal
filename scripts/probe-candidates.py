@@ -47,9 +47,12 @@ class Plain(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
+        self.links = []
     def handle_data(self, data):
         self.parts.append(data)
     def handle_starttag(self, tag, attrs):
+        if tag == "a" and dict(attrs).get("href"):
+            self.links.append(dict(attrs)["href"])
         if tag in ("p", "br", "li", "div"):
             self.parts.append("\n")
 
@@ -77,7 +80,8 @@ def parse_feed(raw, now):
             continue
         enc = item.find("enclosure")
         links = [{"url": n.get("url", ""), "type": n.get("type", "")} for n in item if n.tag.rsplit("}",1)[-1] == "transcript"]
-        rows[guid or link] = {"id": guid or link, "published": date.isoformat(), "title": item.findtext("title") or "", "link": link, "description": plain(item.findtext("description")), "audio": enc.get("url","") if enc is not None else "", "transcripts": links}
+        desc=Plain();desc.feed(item.findtext("description") or "")
+        rows[guid or link] = {"articleLinks": list(dict.fromkeys(desc.links))[:100], "id": guid or link, "published": date.isoformat(), "title": item.findtext("title") or "", "link": link, "description": plain(item.findtext("description")), "audio": enc.get("url","") if enc is not None else "", "transcripts": links}
     return root.findtext("./channel/title"), sorted(rows.values(), key=lambda x: x["published"], reverse=True)
 
 def module(filename, name):
