@@ -35,3 +35,28 @@ test('date scrubber keeps a selected recorded date across refresh and exposes ex
  let range=root.children[1].children[0].children[0],out=root.children[1].children[2];assert.equal(range.value,'2');range.value='1';range.listeners.input();assert.equal(out.children[0].textContent,'Dec 2');assert.equal(out.children[1].textContent,'—');assert.equal(root.dataset.signalChartPoint,'Dec 2');
  root.replaceChildren();root.append(new Element('svg'));attach(root,points,{label:'Explore dates',top:0,bottom:20});range=root.children[1].children[0].children[0];assert.equal(range.value,'1');
 });
+
+test("Market splits require exact published pick or event linkage and valid percentages",()=>{
+ const source=readFileSync(new URL("../index.html",import.meta.url),"utf8"),code=source.slice(source.indexOf("function signalMatchedSplits"),source.indexOf("function market(pick="));
+ const match=new Function(code+";return signalMatchedSplits;")(),p={id:"pick-1",eventId:"event-1"};
+ const rows=[{pickId:"pick-1",eventId:"event-1",market:"Spread",selection:"BUF",tickets:40,handle:60},{eventId:"event-1",market:"Total",selection:"Over",tickets:50,handle:50},{pickId:"pick-1",eventId:"unrelated",market:"Spread",selection:"BUF",tickets:45,handle:40},{eventId:"unrelated",market:"Spread",selection:"BUF",tickets:40,handle:60},{eventId:"event-1",market:"Spread",selection:"BUF",tickets:110,handle:60},{game:"Buffalo Bills @ Chicago Bears",market:"Spread",selection:"BUF",tickets:40,handle:60}];
+ const data={dataSource:"supabase",marketSplitsSource:"database",splits:rows};
+ assert.deepEqual(match(data,p),rows.slice(0,2));assert.deepEqual(match({...data,marketSplitsSource:"archive"},p),[]);assert.deepEqual(match({...data,dataSource:"fallback"},p),[]);assert.deepEqual(match(data,null),[]);
+});
+test("Source cards retain an attributed miniature trend, expand evidence on demand and preserve open state",()=>{
+ const nodes=new Map(),get=id=>{if(!nodes.has(id)){const el=new Element("div");el.value="all";el.querySelectorAll=()=>[];nodes.set(id,el)}return nodes.get(id)},original={document:globalThis.document,window:globalThis.window,SignalSourcePreferences:globalThis.SignalSourcePreferences,SignalProfiles:globalThis.SignalProfiles,mountSignalSources:globalThis.mountSignalSources};
+ const person={id:"person:test",name:"Tester",kind:"person",feed:"Show",detail:"Show",sports:["NFL"],mark:"T",url:"https://example.com/show",active:true};
+ globalThis.document={getElementById:get,querySelectorAll:()=>[],addEventListener(){}};globalThis.window={localStorage:{getItem(){return null},setItem(){}},addEventListener(){}};
+ globalThis.SignalSourcePreferences={read:()=>({followed:[]}),cards:()=>[person],enabled:()=>true,filter:rows=>rows};
+ const dates=Array.from({length:14},(_,i)=>"2026-12-"+String(i+1).padStart(2,"0")),trend={values:[0,...Array(13).fill(0),2],dates,direction:"up",net:2,n:2,w:2,l:0,p:0};
+ globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend,scope:"show"})};
+ try{
+  new Function(readFileSync(new URL("../lib/sources-ui.js",import.meta.url),"utf8"))();
+  const ui=globalThis.mountSignalSources(),data={history:[]},feed={feeds:[{source:"Show",status:"ok",latest:{title:"Latest real episode",publishedAt:"2026-12-16T13:00:00Z"}}]};
+  ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
+  const root=get("sourcelist"),html=root.innerHTML;
+  assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
+  root.querySelectorAll=selector=>selector.includes("details.signal-source-detail")?[{dataset:{sourceDetail:person.id}}]:[];
+  ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);assert.match(root.innerHTML,/data-source-detail="person:test" open>/);
+ }finally{Object.assign(globalThis,original)}
+});
