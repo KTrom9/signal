@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --test scripts/test-market-intelligence.mjs && node scripts/check-release.mjs",
+  "buildCommand": "node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs && node scripts/check-release.mjs",
   "outputDirectory": ".",
   "headers": [
     {
@@ -15,7 +15,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "signal-transcripts": false
+      "signal-transcripts": false,
+      "qa/supabase-live-integration": false
     }
   },
   "functions": {
