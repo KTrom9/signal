@@ -1,0 +1,22 @@
+name: Signal production pilot readback
+on:
+  push:
+    branches: [qa/candidate-qualification]
+    paths: ['.github/workflows/signal-pilot-readback.yml','scripts/verify-public-intelligence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readback:
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/candidate-qualification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare actual production API and individual statistics
+        env:
+          SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+          SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/verify-public-intelligence.py --pilot

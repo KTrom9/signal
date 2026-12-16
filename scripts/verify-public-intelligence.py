@@ -4,6 +4,8 @@ import importlib.util
 import json
 import pathlib
 import time
+import sys
+from decimal import Decimal
 import urllib.request
 
 def main():
@@ -31,6 +33,25 @@ def main():
                 private=db.rows("qualification_evidence","evidence_id","evidence_id.asc")
                 receipt={"endpointStatus":200,"dataSource":data["dataSource"],"publicRows":len(records),"historicalRows":len(data["history"]),"pendingRows":len(data["pendingPicks"]),"privateEvidenceRows":len(private),"databaseParity":True,"duplicatePublicIds":0}
                 print("PUBLIC_READ_TEST "+json.dumps(receipt,sort_keys=True),flush=True)
+                if "--pilot" in sys.argv:
+                    pilot=[p for p in records if p.get("handicapper") in ("Sean Green","Ryan Kramer")]
+                    assert len(pilot)==5 and all(p["id"].startswith("qualified:") for p in pilot)
+                    approved=db.rows("qualification_pilot_approvals","selection_key","selection_key.asc")
+                    assert {p["id"] for p in pilot}=={"qualified:"+a["selection_key"] for a in approved}
+                    stats={}
+                    for name,wins,losses in [("Sean Green",1,1),("Ryan Kramer",1,2)]:
+                        picks=[p for p in pilot if p["handicapper"]==name]
+                        assert all(str(p.get("result")).lower() in ("win","loss") and p.get("quotedPrice") is None and p.get("reportedUnits") is None and p.get("actualUnits") is None and p.get("sourceUrl") and p.get("scoreUrl") for p in picks)
+                        assert sum(str(p["result"]).lower()=="win" for p in picks)==wins
+                        assert sum(str(p["result"]).lower()=="loss" for p in picks)==losses
+                        units=sum(Decimal(str(p["simulatedUnits"])) for p in picks)
+                        assert abs(units-(Decimal(wins)*Decimal(100)/Decimal(110)-losses))<Decimal("0.000001")
+                        daily=db.get_json("signal_performance_daily",{"handicapper":"eq."+name})
+                        assert sum(int(x["wins"]) for x in daily)==wins and sum(int(x["losses"]) for x in daily)==losses
+                        assert sum(int(x["actual_count"]) for x in daily)==0
+                        assert abs(sum(Decimal(str(x["simulated_units"])) for x in daily)-units)<Decimal("0.000001")
+                        stats[name]={"wins":wins,"losses":losses,"simulatedUnits":round(float(units),4),"actualUnits":None}
+                    print("PILOT_PUBLIC_TEST "+json.dumps({"verifiedSelections":len(pilot),"allSettled":True,"individualStats":stats},sort_keys=True),flush=True)
                 return
         if attempt<2:time.sleep(16)
     raise RuntimeError("Public website and Supabase read model diverged")
