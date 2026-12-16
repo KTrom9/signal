@@ -182,6 +182,25 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_weekend_card_recovers_spoken_lines(self):
+  ep={"source":"The Daily Juice","title":"Saturday College Football Best Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Plays for today on a Saturday. We're going Iowa minus two and a half at home. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three."},{"start":100,"text":"I will talk to you guys later."}]}
+  rows=self.q.weekend_card_declarations(ep)
+  self.assertIn(("Iowa",-2.5),[(c["alias"],c["line"]) for c in rows])
+  self.assertIn(("Georgia",-3.5),[(c["alias"],c["line"]) for c in rows])
+  self.assertIn(("Ohio State",-7.5),[(c["alias"],c["line"]) for c in rows])
+  self.assertIn(("Missouri",3),[(c["alias"],c["line"]) for c in rows])
+ def test_weekend_card_with_mixed_markets(self):
+  ep={"source":"The Daily Juice","title":"Saturday Best Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"For our Polymarket pick of the day today, we're going with the under 46.5 for USC and UCLA. Missouri on the money line as a hedge. Nevada plus 5.5 at minus 110. Ohio State Michigan first half under 17.5."},{"start":100,"text":"I will talk to you tomorrow."}]}
+  rows=self.q.weekend_card_declarations(ep)
+  self.assertEqual([(c["alias"],c["market"],c["line"]) for c in rows],[("USC","totals",46.5),("Nevada","spreads",5.5)])
+  self.assertEqual(rows[0]["opponentAlias"],"UCLA")
+  self.assertEqual(rows[1]["quotedPrice"],-110)
+ def test_weekend_card_does_not_promote_teaser_or_tentative(self):
+  ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Plays for today. Bears minus two and a half for a teaser."},{"start":100,"text":"I will talk to you."}]}
+  self.assertFalse(self.q.weekend_card_declarations(ep))
+  ep["segments"][1]["text"]="Plays for today. Iowa minus two if the quarterback plays. Georgia plus three."
+  rows=self.q.weekend_card_declarations(ep)
+  self.assertEqual([(c["alias"],c["line"]) for c in rows],[("Georgia",3)])
  def test_conversational_recommendations(self):
   ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":10,"text":"I'm going to take the Broncos laying 2.5 against the Panthers."},{"start":20,"text":"We're going over 51 and a half for San Francisco and Vegas over 51 and a half at minus 110."},{"start":30,"text":"I like the Lions minus three against Chicago."},{"start":40,"text":"I want to play the Jets plus three against Kansas City."}]}
   rows=[c for c in self.q.declarations(ep) if c.get("conversationalEvidence")]

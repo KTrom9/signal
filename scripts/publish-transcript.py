@@ -160,6 +160,7 @@ def declarations(episode):
   found.extend(candidates)
  if episode.get("source")=="The Daily Juice":
   found.extend(closing_declarations(episode,rows))
+  found.extend(weekend_card_declarations(episode))
  if episode.get("source") in SOURCES:
   found.extend(conversational_declarations(episode,rows))
  return found
@@ -168,6 +169,79 @@ REPEATED_CARD_FRAME=re.compile(r"\bonce again[, ]+we(?:\'re| are) (?:going and p
 CARD_FRAME=re.compile(r"\b(?:once again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)|our plays(?: for (?:us|today|tonight))?|plays for us(?: coming up here)?(?: today| tonight)?|our picks for (?:today|tonight))\b",re.I)
 CARD_END=re.compile(r"\b(?:my name is|you guys can follow|every morning|sign up|promo code|i will talk|i'll talk|you can follow|i like road dogs|we will talk|it is the daily juice)\b",re.I)
 CARD_PREFIX=re.compile(r"^(?:(?:and|so|once again|on a (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|today|for today|coming up here)[, :]+|(?:we(?:'re| are) (?:taking|going with|going|playing|dropping)|we (?:have|got)|we've got|i(?:'m| am) (?:taking|playing)|the)\s+)+",re.I)
+# The publisher sometimes punctuates a single closing card as separate fragments.
+# Recover explicit full-game lines from the original speech, not inferred bets.
+WEEKEND_CARD_FRAME=re.compile(r"\b(?:plays for today|(?:the|our) plays for today|so we(?:'re| are) playing today|our (?:three|four|five|\d+) college football (?:games|plays|bets) are|for our polymarket pick of the day today)\b",re.I)
+WEEKEND_CARD_STOP=re.compile(r"\b(?:i will talk|i'll talk|we will talk|my name is|you guys can follow|that takes us|a reminder that|a reminder|sign up|promo code|for our discord)\b",re.I)
+CARD_SKIP=re.compile(r"\b(?:hedge|futures?|last season|last week|not a play|sorry|rather|correction|i guess|if|maybe|would|could|first half|second half|quarter|period|teas(?:er|ing|e)|parlay|alternate)\b",re.I)
+WEEKEND_PREFIX=re.compile(r"^(?:(?:on a (?:Saturday|Sunday)|today|and|so|the|we(?:'re| are) (?:going with|going|playing|taking)|for today)[, ]+)+",re.I)
+def weekend_card_declarations(ep):
+ # Narrow initial expansion to explicitly framed forward-looking Daily Juice cards.
+ if ep.get("source")!="The Daily Juice" or not re.search(r"\b(?:Saturday|Sunday)\b",ep.get("title",""),re.I):return []
+ if not re.search(r"\b(?:bets?|picks?|predictions)\b",ep.get("title",""),re.I) or re.search(r"\b(?:reaction|recap)\b",ep.get("title",""),re.I):return []
+ segs=ep.get("segments",[])
+ if not segs:return []
+ pieces=[];offsets=[];n=0
+ for seg in segs:
+  raw=re.sub(r"^Speaker\s+\d+:\s*","",str(seg.get("text","")),flags=re.I).strip().replace("’","'")
+  if not raw:continue
+  offsets.append((n,float(seg.get("start",0))))
+  pieces.append(raw);n+=len(raw)+1
+ text=" ".join(pieces)
+ def stamp(pos):
+  return max(0,int(next((s for start,s in reversed(offsets) if start<=pos),0)))
+ end=segs[-1].get("start",0)
+ frames=[m for m in WEEKEND_CARD_FRAME.finditer(text) if stamp(m.start())>=end*.6]
+ if not frames:return []
+ # First complete, explicit late-episode recap; stop at ad/outro/next market discussion.
+ frame=frames[-1];start=frame.end()
+ card=text[start:start+1100]
+ stop=WEEKEND_CARD_STOP.search(card)
+ if stop:card=card[:stop.start()]
+ # Teaser cards need distinct grading. Never accidentally count a teaser leg.
+ if re.search(r"\bteas(?:er|ing|e)\b",card,re.I):return []
+ if re.search(r"\b(?:sorry|correction|scratch that|take that back)\b",card,re.I):return []
+ # Preserve the full original fragment and timestamp even when punctuation is repaired.
+ frags=list(re.finditer(r"[^,;]+?(?:[.!?](?=\s|$)|(?=[,;])|$)",card))
+ results=[]
+ pair=rf"({TEAM})\s+(?:on the road (?:at|against)|at home (?:against|up against)|at|against|up against)\s+({TEAM})"
+ signed=rf"(minus|plus|laying|catching|getting|[+-])\s*({NUM})"
+ for i,m in enumerate(frags):
+  raw=m.group(0).strip(" ,;")
+  if not raw or BLOCK.search(raw) or CARD_SKIP.search(raw):continue
+  fragment=WEEKEND_PREFIX.sub("",raw).strip(" .")
+  # A repeated qualifier split by ASR punctuation is allowed only when the
+  # preceding fragment is exactly a team/opponent pair and the next is a signed line.
+  if re.fullmatch(pair,fragment,re.I) and i+1<len(frags):
+   nxt=frags[i+1].group(0).strip(" ,;.")
+   if not BLOCK.search(nxt) and not CARD_SKIP.search(nxt) and re.match(rf"^{signed}\b",spoken(nxt),re.I):
+    raw=card[m.start():frags[i+1].end()].strip()
+    fragment=fragment+" "+nxt
+  clean=spoken(fragment)
+  clean=re.sub(r"\b(?:catching|getting)\s+(?=\d)","plus ",clean,flags=re.I)
+  clean=re.sub(r"\bis laying\s+(?=\d)","laying ",clean,flags=re.I)
+  # An explicitly named matchup can precede its line, e.g. A at B laying 3.5.
+  match_pair=re.match(rf"^{pair}\s+{signed}(?=\s*(?:$|[.!?]|points?\b|here\b|today\b|at\b|for\b|on\b))",clean,re.I)
+  opponent=None
+  if match_pair:
+   team,opponent,sign,line=match_pair.groups()
+   clean=f"{team} {sign} {line}"+clean[match_pair.end():]
+  else:
+   # Full-game direction-first totals must state both teams and the exact number.
+   total=re.match(rf"^(?:with\s+)?(?:the\s+)?(over|under)\s+({NUM})\s+for\s+({TEAM})\s+(?:and|versus|vs\.?|against)\s+({TEAM})(?=\s*(?:$|[.!?]|at\b|for\b|here\b|today\b))",clean,re.I)
+   if total:
+    direction,line,team,opponent=total.groups()
+    clean=f"{team} vs {opponent} {direction} {line}"+clean[total.end():]
+  # Do not parse a team-total, partial game, or unsupported market as full-game.
+  if not clean or BLOCK.search(clean):continue
+  parsed=declarations({"complete":True,"segments":[{"start":stamp(start+m.start()),"text":"Give me "+clean.rstrip(".")+"."}]})
+  for c in parsed:
+   if c["market"] not in ("spreads","totals"):continue
+   if opponent:c["opponentAlias"]=opponent.strip()
+   c.update(quotation=raw[:240],context=card[:1500],cardEvidence=True,weekendCardEvidence=True)
+   results.append(c)
+ return results
+
 def closing_declarations(episode,rows):
  # A final card only supplies a candidate. The event must still match independently.
  if len(rows)<4:return []
@@ -411,7 +485,9 @@ def main(root,transcript_root,queue_path):
   repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
   conversational=conversational_declarations(ep,list(sentences(ep.get("segments",[]))))
   conversational_due=bool(conversational) and prior.get("conversationalRevision")!=1
-  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due
+  weekend_card=weekend_card_declarations(ep)
+  weekend_due=bool(weekend_card) and prior.get("weekendCardRevision")!=1
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due
   if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
@@ -420,6 +496,7 @@ def main(root,transcript_root,queue_path):
   item["candidateVersion"]=9
   if repeated_card:item["repeatedCardRevision"]=1
   if conversational:item["conversationalRevision"]=1
+  if weekend_card:item["weekendCardRevision"]=1
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -509,8 +586,10 @@ def main(root,transcript_root,queue_path):
    # Candidate-specific league can override a misleading episode title.
    # City-only names require a real opponent mention even with a league hint.
    opts=dict(c,cardContext=pair_context,pairContext=pair_context,localContext=local,context=c.get("context",""),sameDay=ep["source"]=="The Daily Juice",sportConstraint=candidate_constraint,requireContext=True,allowFuzzy=True,targetDay=target)
-   if c.get("conversationalEvidence"):
+   if c.get("conversationalEvidence") or c.get("weekendCardEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
+   if c.get("weekendCardEvidence") and len(title_hint)==1:
+    opts["sportConstraint"]=sorted(title_hint)
    if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
     opts.update(sameDay=False,requirePair=True)
    result=match(opts,events,now,pub)
