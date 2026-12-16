@@ -8,7 +8,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -286,7 +286,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -330,9 +330,60 @@
       }
     ],
     "reviewLeadCount": 3,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "NC State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -1.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 605,
+        "quotation": "NC State minus one in college basketball",
+        "context": "Set up right now with the promo code FPPOD. That's polymarket.com with the promo code, sorry, polymarket.us with the promo code FPPOD. to get a $ 25 bonus when you deposit just $ 10. Once again, our plays for today, Devils on the puck line, NC State minus one in college basketball, and the North Texas Mean Green laying 12 in the Frisco Bowl. up against Buffalo for 1.1 units. My name is Matt Peralta.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "North Texas Mean Green",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -12.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 605,
+        "quotation": "the North Texas Mean Green laying 12 in the Frisco Bowl.",
+        "context": "Set up right now with the promo code FPPOD. That's polymarket.com with the promo code, sorry, polymarket.us with the promo code FPPOD. to get a $ 25 bonus when you deposit just $ 10. Once again, our plays for today, Devils on the puck line, NC State minus one in college basketball, and the North Texas Mean Green laying 12 in the Frisco Bowl. up against Buffalo for 1.1 units. My name is Matt Peralta.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 2,
+      "NBA": 2,
+      "NCAAB": 45,
+      "NHL": 11,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "NC State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -1.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 605,
+        "quotation": "NC State minus one in college basketball",
+        "context": "Set up right now with the promo code FPPOD. That's polymarket.com with the promo code, sorry, polymarket.us with the promo code FPPOD. to get a $ 25 bonus when you deposit just $ 10. Once again, our plays for today, Devils on the puck line, NC State minus one in college basketball, and the North Texas Mean Green laying 12 in the Frisco Bowl. up against Buffalo for 1.1 units. My name is Matt Peralta.",
+        "cardEvidence": true
+      }
+    ],
+    "existingMatches": 1
   },
   "f96ffd37-279b-4dc0-b15c-b51f00630ba3": {
     "source": "The Daily Juice",
@@ -341,9 +392,9 @@
     "transcriptId": "04231d6427da9454d157d7d8",
     "transcriptVersion": "2026-12-15T20:58:26.907464+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -473,10 +524,7 @@
       "NFL": 13
     },
     "evaluationComplete": true,
-    "existingMatches": 1,
-    "autoVerifiedIds": [
-      "AUTO-955ac905158868865e71"
-    ]
+    "existingMatches": 2
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
     "source": "The Daily Juice",
@@ -487,7 +535,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -566,7 +614,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -722,7 +770,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -865,7 +913,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -999,7 +1047,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1072,7 +1120,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1172,7 +1220,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1357,9 +1405,9 @@
     "transcriptId": "2df3b25dffaa61d9a09a0e99",
     "transcriptVersion": "2026-12-15T20:58:27.771809+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1445,9 +1493,57 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "Dallas",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 776,
+        "quotation": "Dallas plus three and a half in the NBA.",
+        "context": "If you guys would like to make Your own prediction. You can do so by signing up at Polymarket by going to polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 bonus. So our plays, Dallas plus three and a half in the NBA. Darren Waller over 27 and a half receptions receiving yards. The under 43 and a half for tonight's Monday night football game.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Panthers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 790,
+        "quotation": "And the Panthers at plus three and a half.",
+        "context": "So our plays, Dallas plus three and a half in the NBA. Darren Waller over 27 and a half receptions receiving yards. The under 43 and a half for tonight's Monday night football game. And the Panthers at plus three and a half. Mine is Matt Peralta. You guys can follow me across all of my socials at Sports Talk Matt.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 1
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Dallas",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 776,
+        "quotation": "Dallas plus three and a half in the NBA.",
+        "context": "If you guys would like to make Your own prediction. You can do so by signing up at Polymarket by going to polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 bonus. So our plays, Dallas plus three and a half in the NBA. Darren Waller over 27 and a half receptions receiving yards. The under 43 and a half for tonight's Monday night football game.",
+        "cardEvidence": true
+      }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-932b1234810ef321a10d"
+    ]
   },
   "7358ea47-ab55-4416-8358-b51f0112fca7": {
     "source": "Sharp or Square",
@@ -1458,7 +1554,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1604,7 +1700,7 @@
     "state": "full_review_required",
     "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1686,20 +1782,47 @@
         "seconds": 627,
         "quotation": "We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football.",
         "context": "with the Boston Celtics coming up here for today. So plays for us today on the Daily Juice. We're going Celtics minus two on the road against Denver. We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football. Lay in one against Central Michigan coming up here for tonight. Three sports, three bets here on a Wednesday."
+      },
+      {
+        "alias": "Celtics",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 624,
+        "quotation": "We're going Celtics minus two on the road against Denver.",
+        "context": "Now they're coming in here and taking on the Denver Nuggets laying the two points here. with the Boston Celtics coming up here for today. So plays for us today on the Daily Juice. We're going Celtics minus two on the road against Denver. We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football. Lay in one against Central Michigan coming up here for tonight.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Devils",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 627,
+        "quotation": "We're taking the Devils on the money line at home against the Montreal Canadiens",
+        "context": "with the Boston Celtics coming up here for today. So plays for us today on the Daily Juice. We're going Celtics minus two on the road against Denver. We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football. Lay in one against Central Michigan coming up here for tonight. Three sports, three bets here on a Wednesday.",
+        "cardEvidence": true
       }
     ],
-    "explicitCandidates": 2,
+    "explicitCandidates": 4,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
+      "NCAAF": 2,
       "NBA": 12,
       "NCAAB": 71,
       "NHL": 3,
       "MLB": 0
     },
     "evaluationComplete": true,
+    "existingMatches": 3,
     "autoVerifiedIds": [
-      "AUTO-7d5cc3bfd924322e39c1"
+      "AUTO-dbf48b34db5cf3d5968f"
     ]
   },
   "d53b5c65-9816-4c36-9b8f-b5160076b820": {
@@ -1709,9 +1832,9 @@
     "transcriptId": "3c89849a643ecfe71b0e934f",
     "transcriptVersion": "2026-12-15T20:58:27.591755+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1808,22 +1931,11 @@
     ],
     "explicitCandidates": 1,
     "scheduleCoverage": {
-      "NCAAF": 0
+      "NCAAF": 5
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "North Dakota State",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 10.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 738,
-        "quotation": "Give me North Dakota State at plus 10.",
-        "context": "So, two of the last three games, New Mexico hasn't covered. And three of the last five games, New Mexico has not covered. I'm taking the points. Give me North Dakota State at plus 10. at minus 110 for 1.1 units. Guys, the Daily Juice podcast is being brought to you by our friends at Polymarket."
-      }
+    "autoVerifiedIds": [
+      "AUTO-21d733545b7e616e6d67"
     ]
   },
   "33fc8ab0-e527-416d-8b7d-b50b0018071c": {
@@ -1835,7 +1947,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2040,7 +2152,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2328,9 +2440,9 @@
     "transcriptId": "4c83a8ef898c0224ae732d9c",
     "transcriptVersion": "2026-12-15T20:58:28.131829+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2412,9 +2524,29 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "Bengals",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1059,
+        "quotation": "the Bengals laying six tonight for Monday Night Football.",
+        "context": "That's FPPOD. Deposit $ 10 and receive a $ 25 bonus. So once again, our plays for today, Stephon Diggs over 44 and a half yards. receiving Arizona Colorado State over 159.5, Washington BYU over 165.5 with the Maui Invitational and the Bengals laying six tonight for Monday Night Football. I don't hate a same game teaser in that game either. I think the Bengals win.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1
+    },
+    "evaluationComplete": true,
+    "autoVerifiedIds": [
+      "AUTO-97abdbee0003c636bedd"
+    ]
   },
   "388e5d12-c751-49b4-adce-b51c00706345": {
     "source": "The Daily Juice",
@@ -2425,7 +2557,7 @@
     "state": "announced_card_reviewed_unresolved",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2503,7 +2635,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2557,9 +2689,9 @@
     "transcriptId": "5e25c3a322bb4d783ed313eb",
     "transcriptVersion": "2026-12-15T20:58:27.080064+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2670,28 +2802,17 @@
     "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
+      "NCAAF": 1,
       "NBA": 8,
       "NCAAB": 102,
       "NHL": 13,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Navy",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -2.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 397,
-        "quotation": "I'm laying two and a half with Navy here to beat Army in Army-Navy, and I'm taking the team total for Navy, and I'm going over 18 and a half at minus 110.",
-        "context": "Team total. I think the game goes over, too, for that matter. But I'm going to go ahead. I'm laying two and a half with Navy here to beat Army in Army-Navy, and I'm taking the team total for Navy, and I'm going over 18 and a half at minus 110. Again, you could take the over if you would like on that, but I'm just taking the team total for Navy to go over. So Navy to win in cover and the team total to go over 19 and a half for Navy."
-      }
-    ],
-    "existingMatches": 1
+    "existingMatches": 1,
+    "autoVerifiedIds": [
+      "AUTO-0a593660ff373bfcf1f6"
+    ]
   },
   "5761d89c-7921-45eb-85d3-b50400194674": {
     "source": "Sharp or Square",
@@ -2702,7 +2823,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2909,9 +3030,9 @@
     "transcriptId": "616b8495c737dd01c9cadc69",
     "transcriptVersion": "2026-12-15T20:58:28.509838+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3145,10 +3266,7 @@
       "NFL": 13
     },
     "evaluationComplete": true,
-    "existingMatches": 1,
-    "autoVerifiedIds": [
-      "AUTO-c0ca3e0b781d39055b82"
-    ]
+    "existingMatches": 2
   },
   "e5ad7d06-8f92-4b43-9f85-b505006c208f": {
     "source": "The Daily Juice",
@@ -3159,7 +3277,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3270,7 +3388,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3391,9 +3509,9 @@
     "transcriptId": "714ef04a21087cec4c3a9f3f",
     "transcriptVersion": "2026-12-15T20:58:28.917398+00:00",
     "state": "full_review_required",
-    "autoPrepared": 2,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3527,10 +3645,7 @@
       "NFL": 12
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-f3a389fa1fb8cb1faeab",
-      "AUTO-50d86bfa97b0a386254b"
-    ]
+    "existingMatches": 2
   },
   "c256e078-3626-45ec-bf33-b5150120714d": {
     "source": "Sharp or Square",
@@ -3539,9 +3654,9 @@
     "transcriptId": "7199ec5cd5c5834f28148b1b",
     "transcriptVersion": "2026-12-15T20:58:27.592344+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3704,23 +3819,7 @@
       "NFL": 15
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "New York football Giants",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 6.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 2360,
-        "quotation": "We're taking the New York football Giants here at plus six and a half.",
-        "context": "It's on the list. San Francisco at the New York Giants. Simon, I said there are a few games where we're sort of trying to pick our spots and thread the needle on home dogs versus road favorites. We're taking the New York football Giants here at plus six and a half. Purdy still listed as questionable. He was limited in practice on Wednesday."
-      }
-    ],
-    "autoVerifiedIds": [
-      "AUTO-bf86cd9df45aefb4d522"
-    ]
+    "existingMatches": 2
   },
   "0ccbae60-d55a-491a-a0d2-b50a0088a05a": {
     "source": "The Daily Juice",
@@ -3729,9 +3828,9 @@
     "transcriptId": "7be4216bbe7a3c403c624bc5",
     "transcriptVersion": "2026-12-15T20:58:28.300798+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3840,9 +3939,7 @@
       "NFL": 11
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-686bf194b5b8ca4bf204"
-    ]
+    "existingMatches": 1
   },
   "20caac96-c5b0-4c14-af73-b51d006b1259": {
     "source": "The Daily Juice",
@@ -3853,7 +3950,7 @@
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3982,7 +4079,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4025,7 +4122,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4137,7 +4234,7 @@
     "reviewLeadCount": 7,
     "declarations": [
       {
-        "alias": "Kansas City a",
+        "alias": "Kansas City",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -4147,16 +4244,29 @@
         "seconds": 581,
         "quotation": "And I'm taking Kansas City a plus two and a half for minus one ten.",
         "context": "I'm taking an opportunity to jump in with Kansas City as a dog on the road going against that trend of favorites. OK, favorites done very well on Thanksgiving. I just think this chief team is hitting its stride at the right time. And I'm taking Kansas City a plus two and a half for minus one ten. So on Thursday, we're going Bears lane two and a half following that trend. It's one and a half now."
+      },
+      {
+        "alias": "Packers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 922,
+        "quotation": "Packers plus two and a half on Wednesday.",
+        "context": "That's FPPOD to get $ 25 free after you deposit just $ 10. So once again, our plays for today here for the Daily Juice for Thursday and Friday. Again, the full cards for when we are off. Packers plus two and a half on Wednesday. TCU plus 14 and a half on Thanksgiving. Iowa, Nebraska under 40 and a half on Black Friday.",
+        "cardEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
-        "alias": "Kansas City a",
+        "alias": "Kansas City",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -4166,6 +4276,19 @@
         "seconds": 581,
         "quotation": "And I'm taking Kansas City a plus two and a half for minus one ten.",
         "context": "I'm taking an opportunity to jump in with Kansas City as a dog on the road going against that trend of favorites. OK, favorites done very well on Thanksgiving. I just think this chief team is hitting its stride at the right time. And I'm taking Kansas City a plus two and a half for minus one ten. So on Thursday, we're going Bears lane two and a half following that trend. It's one and a half now."
+      },
+      {
+        "alias": "Packers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 922,
+        "quotation": "Packers plus two and a half on Wednesday.",
+        "context": "That's FPPOD to get $ 25 free after you deposit just $ 10. So once again, our plays for today here for the Daily Juice for Thursday and Friday. Again, the full cards for when we are off. Packers plus two and a half on Wednesday. TCU plus 14 and a half on Thanksgiving. Iowa, Nebraska under 40 and a half on Black Friday.",
+        "cardEvidence": true
       }
     ]
   },
@@ -4178,7 +4301,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4243,7 +4366,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4516,7 +4639,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4640,7 +4763,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4786,7 +4909,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4963,7 +5086,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5210,9 +5333,9 @@
     "transcriptId": "9da6ce4f87a3fcd0536136a7",
     "transcriptVersion": "2026-12-15T20:58:28.927351+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5267,9 +5390,76 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "Houston",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -16.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 649,
+        "quotation": "Houston laying 16.5 in the NBA against Utah.",
+        "context": "So download the Polymarket app today and use the code FPPOD. When you sign up, that's FPPOD to get $ 25 free after you deposit just $ 10. So once again, our plays for today. Houston laying 16.5 in the NBA against Utah. Nashville on the money line on the road against Vegas at plus 160. And Illinois on the road at UCLA in college football.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Nashville",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 649,
+        "quotation": "Nashville on the money line on the road against Vegas at plus 160.",
+        "context": "When you sign up, that's FPPOD to get $ 25 free after you deposit just $ 10. So once again, our plays for today. Houston laying 16.5 in the NBA against Utah. Nashville on the money line on the road against Vegas at plus 160. And Illinois on the road at UCLA in college football. The Illini catching 10 for 1.1 units.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Illini",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 10.0,
+        "quotedPrice": null,
+        "reportedUnits": 1.1,
+        "seconds": 661,
+        "quotation": "The Illini catching 10 for 1.1 units.",
+        "context": "Houston laying 16.5 in the NBA against Utah. Nashville on the money line on the road against Vegas at plus 160. And Illinois on the road at UCLA in college football. The Illini catching 10 for 1.1 units. You can come over and watch tonight. My other show, Pushing the Odds with Matt Peralta.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 3,
+      "NBA": 9,
+      "NCAAB": 61,
+      "NHL": 2,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Illini",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 10.0,
+        "quotedPrice": null,
+        "reportedUnits": 1.1,
+        "seconds": 661,
+        "quotation": "The Illini catching 10 for 1.1 units.",
+        "context": "Houston laying 16.5 in the NBA against Utah. Nashville on the money line on the road against Vegas at plus 160. And Illinois on the road at UCLA in college football. The Illini catching 10 for 1.1 units. You can come over and watch tonight. My other show, Pushing the Odds with Matt Peralta.",
+        "cardEvidence": true
+      }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-6cc3dfa1f758e23f1689",
+      "AUTO-53373d60633f2bc1fc40"
+    ]
   },
   "48aca890-8fae-498c-aba6-b50700728e5e": {
     "source": "The Daily Juice",
@@ -5280,7 +5470,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5354,7 +5544,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5605,9 +5795,9 @@
     "transcriptId": "a6a7e8117b4b01701e0e9056",
     "transcriptVersion": "2026-12-15T20:58:27.940382+00:00",
     "state": "full_review_required",
-    "autoPrepared": 2,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5756,6 +5946,7 @@
       "NFL": 10
     },
     "evaluationComplete": true,
+    "existingMatches": 2,
     "unresolvedCandidates": [
       {
         "alias": "my Michael Penix",
@@ -5769,10 +5960,6 @@
         "quotation": "Give me my Michael Penix at plus seven at minus 110 for one.",
         "context": "And the Niners may have given other teams a blueprint to follow here. Michael Penix is a dog on the road. I'll take the points. Give me my Michael Penix at plus seven at minus 110 for one. 1.1 units. Guys, a reminder that the Daily Juice podcast is being brought to you by our friends at Polymarket."
       }
-    ],
-    "autoVerifiedIds": [
-      "AUTO-0a7ddc01096f65f00ab8",
-      "AUTO-656b40e408b846c2db52"
     ]
   },
   "d4c147c2-1132-42ce-8f53-b51a01391aad": {
@@ -5782,9 +5969,9 @@
     "transcriptId": "a92f5128428268b5922b0b33",
     "transcriptVersion": "2026-12-15T20:58:27.249991+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6094,9 +6281,7 @@
       "NFL": 15
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-cb604d94277f00c27ce7"
-    ]
+    "existingMatches": 1
   },
   "b7f2f207-1e58-48de-8f50-b5110111fa64": {
     "source": "Sharp or Square",
@@ -6107,7 +6292,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6261,9 +6446,9 @@
     "transcriptId": "b9cfd25a374c08cf0656abe1",
     "transcriptVersion": "2026-12-15T20:58:27.431859+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6373,7 +6558,7 @@
         "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
       },
       {
-        "alias": "we're going to Creighton Blue Jays",
+        "alias": "Creighton Blue Jays",
         "opponentAlias": null,
         "market": "moneyline",
         "direction": null,
@@ -6383,40 +6568,42 @@
         "seconds": 1075,
         "quotation": "Our plays for today, we're going to Creighton Blue Jays on the money line.",
         "context": "And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today."
-      }
-    ],
-    "explicitCandidates": 3,
-    "scheduleCoverage": {
-      "NCAAF": 0
-    },
-    "evaluationComplete": true,
-    "unresolvedCandidates": [
+      },
       {
-        "alias": "Wake Forest",
+        "alias": "to Creighton Blue Jays",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1075,
+        "quotation": "we're going to Creighton Blue Jays on the money line.",
+        "context": "And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "under in the SEC championship game in Wake Forest",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
         "line": 3.5,
-        "quotedPrice": -120,
-        "reportedUnits": null,
-        "seconds": 416,
-        "quotation": "Give me Wake Forest at plus three and a half at minus 120.",
-        "context": "But look, I like Wake Forest today. OK, I like Wake Forest. I think they're going to win the game outright, but I'll go ahead and take the points just to be safe. Give me Wake Forest at plus three and a half at minus 120. We go to the SEC championship game between Texas State. And Georgia."
-      },
-      {
-        "alias": "Wake Forest",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
         "quotedPrice": null,
         "reportedUnits": null,
-        "seconds": 777,
-        "quotation": "But I will take Wake Forest on the money line.",
-        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
-      },
+        "seconds": 1078,
+        "quotation": "the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday.",
+        "context": "Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today. We are pausing that for the foreseeable future.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 5,
+    "scheduleCoverage": {
+      "NCAAF": 5
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
       {
-        "alias": "we're going to Creighton Blue Jays",
+        "alias": "Creighton Blue Jays",
         "opponentAlias": null,
         "market": "moneyline",
         "direction": null,
@@ -6426,7 +6613,37 @@
         "seconds": 1075,
         "quotation": "Our plays for today, we're going to Creighton Blue Jays on the money line.",
         "context": "And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today."
+      },
+      {
+        "alias": "to Creighton Blue Jays",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1075,
+        "quotation": "we're going to Creighton Blue Jays on the money line.",
+        "context": "And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD. Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "under in the SEC championship game in Wake Forest",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1078,
+        "quotation": "the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday.",
+        "context": "Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today. We are pausing that for the foreseeable future.",
+        "cardEvidence": true
       }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-531d92e255f2faf406ad",
+      "AUTO-d4699af7f16051ac9529"
     ]
   },
   "1eecd62e-df0f-4888-921f-b51300727de5": {
@@ -6438,7 +6655,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6549,7 +6766,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6790,7 +7007,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6856,7 +7073,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7040,7 +7257,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7152,7 +7369,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7241,7 +7458,7 @@
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7358,9 +7575,22 @@
         "seconds": 856,
         "quotation": "We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight.",
         "context": "here for our Polymarket pick of the day. And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD, deposit $ 10, and you will receive a $ 25 bonus. So our plays for today on a Wednesday, we're going with Pitt in the backyard brawl at home against West Virginia, catching one and a half. We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight. It's a slim pickings of a day. Huge game tomorrow on Thursday Night Football with my Patriots taking on the Vikings."
+      },
+      {
+        "alias": "Utah State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 856,
+        "quotation": "We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose",
+        "context": "here for our Polymarket pick of the day. And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD, deposit $ 10, and you will receive a $ 25 bonus. So our plays for today on a Wednesday, we're going with Pitt in the backyard brawl at home against West Virginia, catching one and a half. We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight. It's a slim pickings of a day. Huge game tomorrow on Thursday Night Football with my Patriots taking on the Vikings.",
+        "cardEvidence": true
       }
     ],
-    "explicitCandidates": 2,
+    "explicitCandidates": 3,
     "scheduleCoverage": {
       "NFL": 0,
       "NCAAF": 0,
@@ -7394,6 +7624,19 @@
         "seconds": 856,
         "quotation": "We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight.",
         "context": "here for our Polymarket pick of the day. And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD, deposit $ 10, and you will receive a $ 25 bonus. So our plays for today on a Wednesday, we're going with Pitt in the backyard brawl at home against West Virginia, catching one and a half. We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight. It's a slim pickings of a day. Huge game tomorrow on Thursday Night Football with my Patriots taking on the Vikings."
+      },
+      {
+        "alias": "Utah State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 856,
+        "quotation": "We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose",
+        "context": "here for our Polymarket pick of the day. And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD, deposit $ 10, and you will receive a $ 25 bonus. So our plays for today on a Wednesday, we're going with Pitt in the backyard brawl at home against West Virginia, catching one and a half. We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight. It's a slim pickings of a day. Huge game tomorrow on Thursday Night Football with my Patriots taking on the Vikings.",
+        "cardEvidence": true
       }
     ]
   },
@@ -7406,7 +7649,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7503,7 +7746,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7650,9 +7893,9 @@
     "transcriptId": "fc8b1a3dcfe0cab8dc863610",
     "transcriptVersion": "2026-12-15T20:58:27.431399+00:00",
     "state": "full_review_required",
-    "autoPrepared": 2,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7776,10 +8019,7 @@
       "NFL": 12
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-b4b57f1f3af98d75909d",
-      "AUTO-3dd70adf3f54e89c9bad"
-    ]
+    "existingMatches": 2
   },
   "59084268-ac5e-4782-b341-b4fd0018de8c": {
     "source": "Sharp or Square",
@@ -7790,7 +8030,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7982,7 +8222,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8179,7 +8419,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8289,7 +8529,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8488,7 +8728,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8678,9 +8918,9 @@
     "transcriptId": "3827cb06b713ee21974f179a",
     "transcriptVersion": "2026-12-15T21:52:59.218880+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8764,34 +9004,12 @@
     ],
     "explicitCandidates": 2,
     "scheduleCoverage": {
-      "NCAAF": 4
+      "NCAAF": 47
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "North Carolina",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 14.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 483,
-        "quotation": "Give me North Carolina plus 14 and a half at minus one ten.",
-        "context": "But I think we can go under and I think Carolina can keep this game relatively close until the fourth quarter. I'll take the points here. Fourteen and a half. Give me North Carolina plus 14 and a half at minus one ten. Now we have bet on Northwestern. We have bet on certain teams that have done some pretty cool things, but Northwestern UCLA."
-      },
-      {
-        "alias": "Northwestern",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 4.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 606,
-        "quotation": "Give me Northwestern plus four.",
-        "context": "And I know going to Eugene is really difficult on Halloween. I don't think Northwestern cares. I'm taking the points. Give me Northwestern plus four. at minus 110 for 1.1 units. That takes us to our Polymarket pick of the day being brought to you by Polymarket, and I'm going to look at a total between the Clemson Tigers and Florida State Seminoles."
-      }
+    "autoVerifiedIds": [
+      "AUTO-2c25e707323b752b6f62",
+      "AUTO-8859ca16a51eef1cadf3"
     ]
   },
   "0ea628f0-df96-41ba-8532-b4eb01176d85": {
@@ -8801,9 +9019,9 @@
     "transcriptId": "3ce58b5edc5f72987839d7c7",
     "transcriptVersion": "2026-12-15T21:52:59.754837+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9090,9 +9308,7 @@
       "NFL": 15
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-b4b0452d0ed758fc2e0e"
-    ]
+    "existingMatches": 1
   },
   "fba1757b-b820-4313-b491-b4f9012b0513": {
     "source": "Sharp or Square",
@@ -9103,7 +9319,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9284,9 +9500,9 @@
     "transcriptId": "4ef5732f03ff593fc73c8c10",
     "transcriptVersion": "2026-12-15T21:52:59.596523+00:00",
     "state": "full_review_required",
-    "autoPrepared": 2,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9403,10 +9619,7 @@
       "NFL": 12
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-18aee92bc48bbd5df2a8",
-      "AUTO-00603e7ff882363b5829"
-    ]
+    "existingMatches": 2
   },
   "bfa51ec1-219b-4e31-9881-b4ec00557f85": {
     "source": "The Daily Juice",
@@ -9415,9 +9628,9 @@
     "transcriptId": "505147f026d273a08841bfe7",
     "transcriptVersion": "2026-12-15T21:52:59.754357+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9507,7 +9720,7 @@
     "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
+      "NCAAF": 5,
       "NBA": 12,
       "NCAAB": 0,
       "NHL": 2,
@@ -9528,9 +9741,7 @@
         "context": "Last year when they lost, they were an auto fire in the next game. They did not go on losing streaks. They don't go on losing streaks under Joe Mazzulla. I'll lay the 2.5 with the Celtics. Lay in 2.5 at 1.1 units. And then finally, Jason Tatum over seven from behind the three point line in the opener, four or more made threes is plus one 40 for Jason Tatum."
       }
     ],
-    "autoVerifiedIds": [
-      "AUTO-56c87726e05019bab4e7"
-    ]
+    "existingMatches": 1
   },
   "5fc18c61-762f-4a4c-bae8-b4fc006e2ef2": {
     "source": "The Daily Juice",
@@ -9541,7 +9752,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9639,7 +9850,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9735,7 +9946,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9966,7 +10177,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10065,9 +10276,9 @@
     "transcriptId": "7d8364e866641477e8617515",
     "transcriptVersion": "2026-12-15T21:52:58.753470+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10139,22 +10350,11 @@
     ],
     "explicitCandidates": 1,
     "scheduleCoverage": {
-      "NCAAF": 0
+      "NCAAF": 5
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "SMU",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -5.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 584,
-        "quotation": "We're going with SMU laying 5.5 at home tonight.",
-        "context": "So download the Polymarket app today and use the code FPPOD when you sign up. That's F-P-P-O-D to get $ 25 for free after you deposit just $ 10. So our plays for today here on a Friday. We're going with SMU laying 5.5 at home tonight. We got Nebraska and Illinois with the under 50.5. And Arizona at home tonight laying 7 points tonight for our plays for us."
-      }
+    "autoVerifiedIds": [
+      "AUTO-c3a11ccc2963a7df0609"
     ]
   },
   "b6f943fc-88a5-4156-a250-b4f3005363d9": {
@@ -10166,7 +10366,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10244,7 +10444,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10377,9 +10577,9 @@
     "transcriptId": "8a2212a4c81272b58ff04bf6",
     "transcriptVersion": "2026-12-15T21:53:00.084968+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10447,7 +10647,7 @@
     "reviewLeadCount": 5,
     "declarations": [
       {
-        "alias": "points for Dallas",
+        "alias": "Dallas",
         "opponentAlias": "Green Bay",
         "market": "totals",
         "direction": "over",
@@ -10464,19 +10664,8 @@
       "NFL": 12
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "points for Dallas",
-        "opponentAlias": "Green Bay",
-        "market": "totals",
-        "direction": "over",
-        "line": 53.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 561,
-        "quotation": "We're going with points for Dallas and Green Bay over 53 and a half.",
-        "context": "We're going to play the over 53 and a half for Dallas and Green Bay. Call it square, call it basic, whatever you want to call it. I don't care. We're going with points for Dallas and Green Bay over 53 and a half. The Daily Juice podcast is being brought to you by our friends at Polymarket. It's a stock exchange for sports."
-      }
+    "autoVerifiedIds": [
+      "AUTO-8d870ca5efe5be0168fe"
     ]
   },
   "35cdab2c-96f7-4c89-be6a-b4f8006cbf3c": {
@@ -10486,9 +10675,9 @@
     "transcriptId": "8d5b338cceb1641b932e0396",
     "transcriptVersion": "2026-12-15T21:52:58.909152+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10547,9 +10736,62 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "Polymarket pick of the day is UMass",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 592,
+        "quotation": "The Polymarket pick of the day is UMass minus three.",
+        "context": "That's FPPOD. Deposit $ 10 and receive a $ 50 bonus. So, plays for us here on the day. The Polymarket pick of the day is UMass minus three. We're going team total for the Celtics over against the Bucks and the Philadelphia 76ers plus two and a half here today going on the road against the Detroit Pistons my name is Matt Peralta you guys can follow me across all my socials at sports talk Matt every morning wherever you guys get your podcasts it is the daily juice Thank you.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Philadelphia 76ers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 594,
+        "quotation": "the Philadelphia 76ers plus two and a half here today going on the road against the Detroit Pistons",
+        "context": "Deposit $ 10 and receive a $ 50 bonus. So, plays for us here on the day. The Polymarket pick of the day is UMass minus three. We're going team total for the Celtics over against the Bucks and the Philadelphia 76ers plus two and a half here today going on the road against the Detroit Pistons my name is Matt Peralta you guys can follow me across all my socials at sports talk Matt every morning wherever you guys get your podcasts it is the daily juice Thank you.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 3,
+      "NBA": 14,
+      "NCAAB": 26,
+      "NHL": 4,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Polymarket pick of the day is UMass",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 592,
+        "quotation": "The Polymarket pick of the day is UMass minus three.",
+        "context": "That's FPPOD. Deposit $ 10 and receive a $ 50 bonus. So, plays for us here on the day. The Polymarket pick of the day is UMass minus three. We're going team total for the Celtics over against the Bucks and the Philadelphia 76ers plus two and a half here today going on the road against the Detroit Pistons my name is Matt Peralta you guys can follow me across all my socials at sports talk Matt every morning wherever you guys get your podcasts it is the daily juice Thank you.",
+        "cardEvidence": true
+      }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-132b2c3b256d631dad10"
+    ]
   },
   "ffd95af8-8eef-4ca3-89d7-b4f0011f2a2d": {
     "source": "Sharp or Square",
@@ -10560,7 +10802,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10818,7 +11060,7 @@
     "state": "full_review_required",
     "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10894,9 +11136,35 @@
         "seconds": 802,
         "quotation": "And we're going with the Bruins on the money line against the Vegas Golden Knights here.",
         "context": "Once again, our plays for us here coming up today. The Seahawks and the Bears under 46.5. Celtics plus five and a half against Houston. And we're going with the Bruins on the money line against the Vegas Golden Knights here. A little bit of a Homer two, two step for me here on a Monday. My name is Matt Peralta."
+      },
+      {
+        "alias": "Celtics",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 798,
+        "quotation": "Celtics plus five and a half against Houston.",
+        "context": "Deposit $ 10 and you will receive a $ 25 bonus from Polymarket. Once again, our plays for us here coming up today. The Seahawks and the Bears under 46.5. Celtics plus five and a half against Houston. And we're going with the Bruins on the money line against the Vegas Golden Knights here. A little bit of a Homer two, two step for me here on a Monday.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Bruins",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 802,
+        "quotation": "And we're going with the Bruins on the money line against the Vegas Golden Knights here.",
+        "context": "Once again, our plays for us here coming up today. The Seahawks and the Bears under 46.5. Celtics plus five and a half against Houston. And we're going with the Bruins on the money line against the Vegas Golden Knights here. A little bit of a Homer two, two step for me here on a Monday. My name is Matt Peralta.",
+        "cardEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 3,
     "scheduleCoverage": {
       "NFL": 1,
       "NCAAF": 0,
@@ -10906,8 +11174,9 @@
       "MLB": 0
     },
     "evaluationComplete": true,
+    "existingMatches": 2,
     "autoVerifiedIds": [
-      "AUTO-72113ebfa4da670e7600"
+      "AUTO-33d5530f0c284e4f8d05"
     ]
   },
   "26679cd0-bf4d-4660-9850-b4ee01019951": {
@@ -10919,7 +11188,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11135,7 +11404,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11221,7 +11490,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11506,9 +11775,9 @@
     "transcriptId": "ab4789f01e2321f66c7b71d0",
     "transcriptVersion": "2026-12-15T21:52:59.906442+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11580,16 +11849,14 @@
     "explicitCandidates": 1,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
+      "NCAAF": 1,
       "NBA": 11,
       "NCAAB": 0,
       "NHL": 2,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-69f6881dcb5462983ce2"
-    ]
+    "existingMatches": 1
   },
   "e4a9f0a1-b705-4e89-9248-b4f6001871f9": {
     "source": "Sharp or Square",
@@ -11600,7 +11867,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11807,7 +12074,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11901,7 +12168,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12127,7 +12394,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12440,7 +12707,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12635,9 +12902,9 @@
     "transcriptId": "c947d18fa255a45c567d372d",
     "transcriptVersion": "2026-12-15T21:52:59.046001+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12696,7 +12963,7 @@
     "reviewLeadCount": 4,
     "declarations": [
       {
-        "alias": "Pittsburgh to come here",
+        "alias": "Pittsburgh",
         "opponentAlias": null,
         "market": "moneyline",
         "direction": null,
@@ -12711,26 +12978,15 @@
     "explicitCandidates": 1,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
+      "NCAAF": 2,
       "NBA": 0,
       "NCAAB": 29,
       "NHL": 11,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Pittsburgh to come here",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": -105,
-        "reportedUnits": 1.05,
-        "seconds": 629,
-        "quotation": "Give me Pittsburgh to come here on the money line at minus 105 for 1.05 units.",
-        "context": "I think we're going to see a lot of offense, but I'll take the Penguins here at home at a short price. They're home dogs here to the Vegas Golden Knights. I'll take Pittsburgh with the Golden Knights on a back to back game. Give me Pittsburgh to come here on the money line at minus 105 for 1.05 units. A reminder, guys, that the Daily Juice podcast is being brought to you by our friends at Polymarket. We've got basketball, and we haven't talked much on the college side of basketball, but we're going to get into that, obviously."
-      }
+    "autoVerifiedIds": [
+      "AUTO-b428e134289a2d086231"
     ]
   },
   "o5quOW2G26qnfi83hKGo2ktO5rdUUGrB": {
@@ -12742,7 +12998,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12901,7 +13157,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12998,9 +13254,9 @@
     "transcriptId": "e3868d15420067edd9edc8ad",
     "transcriptVersion": "2026-12-15T21:52:59.218248+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13081,9 +13337,7 @@
       "NFL": 12
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-0eca12b37026032ef7ca"
-    ]
+    "existingMatches": 1
   },
   "cc5447a8-914d-488b-8c59-b4f201188047": {
     "source": "Sharp or Square",
@@ -13094,7 +13348,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13443,7 +13697,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13674,9 +13928,9 @@
     "transcriptId": "efa5cd9fa9fc970301a922c6",
     "transcriptVersion": "2026-12-15T21:52:59.372869+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13822,16 +14076,14 @@
     "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 1,
-      "NCAAF": 1,
+      "NCAAF": 2,
       "NBA": 3,
       "NCAAB": 0,
       "NHL": 11,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "autoVerifiedIds": [
-      "AUTO-a14f8ff65409f4d31bd0"
-    ]
+    "existingMatches": 2
   },
   "8fd932c6-c138-4c8a-b3f0-b4ed0073743c": {
     "source": "The Daily Juice",
@@ -13842,7 +14094,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13985,7 +14237,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14094,7 +14346,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14190,9 +14442,9 @@
     "transcriptId": "fdbf7008d54bf8d1911d20f9",
     "transcriptVersion": "2026-12-15T21:52:59.386098+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14276,12 +14528,51 @@
         "seconds": 542,
         "quotation": "We're taking Philadelphia minus four and a half in the NBA.",
         "context": "Deposit $ 10 and receive a $ 25 bonus with the code FPPOD. So, plays for us here today. We are going with the Washington Philadelphia over six. We're taking Philadelphia minus four and a half in the NBA. Miami plus three and a half against Atlanta. And New Orleans catching five and a half against the Denver Nuggets here."
+      },
+      {
+        "alias": "Philadelphia",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 542,
+        "quotation": "We're taking Philadelphia minus four and a half in the NBA.",
+        "context": "Deposit $ 10 and receive a $ 25 bonus with the code FPPOD. So, plays for us here today. We are going with the Washington Philadelphia over six. We're taking Philadelphia minus four and a half in the NBA. Miami plus three and a half against Atlanta. And New Orleans catching five and a half against the Denver Nuggets here.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "Miami",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 546,
+        "quotation": "Miami plus three and a half against Atlanta.",
+        "context": "So, plays for us here today. We are going with the Washington Philadelphia over six. We're taking Philadelphia minus four and a half in the NBA. Miami plus three and a half against Atlanta. And New Orleans catching five and a half against the Denver Nuggets here. here in the NBA for bets for us here on a Wednesday.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "New Orleans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 549,
+        "quotation": "And New Orleans catching five and a half against the Denver Nuggets here.",
+        "context": "We are going with the Washington Philadelphia over six. We're taking Philadelphia minus four and a half in the NBA. Miami plus three and a half against Atlanta. And New Orleans catching five and a half against the Denver Nuggets here. here in the NBA for bets for us here on a Wednesday. My name is Matt Peralta.",
+        "cardEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 4,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
+      "NCAAF": 2,
       "NBA": 12,
       "NCAAB": 0,
       "NHL": 4,
@@ -14300,7 +14591,24 @@
         "seconds": 542,
         "quotation": "We're taking Philadelphia minus four and a half in the NBA.",
         "context": "Deposit $ 10 and receive a $ 25 bonus with the code FPPOD. So, plays for us here today. We are going with the Washington Philadelphia over six. We're taking Philadelphia minus four and a half in the NBA. Miami plus three and a half against Atlanta. And New Orleans catching five and a half against the Denver Nuggets here."
+      },
+      {
+        "alias": "Philadelphia",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 542,
+        "quotation": "We're taking Philadelphia minus four and a half in the NBA.",
+        "context": "Deposit $ 10 and receive a $ 25 bonus with the code FPPOD. So, plays for us here today. We are going with the Washington Philadelphia over six. We're taking Philadelphia minus four and a half in the NBA. Miami plus three and a half against Atlanta. And New Orleans catching five and a half against the Denver Nuggets here.",
+        "cardEvidence": true
       }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-c6ad06fe1a63708db513",
+      "AUTO-8eac09971f4dd9ce3811"
     ]
   },
   "8sTtFJMKxbo7xDE9e0jLDKxAhX5ujdku": {
@@ -14312,7 +14620,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14505,7 +14813,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 7,
+    "candidateVersion": 8,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
