@@ -5,6 +5,10 @@ import json
 import pathlib
 import re
 import urllib.parse
+import hashlib
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("probe",ROOT/"scripts/probe-candidates.py")
@@ -66,9 +70,158 @@ def run(show, now, extractor):
     except Exception as exc:
         result["error"]=type(exc).__name__+": "+str(exc)[:160]
     return result
+
+def bounded_candidate(c, source, row, transcript_url):
+    # Evidence only; never store the full transcript, surrounding text, audio or video.
+    evidence={k:c.get(k) for k in ("seconds","alias","opponentAlias","market","line","direction","quotedPrice","reportedUnits","verifiedSpeaker")}
+    evidence.update(sourceId=source["id"],publicationId=row["id"],publicationUrl=row["link"],publishedAt=row["published"],transcriptUrl=transcript_url,
+                    evidenceExcerpt=" ".join(c.get("quotation","").split()[:20]),attributionStatus="named_label_requires_identity_review" if c.get("verifiedSpeaker") else "unresolved",
+                    publicationStatus="held_for_source_qualification")
+    key=[source["id"],row["id"],c["seconds"],c["alias"],c["market"],c["line"],c.get("direction")]
+    evidence["id"]=hashlib.sha256(json.dumps(key,ensure_ascii=False).encode()).hexdigest()[:24]
+    return evidence
+
+def process_publication(show, row, extractor, transcriber):
+    record={"sourceId":show["id"],"publicationId":row["id"],"publicationUrl":row["link"],"publishedAt":row["published"],"title":row["title"],
+            "status":"no_transcript_advertised","candidates":[],"writtenLeadCount":0,"errors":[]}
+    # Show notes are a lower-cost lead source. They are not personal wagers.
+    try:
+        record["writtenLeadCount"]=probe.review_counts(row.get("description",""),extractor)
+    except Exception as exc:record["errors"].append("description: "+type(exc).__name__)
+    if not row["transcripts"]:return record, []
+    record["status"]="transcript_unavailable"
+    for link in row["transcripts"][:3]:
+        url=link["url"]
+        try:
+            if not probe.allowed(url,tuple(show["transcriptOrigins"])):raise ValueError("Transcript origin requires review")
+            raw=probe.fetch(url,tuple(show["transcriptOrigins"]))
+            cues=transcriber.published_segments(raw)
+            if len(cues)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in cues):raise ValueError("Unsupported or incomplete transcript")
+            ep={"complete":True,"segments":cues,"title":row["title"],"source":show["name"]}
+            leads=extractor.research_declarations(ep,show["people"])
+            record.update(status="parsed_review_required",transcriptUrl=url,transcriptHash=hashlib.sha256(raw).hexdigest(),cueCount=len(cues),
+                          reviewLeadCount=len(extractor.review_leads(ep)),candidates=[bounded_candidate(c,show,row,url) for c in leads])
+            # Only bounded candidate fields/context remain in memory for the independent check.
+            return record,leads
+        except Exception as exc:
+            record["errors"].append(type(exc).__name__+": "+str(exc)[:140])
+    return record,[]
+
+def event_options(candidate, row, extractor):
+    # Explicit title or quotation league only; unknown/mixed leagues stay unresolved.
+    title=extractor.title_sports(row["title"])
+    explicit=extractor.title_sports(candidate.get("quotation",""))
+    leagues=explicit if len(explicit)==1 else title
+    if len(leagues)!=1:return None
+    league=next(iter(leagues))
+    pub=extractor.iso(row["published"])
+    day=pub.astimezone(extractor.ET).date()
+    target=extractor.day_hint(candidate,pub)
+    if target is None and re.search(r"\b(?:today|tonight)\b",candidate.get("quotation",""),re.I):target=day
+    first=target or day
+    # Include next UTC date for evening games. Do not infer a game date from release alone.
+    days=[first+dt.timedelta(days=i) for i in range(2 if target else 9)]
+    context=candidate.get("context","")
+    opts=dict(candidate,sportConstraint=[league],targetDay=target,requireContext=True,requirePair=bool(candidate.get("conversationalEvidence")),
+              allowFuzzy=False,pairContext=context,localContext=context)
+    return league,days,pub,opts
+
+def verify_records(work,extractor,grader,now,max_requests=160):
+    cache={};requests=0
+    for record,leads,row in work:
+        for evidence,c in zip(record["candidates"],leads):
+            evidence["matchStatus"]="unresolved"
+            if extractor.candidate_rejection(c):
+                evidence["matchStatus"]="rejected";evidence["matchReason"]=extractor.candidate_rejection(c);continue
+            options=event_options(c,row,extractor)
+            if not options:evidence["matchReason"]="league_ambiguous";continue
+            sport,days,pub,opts=options
+            missing=[(sport,day) for day in days if (sport,day) not in cache]
+            if requests+len(missing)>max_requests:evidence["matchReason"]="scoreboard_budget";continue
+            # Reuse the current independent schedule adapter. Cache successes and failures.
+            requests+=len(missing)
+            def get(key):
+                try:return extractor.schedule(*key)
+                except Exception:return None
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for key,value in zip(missing,pool.map(get,missing)):cache[key]=value
+            if any(cache[(sport,day)] is None for day in days):evidence["matchReason"]="scoreboard_unavailable";continue
+            events={}
+            for day in days:
+                rows,url=cache[(sport,day)]
+                for event in rows:
+                    if event.get("id"):events[str(event["id"])]=(sport,event,url)
+            result=extractor.match(opts,list(events.values()),now,pub)
+            if not result:evidence["matchReason"]="no_unique_context_supported_event";continue
+            league,event,team,opp,start,url=result
+            evidence.update(matchStatus="independently_matched",sport=league,eventId=event,team=team,opponent=opp,startTime=start.isoformat(),scheduleUrl=url,gameDate=start.astimezone(extractor.ET).date().isoformat())
+            if c["market"] in ("puck line","run line") and league!=("NHL" if c["market"]=="puck line" else "MLB"):
+                evidence.update(matchStatus="unresolved",matchReason="market_league_conflict");continue
+            if c["market"]=="spreads" and league in ("NHL","MLB"):
+                if abs(c["line"])!=1.5:evidence.update(matchStatus="unresolved",matchReason="market_league_conflict");continue
+                evidence["market"]="puck line" if league=="NHL" else "run line"
+            settlement=grader.settle(dict(evidence),[events[event][1]])
+            if settlement:
+                evidence["provisionalGrade"]={k:settlement[k] for k in ("result","score","opponentScore","scoreUrl")}
+            # A match/grade is NOT publication approval or individual verification.
+    return requests
+
+def full_transcripts(shows,now,extractor,output):
+    transcriber=probe.module("transcribe-podcasts.py","transcriber")
+    grader=probe.module("score-candidates.py","grader")
+    work=[];sources=[];started=time.monotonic()
+    for show in shows:
+        if not show.get("transcriptBackfill"):continue
+        report={"sourceId":show["id"],"feed":show["observedFeedUrl"],"status":"unavailable","publications":0,"advertisedTranscripts":0}
+        sources.append(report)
+        try:
+            title,rows=probe.parse_feed(probe.fetch(show["observedFeedUrl"],tuple(show["transcriptOrigins"])),now)
+            if norm(title or "")!=norm(show["expectedFeedTitle"]):raise ValueError("Feed identity mismatch")
+            report.update(status="accessible",publications=len(rows),advertisedTranscripts=sum(bool(r["transcripts"]) for r in rows))
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                for row,(record,leads) in zip(rows,pool.map(lambda r:process_publication(show,r,extractor,transcriber),rows)):
+                    work.append((record,leads,row))
+        except Exception as exc:report["error"]=type(exc).__name__+": "+str(exc)[:160]
+    # Upcoming/recent events first; repeat disclosures retained as evidence, not counted as picks.
+    work.sort(key=lambda x:x[0]["publishedAt"],reverse=True)
+    requests=verify_records(work,extractor,grader,now)
+    records=[r for r,_,_ in work]
+    for source in sources:
+        rr=[r for r in records if r["sourceId"]==source["sourceId"]]
+        cc=[c for r in rr for c in r["candidates"]]
+        source.update(processed=len(rr),parsed=sum(r["status"]=="parsed_review_required" for r in rr),failed=sum(r["status"]=="transcript_unavailable" for r in rr),
+                      writtenLeads=sum(r["writtenLeadCount"] for r in rr),contextLeads=sum(r.get("reviewLeadCount",0) for r in rr),candidates=len(cc),
+                      eventMatched=sum(c.get("matchStatus")=="independently_matched" for c in cc),provisionallyGraded=sum("provisionalGrade" in c for c in cc),
+                      namedLabel=sum(bool(c.get("verifiedSpeaker")) for c in cc),publishedSelections=0)
+        print("TRANSCRIPT_BACKFILL_SOURCE "+json.dumps(source),flush=True)
+    report={"asOf":now.isoformat(),"mode":"qualification_only","scoreboardRequests":requests,"elapsedSeconds":round(time.monotonic()-started,2),"sources":sources,"publications":records}
+    pathlib.Path(output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("TRANSCRIPT_BACKFILL_TOTAL "+json.dumps({k:sum(s.get(k,0) for s in sources) for k in ("publications","advertisedTranscripts","processed","parsed","failed","writtenLeads","contextLeads","candidates","eventMatched","provisionallyGraded","namedLabel","publishedSelections")}|{"scoreboardRequests":requests,"elapsedSeconds":report["elapsedSeconds"]}),flush=True)
+
+def test_full():
+    from unittest.mock import patch
+    extractor=probe.module("publish-transcript.py","publisher")
+    transcriber=probe.module("transcribe-podcasts.py","transcriber")
+    grader=probe.module("score-candidates.py","grader")
+    show={"id":"fixture","name":"Fixture","people":["Example Analyst"],"transcriptOrigins":["example.org"]}
+    row={"id":"a","link":"https://example.org/a","published":"2026-12-15T12:00:00+00:00","title":"NBA Best Bets","description":"","transcripts":[{"url":"https://example.org/captions"}]}
+    raw=b"1\n00:00:01,000 --> 00:00:03,000\nExample Analyst: Give me the Lakers minus three against Boston tonight.\n\n2\n00:00:05,000 --> 00:00:06,000\nSpeaker 2: Maybe later.\n\n3\n00:00:10,000 --> 00:00:11,000\nSpeaker 2: Good luck.\n"
+    with patch.object(probe,"fetch",return_value=raw):
+        record,leads=process_publication(show,row,extractor,transcriber)
+    assert record["status"]=="parsed_review_required" and record["candidates"] and "segments" not in record
+    assert len(record["candidates"][0]["evidenceExcerpt"].split())<=20
+    assert record["candidates"][0]["publicationStatus"]=="held_for_source_qualification"
+    with patch.object(extractor,"schedule",side_effect=AssertionError("budget exceeded")):
+        assert verify_records([(record,leads,row)],extractor,grader,extractor.iso("2026-12-16T12:00:00Z"),max_requests=0)==0
+    assert record["candidates"][0]["matchReason"]=="scoreboard_budget"
+    print("Full transcript evidence and budget fixture passed")
+
 if __name__=="__main__":
     shows=json.loads((ROOT/"research/candidate-shows.json").read_text())["shows"]
     extractor=probe.module("publish-transcript.py","publisher")
     now=dt.datetime.now(probe.UTC)
-    for show in shows:
-        print("CANDIDATE_INVENTORY "+json.dumps(run(show,now,extractor),ensure_ascii=False),flush=True)
+    if "--test-full" in sys.argv:test_full()
+    elif "--full-transcripts" in sys.argv:full_transcripts(shows,now,extractor,"transcript-backfill-report.json")
+    else:
+        for show in shows:
+            print("CANDIDATE_INVENTORY "+json.dumps(run(show,now,extractor),ensure_ascii=False),flush=True)

@@ -19,5 +19,14 @@ jobs:
         run: |
           python scripts/probe-candidates.py --test
           python scripts/test-pipeline.py
-      - name: Inspect public 60-day inventories without publication
-        run: python scripts/probe-expanded-candidates.py
+          python scripts/probe-expanded-candidates.py --test-full
+      - name: Process advertised 60-day publisher transcripts without publication
+        run: python scripts/probe-expanded-candidates.py --full-transcripts
+      - name: Preserve structured qualification evidence (no raw transcripts)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signal-transcript-backfill-evidence
+          path: transcript-backfill-report.json
+          retention-days: 7
+          if-no-files-found: error
