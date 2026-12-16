@@ -389,6 +389,102 @@ def review_leads(episode):
   w["endSeconds"]=rows[w["endIndex"]].get("end")
   w["status"]="candidate_only_context_review_required"
  return windows
+# Contextual second pass over complete transcripts. An explicit announcement
+# is required; the broader lead detector is not itself evidence of a selection.
+CONTEXT_REVIEW_REVISION=1
+CONTEXT_CARD=re.compile(r"\b(?:once again[, ]+(?:the )?plays for today|(?:the|our) plays for today|plays for today|our picks for today)\b",re.I)
+CONTEXT_CUE=re.compile(r"^(?:(?:so|and|but|now|again)[, ]+)*(?:let's go with|let's take|i(?:'m| am) going to (?:go ahead and )?(?:play|take)|we(?:'re| are) going to (?:go ahead and )?(?:play|take|go)|we(?:'re| are) going|we can go)\s+(?:the\s+)?",re.I)
+CONTEXT_END=re.compile(r"\b(?:my name is|i will talk|i'll talk|you guys can follow|a reminder|sign up|promo code|the daily juice podcast is being brought|for our discord)\b",re.I)
+CONTEXT_UNSUPPORTED=re.compile(r"\b(?:hedge|futures?|same.game|first.half|second.half|quarter|period|teas(?:er|ed|ing|e)|parlay|player prop|rebounds?|assists?|touchdown pass|passing yards|rushing yards|receiving yards|shots on goal|regulation|alternate)\b",re.I)
+CONTEXT_PREFIX=re.compile(r"^(?:(?:and|so|the)[, ]+|(?:we(?:'re| are) going(?: to go)?(?: with)?|we(?:'re| are) playing)\s+(?:the\s+)?)+",re.I)
+def context_body(raw,stamp,context):
+ # Keep literal evidence; normalize only market grammar and spoken numbers.
+ if not raw or len(raw)>420 or BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw) or CONTEXT_UNSUPPORTED.search(raw):return []
+ if re.search(r"\b(?:sorry|rather|correction|not a bet|not a play|scratch that|take that back|not betting|don't bet|last season)\b",raw,re.I):return []
+ body=spoken(CONTEXT_PREFIX.sub("",raw.strip(" ,.;:"))).strip()
+ body=re.sub(r"\b(?:catching|getting)\s+(?=\d)","plus ",body,flags=re.I)
+ body=re.sub(r"\b(?:lay in|layin)\s+(?=\d)","laying ",body,flags=re.I)
+ body=re.sub(r"\bare going\s+(?=(?:over|under)\b)","",body,flags=re.I)
+ # Totals declared direction-first, including a repeated direction/line.
+ # Do not infer a total from one team, a score, or an unnamed matchup.
+ sep=r"(?:\s*,\s*|\s+(?:and|versus|vs\.?|against|in|at)\s+)"
+ prefix=re.match(rf"^(over|under)\s+({NUM})\s+(?:for\s+)?({TEAM}){sep}({TEAM})(?=\s*(?:$|[.!?]|at\s+(?:minus|plus|[+-])|tonight\b|today\b|in the (?:NFL|NHL|NBA|MLB)\b|for our\b))",body,re.I)
+ repeated=re.match(rf"^(over|under)\s+({TEAM}){sep}({TEAM})\s*\.?\s+(over|under)\s+({NUM}){TAIL}",body,re.I)
+ pair_repeat=re.match(rf"^({TEAM}){sep}({TEAM})\s+(over|under)\s+({NUM}){TAIL}",body,re.I)
+ if prefix:
+  direction,line,a,b=prefix.groups();body=f"{a} vs {b} {direction} {line}"+body[prefix.end():]
+ elif repeated:
+  direction,a,b,direction2,line=repeated.groups()
+  if direction.lower()!=direction2.lower():return []
+  body=f"{a} vs {b} {direction} {line}"+body[repeated.end():]
+ elif pair_repeat:
+  a,b,direction,line=pair_repeat.groups();body=f"{a} vs {b} {direction} {line}"+body[pair_repeat.end():]
+ parsed=declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+body.rstrip(".")+"."}]})
+ result=[]
+ for c in parsed:
+  if c["market"] not in ("spreads","totals","moneyline"):continue
+  if c["market"]=="totals" and not c.get("opponentAlias"):continue
+  # An explicit price/stake from the same clause may be retained. Do not
+  # associate a number from another sentence with the selection.
+  c.update(quotation=raw[:240],context=context[:1500],contextualEvidence=True)
+  result.append(c)
+ return result
+def contextual_declarations(ep):
+ if not completed(ep) or ep.get("source") not in SOURCES:return []
+ title=ep.get("title","")
+ if not re.search(r"\b(?:bets?|picks?|betting|predictions)\b",title,re.I) or re.search(r"\b(?:reactions?|recap|midseason awards)\b",title,re.I):return []
+ # Do not infer the speaker of an anonymous two-host prediction. The dedicated
+ # matchup/contest parsers handle those separately.
+ if ep.get("source")=="Kickoff with Boomer and Valenti":return []
+ rows=list(sentences(ep.get("segments",[])))
+ out=[]
+ for i,(stamp,raw) in enumerate(rows):
+  cue=CONTEXT_CUE.match(raw)
+  if not cue or BLOCK.search(raw) or CONTEXT_UNSUPPORTED.search(raw):continue
+  if i and RECAP_FRAME.search(rows[i-1][1].strip()):continue
+  if i+1<len(rows) and (CONDITIONAL.search(rows[i+1][1].strip()) or RECOMMENDATION_BLOCK.search(rows[i+1][1].strip())):continue
+  # The original clause (not a fabricated "Give me" prefix) is the evidence.
+  nearby=" ".join(s for _,s in rows[max(0,i-3):i+3])
+  for c in context_body(raw[cue.end():],stamp,nearby):
+   c["quotation"]=raw[:240];out.append(c)
+ # Daily Juice is a single-presenter card, even when automated diarization
+ # introduces different speaker numbers. Rejoin its closing recap only.
+ if ep.get("source")!="The Daily Juice":return out
+ pieces=[];offsets=[];n=0
+ for seg in ep.get("segments",[]):
+  raw=re.sub(r"^Speaker\s+\d+:\s*","",str(seg.get("text","")),flags=re.I).strip().replace("’","'")
+  if raw:offsets.append((n,float(seg.get("start",0))));pieces.append(raw);n+=len(raw)+1
+ if not offsets:return out
+ joined=" ".join(pieces)
+ def timestamp(pos):return max(0,int(next((s for off,s in reversed(offsets) if off<=pos),0)))
+ frames=[m for m in CONTEXT_CARD.finditer(joined) if timestamp(m.start())>=offsets[-1][1]*.55]
+ if not frames:return out
+ frame=frames[-1];start=frame.end();card=joined[start:start+900]
+ stop=CONTEXT_END.search(card)
+ if stop:card=card[:stop.start()]
+ # Mixed teasers/partial markets need a separate market-aware reviewer. A
+ # segment cannot be silently transformed into a standalone full-game wager.
+ if CONTEXT_UNSUPPORTED.search(card) or re.search(r"\b(?:sorry|rather|correction|scratch that|take that back)\b",card,re.I):return out
+ for m in re.finditer(r"[^,;]+?(?:[.!?](?=\s|$)|(?=[,;])|$)",card):
+  raw=m.group(0).strip(" ,;.")
+  if not raw:continue
+  out.extend(context_body(raw,timestamp(start+m.start()),card))
+ return out
+
+def contextual_receipt(ep,leads,candidates):
+ # A receipt records attempted review, not a claim of complete coverage.
+ # Every unmatched window remains open for later improvements or review.
+ seconds=[c["seconds"] for c in candidates if c.get("contextualEvidence")]
+ windows=[]
+ for lead in leads:
+  lo=lead.get("startSeconds");hi=lead.get("endSeconds")
+  if hi is None:
+   segs=ep.get("segments",[])
+   hi=segs[lead["endIndex"]].get("start") if segs else None
+  hits=sum(1 for s in seconds if lo is not None and hi is not None and lo<=s<=hi+5)
+  windows.append({"startIndex":lead["startIndex"],"endIndex":lead["endIndex"],"contextualCandidates":hits,"status":"candidate_requires_verification" if hits else "context_review_open"})
+ return {"revision":CONTEXT_REVIEW_REVISION,"status":"partial_context_review","windows":windows,"candidate_count":len(seconds)}
+
 def review_window(day,now):
  today=now.astimezone(ET).date()
  return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
@@ -410,6 +506,10 @@ def team_aliases(team):
  for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
   if full==actual:names.add(nickname)
  if full=="sanfrancisco49ers":names.add("niners")
+ if full=="lasvegasraiders":names.add("vegas")
+ if full=="montrealcanadiens":names.update(("habs","canadians"))
+ if full=="philadelphia76ers":names.update(("sixers","philly"))
+ if full in ("philadelphiaflyers","philadelphiaeagles","philadelphiaphillies"):names.add("philly")
  if full=="losangeleschargers":names.add("bolts")
  if full=="arizonacardinals":names.add("cards")
  if full=="indianapoliscolts":names.add("indy")
@@ -431,6 +531,8 @@ def alias_in_text(team,text,minimum=4):
  return False
 def opponent_compatible(candidate,other):
  quote=candidate.get("quotation","")
+ # "against the professional money" is not a matchup opponent.
+ quote=re.sub(r"\bgo against the[, ]+quote[, ]+professional money here and take\b","take",quote,flags=re.I)
  m=re.search(r"\b(?:up against|against|versus|vs\.?)\s+(?:the\s+)?(.+)",quote,re.I)
  if not m:return True
  fragment=m[1].strip()
@@ -595,7 +697,12 @@ def main(root,transcript_root,queue_path):
   contest_due=bool(contest_card) and prior.get("contestCardRevision")!=1
   boomer=boomer_declarations(ep)
   boomer_due=bool(boomer) and prior.get("boomerPredictionRevision")!=2
-  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due
+  contextual=contextual_declarations(ep)
+  contextual_due=bool(contextual) and prior.get("contextReviewRevision")!=CONTEXT_REVIEW_REVISION
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due or contextual_due
+  if not contextual_due and prior.get("transcriptVersion")==version and prior.get("contextReviewRevision")!=CONTEXT_REVIEW_REVISION:
+   prior["contextReviewRevision"]=CONTEXT_REVIEW_REVISION
+   prior["contextualReview"]=contextual_receipt(ep,review_leads(ep),contextual)
   if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
@@ -619,7 +726,9 @@ def main(root,transcript_root,queue_path):
   # Carry explicit contextual review decisions forward only for the unchanged
   # transcript and an existing stable selection ID.
   item["reviewResolutions"]=[x for x in prior.get("reviewResolutions",[]) if x.get("transcriptVersion")==version and x.get("selectionId") in existing_ids]
-  item["declarations"]=declarations(ep)
+  item["contextReviewRevision"]=CONTEXT_REVIEW_REVISION
+  item["contextualReview"]=contextual_receipt(ep,item["reviewLeads"],contextual)
+  item["declarations"]=declarations(ep)+contextual
   item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item
   candidates=item["declarations"]
@@ -696,7 +805,7 @@ def main(root,transcript_root,queue_path):
    # Candidate-specific league can override a misleading episode title.
    # City-only names require a real opponent mention even with a league hint.
    opts=dict(c,cardContext=pair_context,pairContext=pair_context,localContext=local,context=c.get("context",""),sameDay=ep["source"]=="The Daily Juice",sportConstraint=candidate_constraint,requireContext=True,allowFuzzy=True,targetDay=target)
-   if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence"):
+   if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence") or c.get("contextualEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
    if c.get("contestCardEvidence"):
     opts.update(sportConstraint=["NFL"],latestDay=pub.astimezone(ET).date()+dt.timedelta(days=1))
@@ -751,6 +860,8 @@ def main(root,transcript_root,queue_path):
    if c.get("boomerPredictionEvidence"):
     call["provenance"]+="; matchup-header spread and explicit spoken prediction; speaker and wager unverified"
     call["type"]="Podcast matchup prediction"
+   if c.get("contextualEvidence"):
+    call["provenance"]+="; contextual second pass, explicit original market and independently matched event"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))

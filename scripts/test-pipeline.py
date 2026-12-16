@@ -199,6 +199,30 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual([(x["alias"],x["line"]) for x in self.q.contest_card_declarations(ep)],[("Minnesota",3.5),("Baltimore",3.5)])
   ep["title"]="NFL Week 8 Reactions"
   self.assertFalse(self.q.contest_card_declarations(ep))
+ def test_contextual_review_weekday_card(self):
+  ep={"source":"The Daily Juice","title":"Tuesday Top 3 Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Once again, plays for today, Winnipeg moneyline at plus 130 for one unit, Boston and Philly over 217 and a half at minus 110."},{"start":100,"text":"My name is Matt."}]}
+  rows=self.q.contextual_declarations(ep)
+  self.assertEqual([(x["alias"],x["market"],x["line"]) for x in rows],[("Winnipeg","moneyline",None),("Boston","totals",217.5)])
+  self.assertEqual(rows[0]["quotedPrice"],130)
+  self.assertEqual(rows[0]["reportedUnits"],1)
+  self.assertEqual(rows[1]["opponentAlias"],"Philly")
+  self.assertEqual(rows[1]["quotedPrice"],-110)
+ def test_contextual_direction_first_total(self):
+  ep={"source":"The Daily Juice","title":"Thursday Best Bets","complete":True,"segments":[{"start":10,"text":"We're going to go ahead and play the over six and a half for Colorado and Nashville tonight."}]}
+  rows=self.q.contextual_declarations(ep)
+  self.assertEqual([(x["alias"],x["opponentAlias"],x["direction"],x["line"]) for x in rows],[("Colorado","Nashville","over",6.5)])
+  self.assertTrue(rows[0]["quotation"].startswith("We're going"))
+ def test_contextual_holds_unsupported_and_uncertain(self):
+  ep={"source":"The Daily Juice","title":"Tuesday Best Bets","complete":True,"segments":[{"start":10,"text":"Let's go with the Winnipeg moneyline if the goalie starts."},{"start":20,"text":"We're going under Boston and Philly first half under 110."},{"start":30,"text":"Let's go with the Ducks moneyline. But I'm not betting it."}]}
+  self.assertFalse(self.q.contextual_declarations(ep))
+  ep["title"]="Tuesday Reactions"
+  ep["segments"]=[{"start":10,"text":"Let's go with the Winnipeg moneyline."}]
+  self.assertFalse(self.q.contextual_declarations(ep))
+ def test_contextual_receipt_does_not_complete_review(self):
+  ep={"source":"The Daily Juice","title":"Thursday Best Bets","complete":True,"segments":[{"start":10,"text":"I like the matchup."}]}
+  result=self.q.contextual_receipt(ep,[{"startIndex":0,"endIndex":0,"startSeconds":10,"endSeconds":15}],[])
+  self.assertEqual(result["status"],"partial_context_review")
+  self.assertEqual(result["windows"][0]["status"],"context_review_open")
  def test_weekend_card_recovers_spoken_lines(self):
   ep={"source":"The Daily Juice","title":"Saturday College Football Best Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Plays for today on a Saturday. We're going Iowa minus two and a half at home. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three."},{"start":100,"text":"I will talk to you guys later."}]}
   rows=self.q.weekend_card_declarations(ep)

@@ -35,7 +35,7 @@ jobs:
   database-validation:
     if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/supabase-live-integration' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -53,6 +53,30 @@ jobs:
           SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
           SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/verify-signal-db.py
+      - name: Read-only contextual replay of archived episodes
+        env:
+          SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+          SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          git fetch origin main signal-transcripts
+          git worktree add --detach /tmp/signal-qa-replay origin/main
+          git worktree add --detach /tmp/signal-qa-archive origin/signal-transcripts
+          cp /tmp/signal-qa-archive/.signal-private/publication-review.json /tmp/signal-qa-review.json
+          python scripts/signal-db.py hydrate /tmp/signal-qa-replay
+          python scripts/publish-transcript.py /tmp/signal-qa-replay /tmp/signal-qa-archive/.signal-private/transcripts /tmp/signal-qa-review.json
+          python scripts/score-candidates.py /tmp/signal-qa-replay/data.json
+          python - <<'PY'
+          import json,collections
+          from pathlib import Path
+          baseline=json.loads(Path('/tmp/signal-db-baseline.json').read_text())['baseline']
+          data=json.loads(Path('/tmp/signal-qa-replay/data.json').read_text())
+          new=[p for p in data['history']+data['pendingPicks'] if p['id'] not in baseline]
+          print('Contextual replay new records:',len(new))
+          print('Contextual replay by source:',dict(collections.Counter(p['source'] for p in new)))
+          print('Contextual replay game dates:',dict(sorted(collections.Counter(p.get('gameDate') for p in new).items())))
+          print('Contextual replay graded:',sum(p.get('result') in ('Win','Loss','Push','Void') for p in new))
+          print('Read-only replay: no database or archive writes')
+          PY
   transcribe:
     # Fail closed until the repository owner confirms a zero-spend Actions budget.
     if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/main' }}
