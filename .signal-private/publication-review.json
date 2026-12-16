@@ -8,7 +8,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -224,6 +224,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 1064,
+        "endIndex": 1072,
+        "cueIndexes": [
+          1067,
+          1068
+        ],
+        "startSeconds": 3261.8,
+        "endSeconds": 3287.34,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 1083,
         "endIndex": 1093,
         "cueIndexes": [
@@ -261,9 +272,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 21,
+    "reviewLeadCount": 22,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "c4ba8107-af2c-4c98-acce-b52100690d22": {
     "source": "The Daily Juice",
@@ -274,7 +286,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -319,7 +331,8 @@
     ],
     "reviewLeadCount": 3,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "f96ffd37-279b-4dc0-b15c-b51f00630ba3": {
     "source": "The Daily Juice",
@@ -330,7 +343,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -361,17 +374,30 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 150,
+        "endIndex": 158,
+        "cueIndexes": [
+          153,
+          154
+        ],
+        "startSeconds": 499.27,
+        "endSeconds": 531.2090000000001,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 168,
-        "endIndex": 179,
+        "endIndex": 183,
         "cueIndexes": [
           171,
           172,
           173,
           174,
-          175
+          175,
+          178,
+          179
         ],
         "startSeconds": 564.66,
-        "endSeconds": 606.66,
+        "endSeconds": 620.3389999999999,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -415,9 +441,44 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 7,
+    "declarations": [
+      {
+        "alias": "New Orleans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 389,
+        "quotation": "Give me New Orleans at plus 5.5 here."
+      },
+      {
+        "alias": "Raiders",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.0,
+        "quotedPrice": -110,
+        "reportedUnits": 1.1,
+        "seconds": 591,
+        "quotation": "Give me the Raiders laying three at minus 110 for 1.1 units."
+      },
+      {
+        "alias": "them",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 685,
+        "quotation": "I will bet them at plus 2.5 as well to win this game to cover."
+      }
+    ],
+    "explicitCandidates": 3,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
     "source": "The Daily Juice",
@@ -428,7 +489,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -460,9 +521,10 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 189,
+        "startIndex": 188,
         "endIndex": 202,
         "cueIndexes": [
+          191,
           192,
           193,
           194,
@@ -470,7 +532,7 @@
           197,
           198
         ],
-        "startSeconds": 592.16,
+        "startSeconds": 588.61,
         "endSeconds": 640.04,
         "status": "candidate_only_context_review_required"
       },
@@ -494,7 +556,8 @@
     ],
     "reviewLeadCount": 4,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "94ebfb66-5ef2-44c8-a246-b5180112d67e": {
     "source": "Sharp or Square",
@@ -505,7 +568,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -529,6 +592,17 @@
         ],
         "startSeconds": 467.05,
         "endSeconds": 487.03,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 188,
+        "endIndex": 196,
+        "cueIndexes": [
+          191,
+          192
+        ],
+        "startSeconds": 585.28,
+        "endSeconds": 610.89,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -576,6 +650,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 607,
+        "endIndex": 615,
+        "cueIndexes": [
+          610,
+          611
+        ],
+        "startSeconds": 1698.93,
+        "endSeconds": 1717.56,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 696,
         "endIndex": 706,
         "cueIndexes": [
@@ -601,13 +686,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 746,
+        "startIndex": 740,
         "endIndex": 754,
         "cueIndexes": [
+          743,
+          744,
           749,
           750
         ],
-        "startSeconds": 2050.5,
+        "startSeconds": 2037.6,
         "endSeconds": 2084.319,
         "status": "candidate_only_context_review_required"
       },
@@ -623,9 +710,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 10,
+    "reviewLeadCount": 12,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "4ff01355-a738-4aac-b27e-b50301123c72": {
     "source": "Sharp or Square",
@@ -636,7 +724,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -767,7 +855,8 @@
     ],
     "reviewLeadCount": 10,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "1285c0c1-b7b9-4022-a3d4-b5200014bef0": {
     "source": "Sharp or Square",
@@ -778,7 +867,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -825,6 +914,21 @@
         ],
         "startSeconds": 1025.06,
         "endSeconds": 1056.55,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 561,
+        "endIndex": 574,
+        "cueIndexes": [
+          564,
+          565,
+          566,
+          567,
+          569,
+          570
+        ],
+        "startSeconds": 1654.4,
+        "endSeconds": 1700.369,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -883,9 +987,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 8,
+    "reviewLeadCount": 9,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "469c98cc-691c-4bbe-aec1-b514005f1927": {
     "source": "The Daily Juice",
@@ -896,7 +1001,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -924,16 +1029,18 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 179,
+        "startIndex": 173,
         "endIndex": 191,
         "cueIndexes": [
+          176,
+          177,
           182,
           183,
           184,
           186,
           187
         ],
-        "startSeconds": 635.5,
+        "startSeconds": 615.47,
         "endSeconds": 676.429,
         "status": "candidate_only_context_review_required"
       },
@@ -955,7 +1062,8 @@
     ],
     "reviewLeadCount": 4,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "a1bd83f1-a82e-4b25-a742-b502006eba60": {
     "source": "The Daily Juice",
@@ -966,7 +1074,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -997,25 +1105,31 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 79,
+        "startIndex": 73,
         "endIndex": 87,
         "cueIndexes": [
+          76,
+          77,
+          78,
+          79,
           82,
           83
         ],
-        "startSeconds": 283.37,
+        "startSeconds": 261.57,
         "endSeconds": 319.83,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 104,
+        "startIndex": 98,
         "endIndex": 113,
         "cueIndexes": [
+          101,
+          102,
           107,
           108,
           109
         ],
-        "startSeconds": 377.2,
+        "startSeconds": 354.22,
         "endSeconds": 413.11,
         "status": "candidate_only_context_review_required"
       },
@@ -1048,7 +1162,8 @@
     ],
     "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "fFJOXZSbiKF2i6FV4YLQegb7yZcfHw3a": {
     "source": "Kickoff with Boomer and Valenti",
@@ -1059,7 +1174,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1234,7 +1349,8 @@
     ],
     "reviewLeadCount": 15,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "ddd4a7e8-7186-4515-ac9e-b5120060d466": {
     "source": "The Daily Juice",
@@ -1245,7 +1361,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1288,24 +1404,27 @@
       },
       {
         "startIndex": 155,
-        "endIndex": 163,
+        "endIndex": 164,
         "cueIndexes": [
           158,
-          159
+          159,
+          160
         ],
         "startSeconds": 543.28,
-        "endSeconds": 569.219,
+        "endSeconds": 574.24,
         "status": "candidate_only_context_review_required"
       },
       {
         "startIndex": 186,
-        "endIndex": 194,
+        "endIndex": 202,
         "cueIndexes": [
           189,
-          190
+          190,
+          197,
+          198
         ],
         "startSeconds": 643.05,
-        "endSeconds": 675.24,
+        "endSeconds": 706.36,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -1329,7 +1448,8 @@
     ],
     "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "7358ea47-ab55-4416-8358-b51f0112fca7": {
     "source": "Sharp or Square",
@@ -1340,7 +1460,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1474,7 +1594,8 @@
     ],
     "reviewLeadCount": 10,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "7656e844-d6b7-4288-9145-b506006d9066": {
     "source": "The Daily Juice",
@@ -1485,7 +1606,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1543,8 +1664,32 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Devils",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": -156,
+        "reportedUnits": null,
+        "seconds": 388,
+        "quotation": "Give me the Devils on the money line at minus 156."
+      },
+      {
+        "alias": "Devils",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 627,
+        "quotation": "We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "d53b5c65-9816-4c36-9b8f-b5160076b820": {
     "source": "The Daily Juice",
@@ -1555,7 +1700,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1585,13 +1730,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 53,
+        "startIndex": 46,
         "endIndex": 61,
         "cueIndexes": [
+          49,
+          50,
           56,
           57
         ],
-        "startSeconds": 177.93,
+        "startSeconds": 155.48,
         "endSeconds": 208.82,
         "status": "candidate_only_context_review_required"
       },
@@ -1634,8 +1781,21 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "North Dakota State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 10.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 738,
+        "quotation": "Give me North Dakota State at plus 10."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "33fc8ab0-e527-416d-8b7d-b50b0018071c": {
     "source": "Sharp or Square",
@@ -1646,7 +1806,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1839,7 +1999,8 @@
     ],
     "reviewLeadCount": 16,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "747d9e07-49fe-49fa-ad46-b50c0135ebda": {
     "source": "Sharp or Square",
@@ -1850,7 +2011,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1893,6 +2054,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 122,
+        "endIndex": 130,
+        "cueIndexes": [
+          125,
+          126
+        ],
+        "startSeconds": 373.63,
+        "endSeconds": 395.18,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 174,
         "endIndex": 182,
         "cueIndexes": [
@@ -1901,6 +2073,17 @@
         ],
         "startSeconds": 505.92,
         "endSeconds": 540.34,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 337,
+        "endIndex": 345,
+        "cueIndexes": [
+          340,
+          341
+        ],
+        "startSeconds": 1003.47,
+        "endSeconds": 1022.7,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -1976,14 +2159,16 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 760,
+        "startIndex": 753,
         "endIndex": 769,
         "cueIndexes": [
+          756,
+          757,
           763,
           764,
           765
         ],
-        "startSeconds": 2206.91,
+        "startSeconds": 2189.66,
         "endSeconds": 2228.469,
         "status": "candidate_only_context_review_required"
       },
@@ -2102,9 +2287,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 21,
+    "reviewLeadCount": 23,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "7a8a2933-cf14-45e9-ac48-b50b0079d5a4": {
     "source": "The Daily Juice",
@@ -2115,7 +2301,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2142,16 +2328,29 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 116,
+        "startIndex": 111,
         "endIndex": 128,
         "cueIndexes": [
+          114,
+          115,
           119,
           120,
           123,
           124
         ],
-        "startSeconds": 415.94,
+        "startSeconds": 400.82,
         "endSeconds": 464.68,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 225,
+        "endIndex": 233,
+        "cueIndexes": [
+          228,
+          229
+        ],
+        "startSeconds": 818.14,
+        "endSeconds": 847.72,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -2183,9 +2382,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 5,
+    "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "388e5d12-c751-49b4-adce-b51c00706345": {
     "source": "The Daily Juice",
@@ -2196,7 +2396,7 @@
     "state": "announced_card_reviewed_unresolved",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2227,6 +2427,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 179,
+        "endIndex": 187,
+        "cueIndexes": [
+          182,
+          183
+        ],
+        "startSeconds": 608.179,
+        "endSeconds": 646.17,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 196,
         "endIndex": 213,
         "cueIndexes": [
@@ -2241,7 +2452,7 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 3,
+    "reviewLeadCount": 4,
     "verifiedIds": [
       "DJ-1210-RS-RUSH",
       "DJ-1210-IOWA",
@@ -2251,7 +2462,8 @@
       "Same-game teaser discussed; separate wager terms not independently established, excluded from official card."
     ],
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "0f3dbac4-1074-4abf-95ef-b500006ad57e": {
     "source": "The Daily Juice",
@@ -2262,7 +2474,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2306,7 +2518,8 @@
     ],
     "reviewLeadCount": 3,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "c37c6313-9c7d-42bf-937b-b51e005c2ad1": {
     "source": "The Daily Juice",
@@ -2317,7 +2530,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2381,34 +2594,50 @@
       },
       {
         "startIndex": 237,
-        "endIndex": 248,
+        "endIndex": 258,
         "cueIndexes": [
           240,
           241,
           242,
           243,
-          244
-        ],
-        "startSeconds": 814.85,
-        "endSeconds": 859.49,
-        "status": "candidate_only_context_review_required"
-      },
-      {
-        "startIndex": 249,
-        "endIndex": 258,
-        "cueIndexes": [
+          244,
+          245,
           252,
           253,
           254
         ],
-        "startSeconds": 859.69,
+        "startSeconds": 814.85,
         "endSeconds": 895.47,
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 7,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 6,
+    "declarations": [
+      {
+        "alias": "Navy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 397,
+        "quotation": "I'm laying two and a half with Navy here to beat Army in Army-Navy, and I'm taking the team total for Navy, and I'm going over 18 and a half at minus 110."
+      },
+      {
+        "alias": "Kentucky",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 839,
+        "quotation": "Give me Kentucky at plus 2.5 up against their arch rival."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "5761d89c-7921-45eb-85d3-b50400194674": {
     "source": "Sharp or Square",
@@ -2419,7 +2648,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2490,6 +2719,17 @@
         ],
         "startSeconds": 1060.41,
         "endSeconds": 1095.74,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 356,
+        "endIndex": 364,
+        "cueIndexes": [
+          359,
+          360
+        ],
+        "startSeconds": 1161.51,
+        "endSeconds": 1183.79,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -2603,9 +2843,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 15,
+    "reviewLeadCount": 16,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "fc1c8de9-dda1-4c30-84b2-b5050136ce5f": {
     "source": "Sharp or Square",
@@ -2616,7 +2857,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2725,13 +2966,16 @@
       },
       {
         "startIndex": 822,
-        "endIndex": 830,
+        "endIndex": 833,
         "cueIndexes": [
           825,
-          826
+          826,
+          827,
+          828,
+          829
         ],
         "startSeconds": 2434.65,
-        "endSeconds": 2454.399,
+        "endSeconds": 2457.759,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -2816,8 +3060,32 @@
       }
     ],
     "reviewLeadCount": 17,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Tennessee",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 8.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 974,
+        "quotation": "Give me Tennessee plus eight and a half."
+      },
+      {
+        "alias": "bears",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -11.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1927,
+        "quotation": "Give me the bears minus 11 and a half."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "e5ad7d06-8f92-4b43-9f85-b505006c208f": {
     "source": "The Daily Juice",
@@ -2828,7 +3096,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2927,7 +3195,8 @@
     ],
     "reviewLeadCount": 8,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "9a73c222-bba6-44b6-b0f0-b519007209a7": {
     "source": "The Daily Juice",
@@ -2938,7 +3207,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3019,8 +3288,21 @@
       }
     ],
     "reviewLeadCount": 5,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Seahawks",
+        "opponentAlias": "minus 6.5 and the",
+        "market": "totals",
+        "direction": "under",
+        "line": 51.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 614,
+        "quotation": "I'm taking the Seahawks at minus 6.5 and the under 51.5."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "a25b3054-90f0-4488-b320-b503008b7dbd": {
     "source": "The Daily Juice",
@@ -3031,7 +3313,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3105,24 +3387,61 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 257,
+        "endIndex": 265,
+        "cueIndexes": [
+          260,
+          261
+        ],
+        "startSeconds": 834.63,
+        "endSeconds": 863.3,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 271,
-        "endIndex": 290,
+        "endIndex": 295,
         "cueIndexes": [
           274,
           275,
           278,
           279,
           285,
-          286
+          286,
+          290,
+          291
         ],
         "startSeconds": 873.21,
-        "endSeconds": 931.2,
+        "endSeconds": 946.1,
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 7,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 8,
+    "declarations": [
+      {
+        "alias": "the Seahawks",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 606,
+        "quotation": "I'll lay the six and a half points with the Seahawks at minus one 10."
+      },
+      {
+        "alias": "Bengals",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 911,
+        "quotation": "So once again, we're going with the Bengals minus three and a half on Sunday night football against The Steelers, Rams laying nine and a half on the road against the Cardinals."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "c256e078-3626-45ec-bf33-b5150120714d": {
     "source": "Sharp or Square",
@@ -3133,7 +3452,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3149,6 +3468,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 138,
+        "endIndex": 146,
+        "cueIndexes": [
+          141,
+          142
+        ],
+        "startSeconds": 367.52,
+        "endSeconds": 404.03,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 319,
         "endIndex": 327,
         "cueIndexes": [
@@ -3157,6 +3487,17 @@
         ],
         "startSeconds": 931.82,
         "endSeconds": 970.78,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 418,
+        "endIndex": 426,
+        "cueIndexes": [
+          421,
+          422
+        ],
+        "startSeconds": 1200.28,
+        "endSeconds": 1225.02,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -3205,6 +3546,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 1148,
+        "endIndex": 1156,
+        "cueIndexes": [
+          1151,
+          1152
+        ],
+        "startSeconds": 3229.73,
+        "endSeconds": 3258.189,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 1162,
         "endIndex": 1170,
         "cueIndexes": [
@@ -3217,22 +3569,47 @@
       },
       {
         "startIndex": 1203,
-        "endIndex": 1214,
+        "endIndex": 1215,
         "cueIndexes": [
           1206,
           1207,
           1208,
           1209,
-          1210
+          1210,
+          1211
         ],
         "startSeconds": 3399.739,
-        "endSeconds": 3446.62,
+        "endSeconds": 3451.459,
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 8,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 11,
+    "declarations": [
+      {
+        "alias": "New York football Giants here",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 2360,
+        "quotation": "We're taking the New York football Giants here at plus six and a half."
+      },
+      {
+        "alias": "New York Giants",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3412,
+        "quotation": "I'm going with the New York Giants plus six and a half."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "0ccbae60-d55a-491a-a0d2-b50a0088a05a": {
     "source": "The Daily Juice",
@@ -3243,10 +3620,21 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
+      {
+        "startIndex": 31,
+        "endIndex": 39,
+        "cueIndexes": [
+          34,
+          35
+        ],
+        "startSeconds": 102.16,
+        "endSeconds": 127.71,
+        "status": "candidate_only_context_review_required"
+      },
       {
         "startIndex": 99,
         "endIndex": 122,
@@ -3263,13 +3651,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 148,
+        "startIndex": 141,
         "endIndex": 156,
         "cueIndexes": [
+          144,
+          145,
           151,
           152
         ],
-        "startSeconds": 466.57,
+        "startSeconds": 446.17,
         "endSeconds": 490.06,
         "status": "candidate_only_context_review_required"
       },
@@ -3285,6 +3675,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 212,
+        "endIndex": 220,
+        "cueIndexes": [
+          215,
+          216
+        ],
+        "startSeconds": 673.26,
+        "endSeconds": 698.059,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 233,
         "endIndex": 242,
         "cueIndexes": [
@@ -3295,11 +3696,35 @@
         "startSeconds": 730.44,
         "endSeconds": 765.12,
         "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 259,
+        "endIndex": 267,
+        "cueIndexes": [
+          262,
+          263
+        ],
+        "startSeconds": 814.73,
+        "endSeconds": 832.66,
+        "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 7,
+    "declarations": [
+      {
+        "alias": "laying 3 with the Chargers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -1.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 592,
+        "quotation": "I'm laying the three with the Chargers at minus one, 10 chargers at home against the jets, get the win and the cover."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "20caac96-c5b0-4c14-af73-b51d006b1259": {
     "source": "The Daily Juice",
@@ -3310,7 +3735,7 @@
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3391,8 +3816,21 @@
       "DJ-1211-TENN"
     ],
     "unresolved": [],
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Boston",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 579,
+        "quotation": "Give me Boston plus two."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "8d069a41-13c2-4c44-b771-b508006300bb": {
     "source": "The Daily Juice",
@@ -3403,19 +3841,21 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
       {
         "startIndex": 22,
-        "endIndex": 30,
+        "endIndex": 37,
         "cueIndexes": [
           25,
-          26
+          26,
+          32,
+          33
         ],
         "startSeconds": 88.5,
-        "endSeconds": 117.69,
+        "endSeconds": 140.98,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -3432,7 +3872,8 @@
     ],
     "reviewLeadCount": 2,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "b5a9f437-8897-4ad4-920c-b50d004aaf7f": {
     "source": "The Daily Juice",
@@ -3443,7 +3884,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3460,15 +3901,29 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 95,
+        "startIndex": 32,
+        "endIndex": 40,
+        "cueIndexes": [
+          35,
+          36
+        ],
+        "startSeconds": 113.14,
+        "endSeconds": 136.48,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 90,
         "endIndex": 108,
         "cueIndexes": [
+          93,
+          94,
+          95,
           98,
           99,
           103,
           104
         ],
-        "startSeconds": 344.64,
+        "startSeconds": 325.21,
         "endSeconds": 378.68,
         "status": "candidate_only_context_review_required"
       },
@@ -3506,13 +3961,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 269,
+        "startIndex": 258,
         "endIndex": 277,
         "cueIndexes": [
+          261,
+          262,
+          268,
+          269,
           272,
           273
         ],
-        "startSeconds": 859.46,
+        "startSeconds": 821.51,
         "endSeconds": 891.06,
         "status": "candidate_only_context_review_required"
       },
@@ -3534,9 +3993,22 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 7,
+    "declarations": [
+      {
+        "alias": "Kansas City a",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 581,
+        "quotation": "And I'm taking Kansas City a plus two and a half for minus one ten."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "75842df3-c409-4264-b750-b50c00751a9c": {
     "source": "The Daily Juice",
@@ -3547,7 +4019,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3600,7 +4072,8 @@
     ],
     "reviewLeadCount": 4,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "79e8431f-60e2-47bf-a432-b500012d34f9": {
     "source": "Sharp or Square",
@@ -3611,7 +4084,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3708,6 +4181,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 722,
+        "endIndex": 730,
+        "cueIndexes": [
+          725,
+          726
+        ],
+        "startSeconds": 2113.83,
+        "endSeconds": 2132.84,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 829,
         "endIndex": 838,
         "cueIndexes": [
@@ -3730,6 +4214,17 @@
         ],
         "startSeconds": 2488.69,
         "endSeconds": 2543.05,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 910,
+        "endIndex": 918,
+        "cueIndexes": [
+          913,
+          914
+        ],
+        "startSeconds": 2674.67,
+        "endSeconds": 2698.52,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -3818,9 +4313,22 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 17,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 19,
+    "declarations": [
+      {
+        "alias": "lines",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3804,
+        "quotation": "Give me the lines minus two and a half."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "7b94718e-bc1d-4d53-a686-b5040058c19f": {
     "source": "The Daily Juice",
@@ -3831,7 +4339,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3907,8 +4415,21 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Chargers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 299,
+        "quotation": "Give me the Chargers plus five at minus 110."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "2e6400c4-e004-49ae-a49a-b520006a8db8": {
     "source": "The Daily Juice",
@@ -3919,7 +4440,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3959,6 +4480,19 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 229,
+        "endIndex": 243,
+        "cueIndexes": [
+          232,
+          233,
+          238,
+          239
+        ],
+        "startSeconds": 778.3,
+        "endSeconds": 826.19,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 246,
         "endIndex": 254,
         "cueIndexes": [
@@ -3971,7 +4505,7 @@
       },
       {
         "startIndex": 268,
-        "endIndex": 285,
+        "endIndex": 289,
         "cueIndexes": [
           271,
           272,
@@ -3979,16 +4513,44 @@
           274,
           275,
           280,
-          281
+          281,
+          282,
+          283,
+          284,
+          285
         ],
         "startSeconds": 920.13,
-        "endSeconds": 989.37,
+        "endSeconds": 999.1,
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 5,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 6,
+    "declarations": [
+      {
+        "alias": "Jags",
+        "opponentAlias": null,
+        "market": "team total",
+        "direction": "over",
+        "line": 21.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 670,
+        "quotation": "Give me Jags team total over 21 and a half."
+      },
+      {
+        "alias": "Edmonton",
+        "opponentAlias": "Montreal",
+        "market": "totals",
+        "direction": "over",
+        "line": 6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 968,
+        "quotation": "We are going with Edmonton, Montreal, over six."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "9297118f-223e-448e-9dd4-b51900189365": {
     "source": "Sharp or Square",
@@ -3999,7 +4561,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4164,7 +4726,8 @@
     ],
     "reviewLeadCount": 14,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "bebecbd2-9487-4078-a250-b507012494fc": {
     "source": "Sharp or Square",
@@ -4175,7 +4738,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4199,6 +4762,17 @@
         ],
         "startSeconds": 815.71,
         "endSeconds": 843.09,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 298,
+        "endIndex": 306,
+        "cueIndexes": [
+          301,
+          302
+        ],
+        "startSeconds": 934.63,
+        "endSeconds": 953.56,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -4258,13 +4832,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 850,
+        "startIndex": 847,
         "endIndex": 858,
         "cueIndexes": [
+          850,
+          851,
           853,
           854
         ],
-        "startSeconds": 2545.469,
+        "startSeconds": 2538.76,
         "endSeconds": 2571.35,
         "status": "candidate_only_context_review_required"
       },
@@ -4336,6 +4912,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 1209,
+        "endIndex": 1217,
+        "cueIndexes": [
+          1212,
+          1213
+        ],
+        "startSeconds": 3582.9,
+        "endSeconds": 3606.49,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 1225,
         "endIndex": 1233,
         "cueIndexes": [
@@ -4373,20 +4960,23 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 1291,
+        "startIndex": 1285,
         "endIndex": 1299,
         "cueIndexes": [
+          1288,
+          1289,
           1294,
           1295
         ],
-        "startSeconds": 3836.23,
+        "startSeconds": 3817.44,
         "endSeconds": 3866.1,
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 18,
+    "reviewLeadCount": 20,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "46ec919c-adbe-4935-a835-b501007178af": {
     "source": "The Daily Juice",
@@ -4397,7 +4987,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4453,7 +5043,8 @@
     ],
     "reviewLeadCount": 4,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "48aca890-8fae-498c-aba6-b50700728e5e": {
     "source": "The Daily Juice",
@@ -4464,7 +5055,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4526,7 +5117,8 @@
     ],
     "reviewLeadCount": 5,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "85e88860-f3c2-4b1e-97d8-b51c012009d0": {
     "source": "Sharp or Square",
@@ -4537,18 +5129,20 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
       {
-        "startIndex": 15,
+        "startIndex": 9,
         "endIndex": 23,
         "cueIndexes": [
+          12,
+          13,
           18,
           19
         ],
-        "startSeconds": 67.959,
+        "startSeconds": 39.57,
         "endSeconds": 107.38,
         "status": "candidate_only_context_review_required"
       },
@@ -4572,6 +5166,17 @@
         ],
         "startSeconds": 287.35,
         "endSeconds": 312.18,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 129,
+        "endIndex": 137,
+        "cueIndexes": [
+          132,
+          133
+        ],
+        "startSeconds": 364.25,
+        "endSeconds": 392.67,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -4763,9 +5368,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 19,
+    "reviewLeadCount": 20,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "34e5bc8b-ec0d-40a1-8e6f-b511006f2950": {
     "source": "The Daily Juice",
@@ -4776,7 +5382,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4882,8 +5488,43 @@
       }
     ],
     "reviewLeadCount": 8,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "the Bengals",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -9.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 474,
+        "quotation": "I'll lay the nine and a half points with the Bengals."
+      },
+      {
+        "alias": "Falcons",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 556,
+        "quotation": "I'll take the Falcons at plus seven here to keep this game close just because this offense, it's not, I mean, look, we saw it last time out."
+      },
+      {
+        "alias": "my Michael Penix",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 593,
+        "quotation": "Give me my Michael Penix at plus seven at minus 110 for one."
+      }
+    ],
+    "explicitCandidates": 3,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "d4c147c2-1132-42ce-8f53-b51a01391aad": {
     "source": "Sharp or Square",
@@ -4894,7 +5535,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4945,6 +5586,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 232,
+        "endIndex": 240,
+        "cueIndexes": [
+          235,
+          236
+        ],
+        "startSeconds": 709.7,
+        "endSeconds": 735.92,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 285,
         "endIndex": 295,
         "cueIndexes": [
@@ -4991,6 +5643,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 430,
+        "endIndex": 438,
+        "cueIndexes": [
+          433,
+          434
+        ],
+        "startSeconds": 1275.1,
+        "endSeconds": 1294.2,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 549,
         "endIndex": 557,
         "cueIndexes": [
@@ -5002,25 +5665,42 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 648,
-        "endIndex": 656,
+        "startIndex": 563,
+        "endIndex": 571,
         "cueIndexes": [
-          651,
-          652
+          566,
+          567
         ],
-        "startSeconds": 1898.64,
-        "endSeconds": 1923.4,
+        "startSeconds": 1643.869,
+        "endSeconds": 1678.84,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 664,
-        "endIndex": 672,
+        "startIndex": 648,
+        "endIndex": 659,
         "cueIndexes": [
-          667,
-          668
+          651,
+          652,
+          654,
+          655
         ],
-        "startSeconds": 1946.42,
-        "endSeconds": 1967.08,
+        "startSeconds": 1898.64,
+        "endSeconds": 1933.25,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 662,
+        "endIndex": 674,
+        "cueIndexes": [
+          665,
+          666,
+          667,
+          668,
+          669,
+          670
+        ],
+        "startSeconds": 1939.87,
+        "endSeconds": 1972.26,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5036,6 +5716,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 756,
+        "endIndex": 764,
+        "cueIndexes": [
+          759,
+          760
+        ],
+        "startSeconds": 2202.64,
+        "endSeconds": 2223.319,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 788,
         "endIndex": 796,
         "cueIndexes": [
@@ -5047,16 +5738,18 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 879,
+        "startIndex": 871,
         "endIndex": 890,
         "cueIndexes": [
+          874,
+          875,
           882,
           883,
           884,
           885,
           886
         ],
-        "startSeconds": 2522.95,
+        "startSeconds": 2497.05,
         "endSeconds": 2566.97,
         "status": "candidate_only_context_review_required"
       },
@@ -5097,13 +5790,15 @@
       },
       {
         "startIndex": 1252,
-        "endIndex": 1260,
+        "endIndex": 1267,
         "cueIndexes": [
           1255,
-          1256
+          1256,
+          1262,
+          1263
         ],
         "startSeconds": 3572.78,
-        "endSeconds": 3598.58,
+        "endSeconds": 3617.31,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5116,11 +5811,36 @@
         "startSeconds": 3639.31,
         "endSeconds": 3661.69,
         "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 1362,
+        "endIndex": 1371,
+        "cueIndexes": [
+          1365,
+          1366,
+          1367
+        ],
+        "startSeconds": 3869.23,
+        "endSeconds": 3891.66,
+        "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 19,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 24,
+    "declarations": [
+      {
+        "alias": "Panthers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1615,
+        "quotation": "give me the Panthers minus five and a half."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "b7f2f207-1e58-48de-8f50-b5110111fa64": {
     "source": "Sharp or Square",
@@ -5131,7 +5851,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5209,6 +5929,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 399,
+        "endIndex": 407,
+        "cueIndexes": [
+          402,
+          403
+        ],
+        "startSeconds": 1240.06,
+        "endSeconds": 1270.48,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 503,
         "endIndex": 512,
         "cueIndexes": [
@@ -5248,30 +5979,24 @@
       },
       {
         "startIndex": 559,
-        "endIndex": 567,
-        "cueIndexes": [
-          562,
-          563
-        ],
-        "startSeconds": 1674.26,
-        "endSeconds": 1698.5,
-        "status": "candidate_only_context_review_required"
-      },
-      {
-        "startIndex": 569,
         "endIndex": 577,
         "cueIndexes": [
+          562,
+          563,
+          570,
+          571,
           572,
           573
         ],
-        "startSeconds": 1701.56,
+        "startSeconds": 1674.26,
         "endSeconds": 1731.65,
         "status": "candidate_only_context_review_required"
       }
     ],
     "reviewLeadCount": 11,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "92ee11f8-2c14-422f-8847-b5170078b827": {
     "source": "The Daily Juice",
@@ -5282,7 +6007,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5298,25 +6023,29 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 111,
+        "startIndex": 108,
         "endIndex": 119,
         "cueIndexes": [
+          111,
+          112,
           114,
           115
         ],
-        "startSeconds": 404.11,
+        "startSeconds": 396.99,
         "endSeconds": 434.31,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 156,
+        "startIndex": 150,
         "endIndex": 165,
         "cueIndexes": [
+          153,
+          154,
           159,
           160,
           161
         ],
-        "startSeconds": 548.84,
+        "startSeconds": 528.86,
         "endSeconds": 583.76,
         "status": "candidate_only_context_review_required"
       },
@@ -5362,8 +6091,43 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Wake Forest",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": -120,
+        "reportedUnits": null,
+        "seconds": 416,
+        "quotation": "Give me Wake Forest at plus three and a half at minus 120."
+      },
+      {
+        "alias": "Wake Forest",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 777,
+        "quotation": "But I will take Wake Forest on the money line."
+      },
+      {
+        "alias": "we're going to Creighton Blue Jays",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1075,
+        "quotation": "Our plays for today, we're going to Creighton Blue Jays on the money line."
+      }
+    ],
+    "explicitCandidates": 3,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "1eecd62e-df0f-4888-921f-b51300727de5": {
     "source": "The Daily Juice",
@@ -5374,7 +6138,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5450,8 +6214,21 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Kansas",
+        "opponentAlias": null,
+        "market": "team total",
+        "direction": "over",
+        "line": 93.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 653,
+        "quotation": "but I will take Kansas team total over 93 and a half."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "af3d43a8-d65a-4f89-beda-b5130133b3a1": {
     "source": "Sharp or Square",
@@ -5462,7 +6239,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5516,6 +6293,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 288,
+        "endIndex": 296,
+        "cueIndexes": [
+          291,
+          292
+        ],
+        "startSeconds": 812.4,
+        "endSeconds": 851.03,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 308,
         "endIndex": 316,
         "cueIndexes": [
@@ -5542,6 +6330,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 441,
+        "endIndex": 449,
+        "cueIndexes": [
+          444,
+          445
+        ],
+        "startSeconds": 1209.23,
+        "endSeconds": 1226.82,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 541,
         "endIndex": 549,
         "cueIndexes": [
@@ -5564,6 +6363,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 654,
+        "endIndex": 662,
+        "cueIndexes": [
+          657,
+          658
+        ],
+        "startSeconds": 1771.57,
+        "endSeconds": 1791.94,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 725,
         "endIndex": 733,
         "cueIndexes": [
@@ -5572,6 +6382,28 @@
         ],
         "startSeconds": 1971.61,
         "endSeconds": 1991.21,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 799,
+        "endIndex": 807,
+        "cueIndexes": [
+          802,
+          803
+        ],
+        "startSeconds": 2174.989,
+        "endSeconds": 2195.08,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 836,
+        "endIndex": 844,
+        "cueIndexes": [
+          839,
+          840
+        ],
+        "startSeconds": 2269.61,
+        "endSeconds": 2288.6,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5634,9 +6466,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 14,
+    "reviewLeadCount": 19,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "93632415-d989-46c6-ae3c-b51a006f578e": {
     "source": "The Daily Juice",
@@ -5647,7 +6480,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5665,13 +6498,15 @@
       },
       {
         "startIndex": 174,
-        "endIndex": 182,
+        "endIndex": 184,
         "cueIndexes": [
           177,
-          178
+          178,
+          179,
+          180
         ],
         "startSeconds": 634.03,
-        "endSeconds": 661.38,
+        "endSeconds": 667.9,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5699,7 +6534,8 @@
     ],
     "reviewLeadCount": 4,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "c83f1012-9eec-4b3c-8b8f-b5120018985c": {
     "source": "Sharp or Square",
@@ -5710,7 +6546,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5726,13 +6562,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 105,
+        "startIndex": 97,
         "endIndex": 113,
         "cueIndexes": [
+          100,
+          101,
           108,
           109
         ],
-        "startSeconds": 374.45,
+        "startSeconds": 353.33,
         "endSeconds": 394.0,
         "status": "candidate_only_context_review_required"
       },
@@ -5854,13 +6692,15 @@
       },
       {
         "startIndex": 698,
-        "endIndex": 706,
+        "endIndex": 708,
         "cueIndexes": [
           701,
-          702
+          702,
+          703,
+          704
         ],
         "startSeconds": 2186.84,
-        "endSeconds": 2211.06,
+        "endSeconds": 2217.16,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5878,7 +6718,8 @@
     ],
     "reviewLeadCount": 14,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "11f26276-e805-4b10-ac64-b4ff0074f262": {
     "source": "The Daily Juice",
@@ -5889,7 +6730,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5906,36 +6747,57 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 87,
-        "endIndex": 95,
+        "startIndex": 71,
+        "endIndex": 79,
         "cueIndexes": [
-          90,
-          91
+          74,
+          75
         ],
-        "startSeconds": 338.54,
-        "endSeconds": 367.55,
+        "startSeconds": 272.9,
+        "endSeconds": 309.73,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 114,
+        "startIndex": 85,
+        "endIndex": 104,
+        "cueIndexes": [
+          88,
+          89,
+          90,
+          91,
+          93,
+          94,
+          99,
+          100
+        ],
+        "startSeconds": 329.31,
+        "endSeconds": 407.76,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 108,
         "endIndex": 123,
         "cueIndexes": [
+          111,
+          112,
           117,
           118,
           119
         ],
-        "startSeconds": 433.07,
+        "startSeconds": 416.65999999999997,
         "endSeconds": 466.64,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 143,
+        "startIndex": 139,
         "endIndex": 151,
         "cueIndexes": [
+          142,
+          143,
           146,
           147
         ],
-        "startSeconds": 538.33,
+        "startSeconds": 522.86,
         "endSeconds": 567.74,
         "status": "candidate_only_context_review_required"
       },
@@ -5953,11 +6815,23 @@
         "startSeconds": 709.8,
         "endSeconds": 767.679,
         "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 216,
+        "endIndex": 224,
+        "cueIndexes": [
+          219,
+          220
+        ],
+        "startSeconds": 790.5,
+        "endSeconds": 818.179,
+        "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 5,
+    "reviewLeadCount": 7,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "f059d2b9-ade6-4c1f-a2d8-b510007be9e0": {
     "source": "The Daily Juice",
@@ -5968,7 +6842,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6045,7 +6919,8 @@
     ],
     "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "95c6ea5b-94fe-4897-b4d0-b51b005fb758": {
     "source": "The Daily Juice",
@@ -6056,7 +6931,7 @@
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6069,6 +6944,18 @@
         ],
         "startSeconds": 111.53,
         "endSeconds": 133.15,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 54,
+        "endIndex": 63,
+        "cueIndexes": [
+          57,
+          58,
+          59
+        ],
+        "startSeconds": 162.66899999999998,
+        "endSeconds": 197.019,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6097,13 +6984,16 @@
       },
       {
         "startIndex": 213,
-        "endIndex": 221,
+        "endIndex": 225,
         "cueIndexes": [
           216,
-          217
+          217,
+          219,
+          220,
+          221
         ],
         "startSeconds": 701.09,
-        "endSeconds": 730.1,
+        "endSeconds": 744.98,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6127,15 +7017,39 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 5,
+    "reviewLeadCount": 6,
     "verifiedIds": [
       "DJ-1209-USU",
       "DJ-1209-SJLA-O6",
       "DJ-1209-PITT"
     ],
     "unresolved": [],
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "pit",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 1.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 830,
+        "quotation": "I'll take pit plus one and a half against West Virginia."
+      },
+      {
+        "alias": "Utah State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 856,
+        "quotation": "We're taking Utah State plus six on the road against BYU in that big interstate matchup and the over six between San Jose and the LA Kings in the NHL coming up here for tonight."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "8845c809-ab65-4c72-8352-b515006a365a": {
     "source": "The Daily Juice",
@@ -6146,43 +7060,50 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
       {
-        "startIndex": 96,
+        "startIndex": 89,
         "endIndex": 112,
         "cueIndexes": [
+          92,
+          93,
           99,
           100,
           107,
           108
         ],
-        "startSeconds": 322.58,
+        "startSeconds": 302.0,
         "endSeconds": 386.8,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 118,
-        "endIndex": 126,
+        "startIndex": 115,
+        "endIndex": 128,
         "cueIndexes": [
+          118,
+          119,
           121,
-          122
+          122,
+          123,
+          124
         ],
-        "startSeconds": 404.49,
-        "endSeconds": 435.93,
+        "startSeconds": 395.1,
+        "endSeconds": 442.48,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 141,
+        "startIndex": 140,
         "endIndex": 150,
         "cueIndexes": [
+          143,
           144,
           145,
           146
         ],
-        "startSeconds": 487.59,
+        "startSeconds": 484.65,
         "endSeconds": 524.54,
         "status": "candidate_only_context_review_required"
       },
@@ -6201,8 +7122,21 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Princeton",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -1.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 716,
+        "quotation": "We are going with Princeton laying one and a half on the road against Vermont Rams plus two at home on Thursday night football against the Chiefs under 43 for Kansas City and Los Angeles and Blake Corum over 16 and a half receiving yards he"
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "798828b9-c140-4d54-a90b-b50a01111f0e": {
     "source": "Sharp or Square",
@@ -6213,7 +7147,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6237,6 +7171,17 @@
         ],
         "startSeconds": 127.96,
         "endSeconds": 151.389,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 71,
+        "endIndex": 79,
+        "cueIndexes": [
+          74,
+          75
+        ],
+        "startSeconds": 227.88,
+        "endSeconds": 254.36,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6337,9 +7282,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 10,
+    "reviewLeadCount": 11,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "91a139f2-f97f-4ce0-9a40-b51800610c63": {
     "source": "The Daily Juice",
@@ -6350,7 +7296,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6360,8 +7306,11 @@
         "cueIndexes": [
           34,
           35,
+          40,
           41,
           42,
+          43,
+          44,
           46,
           47,
           51,
@@ -6394,18 +7343,21 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 124,
+        "startIndex": 121,
         "endIndex": 148,
         "cueIndexes": [
+          124,
+          125,
           127,
           128,
           134,
           135,
           136,
+          142,
           143,
           144
         ],
-        "startSeconds": 410.95,
+        "startSeconds": 400.57,
         "endSeconds": 484.42,
         "status": "candidate_only_context_review_required"
       },
@@ -6437,8 +7389,32 @@
       }
     ],
     "reviewLeadCount": 5,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Giants",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 474,
+        "quotation": "Give me the Giants at plus four and a half."
+      },
+      {
+        "alias": "Texans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 672,
+        "quotation": "Give me the Texans minus two at minus 110."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "59084268-ac5e-4782-b341-b4fd0018de8c": {
     "source": "Sharp or Square",
@@ -6449,7 +7425,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6531,6 +7507,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 602,
+        "endIndex": 610,
+        "cueIndexes": [
+          605,
+          606
+        ],
+        "startSeconds": 1881.26,
+        "endSeconds": 1912.86,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 621,
         "endIndex": 631,
         "cueIndexes": [
@@ -6580,15 +7567,17 @@
       },
       {
         "startIndex": 777,
-        "endIndex": 787,
+        "endIndex": 793,
         "cueIndexes": [
           780,
           781,
           782,
-          783
+          783,
+          788,
+          789
         ],
         "startSeconds": 2394.52,
-        "endSeconds": 2423.239,
+        "endSeconds": 2441.2,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6614,9 +7603,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 14,
+    "reviewLeadCount": 15,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "eb125c90-fd81-4073-b2b7-b4fc01113837": {
     "source": "Sharp or Square",
@@ -6627,7 +7617,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6722,6 +7712,22 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 410,
+        "endIndex": 423,
+        "cueIndexes": [
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419
+        ],
+        "startSeconds": 1200.91,
+        "endSeconds": 1240.05,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 427,
         "endIndex": 435,
         "cueIndexes": [
@@ -6733,16 +7739,40 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 445,
+        "endIndex": 453,
+        "cueIndexes": [
+          448,
+          449
+        ],
+        "startSeconds": 1297.46,
+        "endSeconds": 1317.419,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 484,
-        "endIndex": 494,
+        "endIndex": 501,
         "cueIndexes": [
           487,
           488,
           489,
-          490
+          490,
+          496,
+          497
         ],
         "startSeconds": 1393.7,
-        "endSeconds": 1438.899,
+        "endSeconds": 1455.07,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 527,
+        "endIndex": 535,
+        "cueIndexes": [
+          530,
+          531
+        ],
+        "startSeconds": 1528.99,
+        "endSeconds": 1551.49,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6770,9 +7800,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 12,
+    "reviewLeadCount": 15,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "4a0e4820-2a53-4278-91a9-b4fd00662eba": {
     "source": "The Daily Juice",
@@ -6783,7 +7814,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6822,13 +7853,25 @@
       },
       {
         "startIndex": 161,
-        "endIndex": 169,
+        "endIndex": 170,
         "cueIndexes": [
           164,
-          165
+          165,
+          166
         ],
         "startSeconds": 551.82,
-        "endSeconds": 580.97,
+        "endSeconds": 582.88,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 187,
+        "endIndex": 195,
+        "cueIndexes": [
+          190,
+          191
+        ],
+        "startSeconds": 639.61,
+        "endSeconds": 661.72,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6854,11 +7897,23 @@
         "startSeconds": 727.33,
         "endSeconds": 790.39,
         "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 245,
+        "endIndex": 253,
+        "cueIndexes": [
+          248,
+          249
+        ],
+        "startSeconds": 818.59,
+        "endSeconds": 843.19,
+        "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 6,
+    "reviewLeadCount": 8,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "49e4e186-4eab-404a-9c56-b4eb012fa5a9": {
     "source": "The Daily Juice",
@@ -6869,7 +7924,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6922,25 +7977,32 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 276,
-        "endIndex": 284,
-        "cueIndexes": [
-          279,
-          280
-        ],
-        "startSeconds": 770.19,
-        "endSeconds": 794.489,
-        "status": "candidate_only_context_review_required"
-      },
-      {
-        "startIndex": 286,
+        "startIndex": 275,
         "endIndex": 294,
         "cueIndexes": [
+          278,
+          279,
+          280,
+          285,
+          286,
           289,
           290
         ],
-        "startSeconds": 795.25,
+        "startSeconds": 765.41,
         "endSeconds": 813.22,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 307,
+        "endIndex": 318,
+        "cueIndexes": [
+          310,
+          311,
+          313,
+          314
+        ],
+        "startSeconds": 852.47,
+        "endSeconds": 881.08,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6952,6 +8014,18 @@
         ],
         "startSeconds": 891.87,
         "endSeconds": 914.45,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 399,
+        "endIndex": 408,
+        "cueIndexes": [
+          402,
+          403,
+          404
+        ],
+        "startSeconds": 1083.46,
+        "endSeconds": 1104.25,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -6989,13 +8063,14 @@
       },
       {
         "startIndex": 525,
-        "endIndex": 533,
+        "endIndex": 534,
         "cueIndexes": [
           528,
-          529
+          529,
+          530
         ],
         "startSeconds": 1377.74,
-        "endSeconds": 1408.6,
+        "endSeconds": 1411.56,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -7011,19 +8086,33 @@
       },
       {
         "startIndex": 556,
-        "endIndex": 564,
+        "endIndex": 566,
         "cueIndexes": [
           559,
-          560
+          560,
+          561,
+          562
         ],
         "startSeconds": 1461.74,
-        "endSeconds": 1486.27,
+        "endSeconds": 1492.199,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 604,
+        "endIndex": 612,
+        "cueIndexes": [
+          607,
+          608
+        ],
+        "startSeconds": 1578.56,
+        "endSeconds": 1598.49,
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 13,
+    "reviewLeadCount": 15,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "da7b9e8b-fa0e-458a-b24b-b4e8000c10d3": {
     "source": "Sharp or Square",
@@ -7034,7 +8123,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7162,13 +8251,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 947,
+        "startIndex": 945,
         "endIndex": 955,
         "cueIndexes": [
+          948,
+          949,
           950,
           951
         ],
-        "startSeconds": 2885.25,
+        "startSeconds": 2878.1,
         "endSeconds": 2906.44,
         "status": "candidate_only_context_review_required"
       },
@@ -7212,7 +8303,8 @@
     ],
     "reviewLeadCount": 15,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "6516b713-c355-4c4c-beb0-b4f4007363ab": {
     "source": "The Daily Juice",
@@ -7223,7 +8315,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7252,15 +8344,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 176,
+        "startIndex": 171,
         "endIndex": 186,
         "cueIndexes": [
+          174,
+          175,
           179,
           180,
           181,
           182
         ],
-        "startSeconds": 592.44,
+        "startSeconds": 576.59,
         "endSeconds": 637.79,
         "status": "candidate_only_context_review_required"
       },
@@ -7277,8 +8371,32 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "North Carolina",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 14.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 483,
+        "quotation": "Give me North Carolina plus 14 and a half at minus one ten."
+      },
+      {
+        "alias": "Northwestern",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 606,
+        "quotation": "Give me Northwestern plus four."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "0ea628f0-df96-41ba-8532-b4eb01176d85": {
     "source": "Sharp or Square",
@@ -7289,7 +8407,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7397,6 +8515,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 527,
+        "endIndex": 535,
+        "cueIndexes": [
+          530,
+          531
+        ],
+        "startSeconds": 1557.88,
+        "endSeconds": 1578.2,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 561,
         "endIndex": 569,
         "cueIndexes": [
@@ -7436,6 +8565,8 @@
         "cueIndexes": [
           883,
           884,
+          887,
+          888,
           890,
           891,
           892
@@ -7543,9 +8674,22 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 20,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 21,
+    "declarations": [
+      {
+        "alias": "Denver",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3975,
+        "quotation": "I'll take Denver minus four."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "fba1757b-b820-4313-b491-b4f9012b0513": {
     "source": "Sharp or Square",
@@ -7556,7 +8700,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7679,13 +8823,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 1181,
+        "startIndex": 1175,
         "endIndex": 1189,
         "cueIndexes": [
+          1178,
+          1179,
           1184,
           1185
         ],
-        "startSeconds": 3553.4,
+        "startSeconds": 3533.19,
         "endSeconds": 3572.45,
         "status": "candidate_only_context_review_required"
       },
@@ -7725,7 +8871,8 @@
     ],
     "reviewLeadCount": 14,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "8339fb57-17c8-4fc2-b994-b4ee004f3fdb": {
     "source": "The Daily Juice",
@@ -7736,10 +8883,22 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
+      {
+        "startIndex": 26,
+        "endIndex": 35,
+        "cueIndexes": [
+          29,
+          30,
+          31
+        ],
+        "startSeconds": 108.92,
+        "endSeconds": 139.15,
+        "status": "candidate_only_context_review_required"
+      },
       {
         "startIndex": 47,
         "endIndex": 55,
@@ -7809,9 +8968,33 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0
+    "reviewLeadCount": 7,
+    "declarations": [
+      {
+        "alias": "Bucs",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.0,
+        "quotedPrice": -110,
+        "reportedUnits": 1.1,
+        "seconds": 469,
+        "quotation": "We're taking the Bucs plus three at minus 110 for 1.1 units."
+      },
+      {
+        "alias": "the 49ers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 610,
+        "quotation": "I'll lay the two and a half with the 49ers."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "bfa51ec1-219b-4e31-9881-b4ec00557f85": {
     "source": "The Daily Juice",
@@ -7822,7 +9005,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7883,8 +9066,32 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "the Celtics",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 485,
+        "quotation": "I'll lay the 2.5 with the Celtics."
+      },
+      {
+        "alias": "Boston Celtics",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 535,
+        "quotation": "I'll take the Boston Celtics laying two and a half at the Knicks."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "5fc18c61-762f-4a4c-bae8-b4fc006e2ef2": {
     "source": "The Daily Juice",
@@ -7895,7 +9102,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7957,6 +9164,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 277,
+        "endIndex": 285,
+        "cueIndexes": [
+          280,
+          281
+        ],
+        "startSeconds": 878.39,
+        "endSeconds": 913.03,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 293,
         "endIndex": 301,
         "cueIndexes": [
@@ -7968,9 +9186,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 6,
+    "reviewLeadCount": 7,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "f7b07996-7f38-40ba-adbe-b4f90065dcd8": {
     "source": "The Daily Juice",
@@ -7981,7 +9200,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8020,15 +9239,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 130,
+        "startIndex": 123,
         "endIndex": 140,
         "cueIndexes": [
+          126,
+          127,
           133,
           134,
           135,
           136
         ],
-        "startSeconds": 453.33,
+        "startSeconds": 430.87,
         "endSeconds": 489.91,
         "status": "candidate_only_context_review_required"
       },
@@ -8063,7 +9284,8 @@
     ],
     "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "78feb3e1-80cd-40ee-ac92-b4ef0008f0e3": {
     "source": "Sharp or Square",
@@ -8074,7 +9296,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8133,6 +9355,17 @@
         ],
         "startSeconds": 1215.83,
         "endSeconds": 1247.199,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 409,
+        "endIndex": 417,
+        "cueIndexes": [
+          412,
+          413
+        ],
+        "startSeconds": 1272.43,
+        "endSeconds": 1294.23,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -8195,14 +9428,29 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 698,
+        "endIndex": 708,
+        "cueIndexes": [
+          701,
+          702,
+          703,
+          704
+        ],
+        "startSeconds": 2099.96,
+        "endSeconds": 2135.91,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 757,
-        "endIndex": 765,
+        "endIndex": 769,
         "cueIndexes": [
           760,
-          761
+          761,
+          764,
+          765
         ],
         "startSeconds": 2297.58,
-        "endSeconds": 2323.84,
+        "endSeconds": 2332.87,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -8265,9 +9513,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 16,
+    "reviewLeadCount": 18,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "085f93e1-1ee4-4726-a0d2-b4e80050e25d": {
     "source": "The Daily Juice",
@@ -8278,7 +9527,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8341,14 +9590,16 @@
       },
       {
         "startIndex": 162,
-        "endIndex": 171,
+        "endIndex": 179,
         "cueIndexes": [
           165,
           166,
-          167
+          167,
+          174,
+          175
         ],
         "startSeconds": 550.85,
-        "endSeconds": 573.48,
+        "endSeconds": 599.77,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -8365,7 +9616,8 @@
     ],
     "reviewLeadCount": 7,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "86e9a17a-f0dd-4f0c-aabd-b4fa00617d55": {
     "source": "The Daily Juice",
@@ -8376,7 +9628,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8432,8 +9684,21 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "SMU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 584,
+        "quotation": "We're going with SMU laying 5.5 at home tonight."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "b6f943fc-88a5-4156-a250-b4f3005363d9": {
     "source": "The Daily Juice",
@@ -8444,7 +9709,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8510,7 +9775,8 @@
     ],
     "reviewLeadCount": 5,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "1b41a267-bef7-46e0-acc1-b4ef005581dd": {
     "source": "The Daily Juice",
@@ -8521,7 +9787,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8586,17 +9852,19 @@
       },
       {
         "startIndex": 123,
-        "endIndex": 138,
+        "endIndex": 142,
         "cueIndexes": [
           126,
           127,
           129,
           130,
           133,
-          134
+          134,
+          137,
+          138
         ],
         "startSeconds": 425.39,
-        "endSeconds": 491.5,
+        "endSeconds": 503.57,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -8642,7 +9910,8 @@
     ],
     "reviewLeadCount": 9,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "53324245-02e0-4788-8430-b4e70051726b": {
     "source": "The Daily Juice",
@@ -8653,7 +9922,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8719,8 +9988,21 @@
       }
     ],
     "reviewLeadCount": 5,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "points for Dallas",
+        "opponentAlias": "Green Bay",
+        "market": "totals",
+        "direction": "over",
+        "line": 53.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 561,
+        "quotation": "We're going with points for Dallas and Green Bay over 53 and a half."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "35cdab2c-96f7-4c89-be6a-b4f8006cbf3c": {
     "source": "The Daily Juice",
@@ -8731,7 +10013,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8747,13 +10029,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 56,
+        "startIndex": 53,
         "endIndex": 64,
         "cueIndexes": [
+          56,
+          57,
           59,
           60
         ],
-        "startSeconds": 235.03,
+        "startSeconds": 222.82,
         "endSeconds": 266.56,
         "status": "candidate_only_context_review_required"
       },
@@ -8769,9 +10053,10 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 145,
+        "startIndex": 144,
         "endIndex": 163,
         "cueIndexes": [
+          147,
           148,
           149,
           150,
@@ -8781,14 +10066,15 @@
           158,
           159
         ],
-        "startSeconds": 542.62,
+        "startSeconds": 541.04,
         "endSeconds": 612.449,
         "status": "candidate_only_context_review_required"
       }
     ],
     "reviewLeadCount": 4,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "ffd95af8-8eef-4ca3-89d7-b4f0011f2a2d": {
     "source": "Sharp or Square",
@@ -8799,7 +10085,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8872,6 +10158,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 355,
+        "endIndex": 363,
+        "cueIndexes": [
+          358,
+          359
+        ],
+        "startSeconds": 1160.27,
+        "endSeconds": 1184.939,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 480,
         "endIndex": 494,
         "cueIndexes": [
@@ -8920,6 +10217,17 @@
         ],
         "startSeconds": 1895.21,
         "endSeconds": 1924.14,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 705,
+        "endIndex": 713,
+        "cueIndexes": [
+          708,
+          709
+        ],
+        "startSeconds": 2223.219,
+        "endSeconds": 2244.02,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -9021,9 +10329,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 18,
+    "reviewLeadCount": 20,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "4120a890-cc33-4150-862d-b4f6005e707e": {
     "source": "The Daily Juice",
@@ -9034,7 +10343,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9098,8 +10407,21 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Bruins",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 802,
+        "quotation": "And we're going with the Bruins on the money line against the Vegas Golden Knights here."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "26679cd0-bf4d-4660-9850-b4ee01019951": {
     "source": "Sharp or Square",
@@ -9110,7 +10432,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9166,9 +10488,11 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 201,
+        "startIndex": 193,
         "endIndex": 219,
         "cueIndexes": [
+          196,
+          197,
           204,
           205,
           210,
@@ -9177,7 +10501,7 @@
           214,
           215
         ],
-        "startSeconds": 623.42,
+        "startSeconds": 604.9,
         "endSeconds": 669.8,
         "status": "candidate_only_context_review_required"
       },
@@ -9312,7 +10636,8 @@
     ],
     "reviewLeadCount": 16,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "e27c1b23-b776-47bc-a0a9-b4e9005c7efe": {
     "source": "The Daily Juice",
@@ -9323,10 +10648,33 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
+      {
+        "startIndex": 33,
+        "endIndex": 41,
+        "cueIndexes": [
+          36,
+          37
+        ],
+        "startSeconds": 110.7,
+        "endSeconds": 137.38,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 106,
+        "endIndex": 115,
+        "cueIndexes": [
+          109,
+          110,
+          111
+        ],
+        "startSeconds": 364.04,
+        "endSeconds": 393.94,
+        "status": "candidate_only_context_review_required"
+      },
       {
         "startIndex": 150,
         "endIndex": 158,
@@ -9336,6 +10684,17 @@
         ],
         "startSeconds": 498.26,
         "endSeconds": 523.929,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 168,
+        "endIndex": 176,
+        "cueIndexes": [
+          171,
+          172
+        ],
+        "startSeconds": 550.429,
+        "endSeconds": 570.239,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -9361,9 +10720,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 3,
+    "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "5c9af286-86d1-490c-8158-b4f70135ba30": {
     "source": "Sharp or Square",
@@ -9374,10 +10734,22 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
+      {
+        "startIndex": 4,
+        "endIndex": 13,
+        "cueIndexes": [
+          7,
+          8,
+          9
+        ],
+        "startSeconds": 16.12,
+        "endSeconds": 45.09,
+        "status": "candidate_only_context_review_required"
+      },
       {
         "startIndex": 86,
         "endIndex": 94,
@@ -9555,6 +10927,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 1036,
+        "endIndex": 1044,
+        "cueIndexes": [
+          1039,
+          1040
+        ],
+        "startSeconds": 3180.54,
+        "endSeconds": 3205.259,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 1051,
         "endIndex": 1059,
         "cueIndexes": [
@@ -9624,9 +11007,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 21,
+    "reviewLeadCount": 23,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "d4dcee9c-aa11-4476-b433-b4ea0056edd2": {
     "source": "The Daily Juice",
@@ -9637,7 +11021,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9692,8 +11076,21 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Orlando",
+        "opponentAlias": "Atlanta",
+        "market": "totals",
+        "direction": "over",
+        "line": 235.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 608,
+        "quotation": "We're going with Orlando and Atlanta over 235."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "e4a9f0a1-b705-4e89-9248-b4f6001871f9": {
     "source": "Sharp or Square",
@@ -9704,7 +11101,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9899,7 +11296,8 @@
     ],
     "reviewLeadCount": 16,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "cb9a86d7-df82-49d1-92e0-b4e6005ba21e": {
     "source": "The Daily Juice",
@@ -9910,7 +11308,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9992,7 +11390,8 @@
     ],
     "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "89c7dd4a-4c4d-406e-8628-b4fe0136c336": {
     "source": "Sharp or Square",
@@ -10003,7 +11402,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10058,15 +11457,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 325,
+        "startIndex": 319,
         "endIndex": 340,
         "cueIndexes": [
+          322,
+          323,
           328,
           329,
           335,
           336
         ],
-        "startSeconds": 1050.74,
+        "startSeconds": 1030.05,
         "endSeconds": 1113.84,
         "status": "candidate_only_context_review_required"
       },
@@ -10215,7 +11616,8 @@
     ],
     "reviewLeadCount": 17,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "bcdc6bc0-e1e3-481d-836a-b4e9012a5c36": {
     "source": "Sharp or Square",
@@ -10226,7 +11628,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10254,13 +11656,15 @@
       },
       {
         "startIndex": 186,
-        "endIndex": 194,
+        "endIndex": 200,
         "cueIndexes": [
           189,
-          190
+          190,
+          195,
+          196
         ],
         "startSeconds": 655.22,
-        "endSeconds": 677.969,
+        "endSeconds": 694.88,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -10316,6 +11720,17 @@
         ],
         "startSeconds": 1652.47,
         "endSeconds": 1694.92,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 553,
+        "endIndex": 561,
+        "cueIndexes": [
+          556,
+          557
+        ],
+        "startSeconds": 1781.88,
+        "endSeconds": 1804.28,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -10512,9 +11927,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 25,
+    "reviewLeadCount": 26,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "a08d9b6c-5fdb-4959-95f4-b4f50111878d": {
     "source": "Sharp or Square",
@@ -10525,7 +11941,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10556,13 +11972,16 @@
       },
       {
         "startIndex": 72,
-        "endIndex": 80,
+        "endIndex": 86,
         "cueIndexes": [
           75,
-          76
+          76,
+          80,
+          81,
+          82
         ],
         "startSeconds": 238.02,
-        "endSeconds": 273.11,
+        "endSeconds": 289.669,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -10707,7 +12126,8 @@
     ],
     "reviewLeadCount": 14,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "993f8951-03f6-45ca-807d-b4f7006730dc": {
     "source": "The Daily Juice",
@@ -10718,19 +12138,21 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
       {
         "startIndex": 120,
-        "endIndex": 128,
+        "endIndex": 134,
         "cueIndexes": [
           123,
-          124
+          124,
+          129,
+          130
         ],
         "startSeconds": 411.88,
-        "endSeconds": 439.75,
+        "endSeconds": 465.52,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -10773,8 +12195,21 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Pittsburgh to come here",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": -105,
+        "reportedUnits": 1.05,
+        "seconds": 629,
+        "quotation": "Give me Pittsburgh to come here on the money line at minus 105 for 1.05 units."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "o5quOW2G26qnfi83hKGo2ktO5rdUUGrB": {
     "source": "Kickoff with Boomer and Valenti",
@@ -10785,7 +12220,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10823,13 +12258,15 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 156,
+        "startIndex": 150,
         "endIndex": 164,
         "cueIndexes": [
+          153,
+          154,
           159,
           160
         ],
-        "startSeconds": 409.49,
+        "startSeconds": 391.57,
         "endSeconds": 434.53,
         "status": "candidate_only_context_review_required"
       },
@@ -10842,6 +12279,18 @@
         ],
         "startSeconds": 457.61,
         "endSeconds": 490.49,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 199,
+        "endIndex": 208,
+        "cueIndexes": [
+          202,
+          203,
+          204
+        ],
+        "startSeconds": 541.09,
+        "endSeconds": 578.09,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -10916,9 +12365,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 11,
+    "reviewLeadCount": 12,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "89d7925f-c96f-4469-bb5b-b4fe0072b851": {
     "source": "The Daily Juice",
@@ -10929,7 +12379,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10956,13 +12406,25 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 125,
+        "startIndex": 83,
+        "endIndex": 91,
+        "cueIndexes": [
+          86,
+          87
+        ],
+        "startSeconds": 277.98,
+        "endSeconds": 306.39,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 124,
         "endIndex": 133,
         "cueIndexes": [
+          127,
           128,
           129
         ],
-        "startSeconds": 408.48,
+        "startSeconds": 404.65999999999997,
         "endSeconds": 435.95,
         "status": "candidate_only_context_review_required"
       },
@@ -11002,9 +12464,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 6,
+    "reviewLeadCount": 7,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "33eafeba-e4cd-469a-8e5a-b4f5005ca7bc": {
     "source": "The Daily Juice",
@@ -11015,7 +12478,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11077,8 +12540,21 @@
       }
     ],
     "reviewLeadCount": 5,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Falcons",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 723,
+        "quotation": "We're taking the Falcons at plus two and a half on the road against the Bucs."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "cc5447a8-914d-488b-8c59-b4f201188047": {
     "source": "Sharp or Square",
@@ -11089,7 +12565,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11136,6 +12612,17 @@
         ],
         "startSeconds": 767.05,
         "endSeconds": 790.03,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 304,
+        "endIndex": 312,
+        "cueIndexes": [
+          307,
+          308
+        ],
+        "startSeconds": 919.69,
+        "endSeconds": 957.27,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -11413,9 +12900,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 26,
+    "reviewLeadCount": 27,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "39df3440-5b38-4e7c-b8b6-b4e701025c91": {
     "source": "Sharp or Square",
@@ -11426,7 +12914,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11458,6 +12946,7 @@
         "cueIndexes": [
           95,
           96,
+          101,
           102,
           103
         ],
@@ -11477,6 +12966,17 @@
         ],
         "startSeconds": 451.33,
         "endSeconds": 511.13,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 272,
+        "endIndex": 280,
+        "cueIndexes": [
+          275,
+          276
+        ],
+        "startSeconds": 851.83,
+        "endSeconds": 882.42,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -11633,9 +13133,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 16,
+    "reviewLeadCount": 17,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "910b4875-a23d-4ac0-a000-b4f2005d58cb": {
     "source": "The Daily Juice",
@@ -11646,7 +13147,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11717,14 +13218,16 @@
       },
       {
         "startIndex": 277,
-        "endIndex": 286,
+        "endIndex": 288,
         "cueIndexes": [
           280,
           281,
-          282
+          282,
+          283,
+          284
         ],
         "startSeconds": 896.23,
-        "endSeconds": 927.89,
+        "endSeconds": 935.72,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -11739,9 +13242,10 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 323,
+        "startIndex": 322,
         "endIndex": 349,
         "cueIndexes": [
+          325,
           326,
           327,
           328,
@@ -11754,14 +13258,38 @@
           344,
           345
         ],
-        "startSeconds": 1064.14,
+        "startSeconds": 1062.119,
         "endSeconds": 1138.69,
         "status": "candidate_only_context_review_required"
       }
     ],
     "reviewLeadCount": 8,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Kings",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1078,
+        "quotation": "Give me the Kings plus five and a half on the road against the Pelicans."
+      },
+      {
+        "alias": "Kings",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1092,
+        "quotation": "Give me the Kings at plus five and a half on the road against the Pelicans coming up here for tonight."
+      }
+    ],
+    "explicitCandidates": 2,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "8fd932c6-c138-4c8a-b3f0-b4ed0073743c": {
     "source": "The Daily Juice",
@@ -11772,7 +13300,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11827,6 +13355,20 @@
         "status": "candidate_only_context_review_required"
       },
       {
+        "startIndex": 126,
+        "endIndex": 137,
+        "cueIndexes": [
+          129,
+          130,
+          131,
+          132,
+          133
+        ],
+        "startSeconds": 382.62,
+        "endSeconds": 420.3,
+        "status": "candidate_only_context_review_required"
+      },
+      {
         "startIndex": 153,
         "endIndex": 161,
         "cueIndexes": [
@@ -11846,6 +13388,19 @@
         ],
         "startSeconds": 510.89,
         "endSeconds": 541.75,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 181,
+        "endIndex": 191,
+        "cueIndexes": [
+          184,
+          185,
+          186,
+          187
+        ],
+        "startSeconds": 556.14,
+        "endSeconds": 579.81,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -11874,9 +13429,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 8,
+    "reviewLeadCount": 10,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "0b8989eb-a735-4b25-b090-b4f0005b2d7f": {
     "source": "The Daily Juice",
@@ -11887,7 +13443,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11983,8 +13539,21 @@
       }
     ],
     "reviewLeadCount": 7,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Bruins on the puck line at plus 1",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 1.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 547,
+        "quotation": "Give me the Bruins on the puck line at plus one plus one and a half goals."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "76a8c8e6-daeb-4a5b-9dbc-b4fb008598fa": {
     "source": "The Daily Juice",
@@ -11995,7 +13564,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12026,15 +13595,17 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 102,
+        "startIndex": 100,
         "endIndex": 112,
         "cueIndexes": [
+          103,
+          104,
           105,
           106,
           107,
           108
         ],
-        "startSeconds": 364.49,
+        "startSeconds": 359.05,
         "endSeconds": 401.59000000000003,
         "status": "candidate_only_context_review_required"
       },
@@ -12048,6 +13619,17 @@
         ],
         "startSeconds": 491.76,
         "endSeconds": 530.12,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 150,
+        "endIndex": 158,
+        "cueIndexes": [
+          153,
+          154
+        ],
+        "startSeconds": 530.16,
+        "endSeconds": 564.07,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -12066,9 +13648,10 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 5,
+    "reviewLeadCount": 6,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "5b89e66e-f3b2-4f24-a26d-b4f100525335": {
     "source": "The Daily Juice",
@@ -12079,31 +13662,34 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
       {
         "startIndex": 60,
-        "endIndex": 68,
+        "endIndex": 69,
         "cueIndexes": [
           63,
-          64
+          64,
+          65
         ],
         "startSeconds": 218.42000000000002,
-        "endSeconds": 253.01,
+        "endSeconds": 260.47,
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 76,
+        "startIndex": 74,
         "endIndex": 87,
         "cueIndexes": [
+          77,
+          78,
           79,
           80,
           82,
           83
         ],
-        "startSeconds": 283.4,
+        "startSeconds": 276.32,
         "endSeconds": 327.68,
         "status": "candidate_only_context_review_required"
       },
@@ -12148,8 +13734,21 @@
       }
     ],
     "reviewLeadCount": 5,
-    "declarations": [],
-    "explicitCandidates": 0
+    "declarations": [
+      {
+        "alias": "Philadelphia",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 542,
+        "quotation": "We're taking Philadelphia minus four and a half in the NBA."
+      }
+    ],
+    "explicitCandidates": 1,
+    "blocker": "Independent schedule coverage incomplete"
   },
   "8sTtFJMKxbo7xDE9e0jLDKxAhX5ujdku": {
     "source": "Kickoff with Boomer and Valenti",
@@ -12160,7 +13759,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 4,
+    "candidateVersion": 5,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12212,14 +13811,16 @@
         "status": "candidate_only_context_review_required"
       },
       {
-        "startIndex": 118,
+        "startIndex": 113,
         "endIndex": 127,
         "cueIndexes": [
+          116,
+          117,
           121,
           122,
           123
         ],
-        "startSeconds": 278.69,
+        "startSeconds": 264.69,
         "endSeconds": 300.19,
         "status": "candidate_only_context_review_required"
       },
@@ -12258,19 +13859,12 @@
       },
       {
         "startIndex": 188,
-        "endIndex": 196,
-        "cueIndexes": [
-          191,
-          192
-        ],
-        "startSeconds": 472.43,
-        "endSeconds": 493.95,
-        "status": "candidate_only_context_review_required"
-      },
-      {
-        "startIndex": 202,
         "endIndex": 219,
         "cueIndexes": [
+          191,
+          192,
+          198,
+          199,
           205,
           206,
           209,
@@ -12278,7 +13872,7 @@
           214,
           215
         ],
-        "startSeconds": 505.47,
+        "startSeconds": 472.43,
         "endSeconds": 581.83,
         "status": "candidate_only_context_review_required"
       },
@@ -12344,8 +13938,9 @@
         "status": "candidate_only_context_review_required"
       }
     ],
-    "reviewLeadCount": 15,
+    "reviewLeadCount": 14,
     "declarations": [],
-    "explicitCandidates": 0
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   }
 }
