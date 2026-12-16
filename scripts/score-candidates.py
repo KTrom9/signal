@@ -68,6 +68,10 @@ def apply_settlements(data,verified):
    c=verified.get(call.get("id"))
    if c:call.update(result=c["result"],status="settled",scoreUrl=c["scoreUrl"])
  return data
+def scoreboard_url(sport,day):
+ params={"dates":day.replace("-",""),"limit":500}
+ if sport in ("NCAAF","NCAAB"):params["groups"]=50
+ return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
 def main(path):
  d=json.loads(pathlib.Path(path).read_text())
  pending=d.get("pendingPicks",[])
@@ -81,7 +85,7 @@ def main(path):
   if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
   key=(p["sport"],p["gameDate"])
   if key not in cache:
-   url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[key[0]]+"/scoreboard?"+urllib.parse.urlencode({"dates":key[1].replace("-",""),"groups":50,"limit":500})
+   url=scoreboard_url(*key)
    try:
     req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
     with urllib.request.urlopen(req,timeout=15) as res:
@@ -92,7 +96,7 @@ def main(path):
     errors.append({"sport":key[0],"date":key[1],"error":str(ex)[:200]});cache[key]=[]
   candidate=settle(p,cache[key])
   if candidate:
-   if candidate["scoreUrl"]=="https://www.espn.com/":candidate["scoreUrl"]="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[key[0]]+"/scoreboard?"+urllib.parse.urlencode({"dates":key[1].replace("-",""),"groups":50,"limit":500})
+   if candidate["scoreUrl"]=="https://www.espn.com/":candidate["scoreUrl"]=scoreboard_url(*key)
    result[p["id"]]=candidate
  BASE.mkdir(parents=True,exist_ok=True)
  oldpath.write_text(json.dumps({"checkedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"candidates":result,"errors":errors},indent=2)+"\n")

@@ -8,6 +8,13 @@ LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketb
 SOURCES={"The Daily Juice","Sharp or Square","Kickoff with Boomer and Valenti"}
 def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
+def completed(ep):
+ return ep.get("complete") is True or ("complete" not in ep and ep.get("status")=="machine_transcript_unreviewed" and bool(ep.get("segments")) and bool(ep.get("transcribedAt")))
+def normalize_episode(ep):
+ ep=dict(ep)
+ if completed(ep) and not ep.get("date") and ep.get("publishedAt"):
+  ep["date"]=iso(ep["publishedAt"]).astimezone(ET).date().isoformat()
+ return ep
 def sentences(segments):
  # Join contiguous cues belonging to the same speaker; preserve starting timestamp.
  # Split at sentence boundaries, not decimals; trailing clauses still require explicit evidence.
@@ -46,13 +53,13 @@ def spoken(s):
  s=re.sub(r"(\d+)\s+(?:and\s+)?(?:a\s+)?half\b",r"\1.5",s,flags=re.I)
  s=re.sub(r"(\d+)\s+point\s+(\d)\b",r"\1.\2",s,flags=re.I)
  return s
-NUM=r"\d{1,3}(?:\.\d+)?"
+NUM=r"\d{1,3}(?:\.\d+)?(?!\d|\.\d)"
 TEAM=r"[A-Za-z][A-Za-z0-9 .&'’-]{1,55}?"
 SIGN=r"(?:minus|plus|laying|[+-])"
-TAIL=r"(?=\s*(?:$|[.,;!?]|\bat\b|\bhere\b|\btonight\b|\btoday\b|\bagainst\b|\bup against\b|\bon the road\b|\bin\b|\bfor\b|\bto beat\b|\bbecause\b|\bpoints?\b|\(-|\(\+))"
+TAIL=r"(?=\s*(?:$|[.,;!?]|\bat\b|\bhere\b|\btonight\b|\btoday\b|\bagainst\b|\bup against\b|\bon the road\b|\bin\b|\bfor\b|\bto beat\b|\bbecause\b|\bpoints?\b|\bas well\b|\bto cover\b|\bon (?:Sunday|Monday|Thursday|Friday|Saturday|Tuesday|Wednesday)\b|\band the (?:over|under)\b|\(-|\(\+))"
 RECAP_FRAME=re.compile(r"^(?:(?:so|now|okay)[, ]+)?(?:here (?:are|were)|let's recap|recapping|looking back at|a recap of).{0,100}\b(?:yesterday|last (?:week|night|game))\b",re.I)
 def declarations(episode):
- if episode.get("complete") is not True:return []
+ if not completed(episode):return []
  found=[]
  rows=list(sentences(episode.get("segments",[])))
  for i,(stamp,original) in enumerate(rows):
@@ -64,17 +71,22 @@ def declarations(episode):
   context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500]
   body=spoken(raw[cue.end():]).strip()
   body=re.sub(r"^(?:the\s+)","",body,flags=re.I)
-  if re.search(r"\b(?:laying|lay)\s*$",cue[0],re.I) and re.match(r"\d",body):body="laying "+body
+  if re.search(r"\b(?:laying|lay)\s*$",cue[0],re.I):
+   body=re.sub(r"^the\s+(?=\d)","",body,flags=re.I)
+   if re.match(r"\d",body):body="laying "+body
+  body=re.sub(r"\bhere(?=\s+at\s+(?:plus|minus|[+-]))","",body,flags=re.I)
+  body=re.sub(r"\s+"," ",body).strip()
   # An explicit signed line or direction is mandatory; don't infer puck line sign.
   candidates=[]
   for market,pat in [
    ("team total",rf"^({TEAM})\s+team total\s+(over|under)\s+({NUM}){TAIL}"),
-   ("totals",rf"^({TEAM})\s*(?:,| versus | vs\.? | at | and | against )\s*({TEAM})\s*,?\s+(over|under)\s+({NUM}){TAIL}"),
+
    ("moneyline",rf"^({TEAM})\s+(?:on\s+the\s+)?money\s*line{TAIL}"),
    ("puck line",rf"^({TEAM})\s+(?:on\s+the\s+)?puck line\s+({SIGN})\s*({NUM}){TAIL}"),
    ("run line",rf"^({TEAM})\s+(?:on\s+the\s+)?run line\s+({SIGN})\s*({NUM}){TAIL}"),
+   ("spreads",rf"^({SIGN})\s*({NUM})\s+(?:points?\s+)?with\s+({TEAM}){TAIL}"),
    ("spreads",rf"^({TEAM})\s+(?:at\s+)?({SIGN})\s*({NUM}){TAIL}"),
-   ("spreads",rf"^({SIGN})\s*({NUM})\s+(?:points?\s+)?with\s+({TEAM}){TAIL}")]:
+   ("totals",rf"^({TEAM})\s*(?:,| versus | vs\.? | at | and | against )\s*({TEAM})\s*,?\s+(over|under)\s+({NUM}){TAIL}")]:
    m=re.search(pat,body,re.I)
    if not m:continue
    v=m.groups();alias=v[0].strip();direction=None;opponent=None;line=None
@@ -87,6 +99,8 @@ def declarations(episode):
     if not 0<abs(line)<=45:continue
     if market in ("puck line","run line") and abs(line)!=1.5:continue
    if line is not None and (not 0<abs(line)<=400 or abs(line*2-round(line*2))>1e-9):continue
+   alias=re.sub(r"^the\s+","",alias,flags=re.I).strip()
+   if norm(alias) in {"them","it","him","her","us","points","thepoints"}:continue
    suffix=body[m.end():]
    pm=re.match(r"\s*(?:points?\s*)?(?:at\s+)?\(?\s*(minus|plus|[+-])\s*(\d{3,4})\b",suffix,re.I)
    price=(int(pm[2])*(1 if pm[1].lower() in ("plus","+") else -1)) if pm else None
@@ -94,6 +108,13 @@ def declarations(episode):
    um=re.search(r"\bfor\s+(\d+(?:\.\d+)?)\s+units?\b",suffix,re.I)
    units=float(um[1]) if um else None
    candidates.append({"alias":alias,"opponentAlias":opponent,"market":market,"direction":direction,"line":line,"quotedPrice":price,"reportedUnits":units,"seconds":max(0,int(stamp)),"quotation":original[:240],"context":context})
+   # Only an explicit conjoined full-game total is a second selection.
+   if market=="spreads":
+    second=re.match(r"\s+and the (over|under)\s+("+NUM+r")"+TAIL,suffix,re.I)
+    if second:
+     total=float(second[2])
+     if 0<total<=400 and abs(total*2-round(total*2))<1e-9:
+      candidates.append(dict(candidates[-1],market="totals",direction=second[1].lower(),line=total,quotedPrice=None,reportedUnits=None))
    break
   # Multiple independent bets in one card are not assumed to be separate official plays.
   found.extend(candidates)
@@ -102,7 +123,7 @@ def declarations(episode):
 # Include nearby context and keep all full transcripts accessible to reviewers.
 REVIEW_CUE=re.compile(r"\b(?:give me|i like|i(?:'ll| will) (?:lay|take|play|bet|ride)|i(?:'m| am) (?:taking|playing|betting|laying|going with)|we(?:'re| are) (?:taking|playing|betting|laying|going with)|(?:my|our|the) (?:official |best )?(?:picks?|bets?|plays?|selections?|card)|pick of the day|plays for (?:us|today)|(?:over|under|plus|minus)\s+(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b))\b",re.I)
 def review_leads(episode):
- if episode.get("complete") is not True:return []
+ if not completed(episode):return []
  rows=episode.get("segments",[])
  hits=[]
  for i,row in enumerate(rows):
@@ -125,9 +146,12 @@ def review_leads(episode):
 def review_window(day,now):
  today=now.astimezone(ET).date()
  return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
+def scoreboard_url(sport,day):
+ params={"dates":day.strftime("%Y%m%d"),"limit":500}
+ if sport in ("NCAAF","NCAAB"):params["groups"]=50
+ return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
 def schedule(sport,day):
- # Use the same single-day endpoint as the independently working score collector.
- url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode({"dates":day.strftime("%Y%m%d"),"groups":50,"limit":500})
+ url=scoreboard_url(sport,day)
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
  with urllib.request.urlopen(req,timeout=12) as res:
   raw=res.read(12*1024*1024+1)
@@ -244,10 +268,10 @@ def main(root,transcript_root,queue_path):
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
  changed=False;cache={};evaluated=0;new_count=0;candidate_count=0
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
- episodes=[(path,json.loads(path.read_text(encoding="utf-8"))) for path in paths]
+ episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
  for path,ep in sorted(episodes,key=lambda pair:pair[1].get("publishedAt",""),reverse=True):
   guid=ep.get("guid")
-  if not guid or ep.get("source") not in SOURCES or ep.get("complete") is not True:continue
+  if not guid or ep.get("source") not in SOURCES or not completed(ep) or not ep.get("date"):continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
   active=review_window(ep["date"],now)
@@ -256,12 +280,12 @@ def main(root,transcript_root,queue_path):
    continue
   prior=queue.get(guid,{})
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
-  if prior.get("candidateVersion")==6 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
+  if prior.get("candidateVersion")==7 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
   evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=6
+  item["candidateVersion"]=7
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -289,7 +313,7 @@ def main(root,transcript_root,queue_path):
   constraint=sorted(title_hint) if len(title_hint)==1 else []
   if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):constraint=["NFL"]
   if constraint:sports=constraint
-  events=[];failures=[];event_keys=set()
+  events=[];failures=[];event_keys=set();coverage={}
   for sport in sports:
    days=1 if ep["source"]=="The Daily Juice" else 8
    for offset in range(days):
@@ -298,12 +322,14 @@ def main(root,transcript_root,queue_path):
     try:
      if key not in cache:cache[key]=schedule(sport,day)
      rows,url=cache[key]
+     coverage[sport]=coverage.get(sport,0)+len(rows)
      for e in rows:
       event_key=(sport,str(e.get("id")))
       if event_key in event_keys:continue
       event_keys.add(event_key);events.append((sport,e,url))
     except Exception as ex:
      failures.append({"sport":sport,"date":day.isoformat(),"error":str(ex)[:160]})
+  item["scheduleCoverage"]=coverage
   if failures:
    item["scheduleErrors"]=failures
    item["blocker"]="Independent schedule coverage incomplete"
@@ -312,7 +338,7 @@ def main(root,transcript_root,queue_path):
   calls=[]
   item["evaluationComplete"]=True
   for c in candidates:
-   result=match(dict(c,sameDay=ep["source"]=="The Daily Juice",sportConstraint=constraint,requireContext=True),events,now,iso(ep["publishedAt"]))
+   result=match(dict(c,context=c.get("context","")+" "+title,sameDay=ep["source"]=="The Daily Juice",sportConstraint=constraint,requireContext=True),events,now,iso(ep["publishedAt"]))
    if not result:
     item.setdefault("unresolvedCandidates",[]).append(c);continue
    sport,event,team,opp,start,url=result

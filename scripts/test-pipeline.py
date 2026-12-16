@@ -134,6 +134,9 @@ class PipelineTests(unittest.TestCase):
    rows,url=self.q.schedule("NFL",day)
    self.assertEqual(rows,[])
    self.assertIn("dates=20261213&",url)
+   self.assertNotIn("groups=",url)
+   self.assertIn("groups=50",self.q.scoreboard_url("NCAAB",day))
+   self.assertEqual(g.scoreboard_url("NFL","2026-12-13"),url)
    self.assertEqual(get.call_args.args[0].full_url,url)
  def test_cross_sport_wrong_opponent_rejected(self):
   pub=self.q.iso("2026-11-15T12:00:00Z")
@@ -145,4 +148,18 @@ class PipelineTests(unittest.TestCase):
   e["id"]="correct"
   e["competitions"][0]["competitors"]=[{"team":{"displayName":"Cincinnati Bengals","name":"Bengals"}},{"team":{"displayName":"Pittsburgh Steelers","name":"Steelers"}}]
   self.assertEqual(self.q.match(c,[("NFL",e,"https://example.invalid")],now,pub)[2],"Cincinnati Bengals")
+ def test_fractional_line_not_truncated(self):
+  ep={"complete":True,"segments":[{"start":1,"text":"Give me the Bengals minus three and a half on Sunday night football against the Steelers."},{"start":4,"text":"I'm laying the three with the Chargers at minus 110."},{"start":8,"text":"I'm taking the Seahawks at minus 6.5 and the under 51.5."}]}
+  rows=self.q.declarations(ep)
+  self.assertEqual([(x["alias"],x["market"],x["line"]) for x in rows],[("Bengals","spreads",-3.5),("Chargers","spreads",-3),("Seahawks","spreads",-6.5),("Seahawks","totals",51.5)])
+ def test_legacy_transcript(self):
+  ep={"status":"machine_transcript_unreviewed","transcribedAt":"2026-12-15T18:00:00Z","publishedAt":"2026-12-11T15:01:00Z","segments":[{"start":1,"text":"Give me the Bills plus three."}]}
+  self.assertTrue(self.q.completed(ep))
+  self.assertEqual(self.q.normalize_episode(ep)["date"],"2026-12-11")
+  self.assertEqual(len(self.q.declarations(ep)),1)
+  self.assertFalse(self.q.completed(dict(ep,complete=False)))
+  self.assertFalse(self.q.completed(dict(ep,status="machine_transcript_partial")))
+ def test_no_fractional_prefix_or_pronoun(self):
+  ep={"complete":True,"segments":[{"start":1,"text":"Give me the Bills minus 3.5 unrelated words."},{"start":5,"text":"I will bet them at plus 2.5 as well."}]}
+  self.assertEqual(self.q.declarations(ep),[])
 if __name__=="__main__":unittest.main()
