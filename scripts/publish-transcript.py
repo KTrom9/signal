@@ -124,9 +124,9 @@ def review_leads(episode):
 def review_window(day,now):
  today=now.astimezone(ET).date()
  return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
-def schedule(sport,day,days=7):
- end=day+dt.timedelta(days=days)
- url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode({"dates":day.strftime("%Y%m%d")+"-"+end.strftime("%Y%m%d"),"groups":50,"limit":500})
+def schedule(sport,day):
+ # Use the same single-day endpoint as the independently working score collector.
+ url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode({"dates":day.strftime("%Y%m%d"),"groups":50,"limit":500})
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
  with urllib.request.urlopen(req,timeout=12) as res:
   raw=res.read(12*1024*1024+1)
@@ -261,18 +261,26 @@ def main(root,transcript_root,queue_path):
   sports=list(LEAGUES)
   title=ep.get("title","")
   if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):sports=["NFL"]
-  events=[];failed=False
+  events=[];failures=[];event_keys=set()
   for sport in sports:
-   days=0 if ep["source"]=="The Daily Juice" else 7
-   key=(sport,ep["date"],days)
-   try:
-    if key not in cache:cache[key]=schedule(sport,dt.date.fromisoformat(ep["date"]),days)
-    rows,url=cache[key]
-    events.extend((sport,e,url) for e in rows)
-   except Exception:
-    failed=True
-  if failed:
-   item["blocker"]="Independent schedule coverage incomplete";continue
+   days=1 if ep["source"]=="The Daily Juice" else 8
+   for offset in range(days):
+    day=dt.date.fromisoformat(ep["date"])+dt.timedelta(days=offset)
+    key=(sport,day)
+    try:
+     if key not in cache:cache[key]=schedule(sport,day)
+     rows,url=cache[key]
+     for e in rows:
+      event_key=(sport,str(e.get("id")))
+      if event_key in event_keys:continue
+      event_keys.add(event_key);events.append((sport,e,url))
+    except Exception as ex:
+     failures.append({"sport":sport,"date":day.isoformat(),"error":str(ex)[:160]})
+  if failures:
+   item["scheduleErrors"]=failures
+   item["blocker"]="Independent schedule coverage incomplete"
+   print("Schedule coverage incomplete",ep["source"],ep["date"],json.dumps(failures),flush=True)
+   continue
   calls=[]
   item["evaluationComplete"]=True
   for c in candidates:

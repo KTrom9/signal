@@ -126,4 +126,13 @@ class PipelineTests(unittest.TestCase):
    self.q.write_snapshot(root,d)
    self.assertEqual(json.loads((root/"data.json").read_text()),d)
    self.assertEqual(json.loads((root/"index.html").read_text().split("const SEED=")[1].split("; let d=SEED")[0]),d)
+ def test_schedule_uses_single_day_scoreboard(self):
+  from unittest.mock import patch
+  from io import BytesIO
+  day=self.q.dt.date(2026,12,13)
+  with patch.object(self.q.urllib.request,"urlopen",return_value=BytesIO(b'{"events":[]}')) as get:
+   rows,url=self.q.schedule("NFL",day)
+   self.assertEqual(rows,[])
+   self.assertIn("dates=20261213&",url)
+   self.assertEqual(get.call_args.args[0].full_url,url)
 if __name__=="__main__":unittest.main()
