@@ -27,6 +27,10 @@ on:
       - 'scripts/test-transcript-retention.py'
       - 'api/account.js'
       - 'scripts/test-account.mjs'
+      - 'lib/source-preferences.js'
+      - 'lib/handicapper-profiles.js'
+      - 'scripts/test-source-preferences.mjs'
+      - 'scripts/test-handicapper-profiles.mjs'
 permissions:
   contents: write
 concurrency:
