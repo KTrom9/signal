@@ -288,6 +288,39 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(self.q.candidate_rejection({"alias":"Jags","quotation":"I am NOT laying seven and a half."}),"conflicting_or_withdrawn_declaration")
   self.assertEqual(self.q.candidate_rejection({"alias":"under in the SEC championship game"}),"malformed_team_or_market")
   self.assertIsNone(self.q.candidate_rejection({"alias":"Boston Celtics","quotation":"Give me the Celtics plus two."}))
+ def test_matchup_rejects_conflicting_dates_and_cancelled_events(self):
+  pub=self.q.iso("2026-11-13T14:00:00Z")
+  e={"id":"1","competitions":[{"date":"2026-11-15T18:00:00Z","status":{"type":{"state":"pre","name":"STATUS_SCHEDULED"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
+  c={"alias":"Bills","opponentAlias":"Bears","sportConstraint":["NFL"],"quotation":"Give me the Bills on Sunday."}
+  report={}
+  self.assertIsNotNone(self.q.match(c,[("NFL",e,"url")],pub,pub,report))
+  self.assertEqual(report["game_date_et"],"2026-11-15")
+  self.assertEqual(report["event_id"],"1")
+  self.assertIsNone(self.q.match(dict(c,quotation="Bills on Sunday, tomorrow."),[("NFL",e,"url")],pub,pub,report))
+  self.assertEqual(report["reason"],"conflicting_declared_game_dates")
+  e["competitions"][0]["status"]["type"]["name"]="STATUS_POSTPONED"
+  self.assertIsNone(self.q.match(c,[("NFL",e,"url")],pub,pub,report))
+  self.assertEqual(report["reason"],"event_not_eligible")
+ def test_matchup_schedule_integrity(self):
+  self.assertEqual(self.q.checked_schedule_payload({"events":[]}),[])
+  for bad in ({}, {"events":None},{"events":[{}]},{"events":[{"id":"1","competitions":[]}]}):
+   with self.assertRaises(ValueError):self.q.checked_schedule_payload(bad)
+  e={"id":"1","competitions":[{"date":"2026-11-15T18:00:00Z","competitors":[{"team":{"displayName":"A"}},{"team":{"displayName":"B"}}]}]}
+  signature=self.q.schedule_identity(e)
+  e["competitions"][0]["date"]="2026-11-15T19:00:00Z"
+  self.assertNotEqual(signature,self.q.schedule_identity(e))
+ def test_matchup_filler_exact_opponent_and_ambiguity(self):
+  pub=self.q.iso("2026-11-23T13:00:00Z")
+  e={"id":"1","competitions":[{"date":"2026-11-24T01:00:00Z","status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Cincinnati Bengals","name":"Bengals"}},{"team":{"displayName":"Washington Commanders","name":"Commanders"}}]}]}
+  c={"alias":"it Bengals","quotation":"I'm going to lay it Bengals minus six against the Washington Commanders tonight.","sportConstraint":["NFL"],"requirePair":True,"pairContext":"Bengals and Commanders"}
+  report={}
+  self.assertEqual(self.q.match(c,[("NFL",e,"url")],pub,pub,report)[2],"Cincinnati Bengals")
+  self.assertEqual(report["game_date_et"],"2026-11-23")
+  self.assertIsNone(self.q.match(dict(c,quotation="I like it Bengals"),[("NFL",e,"url")],pub,pub,report))
+  self.assertIsNone(self.q.match(dict(c,opponentAlias="Bears"),[("NFL",e,"url")],pub,pub,report))
+  self.assertEqual(report["reason"],"explicit_opponent_mismatch")
+  self.assertIsNone(self.q.match(c,[("NFL",e,"url"),("NFL",dict(e,id="2"),"url")],pub,pub,report))
+  self.assertEqual(report["reason"],"ambiguous_event_identity")
  def test_forward_date_requires_matchup(self):
   pub=self.q.iso("2026-11-25T04:42:48Z")
   self.assertEqual(self.q.day_hint({"quotation":"Packers plus two and a half on Wednesday."},pub).isoformat(),"2026-11-25")

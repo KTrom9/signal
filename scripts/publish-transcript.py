@@ -493,19 +493,44 @@ def scoreboard_url(sport,day):
  if sport=="NCAAF":params["groups"]=80
  elif sport=="NCAAB":params["groups"]=50
  return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
+def checked_schedule_payload(payload):
+ # A successful HTTP request is not proof of a complete schedule.
+ if not isinstance(payload,dict) or not isinstance(payload.get("events"),list):
+  raise ValueError("schedule_response_missing_events")
+ rows=payload["events"]
+ if len(rows)>=500:raise ValueError("schedule_response_at_limit")
+ if any(not isinstance(e,dict) or not e.get("id") or not isinstance(e.get("competitions"),list) or not e["competitions"] for e in rows):
+  raise ValueError("schedule_event_identity_missing")
+ return rows
+
+def schedule_identity(event):
+ # Ignore score/status updates, but never silently accept inconsistent event
+ # time or participants when the same event appears on adjacent dates.
+ result=[]
+ for c in event.get("competitions",[]):
+  start=iso(c.get("date") or event["date"])
+  if start.tzinfo is None:raise ValueError("schedule_time_missing_timezone")
+  teams=c.get("competitors",[])
+  if len(teams)!=2:raise ValueError("schedule_participants_incomplete")
+  names=tuple(sorted(norm(x["team"].get("displayName") or "") for x in teams))
+  if not all(names) or names[0]==names[1]:raise ValueError("schedule_participants_invalid")
+  result.append((start.astimezone(UTC).isoformat(),names))
+ return tuple(sorted(result))
+
 def schedule(sport,day):
  url=scoreboard_url(sport,day)
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
  with urllib.request.urlopen(req,timeout=12) as res:
   raw=res.read(12*1024*1024+1)
   if len(raw)>12*1024*1024:raise ValueError("schedule too large")
- return json.loads(raw).get("events",[]),url
+ return checked_schedule_payload(json.loads(raw)),url
 def team_aliases(team):
  names={norm(team.get(k,"")) for k in ("displayName","shortDisplayName","name","abbreviation","location")}-{""}
  full=norm(team.get("displayName",""))
  for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
   if full==actual:names.add(nickname)
  if full=="sanfrancisco49ers":names.add("niners")
+ if full=="cincinnatibengals":names.add("cincy")
  if full=="lasvegasraiders":names.add("vegas")
  if full=="montrealcanadiens":names.update(("habs","canadians"))
  if full=="philadelphia76ers":names.update(("sixers","philly"))
@@ -570,51 +595,85 @@ def same_evidence_record(c,prior,transcript_id,version):
  return len(quote)>=20 and norm(c.get("quotation","")).startswith(quote)
 def candidate_key(c):
  return (norm(c.get("alias","")),norm(c.get("opponentAlias","")),c.get("market"),c.get("direction"),c.get("line"))
-def day_hint(c,published):
+MATCHUP_REVISION=1
+WEEKDAYS=("monday","tuesday","wednesday","thursday","friday","saturday","sunday")
+def declared_days(c,published):
  quote=c.get("quotation","")
  day=published.astimezone(ET).date()
- m=re.search(r"\b(?:on|for)\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",quote,re.I)
- if m:
-  target=["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].index(m[1].lower())
-  return day+dt.timedelta(days=(target-day.weekday())%7)
- if re.search(r"\btomorrow\b",quote,re.I):return day+dt.timedelta(days=1)
- return None
-def match(candidate,events,now,published):
+ days=set()
+ for m in re.finditer(r"\b(?:on|for|coming up on)\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",quote,re.I):
+  days.add(day+dt.timedelta(days=(WEEKDAYS.index(m[1].lower())-day.weekday())%7))
+ if re.search(r"\btomorrow\b",quote,re.I):days.add(day+dt.timedelta(days=1))
+ if re.search(r"\b(?:today|tonight)\b",quote,re.I):days.add(day)
+ # Do not use episode titles or distant context to choose the game date.
+ return days
+
+def day_hint(c,published):
+ days=declared_days(c,published)
+ return next(iter(days)) if len(days)==1 else None
+
+def verified_alias(candidate):
+ alias=candidate.get("alias","")
+ # Remove a transcription filler only when the original declaration proves
+ # exactly where it came from. Never fuzzy-match a number or opponent.
+ if re.match(r"^it\s+",alias,re.I) and re.search(r"\b(?:lay|take|play)\s+it\s+"+re.escape(alias[3:])+r"\b",candidate.get("quotation",""),re.I):
+  return alias[3:]
+ return alias
+
+def match(candidate,events,now,published,audit=None):
+ counts={}
+ def count(reason):counts[reason]=counts.get(reason,0)+1
+ def finish(result,reason):
+  if audit is not None:
+   audit.update({"revision":MATCHUP_REVISION,"status":"verified" if result else "unresolved","reason":reason,"rejection_counts":counts})
+   if result:
+    sport,event,team,opponent,start,url=result
+    audit.update({"provider":"ESPN scoreboard","sport":sport,"event_id":event,"game_date_et":start.astimezone(ET).date().isoformat(),"start_time":start.isoformat(),"team":team,"opponent":opponent,"schedule_url":url})
+  return result
+ if published.tzinfo is None:return finish(None,"publication_time_missing_timezone")
+ stated=declared_days(candidate,published)
+ if len(stated)>1:return finish(None,"conflicting_declared_game_dates")
+ if candidate.get("targetDay") and stated and candidate["targetDay"] not in stated:return finish(None,"conflicting_declared_game_dates")
+ effective_target=candidate.get("targetDay") or (next(iter(stated)) if stated else None)
  matches=[]
+ alias=verified_alias(candidate)
  for sport,e,url in events:
   if candidate.get("sportConstraint") and sport not in candidate["sportConstraint"]:continue
   for comp in e.get("competitions",[]):
    try:
     start=iso(comp.get("date") or e["date"])
-    if not published<start<=published+dt.timedelta(days=8):continue
-    if candidate.get("targetDay") and start.astimezone(ET).date()!=candidate["targetDay"]:continue
-    if candidate.get("latestDay") and start.astimezone(ET).date()>candidate["latestDay"]:continue
-    if comp.get("status",e.get("status",{})).get("type",{}).get("state") not in ("pre","in","post"):continue
     teams=comp["competitors"]
-    if len(teams)!=2:continue
+    if len(teams)!=2 or not e.get("id"):count("invalid_event_identity");continue
     for i,x in enumerate(teams):
      team=x["team"];other=teams[1-i]["team"]
-     # Alias matches require a unique event across all covered leagues.
-     names=team_aliases(team)
-     exact=norm(candidate["alias"]) in names
-     if not exact and not fuzzy_alias(candidate,team,sport):continue
-     if candidate.get("opponentAlias") and norm(candidate["opponentAlias"]) not in team_aliases(other):continue
-     if not opponent_compatible(candidate,other):continue
+     if norm(alias) not in team_aliases(team) and not fuzzy_alias(dict(candidate,alias=alias),team,sport):continue
+     if not start.tzinfo:count("missing_event_timezone");continue
+     if not published<start<=published+dt.timedelta(days=8):count("outside_pregame_window");continue
+     date=start.astimezone(ET).date()
+     if effective_target and date!=effective_target:count("wrong_declared_date");continue
+     if candidate.get("latestDay") and date>candidate["latestDay"]:count("outside_source_game_window");continue
+     if candidate.get("sameDay") and date!=published.astimezone(ET).date():count("wrong_eastern_day");continue
+     status=comp.get("status",e.get("status",{})).get("type",{})
+     name=str(status.get("name","")).upper()
+     if status.get("state") not in ("pre","in","post") or any(s in name for s in ("CANCEL","POSTPON","SUSPEND","ABANDON","DELAY","FORFEIT")):
+      count("event_not_eligible");continue
+     if candidate.get("opponentAlias") and norm(candidate["opponentAlias"]) not in team_aliases(other):count("explicit_opponent_mismatch");continue
+     if not opponent_compatible(candidate,other):count("quoted_opponent_mismatch");continue
      if candidate.get("requirePair") and not candidate.get("opponentAlias"):
-      if not alias_in_text(other,candidate.get("pairContext",""),3):continue
+      if not alias_in_text(other,candidate.get("pairContext",""),3):count("missing_pair_context");continue
      if candidate.get("cardEvidence") and not candidate.get("opponentAlias"):
-      # Closing cards may omit the opponent. Require the matchup in the card's
-      # local context or a separate nearby declaration; do not use title alone.
-      if not alias_in_text(other,candidate.get("cardContext",""),3):continue
+      if not alias_in_text(other,candidate.get("cardContext",""),3):count("missing_card_opponent");continue
      if candidate.get("requireContext") and not candidate.get("sportConstraint") and not candidate.get("opponentAlias"):
-      if norm(candidate["alias"])!=norm(team.get("displayName","")) and not alias_in_text(other,candidate.get("pairContext",candidate.get("context","")),3):continue
-     if not team.get("displayName") or not other.get("displayName") or not e.get("id"):continue
+      if norm(alias)!=norm(team.get("displayName","")) and not alias_in_text(other,candidate.get("pairContext",candidate.get("context","")),3):
+       count("missing_cross_league_context");continue
+     if not team.get("displayName") or not other.get("displayName") or norm(team["displayName"])==norm(other["displayName"]):
+      count("invalid_event_identity");continue
      matches.append((sport,str(e["id"]),team["displayName"],other["displayName"],start,url))
-   except (KeyError,TypeError,ValueError):continue
- if candidate.get("sameDay"):
-  same=[m for m in matches if m[4].astimezone(ET).date()==published.astimezone(ET).date()]
-  matches=same
- return matches[0] if len(matches)==1 else None
+   except (KeyError,TypeError,ValueError,AttributeError):count("invalid_event_identity");continue
+ if len(matches)==1:return finish(matches[0],"unique_independent_match")
+ if len(matches)>1:return finish(None,"ambiguous_event_identity")
+ if not counts:return finish(None,"team_not_found_in_eligible_leagues")
+ return finish(None,next(iter(counts)) if len(counts)==1 else "no_unique_context_supported_event")
 def semantic(p):
  market=str(p.get("market","")).lower()
  market={"spread":"spreads","total":"totals","h2h":"moneyline"}.get(market,market)
@@ -699,7 +758,8 @@ def main(root,transcript_root,queue_path):
   boomer_due=bool(boomer) and prior.get("boomerPredictionRevision")!=2
   contextual=contextual_declarations(ep)
   contextual_due=bool(contextual) and prior.get("contextReviewRevision")!=CONTEXT_REVIEW_REVISION
-  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due or contextual_due
+  matchup_due=bool(prior.get("unresolvedCandidates") or prior.get("scheduleErrors")) and prior.get("matchupRevision")!=MATCHUP_REVISION
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due or contextual_due or matchup_due
   if not contextual_due and prior.get("transcriptVersion")==version and prior.get("contextReviewRevision")!=CONTEXT_REVIEW_REVISION:
    prior["contextReviewRevision"]=CONTEXT_REVIEW_REVISION
    prior["contextualReview"]=contextual_receipt(ep,review_leads(ep),contextual)
@@ -709,6 +769,8 @@ def main(root,transcript_root,queue_path):
   evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
   item["candidateVersion"]=9
+  item["matchupRevision"]=MATCHUP_REVISION
+  item["matchupVerification"]={"verified":0,"unresolved":0,"reasons":{},"receipts":[]}
   if repeated_card:item["repeatedCardRevision"]=1
   if conversational:item["conversationalRevision"]=1
   if weekend_card:item["weekendCardRevision"]=1
@@ -744,10 +806,11 @@ def main(root,transcript_root,queue_path):
   title=ep.get("title","")
   title_hint=title_sports(title)
   constraint=sorted(title_hint) if len(title_hint)==1 else []
-  if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):constraint=["NFL"]
-  if ep["source"]!="The Daily Juice" and constraint:sports=constraint
+  if ep["source"]!="The Daily Juice" and title_hint=={"NFL"}:constraint=["NFL"]
+  if ep["source"]!="The Daily Juice" and constraint:
+   sports=sorted(set(constraint)|{s for c in candidates for s in title_sports(c.get("quotation",""))})
   preview=ep["source"]=="The Daily Juice" and bool(re.search(r"\b(?:Thanksgiving|Black Friday|preview)\b",title,re.I))
-  events=[];failures=[];event_keys=set();coverage={}
+  events=[];failures=[];event_keys={};coverage={}
   for sport in sports:
    days=(4 if preview else 1) if ep["source"]=="The Daily Juice" else 8
    # A local evening event may be indexed under the following UTC date.
@@ -766,8 +829,11 @@ def main(root,transcript_root,queue_path):
      coverage[sport]=coverage.get(sport,0)+len(rows)
      for e in rows:
       event_key=(sport,str(e.get("id")))
-      if event_key in event_keys:continue
-      event_keys.add(event_key);events.append((sport,e,url))
+      fingerprint=schedule_identity(e)
+      if event_key in event_keys:
+       if event_keys[event_key]!=fingerprint:raise ValueError("conflicting_schedule_event_identity")
+       continue
+      event_keys[event_key]=fingerprint;events.append((sport,e,url))
     except Exception as ex:
      failures.append({"sport":sport,"date":day.isoformat(),"error":str(ex)[:160]})
   item["scheduleCoverage"]=coverage
@@ -811,16 +877,22 @@ def main(root,transcript_root,queue_path):
     opts.update(sportConstraint=["NFL"],latestDay=pub.astimezone(ET).date()+dt.timedelta(days=1))
    if c.get("boomerPredictionEvidence"):
     opts.update(sportConstraint=["NFL"],requirePair=True,allowFuzzy=False,latestDay=pub.astimezone(ET).date()+dt.timedelta(days=4))
-   if c.get("weekendCardEvidence") and len(title_hint)==1:
+   if c.get("weekendCardEvidence") and not explicit and len(title_hint)==1:
     opts["sportConstraint"]=sorted(title_hint)
    if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
     opts.update(sameDay=False,requirePair=True)
-   result=match(opts,events,now,pub)
-   if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
-    result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
+   verification={}
+   result=match(opts,events,now,pub,verification)
+   if not result and preview and not target and not declared_days(c,pub) and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
+    result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub,verification)
+   report=item["matchupVerification"]
+   report["verified" if result else "unresolved"]+=1
+   reason=verification["reason"]
+   report["reasons"][reason]=report["reasons"].get(reason,0)+1
+   report["receipts"].append(dict(verification,seconds=c["seconds"],market=c["market"],line=c["line"],direction=c["direction"]))
    if not result:
     if ck not in seen:
-     item.setdefault("unresolvedCandidates",[]).append(dict(c,reason="no_unique_context_supported_event"))
+     item.setdefault("unresolvedCandidates",[]).append(dict(c,reason=reason,verification=verification))
      seen.add(ck)
     else:item["duplicateCandidateCount"]=item.get("duplicateCandidateCount",0)+1
     continue
