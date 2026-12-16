@@ -52,6 +52,7 @@ def spoken(s):
  s=re.sub(r"\b(?:"+ "|".join(TENS)+r")(?:[- ](?:"+ "|".join(k for k,v in WORDS.items() if 0<v<10)+r"))?\b|\b(?:"+ "|".join(WORDS)+r")\b",conv,s,flags=re.I)
  s=re.sub(r"(\d+)\s+(?:and\s+)?(?:a\s+)?half\b",r"\1.5",s,flags=re.I)
  s=re.sub(r"(\d+)\s+point\s+(\d)\b",r"\1.\2",s,flags=re.I)
+ s=re.sub(r"\b(minus|plus|laying)\s+the\s+(?=\d)",r"\1 ",s,flags=re.I)
  return s
 NUM=r"\d{1,3}(?:\.\d+)?(?!\d|\.\d)"
 TEAM=r"[A-Za-z][A-Za-z0-9 .&'’-]{1,55}?"
@@ -124,7 +125,8 @@ def declarations(episode):
   found.extend(closing_declarations(episode,rows))
  return found
 # Explicit current-day closing card; do not treat analysis, ads, or historical recaps as cards.
-CARD_FRAME=re.compile(r"\b(?:our plays(?: for (?:us|today|tonight))?|plays for us(?: coming up here)?(?: today| tonight)?|our picks for (?:today|tonight))\b",re.I)
+REPEATED_CARD_FRAME=re.compile(r"\bonce again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)\b",re.I)
+CARD_FRAME=re.compile(r"\b(?:once again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)|our plays(?: for (?:us|today|tonight))?|plays for us(?: coming up here)?(?: today| tonight)?|our picks for (?:today|tonight))\b",re.I)
 CARD_END=re.compile(r"\b(?:my name is|you guys can follow|every morning|sign up|promo code|i will talk|i'll talk|you can follow|i like road dogs|we will talk|it is the daily juice)\b",re.I)
 CARD_PREFIX=re.compile(r"^(?:(?:and|so|once again|on a (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|today|for today|coming up here)[, :]+|(?:we(?:'re| are) (?:taking|going with|going|playing|dropping)|we (?:have|got)|we've got|i(?:'m| am) (?:taking|playing)|the)\s+)+",re.I)
 def closing_declarations(episode,rows):
@@ -366,12 +368,16 @@ def main(root,transcript_root,queue_path):
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
   due=prior.get("retryAfter")
   retry_due=bool(prior.get("unresolvedCandidates") and due and iso(due)<=now)
-  if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
+  # Re-evaluate only episodes affected by the newly supported repeated-card phrase.
+  repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
+  parser_due=repeated_card and prior.get("repeatedCardRevision")!=1
+  if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
   evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
   item["candidateVersion"]=9
+  if repeated_card:item["repeatedCardRevision"]=1
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)

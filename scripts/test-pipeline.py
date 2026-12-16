@@ -171,6 +171,16 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_repeated_current_card_and_safety(self):
+  ep={"source":"The Daily Juice","complete":True,"segments":[{"start":0,"text":"Welcome to the show."},{"start":30,"text":"Today BYU plays Central Florida."},{"start":100,"text":"Once again we are going and playing BYU minus the seven, UCLA minus 14 and a half, South Carolina minus two and a half."},{"start":110,"text":"My name is Matt."}]}
+  rows=[x for x in self.q.declarations(ep) if x.get("cardEvidence")]
+  self.assertEqual([(x["alias"],x["line"]) for x in rows],[("BYU",-7),("UCLA",-14.5),("South Carolina",-2.5)])
+  for raw in ["Once again we are going and playing BYU minus the seven if the weather improves.","Once again we are going and playing BYU minus the seven last week."]:
+   ep["segments"][2]["text"]=raw
+   self.assertFalse([x for x in self.q.declarations(ep) if x.get("cardEvidence")])
+  ep["segments"][2]["text"]="Once again we are going and playing BYU minus the seven."
+  ep["source"]="Sharp or Square"
+  self.assertFalse([x for x in self.q.declarations(ep) if x.get("cardEvidence")])
  def test_card_requires_opponent_context(self):
   pub=self.q.iso("2026-12-13T12:00:00Z")
   e={"id":"1","competitions":[{"date":"2026-12-13T18:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
