@@ -235,38 +235,113 @@ WEEKEND_PREFIX=re.compile(r"^(?:(?:on a (?:Saturday|Sunday)|today|and|so|the|we(
 CONTEST_FRAME=re.compile(r"\b(?:our final five|our picks are going to be)\b",re.I)
 CONTEST_END=re.compile(r"\b(?:give me your biggest bets|that's our show|that is our show|we will be back|we'll be back|those are our final five|our instant reactions)\b",re.I)
 CONTEST_PREFIX=re.compile(r"^(?:(?:and|then|the|again)[, ]+|(?:i think we(?:'re| are) doing|i guess we(?:'re| are) doing|we(?:'re| are) (?:on|doing|going to go with|going with)|we will go with)\s+)+",re.I)
-def research_declarations(episode, people):
- # Candidate qualification uses the same production parser without authorizing
- # a new source. Only exact named cue labels can support attribution; a numeric
- # speaker ID or show membership is never an identity.
+def research_turns(episode, people):
+ # Diarization labels are episode-scoped. Never map a number by host order.
  names={str(n).strip().casefold():str(n).strip() for n in people if str(n).strip()}
- cues=[]
+ turns=[];anchors={};conflicts=set()
  for seg in episode.get("segments",[]):
-  row=dict(seg);raw=str(row.get("text",""));label=str(row.get("speaker","")).strip()
+  row=dict(seg);raw=str(row.get("text","")).strip();label=str(row.get("speaker") if row.get("speaker") is not None else "").strip()
   prefix,sep,rest=raw.partition(":")
-  if sep and prefix.strip().casefold() in names:
-   # Conflicting explicit labels cannot establish ownership.
-   explicit=names[prefix.strip().casefold()]
-   if label.casefold() in names and names[label.casefold()]!=explicit:
-    row["speaker"]="conflicting";row["text"]=rest.strip()
-   else:row["speaker"]=explicit;row["text"]=rest.strip()
-  elif label.casefold() in names:row["speaker"]=names[label.casefold()]
-  cues.append(row)
- ep=dict(episode,segments=cues)
- rows=declarations(ep)
- if ep.get("source") not in SOURCES and completed(ep):
-  rows.extend(conversational_declarations(ep,list(sentences(cues))))
+  if sep and (prefix.strip().casefold() in names or re.fullmatch(r"speaker\s+\d+",prefix.strip(),re.I)):
+   explicit=prefix.strip().casefold()
+   if label and label.casefold()!=explicit:
+    if not (re.fullmatch(r"\d+",label) and explicit=="speaker "+label):
+     if label.casefold() in names or explicit in names and label.casefold() not in names and not re.fullmatch(r"(?:speaker\s+)?\d+",label,re.I):
+      conflicts.add(label.casefold());conflicts.add(explicit)
+   if explicit in names and re.fullmatch(r"(?:speaker\s+)?\d+",label,re.I):
+    key="speaker "+label if label.isdigit() else label.casefold()
+    anchors.setdefault(key,[]).append((names[explicit],row.get("start",0),"publisher_named_label",prefix.strip()))
+    label=key
+   else:label=explicit
+   raw=rest.strip()
+  label=label.casefold()
+  if label.isdigit():label="speaker "+label
+  row.update(text=raw,speaker=label or None)
+  if not turns or turns[-1]["label"]!=label:
+   turns.append({"label":label,"segments":[]})
+  turns[-1]["segments"].append(row)
+ for turn in turns:
+  label=turn["label"]
+  if not label:continue
+  if label in names:
+   anchors.setdefault(label,[]).append((names[label],turn["segments"][0].get("start",0),"publisher_named_label",names[label]))
+  # Require a full registered name and first-person introduction, not greetings,
+  # mentions, guest questions, show credits or an inferred host roster order.
+  for stamp,sentence in sentences(turn["segments"]):
+   for name,display in names.items():
+    m=re.match(r"^(?:(?:hello|hi|hey|welcome|and|so)[, ]+)*(?:my name is|i['’]m|i am|this is)\s+("+re.escape(name)+r")(?=\s*(?:[,.!?;]|$)|\s+(?:and|here|with|from|your host)\b)",sentence,re.I)
+    if m:
+     anchors.setdefault(label,[]).append((display,stamp,"explicit_self_introduction",m.group(0)))
+ mapping={}
+ for label,items in anchors.items():
+  if label in conflicts or len({a[0] for a in items})!=1:continue
+  # A named cue wins over an introduction; retain one bounded anchor, not a transcript.
+  owner,stamp,method,excerpt=next((a for a in items if a[2]=="publisher_named_label"),items[0])
+  mapping[label]={"person":owner,"seconds":stamp,"method":method,"excerpt":" ".join(excerpt.split()[:20])}
+ return turns,mapping,conflicts|{k for k,v in anchors.items() if len({a[0] for a in v})>1}
+
+RESEARCH_PLACED=re.compile(r"^(?:(?:so|and|but|again)[, ]+)*(?:i (?:bet|took|played|placed a bet on)|i(?:'ve| have) (?:bet|taken|played)|i (?:have|got) a bet on)\s+",re.I)
+RESEARCH_PROMO=re.compile(r"\b(?:promo code|use code|sign up|free bet|bonus bet|sponsored by|paid promotion|advertisement|deposit match)\b",re.I)
+RESEARCH_WITHDRAWN=re.compile(r"\b(?:scratch that|take that back|no longer (?:taking|playing|betting)|not a (?:bet|play)|i (?:passed|pass) on)\b",re.I)
+RESEARCH_HISTORY=re.compile(r"\b(?:yesterday|last (?:week|night|game|season)|earlier this season|would have|we went \d|i went \d)\b",re.I)
+def research_intent(quote):
+ if RESEARCH_PROMO.search(quote):return "promotional"
+ if RESEARCH_WITHDRAWN.search(quote):return "withdrawn"
+ if RESEARCH_HISTORY.search(quote):return "historical"
+ if re.search(r"\b(?:if|unless|only at|as long as|would|could|maybe|might|lean(?:ing)?)\b",quote,re.I):return "conditional_or_lean"
+ if re.search(r"\b(?:we|our)\b",quote,re.I):return "shared_recommendation"
+ if RESEARCH_PLACED.match(quote):return "reported_personal_wager"
+ return "recommendation"
+
+def research_declarations(episode, people):
+ if not completed(episode):return []
+ turns,mapping,conflicts=research_turns(episode,people)
  out=[];seen=set()
- for candidate in rows:
-  key=(candidate["seconds"],candidate["alias"],candidate["market"],candidate["line"],candidate.get("direction"))
-  if key in seen:continue
-  seen.add(key)
-  labels={str(s.get("speaker","")).strip().casefold() for s in cues if int(s.get("start",0))==candidate["seconds"]}
-  owner=names.get(next(iter(labels))) if len(labels)==1 else None
-  # Shared declarations are not personal selections.
-  if re.search(r"\b(?:we|our)\b",candidate.get("quotation",""),re.I):owner=None
-  out.append(dict(candidate,verifiedSpeaker=owner))
+ for turn in turns:
+  segments=turn["segments"];label=turn["label"]
+  # Reuse existing extraction on same-speaker speech only. No adjacent guest
+  # sentence can supply a missing betting line or alter the ownership.
+  ep=dict(episode,segments=segments,source=None)
+  rows=list(sentences(segments))
+  candidates=declarations(ep)
+  candidates.extend(conversational_declarations(ep,rows))
+  for i,(stamp,raw) in enumerate(rows):
+   m=RESEARCH_PLACED.match(raw.strip().replace("’","'"))
+   if not m or BLOCK.search(raw) or research_intent(raw)!="reported_personal_wager":continue
+   if i and RECAP_FRAME.search(rows[i-1][1].strip()):continue
+   if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+   for c in declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+raw[m.end():]}]}):
+    c.update(quotation=raw[:240],context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500],conversationalEvidence=True)
+    candidates.append(c)
+  for c in candidates:
+   intent=research_intent(c["quotation"])
+   if intent in ("promotional","withdrawn","historical","conditional_or_lean"):continue
+   key=(label,c["seconds"],c["alias"],c["market"],c["line"],c.get("direction"))
+   if key in seen:continue
+   seen.add(key)
+   anchor=mapping.get(label) if intent!="shared_recommendation" else None
+   # Identity evidence is a qualification lead, not independent proof or authorization.
+   out.append(dict(c,verifiedSpeaker=anchor["person"] if anchor else None,speakerLabel=label or None,
+                   attributionEvidence=anchor,selectionIntent=intent,
+                   attributionReason="identity_conflict" if label in conflicts else "shared_selection" if intent=="shared_recommendation" else "episode_identity_anchor" if anchor else "no_identity_anchor"))
  return out
+
+def research_review_windows(episode,people):
+ if not completed(episode):return []
+ turns,mapping,conflicts=research_turns(episode,people)
+ result=[]
+ for i,turn in enumerate(turns):
+  for w in review_leads(dict(episode,segments=turn["segments"])):
+   selected=turn["segments"][w["startIndex"]:w["endIndex"]+1]
+   text=" ".join(str(s.get("text","")) for s in selected)
+   # A window is a review pointer, not a verified declaration. Keep all
+   # ambiguous and excluded contexts visible without retaining transcript text.
+   intent=research_intent(text)
+   label=turn["label"]
+   result.append({"turn":i,"startSeconds":w["startSeconds"],"endSeconds":w["endSeconds"],"cueCount":len(w["cueIndexes"]),
+                  "speakerLabel":label or None,"identityLead":mapping.get(label,{}).get("person"),
+                  "classification":intent,"status":"context_review_required"})
+ return result
 
 def contest_card_declarations(ep):
  if ep.get("source")!="Sharp or Square" or not re.search(r"\bFINAL NFL\b.*\bBets\b",ep.get("title",""),re.I):return []

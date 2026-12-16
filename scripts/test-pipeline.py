@@ -84,6 +84,29 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(any(r["line"]==3 and r["verifiedSpeaker"] is None for r in rows))
   self.assertTrue(any(r["line"]==-2 and r["verifiedSpeaker"] is None for r in rows))
   self.assertFalse(self.q.research_declarations(dict(ep,complete=False),["Example Analyst"]))
+ def test_research_episode_identity_and_context(self):
+  ep={"complete":True,"title":"NFL Best Bets","segments":[
+   {"start":0,"text":"Speaker 1: My name is Example Analyst."},
+   {"start":2,"text":"Speaker 2: Hello Example Analyst."},
+   {"start":4,"text":"Speaker 1: I bet the Bills minus three against Chicago."},
+   {"start":6,"text":"Speaker 2: Give me the Jets plus three."},
+   {"start":8,"text":"Speaker 1: Our pick is the Bears plus four."},
+   {"start":10,"text":"Speaker 2: I might take the Ravens minus two."},
+   {"start":12,"text":"Speaker 1: Give me the Dolphins minus three."},
+   {"start":14,"text":"Speaker 1: Only if the quarterback plays."}]}
+  rows=self.q.research_declarations(ep,["Example Analyst","Second Analyst"])
+  self.assertTrue(any(x["alias"]=="Bills" and x["verifiedSpeaker"]=="Example Analyst" and x["selectionIntent"]=="reported_personal_wager" for x in rows))
+  self.assertTrue(any(x["alias"]=="Jets" and x["verifiedSpeaker"] is None for x in rows))
+  self.assertTrue(any(x["alias"]=="Bears" and x["verifiedSpeaker"] is None for x in rows))
+  self.assertFalse(any(x["alias"] in ("Ravens","Dolphins") for x in rows))
+  ep["segments"].append({"start":16,"text":"Speaker 1: My name is Second Analyst."})
+  self.assertFalse(any(x["verifiedSpeaker"] for x in self.q.research_declarations(ep,["Example Analyst","Second Analyst"])))
+  windows=self.q.research_review_windows(ep,["Example Analyst","Second Analyst"])
+  self.assertTrue(windows)
+  self.assertTrue(all("text" not in w and w["status"]=="context_review_required" for w in windows))
+ def test_research_never_joins_speaker_turns(self):
+  ep={"complete":True,"title":"NFL Best Bets","segments":[{"start":1,"text":"Speaker 1: Give me the Bills"},{"start":2,"text":"Speaker 2: minus three."}]}
+  self.assertEqual(self.q.research_declarations(ep,[]),[])
  def test_immediate_unique_match(self):
   now=self.q.iso("2026-12-15T20:00:00Z")
   e={"id":"1","competitions":[{"date":"2026-12-20T18:00:00Z","status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}

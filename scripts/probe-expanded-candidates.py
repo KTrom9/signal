@@ -62,7 +62,7 @@ def run(show, now, extractor):
                     if len(cues)<3 or not all(c["end"]>=c["start"]>=0 and c["text"].strip() for c in cues):
                         sample["status"]="unsupported or incomplete";continue
                     leads=extractor.research_declarations({"complete":True,"segments":cues,"title":r["title"],"source":show["name"]},show["people"])
-                    sample.update(status="parsed",transcriptSource=url,cues=len(cues),candidates=len(leads),speakerVerified=any(c.get("verifiedSpeaker") for c in leads),speakerLabeledCues=sum(bool(c.get("speaker") or re.match(r"^Speaker\s+\d+:",c["text"],re.I)) for c in cues),reviewLeads=[{"seconds":c["seconds"],"alias":c["alias"],"market":c["market"],"line":c["line"],"direction":c["direction"],"verifiedSpeaker":c.get("verifiedSpeaker")} for c in leads[:5]])
+                    sample.update(status="parsed",transcriptSource=url,cues=len(cues),candidates=len(leads),speakerVerified=any(c.get("verifiedSpeaker") for c in leads),speakerLabeledCues=sum(bool(c.get("speaker") or re.match(r"^Speaker\s+\d+:",c["text"],re.I)) for c in cues),reviewLeads=[{"seconds":c["seconds"],"alias":c["alias"],"market":c["market"],"line":c["line"],"direction":c["direction"],"verifiedSpeaker":c.get("verifiedSpeaker","speakerLabel","selectionIntent","attributionReason","attributionEvidence")} for c in leads[:5]])
                     break
                 except Exception as exc:
                     sample["status"]=type(exc).__name__+": "+str(exc)[:120]
@@ -75,7 +75,7 @@ def bounded_candidate(c, source, row, transcript_url):
     # Evidence only; never store the full transcript, surrounding text, audio or video.
     evidence={k:c.get(k) for k in ("seconds","alias","opponentAlias","market","line","direction","quotedPrice","reportedUnits","verifiedSpeaker")}
     evidence.update(sourceId=source["id"],publicationId=row["id"],publicationUrl=row["link"],publishedAt=row["published"],transcriptUrl=transcript_url,
-                    evidenceExcerpt=" ".join(c.get("quotation","").split()[:20]),attributionStatus="named_label_requires_identity_review" if c.get("verifiedSpeaker") else "unresolved",
+                    evidenceExcerpt=" ".join(c.get("quotation","").split()[:20]),attributionStatus="identity_anchor_requires_independent_review" if c.get("verifiedSpeaker") else "unresolved",
                     publicationStatus="held_for_source_qualification")
     key=[source["id"],row["id"],c["seconds"],c["alias"],c["market"],c["line"],c.get("direction")]
     evidence["id"]=hashlib.sha256(json.dumps(key,ensure_ascii=False).encode()).hexdigest()[:24]
@@ -99,8 +99,9 @@ def process_publication(show, row, extractor, transcriber):
             if len(cues)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in cues):raise ValueError("Unsupported or incomplete transcript")
             ep={"complete":True,"segments":cues,"title":row["title"],"source":show["name"]}
             leads=extractor.research_declarations(ep,show["people"])
+            windows=extractor.research_review_windows(ep,show["people"])
             record.update(status="parsed_review_required",transcriptUrl=url,transcriptHash=hashlib.sha256(raw).hexdigest(),cueCount=len(cues),
-                          reviewLeadCount=len(extractor.review_leads(ep)),candidates=[bounded_candidate(c,show,row,url) for c in leads])
+                          reviewLeadCount=len(windows),reviewWindows=windows,candidates=[bounded_candidate(c,show,row,url) for c in leads])
             # Only bounded candidate fields/context remain in memory for the independent check.
             return record,leads
         except Exception as exc:
@@ -192,11 +193,11 @@ def full_transcripts(shows,now,extractor,output):
         source.update(processed=len(rr),parsed=sum(r["status"]=="parsed_review_required" for r in rr),failed=sum(r["status"]=="transcript_unavailable" for r in rr),
                       writtenLeads=sum(r["writtenLeadCount"] for r in rr),contextLeads=sum(r.get("reviewLeadCount",0) for r in rr),candidates=len(cc),
                       eventMatched=sum(c.get("matchStatus")=="independently_matched" for c in cc),provisionallyGraded=sum("provisionalGrade" in c for c in cc),
-                      namedLabel=sum(bool(c.get("verifiedSpeaker")) for c in cc),publishedSelections=0)
+                      namedLabel=sum(bool(c.get("verifiedSpeaker")) for c in cc),personalWagerLeads=sum(c.get("selectionIntent")=="reported_personal_wager" for c in cc),sharedLeads=sum(c.get("selectionIntent")=="shared_recommendation" for c in cc),publishedSelections=0)
         print("TRANSCRIPT_BACKFILL_SOURCE "+json.dumps(source),flush=True)
     report={"asOf":now.isoformat(),"mode":"qualification_only","scoreboardRequests":requests,"elapsedSeconds":round(time.monotonic()-started,2),"sources":sources,"publications":records}
     pathlib.Path(output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("TRANSCRIPT_BACKFILL_TOTAL "+json.dumps({k:sum(s.get(k,0) for s in sources) for k in ("publications","advertisedTranscripts","processed","parsed","failed","writtenLeads","contextLeads","candidates","eventMatched","provisionallyGraded","namedLabel","publishedSelections")}|{"scoreboardRequests":requests,"elapsedSeconds":report["elapsedSeconds"]}),flush=True)
+    print("TRANSCRIPT_BACKFILL_TOTAL "+json.dumps({k:sum(s.get(k,0) for s in sources) for k in ("publications","advertisedTranscripts","processed","parsed","failed","writtenLeads","contextLeads","candidates","eventMatched","provisionallyGraded","namedLabel","personalWagerLeads","sharedLeads","publishedSelections")}|{"scoreboardRequests":requests,"elapsedSeconds":report["elapsedSeconds"]}),flush=True)
 
 def test_full():
     from unittest.mock import patch
