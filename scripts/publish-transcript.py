@@ -59,6 +59,43 @@ TEAM=r"[A-Za-z][A-Za-z0-9 .&'’-]{1,55}?"
 SIGN=r"(?:minus|plus|laying|[+-])"
 TAIL=r"(?=\s*(?:$|[.,;!?]|\bat\b|\bhere\b|\btonight\b|\btoday\b|\bagainst\b|\bup against\b|\bon the road\b|\bin\b|\bfor\b|\bto beat\b|\bbecause\b|\bpoints?\b|\bas well\b|\bto cover\b|\bon (?:Sunday|Monday|Thursday|Friday|Saturday|Tuesday|Wednesday)\b|\band the (?:over|under)\b|\(-|\(\+))"
 RECAP_FRAME=re.compile(r"^(?:(?:so|now|okay)[, ]+)?(?:here (?:are|were)|let's recap|recapping|looking back at|a recap of).{0,100}\b(?:yesterday|last (?:week|night|game))\b",re.I)
+# Recommendations need not contain the words "official pick". Still require an
+# explicit market and original line; broad opinions remain private review leads.
+CONVERSATIONAL_CUE=re.compile(r"^(?:(?:so|but|and|again)[, ]+)*(?:i(?:'m| am) going to (?:take|play|lay|bet)|we(?:'re| are) going to (?:take|play|lay|bet)|i want to (?:play|bet|take)|we(?:'re| are) good to (?:play|bet|take)|i like|i love|we like|we love)\s+(?:the\s+)?",re.I)
+TOTAL_FIRST_CUE=re.compile(r"^(?:(?:so|and|but)[, ]+)*(?:we(?:'re| are) going|i(?:'m| am) playing|i(?:'m| am) taking|i want to play)\s+(?:the\s+)?(over|under)\s+",re.I)
+TAKE_AGAINST_CUE=re.compile(r"^i(?:'m| am) going to go against the[, ]+quote[, ]+professional money here and take\s+(?:the\s+)?",re.I)
+RECOMMENDATION_BLOCK=re.compile(r"\b(?:not (?:a bet|a play|playing|betting|taking)|pass(?:ing)? on|stay away|too expensive|too much|not going to|no bet|would have|in the contest|contest lines|recap|last season)\b",re.I)
+def conversational_declarations(episode,rows):
+ # Run only in forward-looking betting episodes. Reaction-only and season
+ # futures discussions are not current recommendations.
+ title=episode.get("title","")
+ if re.search(r"\b(?:reactions?|recap|midseason awards)\b",title,re.I):return []
+ if not re.search(r"\b(?:bets?|picks?|betting|predictions)\b",title,re.I):return []
+ out=[]
+ for i,(stamp,original) in enumerate(rows):
+  raw=original.strip().replace("’","'")
+  if BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
+  if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
+  if i+1<len(rows) and (CONDITIONAL.search(rows[i+1][1].strip()) or RECOMMENDATION_BLOCK.search(rows[i+1][1].strip())):continue
+  cue=CONVERSATIONAL_CUE.match(raw) or TAKE_AGAINST_CUE.match(raw)
+  total=TOTAL_FIRST_CUE.match(raw)
+  body=None
+  if cue:
+   body=raw[cue.end():]
+   body=re.sub(r"\b(?:catching|getting)\s+(?=\d|[a-z])","plus ",body,flags=re.I)
+  elif total:
+   # Direction-first totals must explicitly name both teams. Repeated line
+   # and direction must agree; an adjacent teaser is never parsed as a single.
+   normalized=spoken(raw[total.end():])
+   m=re.match(rf"^({NUM})\s+for\s+({TEAM})\s+(?:and|versus|vs\.?|against)\s+({TEAM})\s+(over|under)\s+({NUM})(?=\s*(?:at\b|[.,!?;]|$))",normalized,re.I)
+   if m and total[1].lower()==m[4].lower() and float(m[1])==float(m[5]):
+    body=f"{m[2]} vs {m[3]} {m[4]} {m[5]}"+normalized[m.end():]
+  if not body:continue
+  parsed=declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+body}]})
+  for c in parsed:
+   c.update(quotation=original[:240],context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500],conversationalEvidence=True)
+   out.append(c)
+ return out
 def declarations(episode):
  if not completed(episode):return []
  found=[]
@@ -123,6 +160,8 @@ def declarations(episode):
   found.extend(candidates)
  if episode.get("source")=="The Daily Juice":
   found.extend(closing_declarations(episode,rows))
+ if episode.get("source") in SOURCES:
+  found.extend(conversational_declarations(episode,rows))
  return found
 # Explicit current-day closing card; do not treat analysis, ads, or historical recaps as cards.
 REPEATED_CARD_FRAME=re.compile(r"\bonce again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)\b",re.I)
@@ -370,7 +409,9 @@ def main(root,transcript_root,queue_path):
   retry_due=bool(prior.get("unresolvedCandidates") and due and iso(due)<=now)
   # Re-evaluate only episodes affected by the newly supported repeated-card phrase.
   repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
-  parser_due=repeated_card and prior.get("repeatedCardRevision")!=1
+  conversational=conversational_declarations(ep,list(sentences(ep.get("segments",[]))))
+  conversational_due=bool(conversational) and prior.get("conversationalRevision")!=1
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due
   if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
@@ -378,6 +419,7 @@ def main(root,transcript_root,queue_path):
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
   item["candidateVersion"]=9
   if repeated_card:item["repeatedCardRevision"]=1
+  if conversational:item["conversationalRevision"]=1
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -467,6 +509,8 @@ def main(root,transcript_root,queue_path):
    # Candidate-specific league can override a misleading episode title.
    # City-only names require a real opponent mention even with a league hint.
    opts=dict(c,cardContext=pair_context,pairContext=pair_context,localContext=local,context=c.get("context",""),sameDay=ep["source"]=="The Daily Juice",sportConstraint=candidate_constraint,requireContext=True,allowFuzzy=True,targetDay=target)
+   if c.get("conversationalEvidence"):
+    opts.update(requirePair=True,allowFuzzy=False)
    if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
     opts.update(sameDay=False,requirePair=True)
    result=match(opts,events,now,pub)
@@ -506,6 +550,8 @@ def main(root,transcript_root,queue_path):
        for field in ("displayName","shortDisplayName","name","abbreviation","location"):
         if t.get(field):aliases[norm(t[field])]=full
    call={"id":"AUTO-"+key,"selection":selection,"source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":market,"team":team,"opponent":opp,"line":line,"direction":direction,"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":c["reportedUnits"],"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"supportingQuotation":" ".join(c["quotation"].split()[:20]),"scheduleUrl":url,"eventId":event,"transcriptId":path.stem,"transcriptVersion":version,"evidenceStatus":"Explicit transcript declaration; independent schedule match","provenance":str(ep.get("model") or "Transcript")+"; no inferred price, stake, speaker or reasoning"}
+   if c.get("conversationalEvidence"):
+    call["provenance"]+="; explicit conversational recommendation, not proof of a wager"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))

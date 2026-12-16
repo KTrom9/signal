@@ -182,6 +182,25 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_conversational_recommendations(self):
+  ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":10,"text":"I'm going to take the Broncos laying 2.5 against the Panthers."},{"start":20,"text":"We're going over 51 and a half for San Francisco and Vegas over 51 and a half at minus 110."},{"start":30,"text":"I like the Lions minus three against Chicago."},{"start":40,"text":"I want to play the Jets plus three against Kansas City."}]}
+  rows=[c for c in self.q.declarations(ep) if c.get("conversationalEvidence")]
+  self.assertEqual([(x["alias"],x["market"],x["line"]) for x in rows],[("Broncos","spreads",-2.5),("San Francisco","totals",51.5),("Lions","spreads",-3),("Jets","spreads",3)])
+  self.assertEqual(rows[1]["opponentAlias"],"Vegas")
+  self.assertEqual(rows[1]["quotedPrice"],-110)
+ def test_conversational_exclusions(self):
+  ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":10,"text":"I like the Lions minus three if the quarterback plays."},{"start":20,"text":"I like the Jets plus three. But I'm not betting it."},{"start":30,"text":"I love the Bears."},{"start":40,"text":"We're going over 51.5 for San Francisco and Vegas over 52.5."},{"start":50,"text":"I want to play the Broncos in a teaser."}]}
+  self.assertFalse([c for c in self.q.declarations(ep) if c.get("conversationalEvidence")])
+  ep["title"]="Sunday Reactions"
+  ep["segments"]=[{"start":10,"text":"I like the Lions minus three against Chicago."}]
+  self.assertFalse([c for c in self.q.declarations(ep) if c.get("conversationalEvidence")])
+ def test_conversational_original_quote_and_repeat(self):
+  raw="I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers."
+  ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":12,"text":raw}]}
+  rows=self.q.declarations(ep)
+  self.assertEqual(len(rows),1)
+  self.assertEqual(rows[0]["quotation"],raw)
+  self.assertEqual(rows[0]["line"],-2.5)
  def test_repeated_current_card_and_safety(self):
   ep={"source":"The Daily Juice","complete":True,"segments":[{"start":0,"text":"Welcome to the show."},{"start":30,"text":"Today BYU plays Central Florida."},{"start":100,"text":"Once again we are going and playing BYU minus the seven, UCLA minus 14 and a half, South Carolina minus two and a half."},{"start":110,"text":"My name is Matt."}]}
   rows=[x for x in self.q.declarations(ep) if x.get("cardEvidence")]
