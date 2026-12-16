@@ -8,7 +8,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -286,7 +286,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -341,9 +341,9 @@
     "transcriptId": "04231d6427da9454d157d7d8",
     "transcriptVersion": "2026-12-15T20:58:26.907464+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -466,59 +466,16 @@
         "seconds": 591,
         "quotation": "Give me the Raiders laying three at minus 110 for 1.1 units.",
         "context": "Give me the Raiders. I think they go and win the game. I think the Raiders probably go away and hide in this game. Give me the Raiders laying three at minus 110 for 1.1 units. The third bet, and I am teasing the hell out of these games coming up here and I don't think you really need this I like the Packers to beat the Bills outright here at home I just think everyone's expecting the Bills to bounce back until that secondary gets fixed Matthew Golden and Christian Watson I think are going to eat against this defense and I really think Jordan Love is going to put up some big numbers here. Look, James Cook has been tremendous for this team, but the defense for the Packers has been getting better."
-      },
-      {
-        "alias": "them",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 2.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 685,
-        "quotation": "I will bet them at plus 2.5 as well to win this game to cover.",
-        "context": "This is a very important game for the Green Bay Packers. So just in case, they're plus 2.5. I like them at plus 2.5 as well. I will bet them at plus 2.5 as well to win this game to cover. But let's tease it. Let's give them 8.5."
       }
     ],
-    "explicitCandidates": 3,
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 13
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "New Orleans",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 5.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 389,
-        "quotation": "Give me New Orleans at plus 5.5 here.",
-        "context": "And even, look, the Saints team, they're good on the road. The Panthers are awful at home. I'm taking the points. Give me New Orleans at plus 5.5 here. I think you should sprinkle on the money line in taking New Orleans here against the Panthers. but I'm going with the Saints at plus five and a half."
-      },
-      {
-        "alias": "Raiders",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -3.0,
-        "quotedPrice": -110,
-        "reportedUnits": 1.1,
-        "seconds": 591,
-        "quotation": "Give me the Raiders laying three at minus 110 for 1.1 units.",
-        "context": "Give me the Raiders. I think they go and win the game. I think the Raiders probably go away and hide in this game. Give me the Raiders laying three at minus 110 for 1.1 units. The third bet, and I am teasing the hell out of these games coming up here and I don't think you really need this I like the Packers to beat the Bills outright here at home I just think everyone's expecting the Bills to bounce back until that secondary gets fixed Matthew Golden and Christian Watson I think are going to eat against this defense and I really think Jordan Love is going to put up some big numbers here. Look, James Cook has been tremendous for this team, but the defense for the Packers has been getting better."
-      },
-      {
-        "alias": "them",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 2.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 685,
-        "quotation": "I will bet them at plus 2.5 as well to win this game to cover.",
-        "context": "This is a very important game for the Green Bay Packers. So just in case, they're plus 2.5. I like them at plus 2.5 as well. I will bet them at plus 2.5 as well to win this game to cover. But let's tease it. Let's give them 8.5."
-      }
+    "existingMatches": 1,
+    "autoVerifiedIds": [
+      "AUTO-955ac905158868865e71"
     ]
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
@@ -530,7 +487,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -609,7 +566,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -765,7 +722,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -908,7 +865,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1042,7 +999,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1115,7 +1072,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1215,7 +1172,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1402,7 +1359,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1501,7 +1458,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1645,9 +1602,9 @@
     "transcriptId": "368b35f605e9705e5282840d",
     "transcriptVersion": "2026-12-15T20:58:28.509334+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1732,32 +1689,17 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 12,
+      "NCAAB": 71,
+      "NHL": 3,
+      "MLB": 0
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Devils",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": -156,
-        "reportedUnits": null,
-        "seconds": 388,
-        "quotation": "Give me the Devils on the money line at minus 156.",
-        "context": "They're 15-6. I think when you've got Connor Hellebuck back there, I think it gives the entire team such a jolt. Look, Montreal's got a great young goaltender, but I'm taking the hot team that has yet to lose with Connor Hellebuck in net. Give me the Devils on the money line at minus 156. Now, for our polymarket pick of the day coming up here for today, I'm going to go to the NBA. And before you talk about Matt, you're just going to go ahead and bet on your team, blah, blah, blah."
-      },
-      {
-        "alias": "Devils",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 627,
-        "quotation": "We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football.",
-        "context": "with the Boston Celtics coming up here for today. So plays for us today on the Daily Juice. We're going Celtics minus two on the road against Denver. We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football. Lay in one against Central Michigan coming up here for tonight. Three sports, three bets here on a Wednesday."
-      }
+    "autoVerifiedIds": [
+      "AUTO-7d5cc3bfd924322e39c1"
     ]
   },
   "d53b5c65-9816-4c36-9b8f-b5160076b820": {
@@ -1769,7 +1711,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1865,6 +1807,9 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NCAAF": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -1890,7 +1835,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2095,7 +2040,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2385,7 +2330,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2480,7 +2425,7 @@
     "state": "announced_card_reviewed_unresolved",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2558,7 +2503,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2614,7 +2559,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2723,6 +2668,14 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 8,
+      "NCAAB": 102,
+      "NHL": 13,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -2749,7 +2702,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2956,9 +2909,9 @@
     "transcriptId": "616b8495c737dd01c9cadc69",
     "transcriptVersion": "2026-12-15T20:58:28.509838+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3188,32 +3141,13 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 13
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Tennessee",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 8.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 974,
-        "quotation": "Give me Tennessee plus eight and a half.",
-        "context": "They're poorly coached. So, yeah, it's such a big number. I can't pass on it. Give me Tennessee plus eight and a half. One of these teams has one win, maybe drafting a quarterback at the number one overall pick for the second time in three years and just traded away its best players. The other has a record-setting quarterback, is still in contention to win his division."
-      },
-      {
-        "alias": "bears",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -11.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1927,
-        "quotation": "Give me the bears minus 11 and a half.",
-        "context": "Tyler Schock is... regressing almost on a weekly basis as a quarterback, Chad's choice is going to be a very public, very big favorite. Just looking forward for once in my life to having my betting interest and my rooting interest aligned. Give me the bears minus 11 and a half. Yeah. Super chalky."
-      }
+    "existingMatches": 1,
+    "autoVerifiedIds": [
+      "AUTO-c0ca3e0b781d39055b82"
     ]
   },
   "e5ad7d06-8f92-4b43-9f85-b505006c208f": {
@@ -3225,7 +3159,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3336,7 +3270,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3420,7 +3354,19 @@
     "declarations": [
       {
         "alias": "Seahawks",
-        "opponentAlias": "minus 6.5 and the",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 614,
+        "quotation": "I'm taking the Seahawks at minus 6.5 and the under 51.5.",
+        "context": "And so I'm going to play the under here, under 51. Favorite and under. Normally it's favorite in the over or under in the dog. I'm taking the Seahawks at minus 6.5 and the under 51.5. One way to kind of hedge off that, if I'm going to be wrong, is Dak Prescott throwing the football. So Dak Prescott on the road this year has thrown nine touchdowns in five games."
+      },
+      {
+        "alias": "Seahawks",
+        "opponentAlias": null,
         "market": "totals",
         "direction": "under",
         "line": 51.5,
@@ -3431,22 +3377,12 @@
         "context": "And so I'm going to play the under here, under 51. Favorite and under. Normally it's favorite in the over or under in the dog. I'm taking the Seahawks at minus 6.5 and the under 51.5. One way to kind of hedge off that, if I'm going to be wrong, is Dak Prescott throwing the football. So Dak Prescott on the road this year has thrown nine touchdowns in five games."
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 1
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Seahawks",
-        "opponentAlias": "minus 6.5 and the",
-        "market": "totals",
-        "direction": "under",
-        "line": 51.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 614,
-        "quotation": "I'm taking the Seahawks at minus 6.5 and the under 51.5.",
-        "context": "And so I'm going to play the under here, under 51. Favorite and under. Normally it's favorite in the over or under in the dog. I'm taking the Seahawks at minus 6.5 and the under 51.5. One way to kind of hedge off that, if I'm going to be wrong, is Dak Prescott throwing the football. So Dak Prescott on the road this year has thrown nine touchdowns in five games."
-      }
-    ]
+    "existingMatches": 2
   },
   "a25b3054-90f0-4488-b320-b503008b7dbd": {
     "source": "The Daily Juice",
@@ -3455,9 +3391,9 @@
     "transcriptId": "714ef04a21087cec4c3a9f3f",
     "transcriptVersion": "2026-12-15T20:58:28.917398+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3562,7 +3498,7 @@
     "reviewLeadCount": 8,
     "declarations": [
       {
-        "alias": "the Seahawks",
+        "alias": "Seahawks",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -3578,7 +3514,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -3.0,
+        "line": -3.5,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 911,
@@ -3587,32 +3523,13 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 12
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "the Seahawks",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -6.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 606,
-        "quotation": "I'll lay the six and a half points with the Seahawks at minus one 10.",
-        "context": "are going to slam the door shut. I don't even think the Raiders score more than 10 points here in this game. I'm going Seahawks. I'll lay the six and a half points with the Seahawks at minus one 10. I'm going to the other game where a quarterback is making his debut. And that's the Arizona Cardinals up against the LA Rams."
-      },
-      {
-        "alias": "Bengals",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -3.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 911,
-        "quotation": "So once again, we're going with the Bengals minus three and a half on Sunday night football against The Steelers, Rams laying nine and a half on the road against the Cardinals.",
-        "context": "And if you guys would like to make your own predictions, you can sign up at Polymarket at polymarket.us with the promo code FPPOD. That's FPPOD. Deposit $ 10 and you will receive a $ 25 bonus. So once again, we're going with the Bengals minus three and a half on Sunday night football against The Steelers, Rams laying nine and a half on the road against the Cardinals. Seahawks laying six and a half on the road against the Raiders. And the Packers at home laying two and a half up against the Minnesota Vikings."
-      }
+    "autoVerifiedIds": [
+      "AUTO-f3a389fa1fb8cb1faeab",
+      "AUTO-50d86bfa97b0a386254b"
     ]
   },
   "c256e078-3626-45ec-bf33-b5150120714d": {
@@ -3622,9 +3539,9 @@
     "transcriptId": "7199ec5cd5c5834f28148b1b",
     "transcriptVersion": "2026-12-15T20:58:27.592344+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3758,7 +3675,7 @@
     "reviewLeadCount": 11,
     "declarations": [
       {
-        "alias": "New York football Giants here",
+        "alias": "New York football Giants",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -3783,10 +3700,13 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 15
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
-        "alias": "New York football Giants here",
+        "alias": "New York football Giants",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -3796,19 +3716,10 @@
         "seconds": 2360,
         "quotation": "We're taking the New York football Giants here at plus six and a half.",
         "context": "It's on the list. San Francisco at the New York Giants. Simon, I said there are a few games where we're sort of trying to pick our spots and thread the needle on home dogs versus road favorites. We're taking the New York football Giants here at plus six and a half. Purdy still listed as questionable. He was limited in practice on Wednesday."
-      },
-      {
-        "alias": "New York Giants",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 6.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 3412,
-        "quotation": "I'm going with the New York Giants plus six and a half.",
-        "context": "Sharp versus Square, we're both eight and four on the year. Simon, we both won last week. I'll take the honors here. I'm going with the New York Giants plus six and a half. New York Giants? Yeah."
       }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-bf86cd9df45aefb4d522"
     ]
   },
   "0ccbae60-d55a-491a-a0d2-b50a0088a05a": {
@@ -3818,9 +3729,9 @@
     "transcriptId": "7be4216bbe7a3c403c624bc5",
     "transcriptVersion": "2026-12-15T20:58:28.300798+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3912,11 +3823,11 @@
     "reviewLeadCount": 7,
     "declarations": [
       {
-        "alias": "laying 3 with the Chargers",
+        "alias": "Chargers",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -1.0,
+        "line": -3.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 592,
@@ -3925,20 +3836,12 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 11
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "laying 3 with the Chargers",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -1.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 592,
-        "quotation": "I'm laying the three with the Chargers at minus one, 10 chargers at home against the jets, get the win and the cover.",
-        "context": "They've lost five straight games at home dating back to last season. But this is a get right spot for the Chargers. In my mind, it's a short number. I'm laying the three with the Chargers at minus one, 10 chargers at home against the jets, get the win and the cover. And finally we go to Sunday night football where look, this is the game. This is a monster game."
-      }
+    "autoVerifiedIds": [
+      "AUTO-686bf194b5b8ca4bf204"
     ]
   },
   "20caac96-c5b0-4c14-af73-b51d006b1259": {
@@ -3950,7 +3853,7 @@
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4046,6 +3949,14 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 1,
+      "NCAAB": 17,
+      "NHL": 4,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -4071,7 +3982,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4114,7 +4025,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4239,6 +4150,9 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -4264,7 +4178,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4329,7 +4243,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4574,6 +4488,9 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 15
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -4599,7 +4516,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4690,6 +4607,14 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 0,
+      "NBA": 8,
+      "NCAAB": 33,
+      "NHL": 2,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -4715,7 +4640,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4827,6 +4752,14 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 0,
+      "NBA": 11,
+      "NCAAB": 16,
+      "NHL": 5,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -4840,20 +4773,9 @@
         "seconds": 670,
         "quotation": "Give me Jags team total over 21 and a half.",
         "context": "And that's plus money. So you can take that as well. But I'm going team total. Give me Jags team total over 21 and a half. At minus 125, again, you may need to move it around or find some alt numbers out there. 23.5 I saw at a book at minus 110."
-      },
-      {
-        "alias": "Edmonton",
-        "opponentAlias": "Montreal",
-        "market": "totals",
-        "direction": "over",
-        "line": 6.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 968,
-        "quotation": "We are going with Edmonton, Montreal, over six.",
-        "context": "Looking forward to seeing how that thing plays out, but should be a lot of fun. If you want to make your own predictions, sign up at polymarket.us with the promo code FPPOD, deposit $ 10, and receive a $ 25 bonus. So, plays for today. We are going with Edmonton, Montreal, over six. Jags pick over 31.5. Same game, six-point teaser tonight on Monday Night Football."
       }
-    ]
+    ],
+    "existingMatches": 1
   },
   "9297118f-223e-448e-9dd4-b51900189365": {
     "source": "Sharp or Square",
@@ -4864,7 +4786,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5041,7 +4963,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5290,7 +5212,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5358,7 +5280,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5432,7 +5354,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5683,9 +5605,9 @@
     "transcriptId": "a6a7e8117b4b01701e0e9056",
     "transcriptVersion": "2026-12-15T20:58:27.940382+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5793,7 +5715,7 @@
     "reviewLeadCount": 8,
     "declarations": [
       {
-        "alias": "the Bengals",
+        "alias": "Bengals",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -5830,32 +5752,11 @@
       }
     ],
     "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 10
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
-      {
-        "alias": "the Bengals",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -9.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 474,
-        "quotation": "I'll lay the nine and a half points with the Bengals.",
-        "context": "They lose to the Commanders in a game that they probably shouldn't have lost, but now they're back at home. Last time they were at home, they beat the Steelers 38-18 and they beat the Falcons 34-17. I think a very similar score happens here today. I'll lay the nine and a half points with the Bengals. We're going to go with the Bengals nine and a half and minus 110 to win the game by double digits. And finally, we'll take a look at the Falcons and the revenge game here."
-      },
-      {
-        "alias": "Falcons",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 7.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 556,
-        "quotation": "I'll take the Falcons at plus seven here to keep this game close just because this offense, it's not, I mean, look, we saw it last time out.",
-        "context": "They're 8-6-1 against the number coming off the international games. Michael Penix, I think, has a chance here. I know he's not great under pressure, but I think the Vikings win, but give me the seven. I'll take the Falcons at plus seven here to keep this game close just because this offense, it's not, I mean, look, we saw it last time out. There was definitely some concern here with the Vikings and The Vikings might be looking at themselves in the mirror a little bit going like, okay, everyone said we're great. How good are we?"
-      },
       {
         "alias": "my Michael Penix",
         "opponentAlias": null,
@@ -5868,6 +5769,10 @@
         "quotation": "Give me my Michael Penix at plus seven at minus 110 for one.",
         "context": "And the Niners may have given other teams a blueprint to follow here. Michael Penix is a dog on the road. I'll take the points. Give me my Michael Penix at plus seven at minus 110 for one. 1.1 units. Guys, a reminder that the Daily Juice podcast is being brought to you by our friends at Polymarket."
       }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-0a7ddc01096f65f00ab8",
+      "AUTO-656b40e408b846c2db52"
     ]
   },
   "d4c147c2-1132-42ce-8f53-b51a01391aad": {
@@ -5877,9 +5782,9 @@
     "transcriptId": "a92f5128428268b5922b0b33",
     "transcriptVersion": "2026-12-15T20:58:27.249991+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6185,20 +6090,12 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 15
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Panthers",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -5.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1615,
-        "quotation": "give me the Panthers minus five and a half.",
-        "context": "Carolina's a five and a half point favorite. I'm saying it now. Uh. give me the Panthers minus five and a half. You know, Spencer Rattler was not good against the Packers. 12 of 24 for 114 yards."
-      }
+    "autoVerifiedIds": [
+      "AUTO-cb604d94277f00c27ce7"
     ]
   },
   "b7f2f207-1e58-48de-8f50-b5110111fa64": {
@@ -6210,7 +6107,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6366,7 +6263,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6489,6 +6386,9 @@
       }
     ],
     "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NCAAF": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -6538,7 +6438,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6629,6 +6529,14 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 8,
+      "NCAAB": 66,
+      "NHL": 9,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "existingMatches": 1
   },
@@ -6641,7 +6549,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6882,7 +6790,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6948,7 +6856,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7132,7 +7040,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7244,7 +7152,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7333,7 +7241,7 @@
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7453,6 +7361,14 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 0,
+      "NCAAB": 54,
+      "NHL": 3,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -7490,7 +7406,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7567,6 +7483,14 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 0,
+      "NBA": 3,
+      "NCAAB": 29,
+      "NHL": 12,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "existingMatches": 1
   },
@@ -7579,7 +7503,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7726,9 +7650,9 @@
     "transcriptId": "fc8b1a3dcfe0cab8dc863610",
     "transcriptVersion": "2026-12-15T20:58:27.431399+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7848,32 +7772,13 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 12
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Giants",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 4.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 474,
-        "quotation": "Give me the Giants at plus four and a half.",
-        "context": "Maybe it takes him a little bit to get the cobwebs kicked out and get into the football game. And then we have an opportunity for the 49ers in the second half. Maybe they play well, but I like the Giants here in the first half. Give me the Giants at plus four and a half. And I think they're going to have an opportunity to win this football game. I really do."
-      },
-      {
-        "alias": "Texans",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -2.0,
-        "quotedPrice": -110,
-        "reportedUnits": null,
-        "seconds": 672,
-        "quotation": "Give me the Texans minus two at minus 110.",
-        "context": "CJ Stroud has played very well this year. Nico Collins has played really well this year, even with that defense for Pittsburgh. I'll lay the two points. Give me the Texans minus two at minus 110. And I am going to give. You a teaser."
-      }
+    "autoVerifiedIds": [
+      "AUTO-b4b57f1f3af98d75909d",
+      "AUTO-3dd70adf3f54e89c9bad"
     ]
   },
   "59084268-ac5e-4782-b341-b4fd0018de8c": {
@@ -7885,7 +7790,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8077,7 +7982,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8274,7 +8179,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8384,7 +8289,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8583,7 +8488,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8775,7 +8680,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8858,6 +8763,9 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NCAAF": 4
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -8893,9 +8801,9 @@
     "transcriptId": "3ce58b5edc5f72987839d7c7",
     "transcriptVersion": "2026-12-15T21:52:59.754837+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9178,20 +9086,12 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 15
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Denver",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -4.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 3975,
-        "quotation": "I'll take Denver minus four.",
-        "context": "Because that's the other one I was going to do. And I'm like, I'm just getting a better number with the Lions. I'll be a super sharp douche. I'll take Denver minus four. Wow. Okay."
-      }
+    "autoVerifiedIds": [
+      "AUTO-b4b0452d0ed758fc2e0e"
     ]
   },
   "fba1757b-b820-4313-b491-b4f9012b0513": {
@@ -9203,7 +9103,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9384,9 +9284,9 @@
     "transcriptId": "4ef5732f03ff593fc73c8c10",
     "transcriptVersion": "2026-12-15T21:52:59.596523+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9486,7 +9386,7 @@
         "context": "And look at if the Panthers wind up losing this game, the Panthers after a loss or an auto fire will play the Panthers next week on the road in on Thursday night up against the Packers. will be on the Panthers on Thursday if they lose this game. But I just think this is a great spot to take Tampa, Baker, Mayfield, backs against the wall. We're taking the Bucs plus three at minus 110 for 1.1 units. Third bet, final bet for us. We're going to look to the 49ers and another trend that is absolutely wild to watch."
       },
       {
-        "alias": "the 49ers",
+        "alias": "49ers",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -9499,32 +9399,13 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 12
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Bucs",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 3.0,
-        "quotedPrice": -110,
-        "reportedUnits": 1.1,
-        "seconds": 469,
-        "quotation": "We're taking the Bucs plus three at minus 110 for 1.1 units.",
-        "context": "And look at if the Panthers wind up losing this game, the Panthers after a loss or an auto fire will play the Panthers next week on the road in on Thursday night up against the Packers. will be on the Panthers on Thursday if they lose this game. But I just think this is a great spot to take Tampa, Baker, Mayfield, backs against the wall. We're taking the Bucs plus three at minus 110 for 1.1 units. Third bet, final bet for us. We're going to look to the 49ers and another trend that is absolutely wild to watch."
-      },
-      {
-        "alias": "the 49ers",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -2.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 610,
-        "quotation": "I'll lay the two and a half with the 49ers.",
-        "context": "I'm going to trust the better roster, run the football. Kittle and CMC have big games. Brock Purdy plays well. I'll lay the two and a half with the 49ers. San Francisco lay in two and a half for one point one. Units, a reminder that the Daily Juice podcast is being brought to you by our friends at Polymarket."
-      }
+    "autoVerifiedIds": [
+      "AUTO-18aee92bc48bbd5df2a8",
+      "AUTO-00603e7ff882363b5829"
     ]
   },
   "bfa51ec1-219b-4e31-9881-b4ec00557f85": {
@@ -9534,9 +9415,9 @@
     "transcriptId": "505147f026d273a08841bfe7",
     "transcriptVersion": "2026-12-15T21:52:59.754357+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9599,7 +9480,7 @@
     "reviewLeadCount": 4,
     "declarations": [
       {
-        "alias": "the Celtics",
+        "alias": "Celtics",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -9624,10 +9505,18 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 12,
+      "NCAAB": 0,
+      "NHL": 2,
+      "MLB": 1
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
-        "alias": "the Celtics",
+        "alias": "Celtics",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
@@ -9637,19 +9526,10 @@
         "seconds": 485,
         "quotation": "I'll lay the 2.5 with the Celtics.",
         "context": "Last year when they lost, they were an auto fire in the next game. They did not go on losing streaks. They don't go on losing streaks under Joe Mazzulla. I'll lay the 2.5 with the Celtics. Lay in 2.5 at 1.1 units. And then finally, Jason Tatum over seven from behind the three point line in the opener, four or more made threes is plus one 40 for Jason Tatum."
-      },
-      {
-        "alias": "Boston Celtics",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -2.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 535,
-        "quotation": "I'll take the Boston Celtics laying two and a half at the Knicks.",
-        "context": "Big night, 35 plus points for Jason Tatum. I think Paul George, probably not 38 points, but Paul George plays well. You got Mitchell Robinson, revenge game going on with the Celtics up against his former club. I'll take the Boston Celtics laying two and a half at the Knicks. And I'll take Jason Tatum to have a bounce back at shooting shooting night for him tonight. Jason Tatum, four or more made threes at plus 140 for one unit coming up here for tonight."
       }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-56c87726e05019bab4e7"
     ]
   },
   "5fc18c61-762f-4a4c-bae8-b4fc006e2ef2": {
@@ -9661,7 +9541,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9759,7 +9639,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9855,7 +9735,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10086,7 +9966,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10187,7 +10067,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10258,6 +10138,9 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NCAAF": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -10283,7 +10166,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10361,7 +10244,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10496,7 +10379,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10577,6 +10460,9 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 12
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -10602,7 +10488,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10674,7 +10560,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -10930,9 +10816,9 @@
     "transcriptId": "998f6fcfc8692857433b46b2",
     "transcriptVersion": "2026-12-15T21:52:59.070095+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11011,20 +10897,17 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 0,
+      "NBA": 15,
+      "NCAAB": 182,
+      "NHL": 4,
+      "MLB": 0
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Bruins",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 802,
-        "quotation": "And we're going with the Bruins on the money line against the Vegas Golden Knights here.",
-        "context": "Once again, our plays for us here coming up today. The Seahawks and the Bears under 46.5. Celtics plus five and a half against Houston. And we're going with the Bruins on the money line against the Vegas Golden Knights here. A little bit of a Homer two, two step for me here on a Monday. My name is Matt Peralta."
-      }
+    "autoVerifiedIds": [
+      "AUTO-72113ebfa4da670e7600"
     ]
   },
   "26679cd0-bf4d-4660-9850-b4ee01019951": {
@@ -11036,7 +10919,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11252,7 +11135,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11338,7 +11221,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11623,9 +11506,9 @@
     "transcriptId": "ab4789f01e2321f66c7b71d0",
     "transcriptVersion": "2026-12-15T21:52:59.906442+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11695,20 +11578,17 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 11,
+      "NCAAB": 0,
+      "NHL": 2,
+      "MLB": 0
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Orlando",
-        "opponentAlias": "Atlanta",
-        "market": "totals",
-        "direction": "over",
-        "line": 235.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 608,
-        "quotation": "We're going with Orlando and Atlanta over 235.",
-        "context": "Atlanta and Orlando over 235 for the Polymarket pick of the day. Now, if you'd like to make your own predictions, you can sign up at polymarket.us with the promo code FPPOD, deposit $ 10, and you will receive a 20 bonus with the promo code FPPOD. So three plays for us here on a Wednesday, our Polymarket Pick of the Day. We're going with Orlando and Atlanta over 235. Hockey with the Sabres on the puck line in Florida on the money line coming up here for today. Not a very good sports day."
-      }
+    "autoVerifiedIds": [
+      "AUTO-69f6881dcb5462983ce2"
     ]
   },
   "e4a9f0a1-b705-4e89-9248-b4f6001871f9": {
@@ -11720,7 +11600,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -11927,7 +11807,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12021,7 +11901,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12247,7 +12127,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12560,7 +12440,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12757,7 +12637,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12829,6 +12709,14 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 0,
+      "NCAAB": 29,
+      "NHL": 11,
+      "MLB": 0
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -12854,7 +12742,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13013,7 +12901,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13110,9 +12998,9 @@
     "transcriptId": "e3868d15420067edd9edc8ad",
     "transcriptVersion": "2026-12-15T21:52:59.218248+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13189,20 +13077,12 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 12
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Falcons",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 2.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 723,
-        "quotation": "We're taking the Falcons at plus two and a half on the road against the Bucs.",
-        "context": "So download the Polymarket app today and use FPPOD when you sign up. That's FPPOD to get $ 25 free after you deposit just $ 10. So for the Daily Juice podcast, three bets with a lot more to come later on during the live stream. We're taking the Falcons at plus two and a half on the road against the Bucs. The Chargers plus seven in their game against the L.A. Rams and Casey in Denver to go under 40 and a half."
-      }
+    "autoVerifiedIds": [
+      "AUTO-0eca12b37026032ef7ca"
     ]
   },
   "cc5447a8-914d-488b-8c59-b4f201188047": {
@@ -13214,7 +13094,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13563,7 +13443,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13794,9 +13674,9 @@
     "transcriptId": "efa5cd9fa9fc970301a922c6",
     "transcriptVersion": "2026-12-15T21:52:59.372869+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13940,32 +13820,17 @@
       }
     ],
     "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 1,
+      "NBA": 3,
+      "NCAAB": 0,
+      "NHL": 11,
+      "MLB": 0
+    },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Kings",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 5.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1078,
-        "quotation": "Give me the Kings plus five and a half on the road against the Pelicans.",
-        "context": "If not keep the game close. I like Sacramento. I'm jumping in on Sacramento here at plus five and a half. Give me the Kings plus five and a half on the road against the Pelicans. Maybe they don't win the game, but they keep the game close to desperate basketball teams. One of these teams will have a win after tonight."
-      },
-      {
-        "alias": "Kings",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 5.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1092,
-        "quotation": "Give me the Kings at plus five and a half on the road against the Pelicans coming up here for tonight.",
-        "context": "Maybe they don't win the game, but they keep the game close to desperate basketball teams. One of these teams will have a win after tonight. That's the one good news, but someone gets a W and, I'll take the points. Give me the Kings at plus five and a half on the road against the Pelicans coming up here for tonight. And if you want to make your. Own prediction, sign up at polymarket.us with the promo code FPPOD, deposit $ 10 and receive a $ 25 bonus."
-      }
+    "autoVerifiedIds": [
+      "AUTO-a14f8ff65409f4d31bd0"
     ]
   },
   "8fd932c6-c138-4c8a-b3f0-b4ed0073743c": {
@@ -13977,7 +13842,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14120,7 +13985,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14216,36 +14081,9 @@
       }
     ],
     "reviewLeadCount": 7,
-    "declarations": [
-      {
-        "alias": "Bruins on the puck line at plus 1",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 1.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 547,
-        "quotation": "Give me the Bruins on the puck line at plus one plus one and a half goals.",
-        "context": "And people still haven't really caught up to the idea that the Bruins are really good. And I get the hurt, the hurricanes are the defending champs and I get all that. But this young Bruins team with Jeremy Swayman and net, I'm taking the pocket, the puck and a half, the goal and a half. Give me the Bruins on the puck line at plus one plus one and a half goals. It's only minus one 44. It's a really good price to take the Bruins here at minus one 44 and on the puck line up against the Carolina hurricanes."
-      }
-    ],
-    "explicitCandidates": 1,
-    "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Bruins on the puck line at plus 1",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 1.0,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 547,
-        "quotation": "Give me the Bruins on the puck line at plus one plus one and a half goals.",
-        "context": "And people still haven't really caught up to the idea that the Bruins are really good. And I get the hurt, the hurricanes are the defending champs and I get all that. But this young Bruins team with Jeremy Swayman and net, I'm taking the pocket, the puck and a half, the goal and a half. Give me the Bruins on the puck line at plus one plus one and a half goals. It's only minus one 44. It's a really good price to take the Bruins here at minus one 44 and on the puck line up against the Carolina hurricanes."
-      }
-    ]
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true
   },
   "76a8c8e6-daeb-4a5b-9dbc-b4fb008598fa": {
     "source": "The Daily Juice",
@@ -14256,7 +14094,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14354,7 +14192,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14441,6 +14279,14 @@
       }
     ],
     "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 0,
+      "NCAAF": 0,
+      "NBA": 12,
+      "NCAAB": 0,
+      "NHL": 4,
+      "MLB": 1
+    },
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
@@ -14466,7 +14312,7 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 6,
+    "candidateVersion": 7,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14649,5 +14495,169 @@
     "declarations": [],
     "explicitCandidates": 0,
     "evaluationComplete": true
+  },
+  "q5b17PaEULY3BHMF1xJHYZ6AZ1nk6GD7": {
+    "source": "Kickoff with Boomer and Valenti",
+    "date": "2026-12-11",
+    "title": "NFL Week 14 Picks: Chiefs-Bengals, 49ers-Rams, Bears-Dolphins & More",
+    "transcriptId": "da6b3d09756aae77671fc9bb",
+    "transcriptVersion": "2026-12-15T18:34:42.004935+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 7,
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 19,
+        "endIndex": 32,
+        "cueIndexes": [
+          22,
+          23,
+          27,
+          28
+        ],
+        "startSeconds": 54.12,
+        "endSeconds": 89.94,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 67,
+        "endIndex": 75,
+        "cueIndexes": [
+          70,
+          71
+        ],
+        "startSeconds": 161.42,
+        "endSeconds": 181.34,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 89,
+        "endIndex": 98,
+        "cueIndexes": [
+          92,
+          93,
+          94
+        ],
+        "startSeconds": 209.98,
+        "endSeconds": 233.6,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 127,
+        "endIndex": 140,
+        "cueIndexes": [
+          130,
+          131,
+          135,
+          136
+        ],
+        "startSeconds": 300.8,
+        "endSeconds": 355.5,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 197,
+        "endIndex": 206,
+        "cueIndexes": [
+          200,
+          201,
+          202
+        ],
+        "startSeconds": 503.01,
+        "endSeconds": 533.33,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 225,
+        "endIndex": 241,
+        "cueIndexes": [
+          228,
+          229,
+          236,
+          237
+        ],
+        "startSeconds": 575.01,
+        "endSeconds": 614.53,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 273,
+        "endIndex": 281,
+        "cueIndexes": [
+          276,
+          277
+        ],
+        "startSeconds": 696.71,
+        "endSeconds": 740.03,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 288,
+        "endIndex": 309,
+        "cueIndexes": [
+          291,
+          292,
+          299,
+          300,
+          304,
+          305
+        ],
+        "startSeconds": 756.63,
+        "endSeconds": 816.35,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 356,
+        "endIndex": 374,
+        "cueIndexes": [
+          359,
+          360,
+          366,
+          367,
+          369,
+          370
+        ],
+        "startSeconds": 943.79,
+        "endSeconds": 998.71,
+        "status": "candidate_only_context_review_required"
+      }
+    ],
+    "reviewLeadCount": 9,
+    "declarations": [
+      {
+        "alias": "laying 7.5 Jags I am NOT",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 968,
+        "quotation": "I'll lay the seven and a half Jags I am NOT laying seven and a half.",
+        "context": "30 seconds, Jags laying seven and a half against the Steelers. How is that even possible? I I think they're telling you the Steelers are extremely fake and inept I mean and the Jags have to bounce back and they're schedule merchants. I'll lay the seven and a half Jags I am NOT laying seven and a half. I've you know why you know why I say this because you know The Steelers the last two weeks that that is stealer football as boring as it may be I'm thinking of Steelers. I'll take the seven and a half points All right, look, we have our game of the week coming up, Bills and Packers, I can't wait to talk about it."
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 15
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "laying 7.5 Jags I am NOT",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 968,
+        "quotation": "I'll lay the seven and a half Jags I am NOT laying seven and a half.",
+        "context": "30 seconds, Jags laying seven and a half against the Steelers. How is that even possible? I I think they're telling you the Steelers are extremely fake and inept I mean and the Jags have to bounce back and they're schedule merchants. I'll lay the seven and a half Jags I am NOT laying seven and a half. I've you know why you know why I say this because you know The Steelers the last two weeks that that is stealer football as boring as it may be I'm thinking of Steelers. I'll take the seven and a half points All right, look, we have our game of the week coming up, Bills and Packers, I can't wait to talk about it."
+      }
+    ]
   }
 }
