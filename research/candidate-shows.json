@@ -45,7 +45,11 @@
         "discoverySeeds": [
           "https://www.sportsgamblingpodcast.com/podcasts/sports-gambling-podcast/"
         ],
-        "maxArticles": 180
+        "maxArticles": 180,
+        "feedOrigins": [
+          "simplecast.com"
+        ],
+        "feedMaxBytes": 50331648
       }
     },
     {

@@ -89,10 +89,14 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
         origins=tuple(cfg["origins"]);seen=set();pages={};errors=[];discovered=set()
         # Existing RSS discovery provides episode landing pages; public article
         # links on those pages lead to individual named matchup cards.
+        original_limit=probe.LIMIT
         try:
-            _,rows=probe.parse_feed(probe.fetch(show["observedFeedUrl"],("simplecast.com",)),now)
+            probe.LIMIT=min(48*1024*1024,int(cfg.get("feedMaxBytes",original_limit)))
+            _,rows=probe.parse_feed(probe.fetch(show["observedFeedUrl"],tuple(cfg["feedOrigins"])),now)
         except Exception as exc:
             rows=[];errors.append("feed: "+type(exc).__name__+": "+str(exc)[:120])
+        finally:
+            probe.LIMIT=original_limit
         seeds=list(cfg["discoverySeeds"])+[r["link"] for r in rows if probe.allowed(r["link"],origins)]
         def fetch_page(url):
             try:return url,parse(probe.fetch(url,origins)),None
