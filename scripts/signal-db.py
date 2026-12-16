@@ -58,6 +58,9 @@ def hydrate(root):
   if p["result"]=="pending":record.pop("result",None);record["status"]="pending"
   else:record["status"]="settled"
   current[pid]={"record":record,"result":p["result"]}
+ # Refuse to activate against a concurrently published snapshot not yet imported.
+ missing=set(current)-db_ids
+ if missing:raise RuntimeError('Concurrent GitHub selections need database synchronization: '+str(len(missing)))
  # Preserve the frozen archive as compatibility context, never replace DB finals.
  data["history"]=[x["record"] for x in current.values() if x["result"]!="pending"]
  data["pendingPicks"]=[x["record"] for x in current.values() if x["result"]=="pending"]
@@ -105,7 +108,8 @@ def pick_payload(p,revision,now,episode_ids):
  ev={"id":event_id,"sport":p.get("sport"),"game_date":p.get("gameDate"),"start_time":p.get("startTime"),"teams":[p["team"],p["opponent"]] if p.get("team") and p.get("opponent") else None,"verification_url":p.get("scheduleUrl")}
  return {"selection":s,"result":g,"event":ev,"audit":{"selection_id":p["id"],"original_record":p,"source_revision":revision,"source_as_of":now}}
 
-def build_batch(data,baseline,inventory,queue,revision,now,known_versions):
+def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_leads=None):
+ known_leads=known_leads or {}
  batch={"episodes":[],"processing":[],"candidates":[],"cues":[],"picks":[]}
  items=delta(data,baseline);published={p.get("episodeGuid") for p in items if p.get("episodeGuid")}
  episode_ids={}
@@ -123,8 +127,11 @@ def build_batch(data,baseline,inventory,queue,revision,now,known_versions):
    "inventory":{},"review":{},"source_revision":revision,"audio_url":ep.get("audioUrl"),"eligible":ep.get("eligible"),"priority":str(ep.get("priority")) if ep.get("priority") is not None else None,
    "last_attempt":ep.get("lastAttempt"),"reviewed_at":review.get("reviewedAt")})
   for i,lead in enumerate(review.get("reviewLeads",[]),1):
-   suffix="" if known_versions.get(eid) in (None,version) else ":"+hashlib.sha256(str(version).encode()).hexdigest()[:12]
-   ck=f"lead:{i}"+suffix
+   ck=f"lead:{i}"
+   prior_lead=known_leads.get((eid,ck))
+   coords=[lead.get('startIndex'),lead.get('endIndex'),lead.get('startSeconds'),lead.get('endSeconds')]
+   if prior_lead is not None and prior_lead!=coords:
+    ck+=':'+hashlib.sha256(json.dumps(coords).encode()).hexdigest()[:12]
    batch["candidates"].append({"episode_id":eid,"candidate_key":ck,"start_index":lead.get("startIndex"),"end_index":lead.get("endIndex"),"start_seconds":lead.get("startSeconds"),"end_seconds":lead.get("endSeconds"),"status":lead.get("status") or "candidate_only_context_review_required","note":None})
    for cue in lead.get("cueIndexes",[]):batch["cues"].append({"episode_id":eid,"candidate_key":ck,"cue_index":cue})
   for group in ("unresolved","unresolvedCandidates","conflictingCandidates"):
@@ -142,7 +149,8 @@ def persist(root):
  known={x["episode_id"]:x.get("transcript_version") for x in rows("episode_processing","episode_id,transcript_version","episode_id.asc")}
  revision=os.environ.get("GITHUB_SHA","")
  if not revision:raise RuntimeError("Missing source revision")
- batch=build_batch(data,baseline,inventory,queue,revision,dt.datetime.now(dt.timezone.utc).isoformat(),known)
+ known_leads={(x["episode_id"],x["candidate_key"]):[x["start_index"],x["end_index"],x["start_seconds"],x["end_seconds"]] for x in rows("extraction_candidates","episode_id,candidate_key,start_index,end_index,start_seconds,end_seconds","episode_id.asc,candidate_key.asc")}
+ batch=build_batch(data,baseline,inventory,queue,revision,dt.datetime.now(dt.timezone.utc).isoformat(),known,known_leads)
  receipt=get_json("rpc/signal_ingest_batch",payload={"batch":batch})
  if not isinstance(receipt,dict) or "inserted" not in receipt or "settled" not in receipt:raise RuntimeError("Invalid database receipt")
  print("Signal database ingestion:",json.dumps(receipt),"episodes indexed:",len(batch["episodes"]),"private candidate references:",len(batch["candidates"]))
