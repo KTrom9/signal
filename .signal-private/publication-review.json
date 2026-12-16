@@ -8,7 +8,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -273,9 +277,14 @@
       }
     ],
     "reviewLeadCount": 22,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 3,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "c4ba8107-af2c-4c98-acce-b52100690d22": {
     "source": "The Daily Juice",
@@ -283,10 +292,14 @@
     "title": "Top 3 Bets for Tuesday | NCAA Basketball Best Bets & NHL Picks Today",
     "transcriptId": "8817655c7e3fc92211a5e78b",
     "transcriptVersion": "2026-12-15T20:34:57.088925+00:00",
-    "state": "full_review_required",
+    "state": "announced_card_reviewed",
     "autoPrepared": 0,
-    "reviewedAt": null,
-    "candidateVersion": 9,
+    "reviewedAt": "2026-12-16T23:27:46.066330+00:00",
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -325,18 +338,19 @@
           170
         ],
         "startSeconds": 588.62,
-        "endSeconds": 625,
+        "endSeconds": 625.0,
         "status": "candidate_only_context_review_required"
       }
     ],
     "reviewLeadCount": 3,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "NC State",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -1,
+        "line": -1.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 605,
@@ -349,7 +363,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -12,
+        "line": -12.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 605,
@@ -361,15 +375,16 @@
     "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 2,
-      "NBA": 2,
-      "NCAAB": 45,
-      "NHL": 11,
+      "NCAAF": 3,
+      "NBA": 15,
+      "NCAAB": 98,
+      "NHL": 15,
       "MLB": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 3
   },
   "f96ffd37-279b-4dc0-b15c-b51f00630ba3": {
     "source": "The Daily Juice",
@@ -380,7 +395,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -479,6 +498,7 @@
       }
     ],
     "reviewLeadCount": 7,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "New Orleans",
@@ -497,7 +517,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -3,
+        "line": -3.0,
         "quotedPrice": -110,
         "reportedUnits": 1.1,
         "seconds": 591,
@@ -507,16 +527,20 @@
     ],
     "explicitCandidates": 2,
     "scheduleCoverage": {
-      "NFL": 13,
+      "NFL": 14,
       "NCAAF": 0,
-      "NBA": 6,
-      "NCAAB": 36,
-      "NHL": 4,
+      "NBA": 17,
+      "NCAAB": 52,
+      "NHL": 9,
       "MLB": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
     "source": "The Daily Juice",
@@ -1089,7 +1113,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1210,9 +1238,14 @@
       }
     ],
     "reviewLeadCount": 9,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "469c98cc-691c-4bbe-aec1-b514005f1927": {
     "source": "The Daily Juice",
@@ -1861,7 +1894,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "contestCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -2106,7 +2143,10 @@
       }
     ],
     "existingMatches": 3,
-    "retryAfter": "2026-12-17T03:39:12.797878+00:00"
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "unresolved_evidence",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "7656e844-d6b7-4288-9145-b506006d9066": {
     "source": "The Daily Juice",
@@ -3011,7 +3051,11 @@
     "state": "announced_card_reviewed_unresolved",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3076,9 +3120,14 @@
     "unresolved": [
       "Same-game teaser discussed; separate wager terms not independently established, excluded from official card."
     ],
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "0f3dbac4-1074-4abf-95ef-b500006ad57e": {
     "source": "The Daily Juice",
@@ -3145,7 +3194,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3156,7 +3209,7 @@
           30,
           31
         ],
-        "startSeconds": 93,
+        "startSeconds": 93.0,
         "endSeconds": 121.12,
         "status": "candidate_only_context_review_required"
       },
@@ -3227,6 +3280,7 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Navy",
@@ -3255,16 +3309,19 @@
     ],
     "explicitCandidates": 2,
     "scheduleCoverage": {
-      "NFL": 0,
+      "NFL": 13,
       "NCAAF": 1,
-      "NBA": 8,
-      "NCAAB": 102,
-      "NHL": 13,
+      "NBA": 14,
+      "NCAAB": 138,
+      "NHL": 17,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "5761d89c-7921-45eb-85d3-b50400194674": {
     "source": "Sharp or Square",
@@ -3841,7 +3898,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3922,6 +3983,7 @@
       }
     ],
     "reviewLeadCount": 5,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Seahawks",
@@ -3952,14 +4014,18 @@
     "scheduleCoverage": {
       "NFL": 1,
       "NCAAF": 0,
-      "NBA": 4,
-      "NCAAB": 20,
-      "NHL": 4,
+      "NBA": 6,
+      "NCAAB": 76,
+      "NHL": 14,
       "MLB": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "a25b3054-90f0-4488-b320-b503008b7dbd": {
     "source": "The Daily Juice",
@@ -4421,8 +4487,12 @@
     "transcriptVersion": "2026-12-15T20:58:27.082176+00:00",
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
-    "reviewedAt": null,
-    "candidateVersion": 9,
+    "reviewedAt": "2026-12-16T23:27:46.066330+00:00",
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4503,13 +4573,14 @@
       "DJ-1211-TENN"
     ],
     "unresolved": [],
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Boston",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 2,
+        "line": 2.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 579,
@@ -4520,15 +4591,16 @@
     "explicitCandidates": 1,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 0,
-      "NBA": 1,
-      "NCAAB": 17,
-      "NHL": 4,
+      "NCAAF": 1,
+      "NBA": 9,
+      "NCAAB": 119,
+      "NHL": 17,
       "MLB": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 1
+    "existingMatches": 1,
+    "linkedSelectionCount": 3
   },
   "8d069a41-13c2-4c44-b771-b508006300bb": {
     "source": "The Daily Juice",
@@ -5218,7 +5290,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5303,6 +5379,7 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Jags",
@@ -5321,7 +5398,7 @@
         "opponentAlias": "Montreal",
         "market": "totals",
         "direction": "over",
-        "line": 6,
+        "line": 6.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 968,
@@ -5332,15 +5409,19 @@
     "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 1,
-      "NCAAF": 0,
-      "NBA": 11,
-      "NCAAB": 16,
-      "NHL": 5,
+      "NCAAF": 2,
+      "NBA": 13,
+      "NCAAB": 61,
+      "NHL": 16,
       "MLB": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 3,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "9297118f-223e-448e-9dd4-b51900189365": {
     "source": "Sharp or Square",
@@ -5972,7 +6053,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6212,9 +6297,14 @@
       }
     ],
     "reviewLeadCount": 20,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred_or_no_explicit_public_declarations",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "34e5bc8b-ec0d-40a1-8e6f-b511006f2950": {
     "source": "The Daily Juice",
@@ -6406,7 +6496,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6697,6 +6791,7 @@
       }
     ],
     "reviewLeadCount": 24,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Panthers",
@@ -6716,8 +6811,11 @@
       "NFL": 15
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 1
+    "existingMatches": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "b7f2f207-1e58-48de-8f50-b5110111fa64": {
     "source": "Sharp or Square",
@@ -7486,7 +7584,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7539,9 +7641,14 @@
       }
     ],
     "reviewLeadCount": 4,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred_or_no_explicit_public_declarations",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "c83f1012-9eec-4b3c-8b8f-b5120018985c": {
     "source": "Sharp or Square",
@@ -7980,8 +8087,12 @@
     "transcriptVersion": "2026-12-15T20:58:27.249359+00:00",
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
-    "reviewedAt": null,
-    "candidateVersion": 9,
+    "reviewedAt": "2026-12-16T23:27:46.066330+00:00",
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8074,7 +8185,20 @@
       "DJ-1209-PITT"
     ],
     "unresolved": [],
+    "reviewResolutions": [],
     "declarations": [
+      {
+        "alias": "Utah State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.0,
+        "quotedPrice": -110,
+        "reportedUnits": 1.1,
+        "seconds": 460,
+        "quotation": "Give me Utah State plus the six at minus 110 for 1.1 units.",
+        "context": "I like points. Give me points. I'll take the points. Give me Utah State plus the six at minus 110 for 1.1 units. Now, the polymarket pick of the day is going back to college basketball, but I do have a hockey play that I want to talk about coming up here today, and it's all on the LA Kings at home against the San Jose Sharks. Darcy Kemper is going to be a net projected for the LA Kings."
+      },
       {
         "alias": "pit",
         "opponentAlias": null,
@@ -8092,7 +8216,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 6,
+        "line": 6.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 856,
@@ -8104,7 +8228,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 6,
+        "line": 6.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 856,
@@ -8113,18 +8237,20 @@
         "cardEvidence": true
       }
     ],
-    "explicitCandidates": 3,
+    "explicitCandidates": 4,
     "scheduleCoverage": {
-      "NFL": 0,
+      "NFL": 1,
       "NCAAF": 0,
-      "NBA": 0,
-      "NCAAB": 54,
-      "NHL": 3,
+      "NBA": 13,
+      "NCAAB": 73,
+      "NHL": 14,
       "MLB": 0
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 3,
+    "duplicateCandidateCount": 1,
+    "linkedSelectionCount": 3
   },
   "8845c809-ab65-4c72-8352-b515006a365a": {
     "source": "The Daily Juice",
@@ -15934,7 +16060,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
@@ -16118,7 +16248,11 @@
       }
     ],
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "d328V72VgaY7BYiTDP1Ssh1joqwbJXgf": {
     "source": "Kickoff with Boomer and Valenti",
@@ -16623,9 +16757,15 @@
     "transcriptId": "a12494bbe5c13432f2bb2c1f",
     "transcriptVersion": "2026-12-16T17:32:38.260690+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-fb60136fd33d35cff4e4"
+    ],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -16684,9 +16824,36 @@
     ],
     "reviewLeadCount": 4,
     "reviewResolutions": [],
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "Vegas",
+        "opponentAlias": "San Jose",
+        "market": "totals",
+        "direction": "over",
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 516,
+        "quotation": "Vegas and San Jose over six and a half here for our Polymarket pick of the day.",
+        "context": "I don't think it matters. I think both these offenses, we're going to put the puck into the net coming up here for tonight. Let's go ahead and play the over for the Polymarket play of the day. Vegas and San Jose over six and a half here for our Polymarket pick of the day. And if you would like to make your own predictions, you can do so by signing up at polymarket.us with the promo code FPPOD, deposit $ 10 and you will receive a $ 25 bonus.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 1,
+      "NBA": 16,
+      "NCAAB": 71,
+      "NHL": 12,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred",
+    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
   },
   "88kRQOZEp2JCOeG9gnfXWKqRsH7M8C5O": {
     "source": "Kickoff with Boomer and Valenti",

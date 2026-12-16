@@ -5,7 +5,7 @@
     "The Daily Juice": {
       "episodes": 58,
       "transcribed": 58,
-      "review_flags": 58
+      "review_flags": 55
     },
     "Sharp or Square": {
       "episodes": 34,
@@ -37,25 +37,668 @@
   ],
   "review_queue": [
     {
-      "episode_id": "1c69eaae760da06233ee80f3",
+      "episode_id": "a12494bbe5c13432f2bb2c1f",
+      "source": "The Daily Juice",
+      "date": "2026-12-16",
+      "title": "Top 3 Bets for Wednesday | NBA Picks, Player Props & NHL Predictions for December 16",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "source_deferred",
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "source_deferred_additional_selections"
+      ]
+    },
+    {
+      "episode_id": "0fdd427f0177004c1e681efb",
       "source": "Sharp or Square",
-      "date": "2026-10-18",
-      "title": "NFL Week 6 Reactions: Bills-Raiders, Ravens-Browns and more",
+      "date": "2026-12-15",
+      "title": "NFL WEEK 15 BETTING PREVIEW: 49ers-Chargers, Bears-Bills and more",
       "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 15,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "no_explicit_declarations",
+      "review_leads": 22,
       "flags": [
         "full_context_review_pending"
       ]
     },
     {
-      "episode_id": "ecef2933daecffc6e0f4564b",
+      "episode_id": "94fb6e0b328801f3bea210d1",
+      "source": "The Daily Juice",
+      "date": "2026-12-14",
+      "title": ". Monday Night Football Picks & NBA Best Bets | NFL Week 14 Betting Predictions",
+      "expected_announced_count": null,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "13670d92f4a4d88ba41b2e75",
       "source": "Sharp or Square",
-      "date": "2026-10-18",
-      "title": "FINAL NFL WEEK 6 Bets: Cowboys-Packers, Cardinals-Rams and more",
+      "date": "2026-12-13",
+      "title": "NFL Week 14 Reaction: Chiefs-Bengals, Broncos-Jets and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "no_explicit_declarations",
+      "review_leads": 9,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "2fda9f3d676a9ce40e41e5bd",
+      "source": "Sharp or Square",
+      "date": "2026-12-13",
+      "title": "FINAL NFL WEEK 14 Bets: Rams-49ers, Broncos-Jets and more",
       "expected_announced_count": 5,
       "linked_selection_count": 0,
-      "review_leads": 17,
+      "unlinked_matching_source_records": 5,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "unresolved_evidence",
+      "review_leads": 10,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "04231d6427da9454d157d7d8",
+      "source": "The Daily Juice",
+      "date": "2026-12-13",
+      "title": "Top 3 Bets for Sunday | NFL Week 14 Best Bets & Football Betting Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 1,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "5e25c3a322bb4d783ed313eb",
+      "source": "The Daily Juice",
+      "date": "2026-12-12",
+      "title": "Top 4 Bets for Saturday | Army vs Navy Football Picks, UFC Predictions & College Basketball",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "5ea0e8ce7c256534d599c44b",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-11",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 14 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "ccca089b3bb3bb95426fc7b4",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-11",
+      "title": "Boomer Esiason vs. Kayvon Thibodeaux: The Feud Explodes",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "da6b3d09756aae77671fc9bb",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-11",
+      "title": "NFL Week 14 Picks: Chiefs-Bengals, 49ers-Rams, Bears-Dolphins & More",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 9,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "3f395dd68336489197600446",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-11",
+      "title": "Josh Allen's Problems, Cam Ward's Rise & the NFL's Only Four Super Bowl Contenders",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "a623d0df6806b61a6d7c470b",
+      "source": "Sharp or Square",
+      "date": "2026-12-10",
+      "title": "SHARP NFL Week 14 Bets: Colts-Eagles, Bills-Packers and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "source_deferred_or_no_explicit_public_declarations",
+      "review_leads": 20,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records",
+        "source_deferred_additional_selections"
+      ]
+    },
+    {
+      "episode_id": "4d75e8ddc09453db9c4bb470",
+      "source": "The Daily Juice",
+      "date": "2026-12-10",
+      "title": "Top 3 Bets for Thursday | Thursday Night Football Picks & College Basketball Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 1,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "no_explicit_declarations",
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence",
+        "announced_count_requires_reconciliation",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "a92f5128428268b5922b0b33",
+      "source": "Sharp or Square",
+      "date": "2026-12-08",
+      "title": "NFL WEEK 14 BETTING PREVIEW: Vikings-Patriots, Titans-Lions and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 24,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "d21775db0ad4de6e6747f6bd",
+      "source": "The Daily Juice",
+      "date": "2026-12-08",
+      "title": "Top 3 Bets for Tuesday | NBA & College Basketball Best Bets and Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 1,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "source_deferred_or_no_explicit_public_declarations",
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records",
+        "legacy_records_require_episode_linkage",
+        "source_deferred_additional_selections"
+      ]
+    },
+    {
+      "episode_id": "64778770d8c96ef5c0cda638",
+      "source": "The Daily Juice",
+      "date": "2026-12-07",
+      "title": "Seahawks vs Cowboys Betting Picks | Monday Night Football Predictions | Daily Juice",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 2,
+      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 5,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "9a4fa4a0c51806a857a96307",
+      "source": "Sharp or Square",
+      "date": "2026-12-06",
+      "title": "NFL WEEK 13 Reactions - 49ers-Giants, Bills-Patriots and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 14,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "1163a6ae337b59d50896f302",
+      "source": "Sharp or Square",
+      "date": "2026-12-06",
+      "title": "FINAL NFL WEEK 13 Bets - 49ers-Giants, Panthers-Vikings and more",
+      "expected_announced_count": 5,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 5,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 12,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "fc8b1a3dcfe0cab8dc863610",
+      "source": "The Daily Juice",
+      "date": "2026-12-06",
+      "title": "Top 4 Bets for Sunday | NFL Week 13 Best Bets & Football Betting Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 1,
+      "review_retry_after": "2026-12-17T03:35:39.971469+00:00",
+      "review_retry_reason": null,
+      "review_leads": 5,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence",
+        "announced_count_requires_reconciliation",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "b9cfd25a374c08cf0656abe1",
+      "source": "The Daily Juice",
+      "date": "2026-12-05",
+      "title": "College Football Championship Saturday | Best Bets, Picks & Predictions | Daily Juice",
+      "expected_announced_count": null,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "88872c3fb99b0be6567f9439",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-04",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 13 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "5b8923354135f14b1d34a232",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-04",
+      "title": "Are the 49ers Unstoppable? Bo Nix Concerns & Seahawks Conspiracy",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "2a033b1ddaa09a02d431fe09",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-04",
+      "title": "NFL Week 13 Picks: Bears-Jaguars, 49ers-Giants, Seahawks-Cowboys & More",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T03:48:01.850804+00:00",
+      "review_retry_reason": null,
+      "review_leads": 15,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence"
+      ]
+    },
+    {
+      "episode_id": "b5d6e82ebf75fc7781be27d8",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-12-04",
+      "title": "Texans Playoff Push, Jaguars Debate & NFL Conspiracy Theories",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "3c89849a643ecfe71b0e934f",
+      "source": "The Daily Juice",
+      "date": "2026-12-04",
+      "title": "Top 3 Bets for Friday | College Football Conference Championship Best Bets",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "7199ec5cd5c5834f28148b1b",
+      "source": "Sharp or Square",
+      "date": "2026-12-03",
+      "title": "SHARP NFL Week 13 Bets: Bengals-Browns, Lions-Falcons and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 11,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "ed47b9cfff2103a4b2914ae4",
+      "source": "The Daily Juice",
+      "date": "2026-12-03",
+      "title": "Thursday Best Bets | LA Rams Betting Preview, NFL Props & College Basketball",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "28e46e83dc90844c22385f0e",
+      "source": "The Daily Juice",
+      "date": "2026-12-02",
+      "title": "College Basketball & NHL Picks for Wednesday | Daily Juice Best Bets",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "cd18ef103416258cd4958af6",
+      "source": "Sharp or Square",
+      "date": "2026-12-01",
+      "title": "NFL WEEK 13 BETTING PREVIEW: Chiefs-Rams, 49ers-Giants and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 19,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "bd67add01285bc8ff2489e1e",
+      "source": "The Daily Juice",
+      "date": "2026-12-01",
+      "title": "Top 3 Bets for Tuesday | NBA Player Props, NHL Picks & College Basketball Prediction",
+      "expected_announced_count": 3,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "2df3b25dffaa61d9a09a0e99",
+      "source": "The Daily Juice",
+      "date": "2026-11-30",
+      "title": "Top 4 Bets for Monday | Monday Night Football Picks, NFL Player Props & Week 12 Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "da80011523a6454c9200ce32",
+      "source": "Sharp or Square",
+      "date": "2026-11-29",
+      "title": "NFL Week 12 Reactions: Seahawks-49ers, Giants-Colts and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 14,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "b3f1b654c3f6d07d5fd40aa5",
+      "source": "Sharp or Square",
+      "date": "2026-11-29",
+      "title": "FINAL NFL WEEK 12 Bets: Saints-Bengals and more",
+      "expected_announced_count": 5,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 5,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 11,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "a6a7e8117b4b01701e0e9056",
+      "source": "The Daily Juice",
+      "date": "2026-11-29",
+      "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 8,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "e32ba40362c9deab6bddb3f5",
+      "source": "The Daily Juice",
+      "date": "2026-11-28",
+      "title": "Top 4 Bets for Saturday | College Football Week 13 Picks & Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "a3a8a3615fceccd6101a47ac",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-27",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 12 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "a830d805d941bd2dc9d26d33",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-27",
+      "title": "Boomer Eviscerates Aaron Rodgers, Valenti Rips Dan Campbell",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "d36fb5c29796e1529bf87228",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-27",
+      "title": "NFL Week 12 Picks: Giants-Colts, Texans-Ravens, Patriots-Chargers & More",
+      "expected_announced_count": null,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 12,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "5707563cd4f3a41ef2a1711d",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-27",
+      "title": "Are the 49ers the NFL's Best Team? Plus Embrace Debate",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "4536d474005c55cc621d3960",
+      "source": "Sharp or Square",
+      "date": "2026-11-24",
+      "title": "NFL WEEK 12 BETTING PREVIEW: Chiefs-Bills, Packers-Rams and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 23,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "88c9953559e784c34d330329",
+      "source": "The Daily Juice",
+      "date": "2026-11-24",
+      "title": "Top 4 Bets for Wednesday | Thanksgiving NFL Picks & Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "8bad8f3c1ea4a49de9abf6cd",
+      "source": "The Daily Juice",
+      "date": "2026-11-24",
+      "title": "Top 3 Bets for Tuesday | Thanksgiving NFL & College Football Picks",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
       "flags": [
         "full_context_review_pending",
         "announced_count_requires_reconciliation",
@@ -63,26 +706,16 @@
       ]
     },
     {
-      "episode_id": "8a2212a4c81272b58ff04bf6",
+      "episode_id": "4c83a8ef898c0224ae732d9c",
       "source": "The Daily Juice",
-      "date": "2026-10-18",
-      "title": "Top 3 Bets for Sunday | NFL Week 6 Picks & Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 1,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "f2d25f461f163c6fe3f834f4",
-      "source": "The Daily Juice",
-      "date": "2026-10-24",
-      "title": "Top 4 Bets for Saturday | UCLA Football, South Carolina & World Series Predictions",
+      "date": "2026-11-23",
+      "title": "Top 4 Bets for Monday | NFL Monday Night Football & CBB Predictions",
       "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 10,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T03:08:39.206609+00:00",
+      "review_retry_reason": null,
+      "review_leads": 6,
       "flags": [
         "full_context_review_pending",
         "unresolved_evidence",
@@ -90,15 +723,946 @@
       ]
     },
     {
-      "episode_id": "167844ed86b01a87a1ff3b94",
-      "source": "The Daily Juice",
-      "date": "2026-10-24",
-      "title": "BEST BETS for Thursday Night Football: NFL Picks & Predictions for Patriots vs. Bears",
+      "episode_id": "44796c53d54dac42ae79756d",
+      "source": "Sharp or Square",
+      "date": "2026-11-22",
+      "title": "NFL Week 11 Reactions: Steelers-Eagles, Saints-Bears and more",
       "expected_announced_count": null,
       "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 16,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "f35a90c61fdab6d025de6253",
+      "source": "Sharp or Square",
+      "date": "2026-11-22",
+      "title": "FINAL NFL WEEK 11 Bets: Jaguars-Giants, Vikings-49ers and more",
+      "expected_announced_count": 5,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 5,
+      "review_retry_after": "2026-12-17T03:39:12.797878+00:00",
+      "review_retry_reason": null,
+      "review_leads": 11,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence",
+        "announced_count_requires_reconciliation",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "7be4216bbe7a3c403c624bc5",
+      "source": "The Daily Juice",
+      "date": "2026-11-22",
+      "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Analysis",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "09a0c7a6ae68502471cd50b7",
+      "source": "The Daily Juice",
+      "date": "2026-11-21",
+      "title": "Top 4 Bets for Saturday | College Football Week 13 Picks & Betting Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "84d48564734e5d54fce4990e",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-20",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 11 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "3f9d027546d73807dd5bc39c",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-20",
+      "title": "Can the Lions Survive Without Hutchinson? Bengals Earn Our Trust",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "7f25c4163076c210d1300e7d",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-20",
+      "title": "NFL Week 11 Picks: Heavy Favorites, Double-Digit Spreads & Potential Upsets",
+      "expected_announced_count": null,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 14,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "1b3b62302803f401960d7041",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-20",
+      "title": "Vikings-49ers Super Bowl Implications & Ranking the Top Six Contenders",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "81b920094d963bc05a9ac452",
+      "source": "The Daily Juice",
+      "date": "2026-11-20",
+      "title": "Top 2 Bets for Friday | College Football Picks & Predictions",
+      "expected_announced_count": 2,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 2,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "9d0635e257be5bed62c4a2c8",
+      "source": "Sharp or Square",
+      "date": "2026-11-19",
+      "title": "SHARP NFL Week 11 Bets: Vikings-49ers, Steelers-Eagles and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 20,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "9fb1a23d287c9fa5eaeb45de",
+      "source": "The Daily Juice",
+      "date": "2026-11-19",
+      "title": "Top 4 Bets for Thursday | NFL Thursday Night Football & NHL Betting Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 5,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "368b35f605e9705e5282840d",
+      "source": "The Daily Juice",
+      "date": "2026-11-18",
+      "title": "NBA, NHL & College Football Best Bets for Wednesday | Daily Juice Picks",
+      "expected_announced_count": null,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "616b8495c737dd01c9cadc69",
+      "source": "Sharp or Square",
+      "date": "2026-11-17",
+      "title": "NFL WEEK 11 BETTING PREVIEW: Colts-Texans, Dolphins-Bills and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 17,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "638f8e751f18d382f31e004d",
+      "source": "The Daily Juice",
+      "date": "2026-11-17",
+      "title": "NHL Picks for Tuesday | 3 Best Bets & Hockey Betting Predictions",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 8,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "90d8a5de7525273ce57baa72",
+      "source": "The Daily Juice",
+      "date": "2026-11-16",
+      "title": "Top 3 Bets for Monday | NFL Monday Night Football & NBA Betting Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "5ec0e0099e50897051984e2e",
+      "source": "Sharp or Square",
+      "date": "2026-11-15",
+      "title": "NFL WEEK 10 REACTIONS",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 16,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "120e754115b1269bc6dc0a58",
+      "source": "Sharp or Square",
+      "date": "2026-11-15",
+      "title": "FINAL NFL WEEK 10 Bets: Chiefs-Falcons, 49ers-Cowboys and more",
+      "expected_announced_count": 5,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 5,
+      "review_retry_after": "2026-12-17T03:39:12.797878+00:00",
+      "review_retry_reason": null,
+      "review_leads": 10,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records",
+        "legacy_records_require_episode_linkage"
+      ]
+    },
+    {
+      "episode_id": "714ef04a21087cec4c3a9f3f",
+      "source": "The Daily Juice",
+      "date": "2026-11-15",
+      "title": "Top 4 Bets for Sunday | NFL Week 10 Picks & Football Betting Analysis",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 8,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "2936795f544ca9546511608c",
+      "source": "The Daily Juice",
+      "date": "2026-11-14",
+      "title": "Top 4 Bets for Saturday | College Football Best Bets & UFC Fight Predictions   2.",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "e1dcedd311b994083c19fbdf",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-13",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 10 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "bbd44baeea73327f8c043839",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-13",
+      "title": "Are the Jaguars the NFL's Best Team? Trade Deadline Winners & Losers",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "62642c58059f7b9c3724b9f3",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-13",
+      "title": "NFL Week 10 Picks: Lions-Patriots, Bills-Jets, Packers-Vikings & More",
+      "expected_announced_count": null,
+      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T03:48:01.850804+00:00",
+      "review_retry_reason": null,
+      "review_leads": 16,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence"
+      ]
+    },
+    {
+      "episode_id": "1c7dec9c673a527e2512a594",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-13",
+      "title": "Steelers or Rams? Plus NFL Midseason Awards & Super Bowl Picks",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "9da6ce4f87a3fcd0536136a7",
+      "source": "The Daily Juice",
+      "date": "2026-11-13",
+      "title": "Top 3 Bets for Friday | CFB Predictions, NHL Picks & Sports Betting Analysis",
+      "expected_announced_count": 3,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "8c2e17f4d155c17bbebe8985",
+      "source": "Sharp or Square",
+      "date": "2026-11-12",
+      "title": "SHARP NFL Week 10 Bets: Vikings-Packers, 49ers-Cowboys and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 19,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "51ccc512af761d4046b8298e",
+      "source": "The Daily Juice",
+      "date": "2026-11-12",
+      "title": "Top 4 Bets for Thursday | NFL Thursday Night Football Picks & NHL Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 3,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "dce0379e7d5ace6e29c1b66e",
+      "source": "The Daily Juice",
+      "date": "2026-11-11",
+      "title": "Wednesday's Best Bets | NBA Predictions, NHL Picks & Betting Analysis",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "be1bbd28476980eb7ea1710d",
+      "source": "Sharp or Square",
+      "date": "2026-11-10",
+      "title": "NFL WEEK 10 BETTING PREVIEW: Vikings-Packers, Bills-Jets and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 17,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "e2b612ded2791064b8868689",
+      "source": "The Daily Juice",
+      "date": "2026-11-10",
+      "title": "Top 3 Bets for Tuesday | Celtics vs 76ers NBA Picks, Paul George Props & NHL Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "12b8c1627c25ef0c0a433d7a",
+      "source": "The Daily Juice",
+      "date": "2026-11-09",
+      "title": "Top 3 Bets for Monday | Bills vs Vikings MNF Picks & NFL Player Prop Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 8,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "0ad661d59ac5650f7dc782b3",
+      "source": "Sharp or Square",
+      "date": "2026-11-08",
+      "title": "NFL Week 9 Reactions: Packers-Patriots, Raiders-49ers and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 15,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "128157199beb8e401680880d",
+      "source": "Sharp or Square",
+      "date": "2026-11-08",
+      "title": "FINAL NFL WEEK 9 Bets: Bucs-Bears, Cowboys-Colts and more",
+      "expected_announced_count": 5,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 15,
       "flags": [
         "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "5e1786babe456be299f3b607",
+      "source": "The Daily Juice",
+      "date": "2026-11-08",
+      "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Game Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T03:08:39.206609+00:00",
+      "review_retry_reason": null,
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "fd92373b796da11e4b3beeae",
+      "source": "The Daily Juice",
+      "date": "2026-11-07",
+      "title": "Top 4 Bets for Saturday | College Football Best Bets & Week 11 Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "4e7312a4b685a95fcb7ef66b",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-06",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 9 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "9bb0e61e84fa47eb82d8d208",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-06",
+      "title": "Bears the Best? Lamar Time in Baltimore Up? and We All Love Deli Meats!",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "8500a389357b9a5ff9fe019b",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-06",
+      "title": "Week 9 Picks and Preview",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 13,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "a1392fdde40174b8ae54283a",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-11-06",
+      "title": "Best of the Best and Storyline or Headline",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "7d8364e866641477e8617515",
+      "source": "The Daily Juice",
+      "date": "2026-11-06",
+      "title": "Friday College Football Best Bets | 3 Picks to Start the Weekend Strong",
+      "expected_announced_count": null,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "451c91cc31c33981344db284",
+      "source": "Sharp or Square",
+      "date": "2026-11-05",
+      "title": "SHARP NFL Week 9 Bets: Giants-Eagles, Packers-Patriots and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 14,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "5eb39b55e1f6efe0b41d9f24",
+      "source": "The Daily Juice",
+      "date": "2026-11-05",
+      "title": "NFL & College Football Picks for Thursday | 4 Best Bets from Daily Juic",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "8d5b338cceb1641b932e0396",
+      "source": "The Daily Juice",
+      "date": "2026-11-04",
+      "title": "College Football & NBA Picks for Wednesday | Daily Juice Best Bets",
+      "expected_announced_count": null,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "a366714d8d24f66445f2251f",
+      "source": "Sharp or Square",
+      "date": "2026-11-03",
+      "title": "NFL WEEK 9 BETTING PREVIEW: Jaguars-Ravens, Jets-Chiefs and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 23,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "c947d18fa255a45c567d372d",
+      "source": "The Daily Juice",
+      "date": "2026-11-03",
+      "title": "Top 3 Bets for Tuesday | College Football & NHL Picks",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "998f6fcfc8692857433b46b2",
+      "source": "The Daily Juice",
+      "date": "2026-11-02",
+      "title": "Top 3 Bets for Monday | NFL, NBA & NHL Picks",
+      "expected_announced_count": 3,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "b158216a855df4ab56f91922",
+      "source": "Sharp or Square",
+      "date": "2026-11-01",
+      "title": "NFL Week 8 Reactions: Chiefs-Broncos, Ravens-Bills and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 16,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "c5e0581ca57ab3c1aa776425",
+      "source": "Sharp or Square",
+      "date": "2026-11-01",
+      "title": "FINAL NFL WEEK 8 Bets: Raiders-Jets, Cardinals-Cowboys and more",
+      "expected_announced_count": 5,
+      "linked_selection_count": 5,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 14,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "e3868d15420067edd9edc8ad",
+      "source": "The Daily Juice",
+      "date": "2026-11-01",
+      "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Football Predictions",
+      "expected_announced_count": 3,
+      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 5,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "3827cb06b713ee21974f179a",
+      "source": "The Daily Juice",
+      "date": "2026-10-31",
+      "title": "Top 4 Bets for Saturday | Halloween College Football Picks & Game Predictions",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 4,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "f9fc299f4ff4f831945c467e",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-30",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 8 in the NFL",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "86e1130c695cfa65a0dc5ae2",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-30",
+      "title": "TRADES, TRADES, TRADES!",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "67a11662d506ec0e4034908a",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-30",
+      "title": "Picks and Preview for Week 8",
+      "expected_announced_count": null,
+      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T17:36:46.451242+00:00",
+      "review_retry_reason": null,
+      "review_leads": 15,
+      "flags": [
+        "full_context_review_pending",
+        "unresolved_evidence"
+      ]
+    },
+    {
+      "episode_id": "803a4bad21a26a8d15df60a4",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-30",
+      "title": "Game of The Week, and Contender or Pretender",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "7e2b2a470c757188519a17c6",
+      "source": "The Daily Juice",
+      "date": "2026-10-30",
+      "title": "Top 3 Bets for Friday | NHL Hockey Predictions & NBA Basketball Betting Picks",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 5,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "e7364058c6a55a6b7a991492",
+      "source": "Sharp or Square",
+      "date": "2026-10-29",
+      "title": "SHARP NFL Week 8 Bets: Ravens-Bills, Chiefs-Broncos and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 27,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "efa5cd9fa9fc970301a922c6",
+      "source": "The Daily Juice",
+      "date": "2026-10-29",
+      "title": "Top 4 Bets for Thursday | NFL Thursday Night Football & NBA Picks",
+      "expected_announced_count": 4,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 8,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "fdbf7008d54bf8d1911d20f9",
+      "source": "The Daily Juice",
+      "date": "2026-10-28",
+      "title": "Daily Juice Wednesday Best Bets | NBA & NHL Picks, Predictions & Betting Analysis",
+      "expected_announced_count": null,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 5,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "91b8488dc536a1a9f1f753d0",
+      "source": "Sharp or Square",
+      "date": "2026-10-27",
+      "title": "NFL WEEK 8 Betting Preview: Panthers-Packers, Ravens-Bills and more",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 20,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "fc5b56c166a970e3263a96d0",
+      "source": "The Daily Juice",
+      "date": "2026-10-27",
+      "title": "Tuesday Sports Betting Picks | World Series Game Predictions, NHL & NBA Best Bets",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 7,
+      "flags": [
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "85e9a1664fa57ff27c79ca59",
+      "source": "The Daily Juice",
+      "date": "2026-10-26",
+      "title": "Top 4 Bets for Monday | NBA Picks, Monday Night Football & Sports Equinox",
+      "expected_announced_count": 4,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 9,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
         "selection_episode_without_linked_records"
       ]
     },
@@ -109,6 +1673,9 @@
       "title": "NFL Week 7 Reactions: 49ers-Falcons, Bengals-Ravens and more",
       "expected_announced_count": null,
       "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 18,
       "flags": [
         "full_context_review_pending"
@@ -121,6 +1688,9 @@
       "title": "FINAL NFL WEEK 7 Bets: Bucs-Panthers, Packers-Lions and more",
       "expected_announced_count": 5,
       "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 16,
       "flags": [
         "full_context_review_pending",
@@ -135,422 +1705,117 @@
       "title": "Sunday Football Betting Picks | 3 NFL Best Bets from The Daily Juice",
       "expected_announced_count": null,
       "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
         "full_context_review_pending"
       ]
     },
     {
-      "episode_id": "3827cb06b713ee21974f179a",
+      "episode_id": "f2d25f461f163c6fe3f834f4",
       "source": "The Daily Juice",
-      "date": "2026-10-31",
-      "title": "Top 4 Bets for Saturday | Halloween College Football Picks & Game Predictions",
+      "date": "2026-10-24",
+      "title": "Top 4 Bets for Saturday | UCLA Football, South Carolina & World Series Predictions",
       "expected_announced_count": 4,
       "linked_selection_count": 2,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "b158216a855df4ab56f91922",
-      "source": "Sharp or Square",
-      "date": "2026-11-01",
-      "title": "NFL Week 8 Reactions: Chiefs-Broncos, Ravens-Bills and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 16,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "c5e0581ca57ab3c1aa776425",
-      "source": "Sharp or Square",
-      "date": "2026-11-01",
-      "title": "FINAL NFL WEEK 8 Bets: Raiders-Jets, Cardinals-Cowboys and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 5,
-      "review_leads": 14,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "e3868d15420067edd9edc8ad",
-      "source": "The Daily Juice",
-      "date": "2026-11-01",
-      "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Football Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 1,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "fd92373b796da11e4b3beeae",
-      "source": "The Daily Juice",
-      "date": "2026-11-07",
-      "title": "Top 4 Bets for Saturday | College Football Best Bets & Week 11 Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 4,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "0ad661d59ac5650f7dc782b3",
-      "source": "Sharp or Square",
-      "date": "2026-11-08",
-      "title": "NFL Week 9 Reactions: Packers-Patriots, Raiders-49ers and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 15,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "128157199beb8e401680880d",
-      "source": "Sharp or Square",
-      "date": "2026-11-08",
-      "title": "FINAL NFL WEEK 9 Bets: Bucs-Bears, Cowboys-Colts and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 3,
-      "review_leads": 15,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "5e1786babe456be299f3b607",
-      "source": "The Daily Juice",
-      "date": "2026-11-08",
-      "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Game Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "2936795f544ca9546511608c",
-      "source": "The Daily Juice",
-      "date": "2026-11-14",
-      "title": "Top 4 Bets for Saturday | College Football Best Bets & UFC Fight Predictions   2.",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "5ec0e0099e50897051984e2e",
-      "source": "Sharp or Square",
-      "date": "2026-11-15",
-      "title": "NFL WEEK 10 REACTIONS",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 16,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "120e754115b1269bc6dc0a58",
-      "source": "Sharp or Square",
-      "date": "2026-11-15",
-      "title": "FINAL NFL WEEK 10 Bets: Chiefs-Falcons, 49ers-Cowboys and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T02:44:56.536373+00:00",
+      "review_retry_reason": null,
       "review_leads": 10,
       "flags": [
         "full_context_review_pending",
         "unresolved_evidence",
-        "announced_count_requires_reconciliation",
+        "announced_count_requires_reconciliation"
+      ]
+    },
+    {
+      "episode_id": "167844ed86b01a87a1ff3b94",
+      "source": "The Daily Juice",
+      "date": "2026-10-24",
+      "title": "BEST BETS for Thursday Night Football: NFL Picks & Predictions for Patriots vs. Bears",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 15,
+      "flags": [
+        "full_context_review_pending",
         "selection_episode_without_linked_records"
       ]
     },
     {
-      "episode_id": "714ef04a21087cec4c3a9f3f",
-      "source": "The Daily Juice",
-      "date": "2026-11-15",
-      "title": "Top 4 Bets for Sunday | NFL Week 10 Picks & Football Betting Analysis",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 8,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "09a0c7a6ae68502471cd50b7",
-      "source": "The Daily Juice",
-      "date": "2026-11-21",
-      "title": "Top 4 Bets for Saturday | College Football Week 13 Picks & Betting Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "44796c53d54dac42ae79756d",
-      "source": "Sharp or Square",
-      "date": "2026-11-22",
-      "title": "NFL Week 11 Reactions: Steelers-Eagles, Saints-Bears and more",
+      "episode_id": "23c7a65e2682513e51dec74c",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-23",
+      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 7 in the NFL",
       "expected_announced_count": null,
       "linked_selection_count": 0,
-      "review_leads": 16,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
       "flags": [
-        "full_context_review_pending"
+        "transcript_missing_or_partial"
       ]
     },
     {
-      "episode_id": "f35a90c61fdab6d025de6253",
-      "source": "Sharp or Square",
-      "date": "2026-11-22",
-      "title": "FINAL NFL WEEK 11 Bets: Jaguars-Giants, Vikings-49ers and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 1,
-      "review_leads": 11,
+      "episode_id": "12e42969afa14ceddc0ba669",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-23",
+      "title": "A TNF Thriller, Eagles Malpractice, Rams DONE??",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation"
+        "transcript_missing_or_partial"
       ]
     },
     {
-      "episode_id": "7be4216bbe7a3c403c624bc5",
+      "episode_id": "de7a421b0e356b06df5f8eb8",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-23",
+      "title": "Picks and Preview for Week 7",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "a7e7f22af42c35ab15f2cec5",
+      "source": "Kickoff with Boomer and Valenti",
+      "date": "2026-10-23",
+      "title": "Best of the Best and Where Will this QB Be Next?",
+      "expected_announced_count": null,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 0,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
+      "episode_id": "505147f026d273a08841bfe7",
       "source": "The Daily Juice",
-      "date": "2026-11-22",
-      "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Analysis",
+      "date": "2026-10-23",
+      "title": "Top 3 Bets for Friday | NBA Player Props & College Football Betting Predictions",
       "expected_announced_count": 3,
       "linked_selection_count": 1,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "e32ba40362c9deab6bddb3f5",
-      "source": "The Daily Juice",
-      "date": "2026-11-28",
-      "title": "Top 4 Bets for Saturday | College Football Week 13 Picks & Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "da80011523a6454c9200ce32",
-      "source": "Sharp or Square",
-      "date": "2026-11-29",
-      "title": "NFL Week 12 Reactions: Seahawks-49ers, Giants-Colts and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 14,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "b3f1b654c3f6d07d5fd40aa5",
-      "source": "Sharp or Square",
-      "date": "2026-11-29",
-      "title": "FINAL NFL WEEK 12 Bets: Saints-Bengals and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 0,
-      "review_leads": 11,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "a6a7e8117b4b01701e0e9056",
-      "source": "The Daily Juice",
-      "date": "2026-11-29",
-      "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 2,
-      "review_leads": 8,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "b9cfd25a374c08cf0656abe1",
-      "source": "The Daily Juice",
-      "date": "2026-12-05",
-      "title": "College Football Championship Saturday | Best Bets, Picks & Predictions | Daily Juice",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "9a4fa4a0c51806a857a96307",
-      "source": "Sharp or Square",
-      "date": "2026-12-06",
-      "title": "NFL WEEK 13 Reactions - 49ers-Giants, Bills-Patriots and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 14,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "1163a6ae337b59d50896f302",
-      "source": "Sharp or Square",
-      "date": "2026-12-06",
-      "title": "FINAL NFL WEEK 13 Bets - 49ers-Giants, Panthers-Vikings and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 0,
-      "review_leads": 12,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "fc8b1a3dcfe0cab8dc863610",
-      "source": "The Daily Juice",
-      "date": "2026-12-06",
-      "title": "Top 4 Bets for Sunday | NFL Week 13 Best Bets & Football Betting Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "5e25c3a322bb4d783ed313eb",
-      "source": "The Daily Juice",
-      "date": "2026-12-12",
-      "title": "Top 4 Bets for Saturday | Army vs Navy Football Picks, UFC Predictions & College Basketball",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "13670d92f4a4d88ba41b2e75",
-      "source": "Sharp or Square",
-      "date": "2026-12-13",
-      "title": "NFL Week 14 Reaction: Chiefs-Bengals, Broncos-Jets and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 9,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "2fda9f3d676a9ce40e41e5bd",
-      "source": "Sharp or Square",
-      "date": "2026-12-13",
-      "title": "FINAL NFL WEEK 14 Bets: Rams-49ers, Broncos-Jets and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 0,
-      "review_leads": 10,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "04231d6427da9454d157d7d8",
-      "source": "The Daily Juice",
-      "date": "2026-12-13",
-      "title": "Top 3 Bets for Sunday | NFL Week 14 Best Bets & Football Betting Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 1,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "6a8c45bf883f7d2a98e4662c",
-      "source": "The Daily Juice",
-      "date": "2026-10-19",
-      "title": "Top 4 Bets for Monday | NFL Week 6 MNF Picks & Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 0,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "c14290bfa14f27097871e614",
-      "source": "Sharp or Square",
-      "date": "2026-10-20",
-      "title": "NFL WEEK 7 BETTING PREVIEW: Patriots-Bears, Chiefs-Seahawks and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 26,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "a19a256dbc9fdfd56d30b4f7",
-      "source": "The Daily Juice",
-      "date": "2026-10-20",
-      "title": "Top 3 Bets for Tuesday | NBA Season Predictions, NFL Super Bowl & College Football Futures",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "ab4789f01e2321f66c7b71d0",
-      "source": "The Daily Juice",
-      "date": "2026-10-21",
-      "title": "Top 3 Bets for Wednesday | NHL Predictions, NBA Picks & Daily Juice Best Bets",
-      "expected_announced_count": 3,
-      "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
         "full_context_review_pending",
@@ -564,66 +1829,24 @@
       "title": "SHARP NFL Week 7 Bets: 49ers-Falcons, Bucs-Panthers and more",
       "expected_announced_count": null,
       "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 21,
       "flags": [
         "full_context_review_pending"
       ]
     },
     {
-      "episode_id": "23c7a65e2682513e51dec74c",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-23",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 7 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "12e42969afa14ceddc0ba669",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-23",
-      "title": "A TNF Thriller, Eagles Malpractice, Rams DONE??",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "de7a421b0e356b06df5f8eb8",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-23",
-      "title": "Picks and Preview for Week 7",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "a7e7f22af42c35ab15f2cec5",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-23",
-      "title": "Best of the Best and Where Will this QB Be Next?",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "505147f026d273a08841bfe7",
+      "episode_id": "ab4789f01e2321f66c7b71d0",
       "source": "The Daily Juice",
-      "date": "2026-10-23",
-      "title": "Top 3 Bets for Friday | NBA Player Props & College Football Betting Predictions",
+      "date": "2026-10-21",
+      "title": "Top 3 Bets for Wednesday | NHL Predictions, NBA Picks & Daily Juice Best Bets",
       "expected_announced_count": 3,
       "linked_selection_count": 1,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
         "full_context_review_pending",
@@ -631,13 +1854,31 @@
       ]
     },
     {
-      "episode_id": "85e9a1664fa57ff27c79ca59",
-      "source": "The Daily Juice",
-      "date": "2026-10-26",
-      "title": "Top 4 Bets for Monday | NBA Picks, Monday Night Football & Sports Equinox",
-      "expected_announced_count": 4,
+      "episode_id": "c14290bfa14f27097871e614",
+      "source": "Sharp or Square",
+      "date": "2026-10-20",
+      "title": "NFL WEEK 7 BETTING PREVIEW: Patriots-Bears, Chiefs-Seahawks and more",
+      "expected_announced_count": null,
       "linked_selection_count": 0,
-      "review_leads": 9,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 26,
+      "flags": [
+        "full_context_review_pending"
+      ]
+    },
+    {
+      "episode_id": "a19a256dbc9fdfd56d30b4f7",
+      "source": "The Daily Juice",
+      "date": "2026-10-20",
+      "title": "Top 3 Bets for Tuesday | NBA Season Predictions, NFL Super Bowl & College Football Futures",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
+      "review_leads": 6,
       "flags": [
         "full_context_review_pending",
         "announced_count_requires_reconciliation",
@@ -645,975 +1886,88 @@
       ]
     },
     {
-      "episode_id": "91b8488dc536a1a9f1f753d0",
-      "source": "Sharp or Square",
-      "date": "2026-10-27",
-      "title": "NFL WEEK 8 Betting Preview: Panthers-Packers, Ravens-Bills and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 20,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "fc5b56c166a970e3263a96d0",
+      "episode_id": "6a8c45bf883f7d2a98e4662c",
       "source": "The Daily Juice",
-      "date": "2026-10-27",
-      "title": "Tuesday Sports Betting Picks | World Series Game Predictions, NHL & NBA Best Bets",
-      "expected_announced_count": null,
+      "date": "2026-10-19",
+      "title": "Top 4 Bets for Monday | NFL Week 6 MNF Picks & Predictions",
+      "expected_announced_count": 4,
       "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
+        "announced_count_requires_reconciliation",
         "selection_episode_without_linked_records"
       ]
     },
     {
-      "episode_id": "fdbf7008d54bf8d1911d20f9",
-      "source": "The Daily Juice",
-      "date": "2026-10-28",
-      "title": "Daily Juice Wednesday Best Bets | NBA & NHL Picks, Predictions & Betting Analysis",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "e7364058c6a55a6b7a991492",
+      "episode_id": "1c69eaae760da06233ee80f3",
       "source": "Sharp or Square",
-      "date": "2026-10-29",
-      "title": "SHARP NFL Week 8 Bets: Ravens-Bills, Chiefs-Broncos and more",
+      "date": "2026-10-18",
+      "title": "NFL Week 6 Reactions: Bills-Raiders, Ravens-Browns and more",
       "expected_announced_count": null,
       "linked_selection_count": 0,
-      "review_leads": 27,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "efa5cd9fa9fc970301a922c6",
-      "source": "The Daily Juice",
-      "date": "2026-10-29",
-      "title": "Top 4 Bets for Thursday | NFL Thursday Night Football & NBA Picks",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 8,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "f9fc299f4ff4f831945c467e",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-30",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 8 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "86e1130c695cfa65a0dc5ae2",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-30",
-      "title": "TRADES, TRADES, TRADES!",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "67a11662d506ec0e4034908a",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-30",
-      "title": "Picks and Preview for Week 8",
-      "expected_announced_count": null,
-      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 15,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence"
+        "full_context_review_pending"
       ]
     },
     {
-      "episode_id": "803a4bad21a26a8d15df60a4",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-30",
-      "title": "Game of The Week, and Contender or Pretender",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "7e2b2a470c757188519a17c6",
-      "source": "The Daily Juice",
-      "date": "2026-10-30",
-      "title": "Top 3 Bets for Friday | NHL Hockey Predictions & NBA Basketball Betting Picks",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "998f6fcfc8692857433b46b2",
-      "source": "The Daily Juice",
-      "date": "2026-11-02",
-      "title": "Top 3 Bets for Monday | NFL, NBA & NHL Picks",
-      "expected_announced_count": 3,
-      "linked_selection_count": 2,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "a366714d8d24f66445f2251f",
+      "episode_id": "ecef2933daecffc6e0f4564b",
       "source": "Sharp or Square",
-      "date": "2026-11-03",
-      "title": "NFL WEEK 9 BETTING PREVIEW: Jaguars-Ravens, Jets-Chiefs and more",
-      "expected_announced_count": null,
+      "date": "2026-10-18",
+      "title": "FINAL NFL WEEK 6 Bets: Cowboys-Packers, Cardinals-Rams and more",
+      "expected_announced_count": 5,
       "linked_selection_count": 0,
-      "review_leads": 23,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "c947d18fa255a45c567d372d",
-      "source": "The Daily Juice",
-      "date": "2026-11-03",
-      "title": "Top 3 Bets for Tuesday | College Football & NHL Picks",
-      "expected_announced_count": 3,
-      "linked_selection_count": 1,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "8d5b338cceb1641b932e0396",
-      "source": "The Daily Juice",
-      "date": "2026-11-04",
-      "title": "College Football & NBA Picks for Wednesday | Daily Juice Best Bets",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "451c91cc31c33981344db284",
-      "source": "Sharp or Square",
-      "date": "2026-11-05",
-      "title": "SHARP NFL Week 9 Bets: Giants-Eagles, Packers-Patriots and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 14,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "5eb39b55e1f6efe0b41d9f24",
-      "source": "The Daily Juice",
-      "date": "2026-11-05",
-      "title": "NFL & College Football Picks for Thursday | 4 Best Bets from Daily Juic",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "4e7312a4b685a95fcb7ef66b",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-06",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 9 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "9bb0e61e84fa47eb82d8d208",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-06",
-      "title": "Bears the Best? Lamar Time in Baltimore Up? and We All Love Deli Meats!",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "8500a389357b9a5ff9fe019b",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-06",
-      "title": "Week 9 Picks and Preview",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 13,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "a1392fdde40174b8ae54283a",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-06",
-      "title": "Best of the Best and Storyline or Headline",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "7d8364e866641477e8617515",
-      "source": "The Daily Juice",
-      "date": "2026-11-06",
-      "title": "Friday College Football Best Bets | 3 Picks to Start the Weekend Strong",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "12b8c1627c25ef0c0a433d7a",
-      "source": "The Daily Juice",
-      "date": "2026-11-09",
-      "title": "Top 3 Bets for Monday | Bills vs Vikings MNF Picks & NFL Player Prop Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 8,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "be1bbd28476980eb7ea1710d",
-      "source": "Sharp or Square",
-      "date": "2026-11-10",
-      "title": "NFL WEEK 10 BETTING PREVIEW: Vikings-Packers, Bills-Jets and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 17,
       "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "e2b612ded2791064b8868689",
-      "source": "The Daily Juice",
-      "date": "2026-11-10",
-      "title": "Top 3 Bets for Tuesday | Celtics vs 76ers NBA Picks, Paul George Props & NHL Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 7,
-      "flags": [
         "full_context_review_pending",
         "announced_count_requires_reconciliation",
         "selection_episode_without_linked_records"
       ]
     },
     {
-      "episode_id": "dce0379e7d5ace6e29c1b66e",
+      "episode_id": "8a2212a4c81272b58ff04bf6",
       "source": "The Daily Juice",
-      "date": "2026-11-11",
-      "title": "Wednesday's Best Bets | NBA Predictions, NHL Picks & Betting Analysis",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "8c2e17f4d155c17bbebe8985",
-      "source": "Sharp or Square",
-      "date": "2026-11-12",
-      "title": "SHARP NFL Week 10 Bets: Vikings-Packers, 49ers-Cowboys and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 19,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "51ccc512af761d4046b8298e",
-      "source": "The Daily Juice",
-      "date": "2026-11-12",
-      "title": "Top 4 Bets for Thursday | NFL Thursday Night Football Picks & NHL Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 0,
-      "review_leads": 3,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "e1dcedd311b994083c19fbdf",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-13",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 10 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "bbd44baeea73327f8c043839",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-13",
-      "title": "Are the Jaguars the NFL's Best Team? Trade Deadline Winners & Losers",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "62642c58059f7b9c3724b9f3",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-13",
-      "title": "NFL Week 10 Picks: Lions-Patriots, Bills-Jets, Packers-Vikings & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 4,
-      "review_leads": 16,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence"
-      ]
-    },
-    {
-      "episode_id": "1c7dec9c673a527e2512a594",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-13",
-      "title": "Steelers or Rams? Plus NFL Midseason Awards & Super Bowl Picks",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "9da6ce4f87a3fcd0536136a7",
-      "source": "The Daily Juice",
-      "date": "2026-11-13",
-      "title": "Top 3 Bets for Friday | CFB Predictions, NHL Picks & Sports Betting Analysis",
-      "expected_announced_count": 3,
-      "linked_selection_count": 3,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "90d8a5de7525273ce57baa72",
-      "source": "The Daily Juice",
-      "date": "2026-11-16",
-      "title": "Top 3 Bets for Monday | NFL Monday Night Football & NBA Betting Predictions",
+      "date": "2026-10-18",
+      "title": "Top 3 Bets for Sunday | NFL Week 6 Picks & Predictions",
       "expected_announced_count": 3,
       "linked_selection_count": 1,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "616b8495c737dd01c9cadc69",
-      "source": "Sharp or Square",
-      "date": "2026-11-17",
-      "title": "NFL WEEK 11 BETTING PREVIEW: Colts-Texans, Dolphins-Bills and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 17,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "638f8e751f18d382f31e004d",
-      "source": "The Daily Juice",
-      "date": "2026-11-17",
-      "title": "NHL Picks for Tuesday | 3 Best Bets & Hockey Betting Predictions",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 8,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "368b35f605e9705e5282840d",
-      "source": "The Daily Juice",
-      "date": "2026-11-18",
-      "title": "NBA, NHL & College Football Best Bets for Wednesday | Daily Juice Picks",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "9d0635e257be5bed62c4a2c8",
-      "source": "Sharp or Square",
-      "date": "2026-11-19",
-      "title": "SHARP NFL Week 11 Bets: Vikings-49ers, Steelers-Eagles and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 20,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "9fb1a23d287c9fa5eaeb45de",
-      "source": "The Daily Juice",
-      "date": "2026-11-19",
-      "title": "Top 4 Bets for Thursday | NFL Thursday Night Football & NHL Betting Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 0,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 5,
       "flags": [
         "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "84d48564734e5d54fce4990e",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-20",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 11 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "3f9d027546d73807dd5bc39c",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-20",
-      "title": "Can the Lions Survive Without Hutchinson? Bengals Earn Our Trust",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "7f25c4163076c210d1300e7d",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-20",
-      "title": "NFL Week 11 Picks: Heavy Favorites, Double-Digit Spreads & Potential Upsets",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "review_leads": 14,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "1b3b62302803f401960d7041",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-20",
-      "title": "Vikings-49ers Super Bowl Implications & Ranking the Top Six Contenders",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "81b920094d963bc05a9ac452",
-      "source": "The Daily Juice",
-      "date": "2026-11-20",
-      "title": "Top 2 Bets for Friday | College Football Picks & Predictions",
-      "expected_announced_count": 2,
-      "linked_selection_count": 0,
-      "review_leads": 2,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "4c83a8ef898c0224ae732d9c",
-      "source": "The Daily Juice",
-      "date": "2026-11-23",
-      "title": "Top 4 Bets for Monday | NFL Monday Night Football & CBB Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 1,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "4536d474005c55cc621d3960",
-      "source": "Sharp or Square",
-      "date": "2026-11-24",
-      "title": "NFL WEEK 12 BETTING PREVIEW: Chiefs-Bills, Packers-Rams and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 23,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "88c9953559e784c34d330329",
-      "source": "The Daily Juice",
-      "date": "2026-11-24",
-      "title": "Top 4 Bets for Wednesday | Thanksgiving NFL Picks & Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "8bad8f3c1ea4a49de9abf6cd",
-      "source": "The Daily Juice",
-      "date": "2026-11-24",
-      "title": "Top 3 Bets for Tuesday | Thanksgiving NFL & College Football Picks",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "a3a8a3615fceccd6101a47ac",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-27",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 12 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "a830d805d941bd2dc9d26d33",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-27",
-      "title": "Boomer Eviscerates Aaron Rodgers, Valenti Rips Dan Campbell",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "d36fb5c29796e1529bf87228",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-27",
-      "title": "NFL Week 12 Picks: Giants-Colts, Texans-Ravens, Patriots-Chargers & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "review_leads": 12,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "5707563cd4f3a41ef2a1711d",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-27",
-      "title": "Are the 49ers the NFL's Best Team? Plus Embrace Debate",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "2df3b25dffaa61d9a09a0e99",
-      "source": "The Daily Juice",
-      "date": "2026-11-30",
-      "title": "Top 4 Bets for Monday | Monday Night Football Picks, NFL Player Props & Week 12 Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 2,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "cd18ef103416258cd4958af6",
-      "source": "Sharp or Square",
-      "date": "2026-12-01",
-      "title": "NFL WEEK 13 BETTING PREVIEW: Chiefs-Rams, 49ers-Giants and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 19,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "bd67add01285bc8ff2489e1e",
-      "source": "The Daily Juice",
-      "date": "2026-12-01",
-      "title": "Top 3 Bets for Tuesday | NBA Player Props, NHL Picks & College Basketball Prediction",
-      "expected_announced_count": 3,
-      "linked_selection_count": 2,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "28e46e83dc90844c22385f0e",
-      "source": "The Daily Juice",
-      "date": "2026-12-02",
-      "title": "College Basketball & NHL Picks for Wednesday | Daily Juice Best Bets",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "7199ec5cd5c5834f28148b1b",
-      "source": "Sharp or Square",
-      "date": "2026-12-03",
-      "title": "SHARP NFL Week 13 Bets: Bengals-Browns, Lions-Falcons and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 11,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "ed47b9cfff2103a4b2914ae4",
-      "source": "The Daily Juice",
-      "date": "2026-12-03",
-      "title": "Thursday Best Bets | LA Rams Betting Preview, NFL Props & College Basketball",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "88872c3fb99b0be6567f9439",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-04",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 13 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "5b8923354135f14b1d34a232",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-04",
-      "title": "Are the 49ers Unstoppable? Bo Nix Concerns & Seahawks Conspiracy",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "2a033b1ddaa09a02d431fe09",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-04",
-      "title": "NFL Week 13 Picks: Bears-Jaguars, 49ers-Giants, Seahawks-Cowboys & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 15,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence"
-      ]
-    },
-    {
-      "episode_id": "b5d6e82ebf75fc7781be27d8",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-04",
-      "title": "Texans Playoff Push, Jaguars Debate & NFL Conspiracy Theories",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "3c89849a643ecfe71b0e934f",
-      "source": "The Daily Juice",
-      "date": "2026-12-04",
-      "title": "Top 3 Bets for Friday | College Football Conference Championship Best Bets",
-      "expected_announced_count": 3,
-      "linked_selection_count": 1,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "64778770d8c96ef5c0cda638",
-      "source": "The Daily Juice",
-      "date": "2026-12-07",
-      "title": "Seahawks vs Cowboys Betting Picks | Monday Night Football Predictions | Daily Juice",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "a92f5128428268b5922b0b33",
-      "source": "Sharp or Square",
-      "date": "2026-12-08",
-      "title": "NFL WEEK 14 BETTING PREVIEW: Vikings-Patriots, Titans-Lions and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "review_leads": 24,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "d21775db0ad4de6e6747f6bd",
-      "source": "The Daily Juice",
-      "date": "2026-12-08",
-      "title": "Top 3 Bets for Tuesday | NBA & College Basketball Best Bets and Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "e74dc84014aab65b8758e53e",
-      "source": "The Daily Juice",
-      "date": "2026-12-09",
-      "title": "Top 3 Bets for Wednesday | NCAA Basketball & NHL Best Bets and Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 3,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "a623d0df6806b61a6d7c470b",
-      "source": "Sharp or Square",
-      "date": "2026-12-10",
-      "title": "SHARP NFL Week 14 Bets: Colts-Eagles, Bills-Packers and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 20,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "4d75e8ddc09453db9c4bb470",
-      "source": "The Daily Juice",
-      "date": "2026-12-10",
-      "title": "Top 3 Bets for Thursday | Thursday Night Football Picks & College Basketball Predictions",
-      "expected_announced_count": 3,
-      "linked_selection_count": 2,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "5ea0e8ce7c256534d599c44b",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-11",
-      "title": "Kickoff with Boomer Esiason and Mike Valenti for Week 14 in the NFL",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "ccca089b3bb3bb95426fc7b4",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-11",
-      "title": "Boomer Esiason vs. Kayvon Thibodeaux: The Feud Explodes",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "da6b3d09756aae77671fc9bb",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-11",
-      "title": "NFL Week 14 Picks: Chiefs-Bengals, 49ers-Rams, Bears-Dolphins & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 9,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "3f395dd68336489197600446",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-11",
-      "title": "Josh Allen's Problems, Cam Ward's Rise & the NFL's Only Four Super Bowl Contenders",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
-      "flags": [
-        "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "7c095942c63e02ab4c434620",
-      "source": "The Daily Juice",
-      "date": "2026-12-11",
-      "title": "Top 3 Bets for Friday | NBA Picks & College Basketball Best Bets for December 11",
-      "expected_announced_count": 3,
-      "linked_selection_count": 3,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "94fb6e0b328801f3bea210d1",
-      "source": "The Daily Juice",
-      "date": "2026-12-14",
-      "title": ". Monday Night Football Picks & NBA Best Bets | NFL Week 14 Betting Predictions",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "0fdd427f0177004c1e681efb",
-      "source": "Sharp or Square",
-      "date": "2026-12-15",
-      "title": "NFL WEEK 15 BETTING PREVIEW: 49ers-Chargers, Bears-Bills and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "review_leads": 22,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "8817655c7e3fc92211a5e78b",
-      "source": "The Daily Juice",
-      "date": "2026-12-15",
-      "title": "Top 3 Bets for Tuesday | NCAA Basketball Best Bets & NHL Picks Today",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 3,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "a12494bbe5c13432f2bb2c1f",
-      "source": "The Daily Juice",
-      "date": "2026-12-16",
-      "title": "Top 3 Bets for Wednesday | NBA Picks, Player Props & NHL Predictions for December 16",
-      "expected_announced_count": 3,
-      "linked_selection_count": 0,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
       ]
     }
   ],
+  "possible_missing_daily_episodes": [],
+  "source_discovery": {
+    "The Daily Juice": {
+      "status": "ok",
+      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
+      "discovered": 58
+    },
+    "Sharp or Square": {
+      "status": "ok",
+      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
+      "discovered": 34
+    },
+    "Kickoff with Boomer and Valenti": {
+      "status": "ok",
+      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
+      "discovered": 32
+    }
+  },
   "note": "Counts are coverage signals, not proof of omissions. Unsupported markets, repeated picks, and future events may explain deficits."
 }
