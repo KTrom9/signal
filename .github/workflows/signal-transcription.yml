@@ -36,7 +36,7 @@ jobs:
   database-validation:
     if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && (github.ref == 'refs/heads/qa/supabase-live-integration' || github.ref == 'refs/heads/qa/processing-recovery') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: read
     steps:
@@ -49,6 +49,42 @@ jobs:
           python scripts/test-transcript-retention.py
           node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs
           node scripts/check-release.mjs
+      - name: Replay recent archived episodes against live schedules and read-only database baseline
+        if: github.ref == 'refs/heads/qa/processing-recovery'
+        env:
+          SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+          SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          git fetch --depth=1 origin signal-transcripts
+          mkdir -p /tmp/recovery-qa/transcripts /tmp/recovery-qa/snapshot
+          cp data.json index.html /tmp/recovery-qa/snapshot/
+          git archive FETCH_HEAD .signal-private/transcripts .signal-private/publication-review.json | tar -x -C /tmp/recovery-qa
+          python scripts/signal-db.py hydrate /tmp/recovery-qa/snapshot
+          python - <<'PY_QA'
+          import datetime as dt, json, shutil
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          root=Path('/tmp/recovery-qa')
+          cutoff=(dt.datetime.now(ZoneInfo('America/Detroit')).date()-dt.timedelta(days=2)).isoformat()
+          for p in (root/'.signal-private/transcripts').glob('*.json'):
+              ep=json.loads(p.read_text())
+              if ep.get('date','')>=cutoff and ep.get('complete') is True:
+                  shutil.copy(p,root/'transcripts'/p.name)
+          print('Recent archived episodes in dry-run:',len(list((root/'transcripts').glob('*.json'))))
+          PY_QA
+          python scripts/publish-transcript.py /tmp/recovery-qa/snapshot /tmp/recovery-qa/transcripts /tmp/recovery-qa/.signal-private/publication-review.json
+          python - <<'PY_QA'
+          import json
+          from pathlib import Path
+          root=Path('/tmp/recovery-qa')
+          before=json.loads(Path('/tmp/signal-db-baseline.json').read_text())['db']
+          data=json.loads((root/'snapshot/data.json').read_text())
+          new=[p for p in data.get('pendingPicks',[])+data.get('history',[]) if p['id'] not in before]
+          print('New independently verified records in local snapshot:',len(new))
+          for p in new:
+              print('Verified',p.get('source'),p.get('date'),p.get('sport'),p.get('market'),p.get('eventId'))
+          print('Dry-run only; no database write, private transcript push or production deployment.')
+          PY_QA
       - name: Verify Signal secret with private read and empty atomic write
         if: github.ref == 'refs/heads/qa/supabase-live-integration'
         env:
