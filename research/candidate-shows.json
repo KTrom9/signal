@@ -1,0 +1,149 @@
+{
+  "asOf": "2026-12-16",
+  "purpose": "Qualification only. No activation or publication.",
+  "shows": [
+    {
+      "id": "ybyb",
+      "name": "You Better You Bet",
+      "appleId": 1477343994,
+      "people": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "role": "picks",
+      "priority": 1,
+      "evidence": "https://podcasts.apple.com/us/podcast/you-better-you-bet/id1477343994",
+      "active": false
+    },
+    {
+      "id": "sgp",
+      "name": "Sports Gambling Podcast",
+      "appleId": 464722938,
+      "people": [
+        "Sean Green",
+        "Ryan Kramer"
+      ],
+      "role": "picks",
+      "priority": 1,
+      "evidence": "https://www.sportsgamblingpodcast.com/podcasts/sports-gambling-podcast/",
+      "active": false
+    },
+    {
+      "id": "action",
+      "name": "The Action Network Sports Betting Podcast",
+      "appleId": 1004530793,
+      "people": [
+        "Brandon Anderson",
+        "Stuckey"
+      ],
+      "role": "picks",
+      "priority": 2,
+      "evidence": "https://www.actionnetwork.com/general/betnow",
+      "active": false
+    },
+    {
+      "id": "buckets",
+      "name": "BUCKETS",
+      "appleId": 1579362661,
+      "people": [
+        "Brandon Kravitz",
+        "Brandon Anderson"
+      ],
+      "role": "picks",
+      "priority": 2,
+      "evidence": "https://podcasts.apple.com/us/podcast/buckets/id1579362661",
+      "active": false
+    },
+    {
+      "id": "favorites",
+      "name": "The Favorites Sports Betting Podcast",
+      "appleId": 1293897220,
+      "people": [
+        "Kendra Middleton",
+        "Brandon Kravitz",
+        "Stuckey"
+      ],
+      "role": "picks",
+      "priority": 2,
+      "evidence": "https://podcasts.apple.com/us/podcast/the-favorites-sports-betting-podcast/id1293897220",
+      "active": false
+    },
+    {
+      "id": "simple",
+      "name": "The Simple Handicap",
+      "appleId": 1435717525,
+      "people": [
+        "Adam Chernoff"
+      ],
+      "role": "picks",
+      "priority": 3,
+      "evidence": "https://podcasts.apple.com/us/podcast/the-simple-handicap-nfl-betting-podcast-with-adam-chernoff/id1435717525",
+      "active": false
+    },
+    {
+      "id": "sharp",
+      "name": "Sharp Football Analysis",
+      "appleId": 1485652145,
+      "people": [
+        "Warren Sharp"
+      ],
+      "role": "picks",
+      "priority": 3,
+      "evidence": "https://www.sharpfootballanalysis.com/",
+      "active": false
+    },
+    {
+      "id": "btp",
+      "name": "Bet The Process",
+      "appleId": 1291010585,
+      "people": [
+        "Rufus Peabody",
+        "Jeff Ma"
+      ],
+      "role": "analysis",
+      "priority": 4,
+      "evidence": "https://podcasts.apple.com/us/podcast/bet-the-process/id1291010585",
+      "active": false
+    },
+    {
+      "id": "unabated",
+      "name": "The Unabated Podcast",
+      "appleId": 1654826176,
+      "people": [
+        "Thomas Viola",
+        "Captain Jack Andrews",
+        "Rufus Peabody",
+        "Peter Jennings"
+      ],
+      "role": "analysis",
+      "priority": 4,
+      "evidence": "https://podcasts.apple.com/us/podcast/the-unabated-podcast/id1654826176",
+      "active": false
+    },
+    {
+      "id": "juju",
+      "name": "Gambling With Good JuJu",
+      "appleId": 1680351967,
+      "people": [
+        "Breezy",
+        "Juice"
+      ],
+      "role": "analysis",
+      "priority": 5,
+      "evidence": "https://www.goodjujubets.net/",
+      "active": false
+    },
+    {
+      "id": "ruin",
+      "name": "Risk of Ruin",
+      "appleId": 1527018692,
+      "people": [
+        "John Reeder"
+      ],
+      "role": "analysis",
+      "priority": 5,
+      "evidence": "https://podcasts.apple.com/us/podcast/risk-of-ruin/id1527018692",
+      "active": false
+    }
+  ]
+}
