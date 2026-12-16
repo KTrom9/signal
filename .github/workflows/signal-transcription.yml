@@ -11,7 +11,7 @@ on:
     - cron: '17 2,4 * * 1'     # Sharp: Sunday 9:17, 11:17 PM (Monday UTC)
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, qa/supabase-live-integration]
     paths:
       - 'scripts/transcribe-podcasts.py'
       - '.github/workflows/signal-transcription.yml'
@@ -26,9 +26,28 @@ concurrency:
   group: signal-transcription
   cancel-in-progress: false
 jobs:
+  database-validation:
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/supabase-live-integration' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run existing pipeline and database regression tests
+        run: |
+          python scripts/test-pipeline.py
+          python scripts/test-signal-db.py
+          node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs
+          node scripts/check-release.mjs
+      - name: Verify Signal secret with private read and empty atomic write
+        env:
+          SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+          SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/verify-signal-db.py
   transcribe:
     # Fail closed until the repository owner confirms a zero-spend Actions budget.
-    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' }}
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 28
     env:
