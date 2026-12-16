@@ -20,6 +20,8 @@ on:
       - 'scripts/publish-transcript.py'
       - 'scripts/signal-db.py'
       - 'scripts/test-signal-db.py'
+      - 'scripts/transcript-retention.py'
+      - 'scripts/test-transcript-retention.py'
       - 'api/account.js'
       - 'scripts/test-account.mjs'
 permissions:
@@ -40,6 +42,7 @@ jobs:
         run: |
           python scripts/test-pipeline.py
           python scripts/test-signal-db.py
+          python scripts/test-transcript-retention.py
           node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs
           node scripts/check-release.mjs
       - name: Verify Signal secret with private read and empty atomic write
@@ -72,7 +75,7 @@ jobs:
             git switch -c signal-transcripts
           fi
           mkdir -p /tmp/signal-pipeline
-          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -84,6 +87,7 @@ jobs:
         run: |
           python /tmp/signal-pipeline/test-pipeline.py
           python /tmp/signal-pipeline/test-signal-db.py
+          python /tmp/signal-pipeline/test-transcript-retention.py
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Inventory all three feeds and select next audio chunk
@@ -124,3 +128,7 @@ jobs:
       - name: Persist normalized intelligence without a deployment
         if: success()
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
+
+      - name: Audit transcript retention eligibility without deletion
+        if: success()
+        run: python /tmp/signal-pipeline/transcript-retention.py
