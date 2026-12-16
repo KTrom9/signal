@@ -96,6 +96,55 @@ def conversational_declarations(episode,rows):
    c.update(quotation=original[:240],context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500],conversationalEvidence=True)
    out.append(c)
  return out
+# Weekly NFL matchup-by-matchup predictions. Preserve the originally announced
+# spread from its matchup header; never infer a speaker or a wager.
+BOOMER_NAME=r"[A-Z][A-Za-z0-9'-]*(?:\s+[A-Z][A-Za-z0-9'-]*){0,2}"
+BOOMER_NUMBER=r"(?:\d+(?:\.\d+)?|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)(?:\s+and\s+(?:a\s+)?half)?)"
+BOOMER_HEADER=re.compile(rf"(?<![A-Za-z])(?:[Tt]he\s+)?({BOOMER_NAME})\s+(?i:are\s+)?(?i:laying|lay in|lay at|layin)\s+({BOOMER_NUMBER})\s*(?i:points?\s+)?(?i:against|at|in|to|,?\s*they go to take on|as they take on|as they travel to)\s+(?i:the\s+)?({BOOMER_NAME})(?=\s|[.,!?]|$)")
+BOOMER_TAKE=re.compile(rf"\b(?i:give me|i(?:'ll| will) take|i(?:'m| am) taking|i(?:'m| am| gonna) going to take|i(?:'m| am) gonna take|let's take)\s+(?i:the\s+)?({BOOMER_NAME})(?=\s|[.,!?]|$)")
+def nfl_name(s):
+ key=norm(s)
+ for group in (("49ers","niners","sanfrancisco","sanfrancisco49ers"),("patriots","pats","newengland","newenglandpatriots"),("jags","jaguars","jacksonville","jacksonvillejaguars"),("bucs","buccaneers","tampabay","tampabaybuccaneers"),("chiefs","kansascity","kansascitychiefs"),("seahawks","seattle","seattleseahawks"),("raiders","lasvegas","lasvegasraiders"),("cowboys","dallas","dallascowboys"),("falcons","atlanta","atlantafalcons"),("chargers","bolts","losangeleschargers"),("jets","newyorkjets"),("giants","newyorkgiants"),("cardinals","cards","arizona","arizonacardinals"),("colts","indy","indianapolis","indianapoliscolts")):
+  if key in group:return group[0]
+ return key
+def boomer_declarations(ep):
+ if ep.get("source")!="Kickoff with Boomer and Valenti" or not re.search(r"\bWeek\s+\d+\b",ep.get("title",""),re.I) or not re.search(r"\bpicks\b",ep.get("title",""),re.I):return []
+ pieces=[];offsets=[];n=0
+ for seg in ep.get("segments",[]):
+  raw=re.sub(r"^Speaker\s+\d+:\s*","",str(seg.get("text","")),flags=re.I).strip().replace("’","'")
+  if raw:offsets.append((n,float(seg.get("start",0))));pieces.append(raw);n+=len(raw)+1
+ text=" ".join(pieces)
+ def stamp(pos):return max(0,int(next((s for off,s in reversed(offsets) if off<=pos),0)))
+ frames=list(BOOMER_HEADER.finditer(text));out=[]
+ for i,frame in enumerate(frames):
+  favorite,num,dog=frame.groups()
+  favorite=favorite.strip();dog=dog.strip()
+  if nfl_name(favorite)==nfl_name(dog):continue
+  try:line=float(spoken(num))
+  except ValueError:continue
+  if not 0<line<=45 or line*2!=round(line*2):continue
+  end=min(frames[i+1].start() if i+1<len(frames) else len(text),frame.end()+3000)
+  local=text[frame.end():end]
+  choices=[]
+  for m in BOOMER_TAKE.finditer(local):
+   # Keep the literal selection statement, and require a complete unqualified
+   # choice in its own clause. No extrapolation from likes, hypothetical lines,
+   # prior-game results, or anonymous speaker turns.
+   lo=max(local.rfind(".",0,m.start()),local.rfind("?",0,m.start()),local.rfind("!",0,m.start()))+1
+   hi=min([p for p in (local.find(".",m.end()),local.find("?",m.end()),local.find("!",m.end())) if p>=0] or [len(local)])
+   clause=local[lo:hi]
+   if BLOCK.search(clause) or RECOMMENDATION_BLOCK.search(clause) or re.search(r"\b(?:i guess|i think i would|no bet|wouldn't bet|not a bet|moneyline|money line|straight up|outright)\b",clause,re.I):continue
+   side=nfl_name(m[1])
+   if side not in (nfl_name(favorite),nfl_name(dog)):continue
+   # Explicit alternative line anywhere in the recommendation clause is held.
+   if re.search(r"\b(?:minus|plus|laying|catching|getting)\s+\d",spoken(clause),re.I):continue
+   team,opp,spread=(favorite,dog,-line) if side==nfl_name(favorite) else (dog,favorite,line)
+   choices.append({"alias":team,"opponentAlias":opp,"market":"spreads","direction":None,"line":spread,"quotedPrice":None,"reportedUnits":None,"seconds":stamp(frame.end()+m.start()),"quotation":m[0][:240],"context":(frame[0]+" | "+clause.strip())[:1500],"boomerPredictionEvidence":True})
+  # Conflicting host predictions require speaker review. Do not double-count
+  # anonymous opposing selections as a single source's consensus.
+  if choices and len({nfl_name(x["alias"]) for x in choices})==1:out.append(choices[0])
+ return out
+
 def declarations(episode):
  if not completed(episode):return []
  found=[]
@@ -163,6 +212,8 @@ def declarations(episode):
   found.extend(weekend_card_declarations(episode))
  if episode.get("source")=="Sharp or Square":
   found.extend(contest_card_declarations(episode))
+ if episode.get("source")=="Kickoff with Boomer and Valenti":
+  found.extend(boomer_declarations(episode))
  if episode.get("source") in SOURCES:
   found.extend(conversational_declarations(episode,rows))
  return found
@@ -356,6 +407,10 @@ def team_aliases(team):
  full=norm(team.get("displayName",""))
  for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
   if full==actual:names.add(nickname)
+ if full=="sanfrancisco49ers":names.add("niners")
+ if full=="losangeleschargers":names.add("bolts")
+ if full=="arizonacardinals":names.add("cards")
+ if full=="indianapoliscolts":names.add("indy")
  if full=="newyorkgiants":names.add("newyorkfootballgiants")
  if full=="pittsburghpanthers":names.update(("pitt","pit"))
  if full=="illinoisfightingillini":names.add("illini")
@@ -536,7 +591,9 @@ def main(root,transcript_root,queue_path):
   weekend_due=bool(weekend_card) and prior.get("weekendCardRevision")!=1
   contest_card=contest_card_declarations(ep)
   contest_due=bool(contest_card) and prior.get("contestCardRevision")!=1
-  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due
+  boomer=boomer_declarations(ep)
+  boomer_due=bool(boomer) and prior.get("boomerPredictionRevision")!=1
+  parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due
   if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
@@ -547,6 +604,7 @@ def main(root,transcript_root,queue_path):
   if conversational:item["conversationalRevision"]=1
   if weekend_card:item["weekendCardRevision"]=1
   if contest_card:item["contestCardRevision"]=1
+  if boomer:item["boomerPredictionRevision"]=1
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -640,6 +698,8 @@ def main(root,transcript_root,queue_path):
     opts.update(requirePair=True,allowFuzzy=False)
    if c.get("contestCardEvidence"):
     opts.update(sportConstraint=["NFL"],latestDay=pub.astimezone(ET).date()+dt.timedelta(days=1))
+   if c.get("boomerPredictionEvidence"):
+    opts.update(sportConstraint=["NFL"],requirePair=True,allowFuzzy=False,latestDay=pub.astimezone(ET).date()+dt.timedelta(days=4))
    if c.get("weekendCardEvidence") and len(title_hint)==1:
     opts["sportConstraint"]=sorted(title_hint)
    if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
@@ -686,6 +746,9 @@ def main(root,transcript_root,queue_path):
    if c.get("contestCardEvidence"):
     call["provenance"]+="; final published contest selection, not a reported personal wager"
     call["type"]="Published contest selection"
+   if c.get("boomerPredictionEvidence"):
+    call["provenance"]+="; matchup-header spread and explicit spoken prediction; speaker and wager unverified"
+    call["type"]="Podcast matchup prediction"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))

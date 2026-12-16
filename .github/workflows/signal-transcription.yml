@@ -17,6 +17,8 @@ on:
       - '.github/workflows/signal-transcription.yml'
       - 'scripts/score-candidates.py'
       - 'scripts/test-pipeline.py'
+      - 'scripts/coverage-review.py'
+      - 'scripts/test-coverage-review.py'
       - 'scripts/publish-transcript.py'
       - 'scripts/signal-db.py'
       - 'scripts/test-signal-db.py'
@@ -41,6 +43,7 @@ jobs:
       - name: Run existing pipeline and database regression tests
         run: |
           python scripts/test-pipeline.py
+          python scripts/test-coverage-review.py
           python scripts/test-signal-db.py
           python scripts/test-transcript-retention.py
           node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs
@@ -75,7 +78,7 @@ jobs:
             git switch -c signal-transcripts
           fi
           mkdir -p /tmp/signal-pipeline
-          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -86,6 +89,7 @@ jobs:
       - name: Test score matching and pipeline safeguards
         run: |
           python /tmp/signal-pipeline/test-pipeline.py
+          python /tmp/signal-pipeline/test-coverage-review.py
           python /tmp/signal-pipeline/test-signal-db.py
           python /tmp/signal-pipeline/test-transcript-retention.py
       - name: Test market adapter without provider requests
@@ -115,6 +119,9 @@ jobs:
       - name: Grade verified selections in the current publication snapshot
         if: success()
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
+      - name: Flag missing episode and game-date coverage
+        if: success()
+        run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
       - name: Preserve private queue, scores and transcripts
         if: always()
         run: |

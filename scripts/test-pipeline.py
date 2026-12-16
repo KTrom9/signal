@@ -182,6 +182,13 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_boomer_matchup_predictions(self):
+  ep={"source":"Kickoff with Boomer and Valenti","title":"NFL Week 10 Picks","complete":True,"segments":[{"start":10,"text":"Lions lay in two and a half against the Pats. I'll take the Lions. Give me the Lions."},{"start":90,"text":"Chiefs lay in three and a half at Atlanta. Give me Atlanta."},{"start":150,"text":"Bills laying seven and a half against the Jets. I'll take the Bills. I'll take the Jets."},{"start":200,"text":"Seattle lay in six and a half at the Raiders. I'll take Seattle if the quarterback plays."}]}
+  rows=self.q.boomer_declarations(ep)
+  self.assertEqual([(c["alias"],c["opponentAlias"],c["line"]) for c in rows],[("Lions","Pats",-2.5),("Atlanta","Chiefs",3.5)])
+  self.assertTrue(all(c["reportedUnits"] is None and c["quotedPrice"] is None for c in rows))
+  ep["title"]="NFL Week 10 Reactions"
+  self.assertFalse(self.q.boomer_declarations(ep))
  def test_final_contest_card_recovers_named_lines(self):
   ep={"source":"Sharp or Square","title":"FINAL NFL WEEK 9 Bets","complete":True,"segments":[{"start":0,"text":"Welcome."},{"start":80,"text":"Our final five, it's going to be the New York Jets plus 10.5 against the Kansas City Chiefs. Las Vegas Raiders plus 10.5 against the San Francisco 49ers. Carolina minus 8.5. I'm sorry, Seattle minus 8.5. And I guess we're doing the Bucs plus 6.5 against the Chicago Bears. That's our show."},{"start":100,"text":"Goodbye."}]}
   rows=self.q.contest_card_declarations(ep)
