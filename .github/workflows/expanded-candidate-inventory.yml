@@ -2,7 +2,7 @@ name: Expanded candidate inventory
 on:
   push:
     branches: [qa/candidate-qualification]
-    paths: ['scripts/probe-expanded-candidates.py', 'scripts/written-card-qualification.py', 'scripts/persist-qualification-evidence.py', 'scripts/publish-qualified-written.py', 'research/candidate-shows.json', '.github/workflows/expanded-candidate-inventory.yml']
+    paths: ['scripts/probe-expanded-candidates.py', 'scripts/written-card-qualification.py', 'scripts/persist-qualification-evidence.py', 'scripts/publish-qualified-written.py', 'scripts/verify-public-intelligence.py', 'research/candidate-shows.json', '.github/workflows/expanded-candidate-inventory.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +33,7 @@ jobs:
           python scripts/persist-qualification-evidence.py
           python scripts/persist-qualification-evidence.py
           python scripts/publish-qualified-written.py --preview
+          python scripts/verify-public-intelligence.py
       - name: Preserve structured qualification evidence (no raw transcripts)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
