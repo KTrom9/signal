@@ -1378,7 +1378,7 @@
       "guid": "VISOPmZMlgOwdN5kMSIX28rjlHj89dQI",
       "eligible": true,
       "priority": 1,
-      "state": "attempting",
+      "state": "queued",
       "transcriptLinks": [],
       "lastAttempt": "2026-12-16T02:44:53.282026+00:00"
     },
@@ -4610,7 +4610,8 @@
       "guid": "d328V72VgaY7BYiTDP1Ssh1joqwbJXgf",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed",
+      "lastAttempt": "2026-12-16T02:51:44.359052+00:00"
     },
     "1c7dec9c673a527e2512a594": {
       "transcriptLinks": [],
@@ -4721,7 +4722,7 @@
       "audioUrl": "https://pdst.fm/e/pscrb.fm/rss/p/serve.castfire.com/audio/8910609/8910609_2026-10-30-145909.192.mp3?rssID=5920",
       "guid": "88kRQOZEp2JCOeG9gnfXWKqRsH7M8C5O",
       "eligible": true,
-      "priority": 1,
+      "priority": 0,
       "state": "queued"
     },
     "803a4bad21a26a8d15df60a4": {
@@ -4777,7 +4778,7 @@
       "audioUrl": "https://pdst.fm/e/pscrb.fm/rss/p/serve.castfire.com/audio/8864803/8864803_2026-10-23-143603.192.mp3?rssID=5920",
       "guid": "FDZ6OWqmpiQLiwLwR9iXiIM0IKkvQMI7",
       "eligible": true,
-      "priority": 1,
+      "priority": 0,
       "state": "queued"
     },
     "a7e7f22af42c35ab15f2cec5": {
@@ -5078,23 +5079,23 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-16T02:44:53.282026+00:00",
+      "checkedAt": "2026-12-16T02:51:44.359052+00:00",
       "discovered": 58
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-16T02:44:53.282026+00:00",
+      "checkedAt": "2026-12-16T02:51:44.359052+00:00",
       "discovered": 34
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-16T02:44:53.282026+00:00",
+      "checkedAt": "2026-12-16T02:51:44.359052+00:00",
       "discovered": 32
     }
   },
   "lastAttempt": {
     "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
     "The Daily Juice": "2026-12-15T20:58:25.412222+00:00",
-    "Kickoff with Boomer and Valenti": "2026-12-16T02:44:53.282026+00:00"
+    "Kickoff with Boomer and Valenti": "2026-12-16T02:51:44.359052+00:00"
   }
 }
