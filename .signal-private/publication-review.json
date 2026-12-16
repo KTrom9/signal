@@ -4265,28 +4265,26 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Packers",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 2.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 922,
-        "quotation": "Packers plus two and a half on Wednesday.",
-        "context": "That's FPPOD to get $ 25 free after you deposit just $ 10. So once again, our plays for today here for the Daily Juice for Thursday and Friday. Again, the full cards for when we are off. Packers plus two and a half on Wednesday. TCU plus 14 and a half on Thanksgiving. Iowa, Nebraska under 40 and a half on Black Friday.",
-        "cardEvidence": true,
-        "reason": "independent_schedule_match_not_confirmed",
-        "contextualOpponent": "Los Angeles Rams",
-        "contextualGameDate": "2026-11-25",
-        "corroboratingTranscriptId": "8bad8f3c1ea4a49de9abf6cd",
-        "reviewNote": "Earlier same-source episode explicitly announces Packers +2.5 at Rams on Wednesday. Independent event ID/final score not yet confirmed."
-      }
-    ],
+    "unresolvedCandidates": [],
     "autoVerifiedIds": [
-      "AUTO-8f5e5d0c27deb7d98bd0"
+      "AUTO-8f5e5d0c27deb7d98bd0",
+      "DJ-20261125-NFL-green-bay-packers"
+    ],
+    "reviewResolutions": [
+      {
+        "transcriptVersion": "2026-12-15T20:58:27.941680+00:00",
+        "alias": "Packers",
+        "seconds": 922,
+        "market": "spreads",
+        "line": 2.5,
+        "direction": null,
+        "quotation": "Packers plus two and a half on Wednesday.",
+        "status": "independently_verified_published",
+        "selectionId": "DJ-20261125-NFL-green-bay-packers",
+        "reason": "Official team final and exact matching event date; original transcript confirms selection.",
+        "scoreUrl": "https://www.packers.com/news/in-game-updates-week-12-rams-2026",
+        "scheduleUrl": "https://www.nflschedule.org/games/401873079/green-bay-packers-at-los-angeles-rams"
+      }
     ]
   },
   "75842df3-c409-4264-b750-b50c00751a9c": {
@@ -4726,23 +4724,25 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
+    "unresolvedCandidates": [],
+    "reviewResolutions": [
       {
+        "transcriptVersion": "2026-12-15T20:58:28.757417+00:00",
         "alias": "Chargers",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 5,
-        "quotedPrice": -110,
-        "reportedUnits": null,
         "seconds": 299,
+        "market": "spreads",
+        "line": 5,
+        "direction": null,
         "quotation": "Give me the Chargers plus five at minus 110.",
-        "context": "Like, it's just been wild to watch how bad this team is, both offensively and defensively, dropping to 0-8. But now here's an opportunity on Monday Night Football with extra rest, a chance to go up against a backup quarterback in Kobe Brissett. I'm going to take the points. Give me the Chargers plus five at minus 110. Now, there are a couple of NBA games that I want to take a look at, but let's start with what the Boston Celtics have done. They're 11-2.",
-        "reason": "independent_schedule_match_not_confirmed",
-        "contextualOpponent": "Baltimore Ravens",
-        "contextualGameDate": "2026-11-16",
-        "reviewNote": "Original episode explicitly names Ravens vs Chargers on Monday night. Independent event ID/final score not yet confirmed."
+        "status": "independently_verified_published",
+        "selectionId": "DJ-20261116-NFL-los-angeles-chargers",
+        "reason": "Official team final and exact matching event date; original transcript confirms selection.",
+        "scoreUrl": "https://www.baltimoreravens.com/game-day/2026/reg-week10/chargers-at-ravens/scoring-summary",
+        "scheduleUrl": "https://www.nflschedule.org/games/401873065/los-angeles-chargers-at-baltimore-ravens"
       }
+    ],
+    "autoVerifiedIds": [
+      "DJ-20261116-NFL-los-angeles-chargers"
     ]
   },
   "2e6400c4-e004-49ae-a49a-b520006a8db8": {
@@ -6527,7 +6527,7 @@
         "reportedUnits": null,
         "seconds": 777,
         "quotation": "But I will take Wake Forest on the money line.",
-        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
+        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is– I would take UCLA– The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
       },
       {
         "alias": "Creighton Blue Jays",
