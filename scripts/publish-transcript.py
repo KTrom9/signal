@@ -61,6 +61,7 @@ def declarations(episode):
   if not cue or BLOCK.search(raw):continue
   if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
   if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+  context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500]
   body=spoken(raw[cue.end():]).strip()
   body=re.sub(r"^(?:the\s+)","",body,flags=re.I)
   if re.search(r"\b(?:laying|lay)\s*$",cue[0],re.I) and re.match(r"\d",body):body="laying "+body
@@ -92,7 +93,7 @@ def declarations(episode):
    if price is not None and abs(price)<100:price=None
    um=re.search(r"\bfor\s+(\d+(?:\.\d+)?)\s+units?\b",suffix,re.I)
    units=float(um[1]) if um else None
-   candidates.append({"alias":alias,"opponentAlias":opponent,"market":market,"direction":direction,"line":line,"quotedPrice":price,"reportedUnits":units,"seconds":max(0,int(stamp)),"quotation":original[:240]})
+   candidates.append({"alias":alias,"opponentAlias":opponent,"market":market,"direction":direction,"line":line,"quotedPrice":price,"reportedUnits":units,"seconds":max(0,int(stamp)),"quotation":original[:240],"context":context})
    break
   # Multiple independent bets in one card are not assumed to be separate official plays.
   found.extend(candidates)
@@ -138,9 +139,30 @@ def team_aliases(team):
  for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
   if full==actual:names.add(nickname)
  return names
+def title_sports(title):
+ patterns={"NFL":r"\bNFL\b|(?:Monday|Thursday|Sunday) Night Football","NCAAF":r"\b(?:NCAAF|CFB|college football|NCAA football|Army vs Navy)\b","NBA":r"\bNBA\b","NCAAB":r"\b(?:NCAAB|college basketball|NCAA basketball)\b","NHL":r"\bNHL\b","MLB":r"\bMLB\b|World Series"}
+ return {sport for sport,pat in patterns.items() if re.search(pat,title,re.I)}
+def alias_in_text(team,text,minimum=4):
+ # Match complete words, never a substring of another team or arbitrary token.
+ words=re.findall(r"[a-z0-9]+",str(text).lower())
+ for lo in range(len(words)):
+  for hi in range(lo+1,min(len(words),lo+8)+1):
+   val="".join(words[lo:hi])
+   if len(val)>=minimum and val in team_aliases(team):return True
+ return False
+def opponent_compatible(candidate,other):
+ quote=candidate.get("quotation","")
+ m=re.search(r"\b(?:up against|against|versus|vs\.?)\s+(?:the\s+)?(.+)",quote,re.I)
+ if not m:return True
+ fragment=m[1].strip()
+ if re.match(r"(?:their|our|his|her|that|this|a|an)\b",fragment,re.I):return True
+ # An explicitly named opponent must match the event; only examine the first matchup phrase.
+ words=re.findall(r"[a-z0-9]+",fragment.lower())
+ return any("".join(words[:i]) in team_aliases(other) for i in range(1,min(len(words),8)+1))
 def match(candidate,events,now,published):
  matches=[]
  for sport,e,url in events:
+  if candidate.get("sportConstraint") and sport not in candidate["sportConstraint"]:continue
   for comp in e.get("competitions",[]):
    try:
     start=iso(comp.get("date") or e["date"])
@@ -154,6 +176,9 @@ def match(candidate,events,now,published):
      names=team_aliases(team)
      if norm(candidate["alias"]) not in names:continue
      if candidate.get("opponentAlias") and norm(candidate["opponentAlias"]) not in team_aliases(other):continue
+     if not opponent_compatible(candidate,other):continue
+     if candidate.get("requireContext") and not candidate.get("sportConstraint") and not candidate.get("opponentAlias"):
+      if norm(candidate["alias"])!=norm(team.get("displayName","")) and not alias_in_text(other,candidate.get("context","")):continue
      if not team.get("displayName") or not other.get("displayName") or not e.get("id"):continue
      matches.append((sport,str(e["id"]),team["displayName"],other["displayName"],start,url))
    except (KeyError,TypeError,ValueError):continue
@@ -231,12 +256,12 @@ def main(root,transcript_root,queue_path):
    continue
   prior=queue.get(guid,{})
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
-  if prior.get("candidateVersion")==5 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
+  if prior.get("candidateVersion")==6 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
   evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=5
+  item["candidateVersion"]=6
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -260,7 +285,10 @@ def main(root,transcript_root,queue_path):
   # NFL-specific episode titles constrain to NFL only when the title contains no other league.
   sports=list(LEAGUES)
   title=ep.get("title","")
-  if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):sports=["NFL"]
+  title_hint=title_sports(title)
+  constraint=sorted(title_hint) if len(title_hint)==1 else []
+  if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):constraint=["NFL"]
+  if constraint:sports=constraint
   events=[];failures=[];event_keys=set()
   for sport in sports:
    days=1 if ep["source"]=="The Daily Juice" else 8
@@ -284,7 +312,7 @@ def main(root,transcript_root,queue_path):
   calls=[]
   item["evaluationComplete"]=True
   for c in candidates:
-   result=match(dict(c,sameDay=ep["source"]=="The Daily Juice"),events,now,iso(ep["publishedAt"]))
+   result=match(dict(c,sameDay=ep["source"]=="The Daily Juice",sportConstraint=constraint,requireContext=True),events,now,iso(ep["publishedAt"]))
    if not result:
     item.setdefault("unresolvedCandidates",[]).append(c);continue
    sport,event,team,opp,start,url=result

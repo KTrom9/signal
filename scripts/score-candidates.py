@@ -73,7 +73,8 @@ def main(path):
  pending=d.get("pendingPicks",[])
  oldpath=BASE/"score-candidates.json"
  old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
- result=old.get("candidates",{})
+ active_ids={p.get("id") for p in d.get("history",[])+pending}
+ result={k:v for k,v in old.get("candidates",{}).items() if k in active_ids}
  errors=[];cache={}
  today=dt.datetime.now(ET).date().isoformat()
  for p in pending:

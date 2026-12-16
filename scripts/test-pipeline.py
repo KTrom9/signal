@@ -135,4 +135,14 @@ class PipelineTests(unittest.TestCase):
    self.assertEqual(rows,[])
    self.assertIn("dates=20261213&",url)
    self.assertEqual(get.call_args.args[0].full_url,url)
+ def test_cross_sport_wrong_opponent_rejected(self):
+  pub=self.q.iso("2026-11-15T12:00:00Z")
+  now=self.q.iso("2026-12-15T20:00:00Z")
+  e={"id":"wrong","competitions":[{"date":"2026-11-15T18:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Idaho State Bengals","name":"Bengals"}},{"team":{"displayName":"Seattle U Redhawks","name":"Redhawks"}}]}]}
+  c={"alias":"Bengals","sameDay":True,"quotation":"We're going with the Bengals minus three and a half against the Steelers.","sportConstraint":list(self.q.title_sports("NFL Week 10 Picks"))}
+  self.assertIsNone(self.q.match(c,[("NCAAB",e,"https://example.invalid")],now,pub))
+  self.assertIsNone(self.q.match(dict(c,sportConstraint=[]),[("NCAAB",e,"https://example.invalid")],now,pub))
+  e["id"]="correct"
+  e["competitions"][0]["competitors"]=[{"team":{"displayName":"Cincinnati Bengals","name":"Bengals"}},{"team":{"displayName":"Pittsburgh Steelers","name":"Steelers"}}]
+  self.assertEqual(self.q.match(c,[("NFL",e,"https://example.invalid")],now,pub)[2],"Cincinnati Bengals")
 if __name__=="__main__":unittest.main()

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T00:07:04.073905+00:00",
+  "asOf": "2026-12-16T00:08:29.342Z",
   "history": [
     {
       "id": "10-ATL",
@@ -433,7 +433,7 @@
       "market": "Total",
       "team": "SEA",
       "opponent": "DAL",
-      "selection": "Cowboys\u2013Seahawks Under 51.5",
+      "selection": "Cowboys–Seahawks Under 51.5",
       "line": 51.5,
       "direction": "under",
       "score": 36,
@@ -501,9 +501,9 @@
       "date": "2026-12-10",
       "sport": "NFL",
       "market": "Total",
-      "team": "MIN\u2013NE",
+      "team": "MIN–NE",
       "opponent": "",
-      "selection": "Vikings\u2013Patriots Under 40",
+      "selection": "Vikings–Patriots Under 40",
       "line": 40,
       "direction": "under",
       "score": 10,
@@ -720,7 +720,7 @@
       "market": "Total",
       "team": "MTL",
       "opponent": "EDM",
-      "selection": "Canadiens\u2013Oilers Over 6",
+      "selection": "Canadiens–Oilers Over 6",
       "line": 6,
       "direction": "over",
       "score": 4,
@@ -729,7 +729,7 @@
       "sourceUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros-1/episodes/monday-night-football-picks-amp-nba-best-bets-nfl-week-14-betting-predictions-1",
       "recapUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros/episodes/top-3-bets-for-tuesday-ncaa-basketball-best-bets-amp-nhl-picks-today",
       "scoreUrl": "https://www.wbal.com/scoreboard-roundup-12-14-26",
-      "reason": "Bonus NHL selection; host included the loss in his next-day 3\u20131 recap.",
+      "reason": "Bonus NHL selection; host included the loss in his next-day 3–1 recap.",
       "isBonus": true,
       "gameDate": "2026-12-14",
       "week": 14,
@@ -1139,7 +1139,7 @@
       "market": "Total",
       "team": "Los Angeles Kings",
       "opponent": "San Jose Sharks",
-      "selection": "Kings\u2013Sharks Over 6",
+      "selection": "Kings–Sharks Over 6",
       "line": 6,
       "direction": "over",
       "score": 6,
@@ -1196,7 +1196,7 @@
     {
       "id": "DJ-1210-RS-RUSH",
       "sport": "NFL",
-      "market": "Player prop \u2014 rushing yards",
+      "market": "Player prop — rushing yards",
       "team": "New England Patriots",
       "opponent": "Minnesota Vikings",
       "player": "Rhamondre Stevenson",
@@ -1371,8 +1371,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 68.0,
-      "opponentScore": 66.0,
+      "score": 68,
+      "opponentScore": 66,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401918952/louisville-kentucky",
       "settledDate": "2026-12-12"
@@ -1407,8 +1407,8 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 78.0,
-      "opponentScore": 73.0,
+      "score": 78,
+      "opponentScore": 73,
       "result": "Win",
       "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920696/princeton-vermont",
       "settledDate": "2026-12-03"
@@ -1443,55 +1443,19 @@
       "evidenceStatus": "Explicit transcript declaration; independent schedule match",
       "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
       "status": "settled",
-      "score": 80.0,
-      "opponentScore": 57.0,
+      "score": 80,
+      "opponentScore": 57,
       "result": "Loss",
       "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909790/northern-iowa-kansas",
       "settledDate": "2026-12-01",
-      "observed": 80.0
-    },
-    {
-      "id": "AUTO-d803e40295f95bc206d6",
-      "selection": "Idaho State Bengals -3",
-      "source": "The Daily Juice",
-      "date": "2026-11-15",
-      "episodeGuid": "a25b3054-90f0-4488-b320-b503008b7dbd",
-      "sport": "NCAAB",
-      "market": "spreads",
-      "team": "Idaho State Bengals",
-      "opponent": "Seattle U Redhawks",
-      "line": -3.0,
-      "direction": null,
-      "gameDate": "2026-11-15",
-      "startTime": "2026-11-15T21:00:00+00:00",
-      "quotedPrice": null,
-      "reportedUnits": null,
-      "quotedBookmaker": null,
-      "handicapper": null,
-      "type": "Reported podcast selection",
-      "reason": null,
-      "timestamp": "15:11",
-      "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-10-picks-football-betting-analysis",
-      "supportingQuotation": "So once again, we're going with the Bengals minus three and a half on Sunday night football against The Steelers,",
-      "scheduleUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261115&groups=50&limit=500",
-      "eventId": "401917528",
-      "transcriptId": "714ef04a21087cec4c3a9f3f",
-      "transcriptVersion": "2026-12-15T20:58:28.917398+00:00",
-      "evidenceStatus": "Explicit transcript declaration; independent schedule match",
-      "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
-      "status": "settled",
-      "score": 70.0,
-      "opponentScore": 77.0,
-      "result": "Loss",
-      "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401917528/idaho-st-seattle-u",
-      "settledDate": "2026-11-15"
+      "observed": 80
     }
   ],
   "live": [],
   "splits": [
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Moneyline",
       "selection": "SF 49ers",
       "price": -670,
@@ -1500,7 +1464,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Moneyline",
       "selection": "LA Chargers",
       "price": 487,
@@ -1509,7 +1473,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Spread",
       "selection": "SF 49ers -11.5",
       "price": -107,
@@ -1518,7 +1482,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Spread",
       "selection": "LA Chargers +11.5",
       "price": -112,
@@ -1527,7 +1491,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Total",
       "selection": "Over 49.5",
       "price": -116,
@@ -1536,7 +1500,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 \u00b7 8:15 PM ET",
+      "start": "Dec 17 · 8:15 PM ET",
       "market": "Total",
       "selection": "Under 49.5",
       "price": -103,
@@ -1556,7 +1520,7 @@
       "name": "The Daily Juice",
       "sport": "Multi-sport",
       "url": "https://www.bettingpros.com/the-daily-juice-podcast/",
-      "status": "9 graded selections \u00b7 3 current callouts",
+      "status": "9 graded selections · 3 current callouts",
       "note": "Partial archive; source excerpts and host recap, not all 30 daily cards. Missing bets including teaser legs are not graded."
     },
     {
@@ -1629,14 +1593,14 @@
     },
     {
       "source": "Sharp or Square",
-      "host": "Chad Millman \u00b7 Simon Hunter",
+      "host": "Chad Millman · Simon Hunter",
       "date": "2026-12-15",
       "publishedAt": "2026-12-15T18:12:05Z",
       "guid": "0dbebeb2-e63e-4682-acb5-b52101254827",
       "title": "NFL Week 15 betting preview: 49ers-Chargers, Bears-Bills and more",
       "summary": "Publisher transcript reviewed. Two named selections and one explicitly reported wager recorded; tentative discussion is excluded. Original prices and units were not stated for these records.",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-15-betting-preview-49ers-chargers-bears-bills-and-more",
-      "status": "Publisher transcript reviewed \u00b7 3 verified selection records",
+      "status": "Publisher transcript reviewed · 3 verified selection records",
       "calls": [
         {
           "team": "Buffalo Bills",
@@ -1668,7 +1632,7 @@
           "opponent": "Detroit Lions",
           "line": -3.5,
           "handicapper": "Simon Hunter",
-          "type": "Simon Says \u2014 official pick",
+          "type": "Simon Says — official pick",
           "timestamp": "15:02",
           "gameDate": "2026-12-20",
           "startTime": "2026-12-21T01:20:00Z",
@@ -1693,7 +1657,7 @@
           "opponent": "Cleveland Browns",
           "line": -2.5,
           "handicapper": "Chad Millman",
-          "type": "Chad's Choice \u2014 reported wager",
+          "type": "Chad's Choice — reported wager",
           "timestamp": "23:28",
           "gameDate": "2026-12-20",
           "startTime": "2026-12-20T18:00:00Z",
@@ -1717,12 +1681,12 @@
     },
     {
       "source": "Kickoff with Boomer and Valenti",
-      "host": "Boomer Esiason \u00b7 Mike Valenti",
+      "host": "Boomer Esiason · Mike Valenti",
       "date": "2026-12-11",
       "title": "NFL Week 14 Picks",
       "summary": "Distinct explicit ATS selections recovered from the dedicated picks segment. Individual speaker attribution, exact stakes and sportsbook prices remain unverified; ambiguous and conditional calls excluded.",
       "url": "https://podcasts.apple.com/us/podcast/nfl-week-14-picks-chiefs-bengals-49ers-rams-bears-dolphins/id1643228107?i=1000806977154",
-      "status": "Machine transcript reviewed \u00b7 historical results added",
+      "status": "Machine transcript reviewed · historical results added",
       "calls": [
         {
           "selection": "HOU -3.5",
@@ -1958,7 +1922,7 @@
       "Sharp or Square original audio validation",
       "Boomer and Valenti remaining episodes, ambiguous calls and individual speaker attribution"
     ],
-    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5\u201310 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
+    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5–10 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
     "coverageStatus": "partial",
     "inventoryStatus": "60-day active window: 124 episodes discovered, 54 complete transcripts; older archive retained",
     "targetStart": "2026-10-17",
@@ -1973,7 +1937,7 @@
         "date": "2026-12-12",
         "title": "NFL Week 14 picks & matchup angles",
         "url": "https://podcastrex.com/shows/the-sports-junkies/kickoff-with-boomer-esiason-and-mike-valenti-for-week-14-in-the-nfl",
-        "status": "Episode found \u00b7 picks pending"
+        "status": "Episode found · picks pending"
       }
     },
     "Sharp or Square": {
@@ -2085,7 +2049,7 @@
       "opponent": "Detroit Lions",
       "line": -3.5,
       "handicapper": "Simon Hunter",
-      "type": "Simon Says \u2014 official pick",
+      "type": "Simon Says — official pick",
       "timestamp": "15:02",
       "gameDate": "2026-12-20",
       "startTime": "2026-12-21T01:20:00Z",
@@ -2112,7 +2076,7 @@
       "opponent": "Cleveland Browns",
       "line": -2.5,
       "handicapper": "Chad Millman",
-      "type": "Chad's Choice \u2014 reported wager",
+      "type": "Chad's Choice — reported wager",
       "timestamp": "23:28",
       "gameDate": "2026-12-20",
       "startTime": "2026-12-20T18:00:00Z",
@@ -2138,7 +2102,7 @@
   "episodeArchive": [
     {
       "source": "Sharp or Square",
-      "host": "Chad Millman \u00b7 Simon Hunter",
+      "host": "Chad Millman · Simon Hunter",
       "date": "2026-12-14",
       "title": "Week 14 reactions & early Week 15 lines",
       "summary": "Week 14 recap and opening-line discussion. The third-party summary reports one early wager and three additional discussion items; full audio not checked.",
@@ -2190,7 +2154,7 @@
       "publishedAt": "2026-12-12T05:47:15+00:00",
       "title": "Top 4 Bets for Saturday | Army vs Navy Football Picks, UFC Predictions & College Basketball",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-saturday-army-vs-navy-football-picks-ufc-predictions-college-basketball",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -2235,7 +2199,7 @@
       "publishedAt": "2026-12-03T06:29:35+00:00",
       "title": "Thursday Best Bets | LA Rams Betting Preview, NFL Props & College Basketball",
       "url": "https://omny.fm/shows/the-daily-juice/thursday-best-bets-la-rams-betting-preview-nfl-props-college-basketball",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -2280,7 +2244,7 @@
       "publishedAt": "2026-12-01T06:58:38+00:00",
       "title": "Top 3 Bets for Tuesday | NBA Player Props, NHL Picks & College Basketball Prediction",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-tuesday-nba-player-props-nhl-picks-college-basketball-prediction",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
+      "status": "Explicit declarations published · full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -2315,51 +2279,6 @@
           "result": "Loss",
           "status": "settled",
           "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909790/northern-iowa-kansas"
-        }
-      ]
-    },
-    {
-      "source": "The Daily Juice",
-      "date": "2026-11-15",
-      "guid": "a25b3054-90f0-4488-b320-b503008b7dbd",
-      "publishedAt": "2026-11-15T08:30:09+00:00",
-      "title": "Top 4 Bets for Sunday | NFL Week 10 Picks & Football Betting Analysis",
-      "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-10-picks-football-betting-analysis",
-      "status": "Explicit declarations published \u00b7 full episode review pending",
-      "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
-      "calls": [
-        {
-          "id": "AUTO-d803e40295f95bc206d6",
-          "selection": "Idaho State Bengals -3",
-          "source": "The Daily Juice",
-          "date": "2026-11-15",
-          "episodeGuid": "a25b3054-90f0-4488-b320-b503008b7dbd",
-          "sport": "NCAAB",
-          "market": "spreads",
-          "team": "Idaho State Bengals",
-          "opponent": "Seattle U Redhawks",
-          "line": -3.0,
-          "direction": null,
-          "gameDate": "2026-11-15",
-          "startTime": "2026-11-15T21:00:00+00:00",
-          "quotedPrice": null,
-          "reportedUnits": null,
-          "quotedBookmaker": null,
-          "handicapper": null,
-          "type": "Reported podcast selection",
-          "reason": null,
-          "timestamp": "15:11",
-          "sourceUrl": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-10-picks-football-betting-analysis",
-          "supportingQuotation": "So once again, we're going with the Bengals minus three and a half on Sunday night football against The Steelers,",
-          "scheduleUrl": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261115&groups=50&limit=500",
-          "eventId": "401917528",
-          "transcriptId": "714ef04a21087cec4c3a9f3f",
-          "transcriptVersion": "2026-12-15T20:58:28.917398+00:00",
-          "evidenceStatus": "Explicit transcript declaration; independent schedule match",
-          "provenance": "publisher transcript; no inferred price, stake, speaker or reasoning",
-          "result": "Loss",
-          "status": "settled",
-          "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401917528/idaho-st-seattle-u"
         }
       ]
     }
