@@ -1,0 +1,21 @@
+name: Candidate qualification probe
+on:
+  push:
+    branches: [qa/candidate-qualification]
+    paths: ['scripts/probe-candidates.py', '.github/workflows/candidate-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/candidate-qualification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test conservative extraction and feed parsing
+        run: python scripts/probe-candidates.py --test
+      - name: Probe public feeds and advertised publisher transcripts
+        run: python scripts/probe-candidates.py
