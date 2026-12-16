@@ -1,0 +1,35 @@
+name: Signal approved written research and publication
+on:
+  schedule:
+    - cron: '17 12,16,20,0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: signal-qualified-written
+  cancel-in-progress: false
+jobs:
+  research:
+    if: ${{ github.ref == 'refs/heads/main' && vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && vars.SIGNAL_AUTO_PUBLISH_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify parser and private evidence boundaries
+        run: |
+          python scripts/probe-expanded-candidates.py --test-full
+          python scripts/persist-qualification-evidence.py --test
+      - name: Retrieve and verify publisher sources
+        run: |
+          python scripts/probe-expanded-candidates.py --full-transcripts
+          python scripts/probe-expanded-candidates.py --written-cards
+      - name: Persist and publish approved individual selections
+        env:
+          SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+          SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
+          SIGNAL_AUTO_PUBLISH_APPROVED: ${{ vars.SIGNAL_AUTO_PUBLISH_APPROVED }}
+        run: |
+          python scripts/persist-qualification-evidence.py
+          python scripts/publish-qualified-written.py --publish
