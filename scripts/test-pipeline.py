@@ -23,6 +23,20 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(g.settle(dict(self.pick,market="Team total",direction="over",line=99),[self.event])["result"],"Win")
   self.assertIsNone(g.settle(dict(self.pick,market="First-half team total"),[self.event]))
  def test_all_sources(self):self.assertEqual(len(p.FEEDS),3)
+ def test_registry_activation_boundary(self):
+  import tempfile,json
+  with tempfile.TemporaryDirectory() as tmp:
+   path=Path(tmp)/"registry.json"
+   registry={"productionFeeds":[{"source":"Approved","feedUrl":"https://example.org/feed","active":True},{"source":"Held","feedUrl":"https://example.org/held","active":False}],"shows":[{"name":"Unqualified","feedUrl":"https://example.org/candidate","active":True}]}
+   path.write_text(json.dumps(registry))
+   self.assertEqual(p.load_feeds(path),{"Approved":"https://example.org/feed"})
+   registry["productionFeeds"].append({"source":"Approved","feedUrl":"https://example.org/duplicate","active":True})
+   path.write_text(json.dumps(registry))
+   with self.assertRaises(ValueError):p.load_feeds(path)
+   registry["productionFeeds"].pop()
+   registry["productionFeeds"][0]["feedUrl"]="http://example.org/feed"
+   path.write_text(json.dumps(registry))
+   with self.assertRaises(ValueError):p.load_feeds(path)
  def test_release_window_priority(self):
   now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
   def row(src,date,stamp,priority=0):

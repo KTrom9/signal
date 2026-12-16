@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-16",
-  "purpose": "Qualification only. No activation or publication.",
+  "purpose": "Shared source registry. Existing productionFeeds are approved; candidate shows remain research-only until individually qualified.",
   "shows": [
     {
       "id": "ybyb",
@@ -144,6 +144,23 @@
       "priority": 5,
       "evidence": "https://podcasts.apple.com/us/podcast/risk-of-ruin/id1527018692",
       "active": false
+    }
+  ],
+  "productionFeeds": [
+    {
+      "source": "The Daily Juice",
+      "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/cddd4ab4-85f4-4769-9ca3-b2d70144b8ef/podcast.rss",
+      "active": true
+    },
+    {
+      "source": "Sharp or Square",
+      "feedUrl": "https://omny.fm/shows/sharp-or-square/playlists/podcast.rss",
+      "active": true
+    },
+    {
+      "source": "Kickoff with Boomer and Valenti",
+      "feedUrl": "https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti",
+      "active": true
     }
   ]
 }

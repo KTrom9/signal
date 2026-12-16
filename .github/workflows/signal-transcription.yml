@@ -11,8 +11,9 @@ on:
     - cron: '17 2,4 * * 1'     # Sharp: Sunday 9:17, 11:17 PM (Monday UTC)
   workflow_dispatch:
   push:
-    branches: [main, qa/supabase-live-integration]
+    branches: [main, qa/supabase-live-integration, qa/candidate-qualification]
     paths:
+      - 'research/candidate-shows.json'
       - 'scripts/transcribe-podcasts.py'
       - '.github/workflows/signal-transcription.yml'
       - 'scripts/score-candidates.py'
@@ -33,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   database-validation:
-    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/supabase-live-integration' }}
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && (github.ref == 'refs/heads/qa/supabase-live-integration' || github.ref == 'refs/heads/qa/candidate-qualification') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -49,6 +50,7 @@ jobs:
           node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs
           node scripts/check-release.mjs
       - name: Verify Signal secret with private read and empty atomic write
+        if: github.ref == 'refs/heads/qa/supabase-live-integration'
         env:
           SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
           SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -79,6 +81,7 @@ jobs:
           fi
           mkdir -p /tmp/signal-pipeline
           for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          git show "${GITHUB_SHA}:research/candidate-shows.json" > /tmp/signal-pipeline/candidate-shows.json
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -94,7 +97,7 @@ jobs:
           python /tmp/signal-pipeline/test-transcript-retention.py
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
-      - name: Inventory all three feeds and select next audio chunk
+      - name: Inventory all approved feeds and select next audio chunk
         if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
       - name: Batch retrieve up to 50 publisher transcripts

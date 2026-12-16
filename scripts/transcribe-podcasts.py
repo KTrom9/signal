@@ -1,4 +1,4 @@
-"""Signal private podcast queue: all three feeds, bounded CPU chunks, durable inventory."""
+"""Signal private podcast queue: approved registry feeds, bounded CPU chunks, durable inventory."""
 import argparse, datetime as dt, email.utils, hashlib, json, pathlib, re, tempfile, time
 import urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -8,10 +8,22 @@ ET_ZONE=ZoneInfo("America/Detroit")
 BASE=pathlib.Path(".signal-private")
 ROOT=BASE/"transcripts"
 STATE=BASE/"inventory.json"
-FEEDS={
- "The Daily Juice":"https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/cddd4ab4-85f4-4769-9ca3-b2d70144b8ef/podcast.rss",
- "Sharp or Square":"https://omny.fm/shows/sharp-or-square/playlists/podcast.rss",
- "Kickoff with Boomer and Valenti":"https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti"}
+def load_feeds(path=None):
+ # The CI runner copies this same registry beside the scripts in its private worktree.
+ here=pathlib.Path(__file__).resolve().parent
+ path=path or (here/"candidate-shows.json" if (here/"candidate-shows.json").is_file() else here.parent/"research/candidate-shows.json")
+ registry=json.loads(path.read_text(encoding="utf-8"))
+ feeds={}
+ for entry in registry["productionFeeds"]:
+  if entry.get("active") is not True:continue
+  name=entry["source"];url=entry["feedUrl"]
+  parsed=urllib.parse.urlsplit(url)
+  if not name or name in feeds or parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password:
+   raise ValueError("Invalid or duplicate approved feed registry entry")
+  feeds[name]=url
+ if not feeds:raise ValueError("No approved production feeds")
+ return feeds
+FEEDS=load_feeds()
 CHUNK=1080
 OVERLAP=10
 MAX_BYTES=110*1024*1024

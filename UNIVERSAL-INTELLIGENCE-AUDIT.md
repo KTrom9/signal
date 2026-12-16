@@ -1,0 +1,7 @@
+# Universal intelligence audit — 2026-12-16
+
+Baseline from live Signal Supabase: 149 selections, 145 graded, 4 pending; 27 attributed and 122 unattributed. Three sources; 192 episodes (98 transcribed, 94 queued), 95 full-review-required, 2 announced-card-reviewed, 1 reviewed with unresolved evidence; 1,002 extraction candidates. These are counts, not claims of verification of all legacy records.
+
+Existing pipeline: scheduled RSS discovery -> publisher transcript or bounded CPU transcription -> contextual candidate extraction -> independent schedule matching -> grading -> signal_ingest_batch -> api/intelligence.js (15-second cache). Reuse these paths. Existing extraction contains show-specific heuristics and lacks general identity attribution; new database payloads use null handicapper_id. Do not infer historic ownership from show membership. Existing candidate inventory is research-only.
+
+This change consolidates approved feed configuration into research/candidate-shows.json, preserving the exact three production URLs and all candidate holds; adding a candidate to shows does not activate publishing. Existing schedule and budget gate remain. QA branch runs existing regressions plus a registry activation test; no production database mutation or release. Other formats, evidence/attribution, deduplication, retention, backfill and activation remain unimplemented here. No new selections claimed.
