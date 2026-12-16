@@ -1,0 +1,24 @@
+name: Reviewed public article qualification
+on:
+  push:
+    branches: [qa/candidate-qualification]
+    paths: ['research/reviewed-action-articles.json','scripts/verify-reviewed-articles.py','.github/workflows/reviewed-article-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/candidate-qualification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify reviewed source facts and persist private evidence
+        env:
+          SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+          SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python scripts/verify-reviewed-articles.py research/reviewed-action-articles.json
+          python scripts/publish-qualified-written.py --preview
