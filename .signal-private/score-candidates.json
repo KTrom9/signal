@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T16:15:46.020091+00:00",
+  "checkedAt": "2026-12-16T17:36:57.013668+00:00",
   "candidates": {
     "AUTO-d8a39d749889bd3e53bf": {
       "id": "AUTO-d8a39d749889bd3e53bf",
@@ -893,6 +893,46 @@
       "result": "Loss",
       "eventId": "401874404",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401874404/buffalo-north-texas",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-1854caf3273d810881f6": {
+      "id": "AUTO-1854caf3273d810881f6",
+      "gameDate": "2026-11-01",
+      "score": 19.0,
+      "opponentScore": 15.0,
+      "result": "Win",
+      "eventId": "401873030",
+      "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873030/vikings-lions",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-c768624c2fe42fcf0baf": {
+      "id": "AUTO-c768624c2fe42fcf0baf",
+      "gameDate": "2026-11-01",
+      "score": 33.0,
+      "opponentScore": 38.0,
+      "result": "Loss",
+      "eventId": "401873029",
+      "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873029/raiders-jets",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-4211c1e28036378625ab": {
+      "id": "AUTO-4211c1e28036378625ab",
+      "gameDate": "2026-11-01",
+      "score": 10.0,
+      "opponentScore": 36.0,
+      "result": "Loss",
+      "eventId": "401873026",
+      "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873026/ravens-bills",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-72d39d91638c2cff7bb8": {
+      "id": "AUTO-72d39d91638c2cff7bb8",
+      "gameDate": "2026-11-01",
+      "score": 27.0,
+      "opponentScore": 10.0,
+      "result": "Win",
+      "eventId": "401873035",
+      "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873035/eagles-commanders",
       "status": "independent_score_candidate"
     }
   },

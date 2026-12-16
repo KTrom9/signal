@@ -3,9 +3,9 @@
   "window_end": "2026-12-16",
   "sources": {
     "The Daily Juice": {
-      "episodes": 57,
-      "transcribed": 57,
-      "review_flags": 57
+      "episodes": 58,
+      "transcribed": 58,
+      "review_flags": 58
     },
     "Sharp or Square": {
       "episodes": 34,
@@ -14,7 +14,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "episodes": 32,
-      "transcribed": 6,
+      "transcribed": 7,
       "review_flags": 32
     }
   },
@@ -737,10 +737,11 @@
       "date": "2026-10-30",
       "title": "Picks and Preview for Week 8",
       "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
+      "linked_selection_count": 4,
+      "review_leads": 15,
       "flags": [
-        "transcript_missing_or_partial"
+        "full_context_review_pending",
+        "unresolved_evidence"
       ]
     },
     {
@@ -1593,6 +1594,20 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "review_leads": 3,
+      "flags": [
+        "full_context_review_pending",
+        "announced_count_requires_reconciliation",
+        "selection_episode_without_linked_records"
+      ]
+    },
+    {
+      "episode_id": "a12494bbe5c13432f2bb2c1f",
+      "source": "The Daily Juice",
+      "date": "2026-12-16",
+      "title": "Top 3 Bets for Wednesday | NBA Picks, Player Props & NHL Predictions for December 16",
+      "expected_announced_count": 3,
+      "linked_selection_count": 0,
+      "review_leads": 4,
       "flags": [
         "full_context_review_pending",
         "announced_count_requires_reconciliation",
