@@ -111,7 +111,13 @@
           "https://www.actionnetwork.com/ncaaf/wake-forest-demon-deacons-vs-miami-hurricanes-prediction-pick-odds-acc-championship-saturday-dec-5",
           "https://www.actionnetwork.com/ncaaf/indiana-hoosiers-vs-washington-huskies-prediction-pick-odds-college-football-saturday-november-21"
         ],
-        "maxArticles": 90
+        "maxArticles": 90,
+        "websiteAccess": {
+          "status": "permission_required",
+          "termsUrl": "https://www.actionnetwork.com/terms",
+          "reviewedOn": "2026-12-16",
+          "reason": "Publisher terms restrict automated website collection and reuse. Do not request site articles or profile pages through automated website adapter without documented permission."
+        }
       }
     },
     {

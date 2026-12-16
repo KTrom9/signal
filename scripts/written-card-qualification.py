@@ -178,6 +178,10 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
     for show in shows:
         cfg=show.get("writtenCards")
         if not cfg:continue
+        access=cfg.get("websiteAccess",{})
+        if access.get("status")=="permission_required":
+            summaries.append({"sourceId":show["id"],"status":"permission_required","accessReview":access,"rssEpisodes":0,"pagesAttempted":0,"pagesFetched":0,"readablePages":0,"rssArticleLinks":0,"retrievalFailures":[],"articleLinksDiscovered":0,"linksNotAttempted":0,"pendingArticleUrls":[],"unresolvedArticleUrls":[],"profileMatches":{},"errors":[]})
+            continue
         origins=tuple(cfg["origins"]);seen=set();pages={};errors=[];discovered=set();unreadable=[]
         # Existing RSS discovery provides episode landing pages; public article
         # links on those pages lead to individual named matchup cards.
