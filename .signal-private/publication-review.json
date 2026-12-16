@@ -763,6 +763,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -892,9 +893,44 @@
       }
     ],
     "reviewLeadCount": 10,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Lions",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 41,
+        "quotation": "We like the Lions at minus two and a half.",
+        "context": "We are so ready. We already got the Lions beaten up on the Patriots without Drake May. They're up as we head into halftime for this game. We like the Lions at minus two and a half. Unfortunately, we can't put them in our contest, but this is the show where we will narrow it down to our final five favorite picks for our $ 25, 000 pro football pick-em contest. Listen, Simon, First one up, Miami at Indianapolis.",
+        "conversationalEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 26
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Lions",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 41,
+        "quotation": "We like the Lions at minus two and a half.",
+        "context": "We are so ready. We already got the Lions beaten up on the Patriots without Drake May. They're up as we head into halftime for this game. We like the Lions at minus two and a half. Unfortunately, we can't put them in our contest, but this is the show where we will narrow it down to our final five favorite picks for our $ 25, 000 pro football pick-em contest. Listen, Simon, First one up, Miami at Indianapolis.",
+        "conversationalEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:08:39.206609+00:00"
   },
   "1285c0c1-b7b9-4022-a3d4-b5200014bef0": {
     "source": "Sharp or Square",
@@ -1037,9 +1073,10 @@
     "transcriptId": "28e46e83dc90844c22385f0e",
     "transcriptVersion": "2026-12-15T20:58:27.604795+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1093,15 +1130,42 @@
           262,
           263
         ],
-        "startSeconds": 859,
+        "startSeconds": 859.0,
         "endSeconds": 916.17,
         "status": "candidate_only_context_review_required"
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Tampa Bay",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 629,
+        "quotation": "I like Tampa Bay on the money line here to get a W.",
+        "context": "Brandon Hagel is also out for this game. But I don't like the way Montreal is playing. And I like the price. I like Tampa Bay on the money line here to get a W. I think in hockey, you get a team that's going south. They come back home.",
+        "conversationalEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 0,
+      "NBA": 14,
+      "NCAAB": 100,
+      "NHL": 15,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-b8fda318795ca8fd4965"
+    ]
   },
   "a1bd83f1-a82e-4b25-a742-b502006eba60": {
     "source": "The Daily Juice",
@@ -1113,6 +1177,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1199,9 +1264,49 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "JMU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 502,
+        "quotation": "I like JMU minus four and a half here.",
+        "context": "I'm going to lay it. I think if Texas, if LSU wins, I don't think LSU is going to have to worry too much about what's going on here. I think LSU gets a big W, and I think they potentially blow out Texas and have some payback on their minds for what happened. I like JMU minus four and a half here. Sorry, LSU rather. Four and a half here at home against Texas.",
+        "conversationalEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 12,
+      "NCAAF": 56,
+      "NBA": 14,
+      "NCAAB": 115,
+      "NHL": 19,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "JMU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 502,
+        "quotation": "I like JMU minus four and a half here.",
+        "context": "I'm going to lay it. I think if Texas, if LSU wins, I don't think LSU is going to have to worry too much about what's going on here. I think LSU gets a big W, and I think they potentially blow out Texas and have some payback on their minds for what happened. I like JMU minus four and a half here. Sorry, LSU rather. Four and a half here at home against Texas.",
+        "conversationalEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:08:39.206609+00:00"
   },
   "fFJOXZSbiKF2i6FV4YLQegb7yZcfHw3a": {
     "source": "Kickoff with Boomer and Valenti",
@@ -2429,6 +2534,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2510,33 +2616,63 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Bengals",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -6,
+        "line": -6.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 1059,
         "quotation": "the Bengals laying six tonight for Monday Night Football.",
         "context": "That's FPPOD. Deposit $ 10 and receive a $ 25 bonus. So once again, our plays for today, Stephon Diggs over 44 and a half yards. receiving Arizona Colorado State over 159.5, Washington BYU over 165.5 with the Maui Invitational and the Bengals laying six tonight for Monday Night Football. I don't hate a same game teaser in that game either. I think the Bengals win.",
         "cardEvidence": true
+      },
+      {
+        "alias": "it Bengals",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 415,
+        "quotation": "I'm going to lay it Bengals minus six on the road to keep the road favorite trend rolling up against the Washington Commanders tonight here on Monday Night Football.",
+        "context": "But I like Joe Cool. I like Tee Higgins. I like Jamar Chase. I'm going to lay it Bengals minus six on the road to keep the road favorite trend rolling up against the Washington Commanders tonight here on Monday Night Football. Now we'll go back to Monday night for a prop bet for our polymarket pick of the day. Let's go to college basketball.",
+        "conversationalEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 1,
-      "NCAAF": 0,
-      "NBA": 10,
-      "NCAAB": 46,
-      "NHL": 7,
+      "NCAAF": 2,
+      "NBA": 13,
+      "NCAAB": 133,
+      "NHL": 8,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 1
+    "existingMatches": 1,
+    "unresolvedCandidates": [
+      {
+        "alias": "it Bengals",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 415,
+        "quotation": "I'm going to lay it Bengals minus six on the road to keep the road favorite trend rolling up against the Washington Commanders tonight here on Monday Night Football.",
+        "context": "But I like Joe Cool. I like Tee Higgins. I like Jamar Chase. I'm going to lay it Bengals minus six on the road to keep the road favorite trend rolling up against the Washington Commanders tonight here on Monday Night Football. Now we'll go back to Monday night for a prop bet for our polymarket pick of the day. Let's go to college basketball.",
+        "conversationalEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:08:39.206609+00:00"
   },
   "388e5d12-c751-49b4-adce-b51c00706345": {
     "source": "The Daily Juice",
@@ -9723,6 +9859,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9807,9 +9944,76 @@
       }
     ],
     "reviewLeadCount": 7,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "San Francisco",
+        "opponentAlias": "Vegas",
+        "market": "totals",
+        "direction": "over",
+        "line": 51.5,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 600,
+        "quotation": "We're going over 51 and a half for San Francisco and Vegas over 51 and a half at minus 110.",
+        "context": "They can throw anybody They can throw you out there at wide receiver. They got McCaffrey and Kittle. I'm playing the over. We're going over 51 and a half for San Francisco and Vegas over 51 and a half at minus 110. Now, two games that I want to tease, and there are some big disagreements in the market at the moment about these two football games. Let's start first with Seattle against Arizona.",
+        "conversationalEvidence": true
+      },
+      {
+        "alias": "Broncos",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 941,
+        "quotation": "I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers.",
+        "context": "But 44.5 is a pretty low total there for that. So I just don't like Bryce Young right now. I just don't like where Carolina is right now, and I'm going to take the Broncos. I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers. So plays for today. San Francisco.",
+        "conversationalEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 14,
+      "NCAAF": 0,
+      "NBA": 15,
+      "NCAAB": 86,
+      "NHL": 9,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "San Francisco",
+        "opponentAlias": "Vegas",
+        "market": "totals",
+        "direction": "over",
+        "line": 51.5,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 600,
+        "quotation": "We're going over 51 and a half for San Francisco and Vegas over 51 and a half at minus 110.",
+        "context": "They can throw anybody They can throw you out there at wide receiver. They got McCaffrey and Kittle. I'm playing the over. We're going over 51 and a half for San Francisco and Vegas over 51 and a half at minus 110. Now, two games that I want to tease, and there are some big disagreements in the market at the moment about these two football games. Let's start first with Seattle against Arizona.",
+        "conversationalEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      },
+      {
+        "alias": "Broncos",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 941,
+        "quotation": "I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers.",
+        "context": "But 44.5 is a pretty low total there for that. So I just don't like Bryce Young right now. I just don't like where Carolina is right now, and I'm going to take the Broncos. I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers. So plays for today. San Francisco.",
+        "conversationalEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:08:39.206609+00:00"
   },
   "f7b07996-7f38-40ba-adbe-b4f90065dcd8": {
     "source": "The Daily Juice",
@@ -13912,9 +14116,10 @@
     "transcriptId": "efa5cd9fa9fc970301a922c6",
     "transcriptVersion": "2026-12-15T21:52:59.372869+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14031,6 +14236,7 @@
       }
     ],
     "reviewLeadCount": 8,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Kings",
@@ -14055,20 +14261,36 @@
         "seconds": 1092,
         "quotation": "Give me the Kings at plus five and a half on the road against the Pelicans coming up here for tonight.",
         "context": "Maybe they don't win the game, but they keep the game close to desperate basketball teams. One of these teams will have a win after tonight. That's the one good news, but someone gets a W and, I'll take the points. Give me the Kings at plus five and a half on the road against the Pelicans coming up here for tonight. And if you want to make your. Own prediction, sign up at polymarket.us with the promo code FPPOD, deposit $ 10 and receive a $ 25 bonus."
+      },
+      {
+        "alias": "Panthers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 809,
+        "quotation": "I am going to bet the Panthers at plus three and a half.",
+        "context": "And the Panthers are 7-1 to the under in primetime since 2020, going under by over a touchdown. So how am I approaching this game? Okay, here's how I'm approaching this game. I am going to bet the Panthers at plus three and a half. But just in case that's wrong, just in case we don't get that correct, I'm going to same game tease it. We're a little flush so we can get a little aggressive here.",
+        "conversationalEvidence": true
       }
     ],
-    "explicitCandidates": 2,
+    "explicitCandidates": 3,
     "scheduleCoverage": {
       "NFL": 1,
-      "NCAAF": 2,
-      "NBA": 3,
+      "NCAAF": 5,
+      "NBA": 13,
       "NCAAB": 0,
-      "NHL": 11,
+      "NHL": 14,
       "MLB": 0
     },
     "evaluationComplete": true,
+    "existingMatches": 2,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "autoVerifiedIds": [
+      "AUTO-ef9005000c17922d267b"
+    ]
   },
   "8fd932c6-c138-4c8a-b3f0-b4ed0073743c": {
     "source": "The Daily Juice",
