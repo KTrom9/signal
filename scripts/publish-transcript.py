@@ -1,20 +1,16 @@
 """Immediate conservative transcript publisher. No AI, odds requests or paid service.
-Full transcript review remains mandatory for unsupported and ambiguous language."""
+Verified subsets publish independently; unsupported and ambiguous language stays private."""
 import datetime as dt, hashlib, json, pathlib, re, sys, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 ET=ZoneInfo("America/Detroit")
 UTC=dt.timezone.utc
 LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketball/nba","NCAAB":"basketball/mens-college-basketball","NHL":"hockey/nhl","MLB":"baseball/mlb"}
 SOURCES={"The Daily Juice","Sharp or Square","Kickoff with Boomer and Valenti"}
-# Narrow direct, first-person, signed full-game spread declarations only.
-# Other markets and indirect language go to the full-review queue, never inferred.
-DECLARATION=re.compile(r"^(?:my (?:official |best )?(?:pick|bet|play) is)\s+(?:the\s+)?(.+?)\s+(?:at\s+)?(minus|plus|[+-])\s*(\d{1,2}(?:\.\d+)?)(?:\s*(?:points?))?(?:\s*\(?([+-]\d{3,4})\)?)?(?:\s+because\s+[^.!?]+)?[.!]?$",re.I)
-EXCLUDED=re.compile(r"\b(if|unless|maybe|might|would|could|lean|consider|assuming|wait|yesterday|last week|last night|last game|teaser|tease|parlay|first half|second half|quarter|period|prop|alternate|team total|regulation|not|quote|said)\b",re.I)
 def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 def sentences(segments):
  # Join contiguous cues belonging to the same speaker; preserve starting timestamp.
- # Split only at sentence boundaries, not decimals. Skip incomplete trailing fragments.
+ # Split at sentence boundaries, not decimals; trailing clauses still require explicit evidence.
  buf=""; start=0; speaker=None
  for seg in segments:
   raw=str(seg.get("text","")).strip()
@@ -32,27 +28,78 @@ def sentences(segments):
    yield start,sentence
    start=seg.get("start",start)
   if len(buf)>1600:buf=""
+ if buf.strip():yield start,buf.strip()
+# Conservative explicit declarations, including completed machine transcripts.
+# Unknown or market-ambiguous language remains in private review.
+CUE=re.compile(r"^(?:(?:so|but|and|again|once again)[, ]+)*(?:give me|i(?:'m| am) (?:taking|playing|laying|going with|betting)|i(?:'ll| will) (?:take|play|lay|bet)|we(?:'re| are) (?:going with|taking|playing)|(?:my|our) (?:official |best )?(?:pick|bet|play) is|(?:my|our|the) (?:official |best )?plays? for (?:today|tonight)|pick of the day)\s*[:,]?\s+",re.I)
+BLOCK=re.compile(r"\b(?:if|unless|maybe|might|would|could|lean(?:ing)?|hypothetical|yesterday|last (?:week|night|game)|teas(?:er|ing|e)|parlay|first half|second half|quarter|period|player prop|alternate|regulation|three.way|not (?:taking|playing|betting)|(?:he|she|you|they) (?:said|took|bet)|scratch that|take that back)\b",re.I)
+CONDITIONAL=re.compile(r"^(?:only if|if |unless |(?:but )?(?:i'm|i am) (?:not|no longer) (?:taking|playing|betting)|scratch that|take that back|actually[, ]+no\b)",re.I)
+WORDS={w:i for i,w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS={w:10*i for i,w in enumerate("zero ten twenty thirty forty fifty sixty seventy eighty ninety".split()) if i>=2}
+def spoken(s):
+ s=s.replace("’","'").replace("−","-")
+ def conv(m):
+  a=m.group(0).lower().replace("-"," ").split()
+  if a[0] in TENS:return str(TENS[a[0]]+(WORDS.get(a[1],0) if len(a)>1 else 0))
+  return str(WORDS[a[0]])
+ s=re.sub(r"\b(?:"+ "|".join(TENS)+r")(?:[- ](?:"+ "|".join(k for k,v in WORDS.items() if 0<v<10)+r"))?\b|\b(?:"+ "|".join(WORDS)+r")\b",conv,s,flags=re.I)
+ s=re.sub(r"(\d+)\s+(?:and\s+)?(?:a\s+)?half\b",r"\1.5",s,flags=re.I)
+ s=re.sub(r"(\d+)\s+point\s+(\d)\b",r"\1.\2",s,flags=re.I)
+ return s
+NUM=r"\d{1,3}(?:\.\d+)?"
+TEAM=r"[A-Za-z][A-Za-z0-9 .&'’-]{1,55}?"
+SIGN=r"(?:minus|plus|laying|[+-])"
+TAIL=r"(?=\s*(?:$|[.,;!?]|\bat\b|\bhere\b|\btonight\b|\btoday\b|\bagainst\b|\bup against\b|\bon the road\b|\bin\b|\bfor\b|\bto beat\b|\bbecause\b|\bpoints?\b|\(-|\(\+))"
+RECAP_FRAME=re.compile(r"^(?:(?:so|now|okay)[, ]+)?(?:here (?:are|were)|let's recap|recapping|looking back at|a recap of).{0,100}\b(?:yesterday|last (?:week|night|game))\b",re.I)
 def declarations(episode):
- if episode.get("model")!="publisher transcript" or episode.get("complete") is not True:return []
+ if episode.get("complete") is not True:return []
  found=[]
  rows=list(sentences(episode.get("segments",[])))
- for i,(stamp,s) in enumerate(rows):
-  # A condition or correction in the adjacent sentence is not a verified selection.
-  context=" ".join(x[1] for x in rows[max(0,i-1):i+2])
-  if EXCLUDED.search(context):continue
-  m=DECLARATION.fullmatch(s)
-  if not m:continue
-  name,sign,value,price=m.groups()
-  if not re.fullmatch(r"[A-Za-z0-9 .&'’-]{2,60}",name):continue
-  line=float(value)*(1 if sign.lower() in ("plus","+") else -1)
-  if not 0<abs(line)<=45 or abs(line*2-round(line*2))>1e-9:continue
-  p=int(price) if price else None
-  if p is not None and abs(p)<100:continue
-  found.append({"alias":name,"line":line,"quotedPrice":p,"seconds":max(0,int(stamp))})
+ for i,(stamp,original) in enumerate(rows):
+  raw=original.strip().replace("’","'")
+  cue=CUE.match(raw)
+  if not cue or BLOCK.search(raw):continue
+  if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
+  if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+  body=spoken(raw[cue.end():]).strip()
+  body=re.sub(r"^(?:the\s+)","",body,flags=re.I)
+  if re.search(r"\b(?:laying|lay)\s*$",cue[0],re.I) and re.match(r"\d",body):body="laying "+body
+  # An explicit signed line or direction is mandatory; don't infer puck line sign.
+  candidates=[]
+  for market,pat in [
+   ("team total",rf"^({TEAM})\s+team total\s+(over|under)\s+({NUM}){TAIL}"),
+   ("totals",rf"^({TEAM})\s*(?:,| versus | vs\.? | at | and | against )\s*({TEAM})\s*,?\s+(over|under)\s+({NUM}){TAIL}"),
+   ("moneyline",rf"^({TEAM})\s+(?:on\s+the\s+)?money\s*line{TAIL}"),
+   ("puck line",rf"^({TEAM})\s+(?:on\s+the\s+)?puck line\s+({SIGN})\s*({NUM}){TAIL}"),
+   ("run line",rf"^({TEAM})\s+(?:on\s+the\s+)?run line\s+({SIGN})\s*({NUM}){TAIL}"),
+   ("spreads",rf"^({TEAM})\s+(?:at\s+)?({SIGN})\s*({NUM}){TAIL}"),
+   ("spreads",rf"^({SIGN})\s*({NUM})\s+(?:points?\s+)?with\s+({TEAM}){TAIL}")]:
+   m=re.search(pat,body,re.I)
+   if not m:continue
+   v=m.groups();alias=v[0].strip();direction=None;opponent=None;line=None
+   if market=="totals":opponent=v[1].strip();direction=v[2].lower();line=float(v[3])
+   elif market=="team total":direction=v[1].lower();line=float(v[2])
+   elif market!="moneyline":
+    sign,n=v[1:3]
+    if re.fullmatch(SIGN,v[0],re.I):sign,n,alias=v;alias=alias.strip()
+    line=float(n)*(1 if sign.lower() in ("plus","+") else -1)
+    if not 0<abs(line)<=45:continue
+    if market in ("puck line","run line") and abs(line)!=1.5:continue
+   if line is not None and (not 0<abs(line)<=400 or abs(line*2-round(line*2))>1e-9):continue
+   suffix=body[m.end():]
+   pm=re.match(r"\s*(?:points?\s*)?(?:at\s+)?\(?\s*(minus|plus|[+-])\s*(\d{3,4})\b",suffix,re.I)
+   price=(int(pm[2])*(1 if pm[1].lower() in ("plus","+") else -1)) if pm else None
+   if price is not None and abs(price)<100:price=None
+   um=re.search(r"\bfor\s+(\d+(?:\.\d+)?)\s+units?\b",suffix,re.I)
+   units=float(um[1]) if um else None
+   candidates.append({"alias":alias,"opponentAlias":opponent,"market":market,"direction":direction,"line":line,"quotedPrice":price,"reportedUnits":units,"seconds":max(0,int(stamp)),"quotation":original[:240]})
+   break
+  # Multiple independent bets in one card are not assumed to be separate official plays.
+  found.extend(candidates)
  return found
 # Broad conversational cues are private review leads, never automatic selections.
 # Include nearby context and keep all full transcripts accessible to reviewers.
-REVIEW_CUE=re.compile(r"\b(?:give me|i(?:'ll| will) (?:lay|take|play|bet|ride)|i(?:'m| am) (?:taking|playing|betting|laying|going with)|we(?:'re| are) (?:taking|playing|betting|laying|going with)|(?:my|our|the) (?:official |best )?(?:picks?|bets?|plays?|selections?|card)|pick of the day|plays for (?:us|today)|(?:over|under|plus|minus)\s+(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b))\b",re.I)
+REVIEW_CUE=re.compile(r"\b(?:give me|i like|i(?:'ll| will) (?:lay|take|play|bet|ride)|i(?:'m| am) (?:taking|playing|betting|laying|going with)|we(?:'re| are) (?:taking|playing|betting|laying|going with)|(?:my|our|the) (?:official |best )?(?:picks?|bets?|plays?|selections?|card)|pick of the day|plays for (?:us|today)|(?:over|under|plus|minus)\s+(?:\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b))\b",re.I)
 def review_leads(episode):
  if episode.get("complete") is not True:return []
  rows=episode.get("segments",[])
@@ -77,14 +124,20 @@ def review_leads(episode):
 def review_window(day,now):
  today=now.astimezone(ET).date()
  return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
-def schedule(sport,day):
- end=day+dt.timedelta(days=7)
+def schedule(sport,day,days=7):
+ end=day+dt.timedelta(days=days)
  url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode({"dates":day.strftime("%Y%m%d")+"-"+end.strftime("%Y%m%d"),"groups":50,"limit":500})
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
  with urllib.request.urlopen(req,timeout=12) as res:
   raw=res.read(12*1024*1024+1)
   if len(raw)>12*1024*1024:raise ValueError("schedule too large")
  return json.loads(raw).get("events",[]),url
+def team_aliases(team):
+ names={norm(team.get(k,"")) for k in ("displayName","shortDisplayName","name","abbreviation","location")}-{""}
+ full=norm(team.get("displayName",""))
+ for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
+  if full==actual:names.add(nickname)
+ return names
 def match(candidate,events,now,published):
  matches=[]
  for sport,e,url in events:
@@ -97,16 +150,29 @@ def match(candidate,events,now,published):
     if len(teams)!=2:continue
     for i,x in enumerate(teams):
      team=x["team"];other=teams[1-i]["team"]
-     # Do not use city-only aliases or abbreviations for automatic release.
-     names={norm(team.get("displayName",""))}-{""}
+     # Alias matches require a unique event across all covered leagues.
+     names=team_aliases(team)
      if norm(candidate["alias"]) not in names:continue
+     if candidate.get("opponentAlias") and norm(candidate["opponentAlias"]) not in team_aliases(other):continue
      if not team.get("displayName") or not other.get("displayName") or not e.get("id"):continue
      matches.append((sport,str(e["id"]),team["displayName"],other["displayName"],start,url))
    except (KeyError,TypeError,ValueError):continue
+ if candidate.get("sameDay"):
+  same=[m for m in matches if m[4].astimezone(ET).date()==published.astimezone(ET).date()]
+  matches=same
  return matches[0] if len(matches)==1 else None
 def semantic(p):
  market=str(p.get("market","")).lower()
- return (p.get("source"),p.get("date"),norm(p.get("team","")),norm(p.get("opponent","")),"spreads" if market in ("spread","spreads") else market,p.get("line"))
+ market={"spread":"spreads","total":"totals","h2h":"moneyline"}.get(market,market)
+ team,opp=norm(p.get("team","")),norm(p.get("opponent",""))
+ if market=="totals":team,opp=sorted((team,opp))
+ return (p.get("source"),p.get("gameDate") or p.get("date"),p.get("sport"),team,opp,market,p.get("direction"),p.get("line"))
+def equivalent(a,b):
+ ka,kb=semantic(a),semantic(b)
+ if ka==kb:return True
+ # Compare stable event identity when present, preserving side and market.
+ if not a.get("eventId") or a.get("eventId")!=b.get("eventId"):return False
+ return ka[:3]==kb[:3] and ka[3:]==kb[3:]
 def merge(data,episode,calls,now):
  source=episode["source"];day=episode["date"];guid=episode["guid"]
  if source not in SOURCES or not review_window(day,now):return False
@@ -118,13 +184,13 @@ def merge(data,episode,calls,now):
  unique=[]
  for c in calls:
   k=semantic(c)
-  if c["id"] in ids or k in keys:continue
+  if c["id"] in ids or k in keys or any(equivalent(c,p) for p in allprior):continue
   unique.append(c);keys.add(k);ids.add(c["id"])
  if not unique:return False
  if previous and not historical:
   archive=data.setdefault("episodeArchive",[])
   if not any(e.get("source")==source and e.get("date")==previous.get("date") and e.get("url")==previous.get("url") for e in archive):archive.append(previous)
- new={"source":source,"date":day,"guid":guid,"publishedAt":episode["publishedAt"],"title":episode["title"],"url":episode["sourceUrl"],"status":"Explicit declarations published · full episode review pending","summary":"Conservative automatic extraction of explicit, schedule-matched spread declarations. Other selections, speaker attribution and reasoning require full transcript review.","calls":unique}
+ new={"source":source,"date":day,"guid":guid,"publishedAt":episode["publishedAt"],"title":episode["title"],"url":episode["sourceUrl"],"status":"Explicit declarations published · full episode review pending","summary":"Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.","calls":unique}
  if historical:
   if previous.get("guid")==guid:
    previous.setdefault("calls",[]).extend(unique)
@@ -151,9 +217,11 @@ def main(root,transcript_root,queue_path):
  root=pathlib.Path(root);queue_path=pathlib.Path(queue_path);now=dt.datetime.now(UTC)
  data=json.loads((root/"data.json").read_text(encoding="utf-8"))
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
- changed=False;cache={}
- for path in sorted(pathlib.Path(transcript_root).glob("*.json")):
-  ep=json.loads(path.read_text(encoding="utf-8"));guid=ep.get("guid")
+ changed=False;cache={};evaluated=0;new_count=0;candidate_count=0
+ paths=list(pathlib.Path(transcript_root).glob("*.json"))
+ episodes=[(path,json.loads(path.read_text(encoding="utf-8"))) for path in paths]
+ for path,ep in sorted(episodes,key=lambda pair:pair[1].get("publishedAt",""),reverse=True):
+  guid=ep.get("guid")
   if not guid or ep.get("source") not in SOURCES or ep.get("complete") is not True:continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
@@ -162,11 +230,13 @@ def main(root,transcript_root,queue_path):
    if guid in queue:queue[guid]["activeBackfill"]=False
    continue
   prior=queue.get(guid,{})
-  if prior.get("transcriptVersion")==version and prior.get("candidateVersion")==4 and prior.get("autoPrepared",0)>0:
+  existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
+  if prior.get("candidateVersion")==5 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
+  evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=4
+  item["candidateVersion"]=5
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -181,7 +251,11 @@ def main(root,transcript_root,queue_path):
   queue[guid]=item
   candidates=item["declarations"]
   item["explicitCandidates"]=len(candidates)
-  if not candidates:continue
+  candidate_count+=len(candidates)
+  if not candidates:
+   item["evaluationComplete"]=True;continue
+  if ep["source"]=="Kickoff with Boomer and Valenti" and not re.search(r"\b(?:picks|best bets|predictions)\b",ep.get("title",""),re.I):
+   item["blocker"]="Dedicated picks episode required";item["evaluationComplete"]=True;continue
   # Search all relevant leagues, so an ambiguous team name never silently selects a sport.
   # NFL-specific episode titles constrain to NFL only when the title contains no other league.
   sports=list(LEAGUES)
@@ -189,9 +263,10 @@ def main(root,transcript_root,queue_path):
   if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):sports=["NFL"]
   events=[];failed=False
   for sport in sports:
-   key=(sport,ep["date"])
+   days=0 if ep["source"]=="The Daily Juice" else 7
+   key=(sport,ep["date"],days)
    try:
-    if key not in cache:cache[key]=schedule(sport,dt.date.fromisoformat(ep["date"]))
+    if key not in cache:cache[key]=schedule(sport,dt.date.fromisoformat(ep["date"]),days)
     rows,url=cache[key]
     events.extend((sport,e,url) for e in rows)
    except Exception:
@@ -199,17 +274,60 @@ def main(root,transcript_root,queue_path):
   if failed:
    item["blocker"]="Independent schedule coverage incomplete";continue
   calls=[]
+  item["evaluationComplete"]=True
   for c in candidates:
-   result=match(c,events,now,iso(ep["publishedAt"]))
-   if not result:continue
+   result=match(dict(c,sameDay=ep["source"]=="The Daily Juice"),events,now,iso(ep["publishedAt"]))
+   if not result:
+    item.setdefault("unresolvedCandidates",[]).append(c);continue
    sport,event,team,opp,start,url=result
    minute,second=divmod(c["seconds"],60)
-   key=hashlib.sha256(f"{guid}|{sport}|{event}|{team}|{c['line']}".encode()).hexdigest()[:20]
-   calls.append({"id":"AUTO-"+key,"selection":f"{team} {c['line']:+g}","source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":"spreads","team":team,"opponent":opp,"line":c["line"],"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":None,"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"scheduleUrl":url,"eventId":event,"evidenceStatus":"Explicit publisher transcript declaration; independent schedule match; full contextual review pending","provenance":"Publisher transcript; no inferred price, stake, speaker or reasoning"})
+   market=c["market"];line=c["line"];direction=c["direction"]
+   if market in ("puck line","run line") and sport!=("NHL" if market=="puck line" else "MLB"):
+    item.setdefault("unresolvedCandidates",[]).append(c);continue
+   if market=="spreads" and sport in ("NHL","MLB"):
+    if abs(line)!=1.5:
+     item.setdefault("unresolvedCandidates",[]).append(c);continue
+    market="puck line" if sport=="NHL" else "run line"
+   if market=="totals":team,opp=sorted((team,opp))
+   if market in ("totals","team total"):selection=f"{team} {'vs '+opp+' ' if market=='totals' else 'team total '}{direction.title()} {line:g}"
+   elif market=="moneyline":selection=f"{team} moneyline"
+   else:selection=f"{team} {line:+g}"
+   key=hashlib.sha256(f"{ep['source']}|{sport}|{event}|{team}|{market}|{direction}|{line}".encode()).hexdigest()[:20]
+   # Match legacy abbreviations against the exact independently matched event.
+   aliases={}
+   for sp,e,_ in events:
+    if sp!=sport or str(e.get("id"))!=event:continue
+    for comp in e.get("competitions",[]):
+     for x in comp.get("competitors",[]):
+      t=x.get("team",{});full=t.get("displayName")
+      if full:
+       for field in ("displayName","shortDisplayName","name","abbreviation","location"):
+        if t.get(field):aliases[norm(t[field])]=full
+   call={"id":"AUTO-"+key,"selection":selection,"source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":market,"team":team,"opponent":opp,"line":line,"direction":direction,"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":c["reportedUnits"],"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"supportingQuotation":" ".join(c["quotation"].split()[:20]),"scheduleUrl":url,"eventId":event,"transcriptId":path.stem,"transcriptVersion":version,"evidenceStatus":"Explicit transcript declaration; independent schedule match","provenance":str(ep.get("model") or "Transcript")+"; no inferred price, stake, speaker or reasoning"}
+   duplicate=False
+   for old in data.get("history",[])+data.get("pendingPicks",[]):
+    canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))
+    # Existing spread records include historical puck/run lines.
+    if market in ("puck line","run line") and str(canonical.get("market","")).lower() in ("spread","spreads"):canonical["market"]=market
+    if semantic(canonical)==semantic(call):duplicate=True;break
+   if not duplicate:calls.append(call)
+   else:item.setdefault("existingMatches",0);item["existingMatches"]+=1
+  # Without explicit speaker attribution, conflicting lines in the same episode are unresolved.
+  groups={}
+  for call in calls:
+   k=semantic(call)[:-1]
+   groups.setdefault(k,[]).append(call)
+  calls=[]
+  for group in groups.values():
+   if len({x["line"] for x in group})>1:
+    item.setdefault("conflictingCandidates",[]).extend(group);continue
+   calls.append(group[0])
   if merge(data,ep,calls,now):
-   changed=True;item["autoPrepared"]=len(calls)
+   changed=True;item["autoPrepared"]=len(calls);new_count+=len(calls)
+   ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
+   item["autoVerifiedIds"]=[c["id"] for c in calls if c["id"] in ids]
  queue_path.parent.mkdir(parents=True,exist_ok=True)
  queue_path.write_text(json.dumps(queue,indent=2)+"\n",encoding="utf-8")
  if changed:write_snapshot(root,data)
- print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),flush=True)
+ print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])

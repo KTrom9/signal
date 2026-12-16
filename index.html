@@ -73,7 +73,7 @@ const SEED={"asOf":"2026-12-15T21:24:07.294Z","history":[{"id":"10-ATL","date":"
  const isNum=v=>typeof v==="number"&&Number.isFinite(v);
  let margin; const market=String(x.market||"").toLowerCase();
  if(x.direction==="over"||x.direction==="under"){if(!isNum(x.observed)||!isNum(x.line))return "Pending";margin=x.direction==="over"?x.observed-x.line:x.line-x.observed}
- else if(market.includes("spread")){if(!isNum(x.score)||!isNum(x.opponentScore)||!isNum(x.line))return "Pending";margin=x.score+x.line-x.opponentScore}
+ else if(market.includes("spread")||market==="puck line"||market==="run line"){if(!isNum(x.score)||!isNum(x.opponentScore)||!isNum(x.line))return "Pending";margin=x.score+x.line-x.opponentScore}
  else if(market==="moneyline"||market==="h2h"){if(!isNum(x.score)||!isNum(x.opponentScore))return "Pending";margin=x.score-x.opponentScore}
  else return "Pending";
  return margin>0?"Win":margin<0?"Loss":"Push"

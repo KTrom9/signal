@@ -48,9 +48,9 @@ class PipelineTests(unittest.TestCase):
  q=module("immediate","publish-transcript.py")
  def test_immediate_explicit_only(self):
   ep={"model":"publisher transcript","complete":True,"segments":[{"start":12,"text":"Speaker 1: My pick is the Buffalo Bills minus 2.5 (-110)."},{"start":16,"text":"Speaker 1: That is the official selection."},{"start":18,"text":"Speaker 2: I might bet the Jets minus 3."},{"start":25,"text":"Speaker 1: Last week I bet the Bills minus 2.5."},{"start":30,"text":"Speaker 1: I took the Bears plus 3 if the weather improves."}]}
-  self.assertEqual(self.q.declarations(ep),[{"alias":"Buffalo Bills","line":-2.5,"quotedPrice":-110,"seconds":12}])
+  self.assertEqual([(x["alias"],x["line"],x["quotedPrice"]) for x in self.q.declarations(ep)],[("Buffalo Bills",-2.5,-110)])
   self.assertEqual(self.q.declarations(dict(ep,complete=False)),[])
-  self.assertEqual(self.q.declarations(dict(ep,model="faster-whisper")),[])
+  self.assertEqual(len(self.q.declarations(dict(ep,model="faster-whisper"))),1)
   self.assertEqual(self.q.declarations({"model":"publisher transcript","complete":True,"segments":[{"start":1,"text":"My pick is the Bills minus 3. Only if the quarterback plays."}]}),[])
  def test_immediate_unique_match(self):
   now=self.q.iso("2026-12-15T20:00:00Z")
@@ -84,6 +84,46 @@ class PipelineTests(unittest.TestCase):
  def test_conversational_review_leads_not_auto_picks(self):
   ep={"complete":True,"model":"publisher transcript","segments":[{"start":0,"end":2,"text":"We talked about last week."},{"start":2,"end":4,"text":"Give me"},{"start":4,"end":6,"text":"Utah State plus six."},{"start":6,"end":8,"text":"I'll lay it with the Vols."},{"start":8,"end":10,"text":"Our plays for today."}]}
   self.assertTrue(self.q.review_leads(ep))
-  self.assertEqual(self.q.declarations(ep),[])
+  self.assertEqual(self.q.declarations(ep)[0]["line"],6)
   self.assertEqual(self.q.review_leads(dict(ep,complete=False)),[])
+ def test_natural_markets(self):
+  ep={"complete":True,"model":"faster-whisper","segments":[{"start":1,"text":"Give me the Bills minus two and a half."},{"start":3,"text":"I'm taking the Bears moneyline."},{"start":5,"text":"I'm playing Jaguars team total over 21.5."},{"start":8,"text":"I'll take Edmonton versus Montreal under six."},{"start":10,"text":"Give me the Jets plus three if the quarterback plays."}]}
+  rows=self.q.declarations(ep)
+  self.assertEqual([(x["market"],x["line"]) for x in rows],[("spreads",-2.5),("moneyline",None),("team total",21.5),("totals",6)])
+  self.assertEqual(rows[-1]["direction"],"under")
+ def test_same_execution_settlement(self):
+  c=g.settle(self.pick,[self.event])
+  d={"history":[],"pendingPicks":[self.pick],"episodes":[]}
+  g.apply_settlements(d,{"a":c})
+  self.assertEqual(d["history"][0]["result"],"Push")
+  self.assertEqual(d["pendingPicks"],[])
+  g.apply_settlements(d,{"a":c})
+  self.assertEqual(len(d["history"]),1)
+ def test_real_private_transcripts(self):
+  import json
+  root=Path(".signal-private/transcripts")
+  if not root.exists():self.skipTest("private transcript checkout unavailable")
+  ep=json.loads((root/"04231d6427da9454d157d7d8.json").read_text())
+  rows=self.q.declarations(ep)
+  self.assertTrue(any(x["alias"].lower() in ("new orleans","saints") and x["line"]==5.5 for x in rows))
+  self.assertTrue(any(x["alias"].lower()=="raiders" and x["line"]==-3 for x in rows))
+  ep=json.loads((root/"94fb6e0b328801f3bea210d1.json").read_text())
+  self.assertTrue(any(x["alias"].lower() in ("jags","jaguars") and x["market"]=="team total" and x["line"]==21.5 for x in self.q.declarations(ep)))
+ def test_nickname_completed_match(self):
+  now=self.q.iso("2026-12-15T20:00:00Z")
+  e={"id":"old","competitions":[{"date":"2026-12-13T18:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Jacksonville Jaguars","name":"Jaguars"}},{"team":{"displayName":"Buffalo Bills","name":"Bills"}}]}]}
+  pub=self.q.iso("2026-12-13T12:00:00Z")
+  event=self.q.match({"alias":"Jags","sameDay":True},[("NFL",e,"https://example.invalid")],now,pub)
+  self.assertEqual(event[1:3],("old","Jacksonville Jaguars"))
+  self.assertIsNone(self.q.match({"alias":"Jags","sameDay":True},[("NFL",e,"https://example.invalid")],now,self.q.iso("2026-12-12T12:00:00Z")))
+ def test_seed_integrity(self):
+  import tempfile,json
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)
+   (root/"data.json").write_text('{"history":[]}')
+   (root/"index.html").write_text('const SEED={"history":[]}; let d=SEED')
+   d={"history":[{"id":"verified"}]}
+   self.q.write_snapshot(root,d)
+   self.assertEqual(json.loads((root/"data.json").read_text()),d)
+   self.assertEqual(json.loads((root/"index.html").read_text().split("const SEED=")[1].split("; let d=SEED")[0]),d)
 if __name__=="__main__":unittest.main()

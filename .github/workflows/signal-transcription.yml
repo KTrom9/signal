@@ -57,10 +57,13 @@ jobs:
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Inventory all three feeds and select next audio chunk
+        if: github.event_name != 'push'
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
       - name: Batch retrieve up to 50 publisher transcripts
+        if: github.event_name != 'push'
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher
       - name: Retrieve publisher transcript or continue one episode on CPU
+        if: github.event_name != 'push'
         continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
@@ -74,10 +77,9 @@ jobs:
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
-      - name: Collect completed-game score candidates
+      - name: Grade verified selections in the current publication snapshot
         if: success()
-        continue-on-error: true
-        run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-pipeline/data.json
+        run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
       - name: Preserve private queue, scores and transcripts
         if: always()
         run: |
