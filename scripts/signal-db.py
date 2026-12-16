@@ -2,7 +2,7 @@
 No provider calls. The service key is only available to the private CI runner.
 """
 import datetime as dt, hashlib, importlib.util, json, os, pathlib, sys
-import urllib.request, urllib.parse
+import urllib.request, urllib.parse, urllib.error
 
 BASE=pathlib.Path(".signal-private")
 BASELINE=pathlib.Path("/tmp/signal-db-baseline.json")
@@ -17,6 +17,7 @@ def get_json(path,params=None,payload=None):
  req=urllib.request.Request(target,headers=headers,data=None if payload is None else json.dumps(payload).encode())
  try:
   with urllib.request.urlopen(req,timeout=45) as res:return json.load(res)
+ except urllib.error.HTTPError as exc:raise RuntimeError("Signal database HTTP "+str(exc.code)+" ("+path.split("/")[0]+")") from None
  except Exception as exc:raise RuntimeError("Signal database request failed: "+type(exc).__name__) from None
 
 def rows(table,select="*",order="id.asc"):

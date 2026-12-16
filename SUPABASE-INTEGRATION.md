@@ -6,3 +6,6 @@
 - Apply the two SQL migrations before deploying this application code. They were applied to the connected Signal database during migration.
 - The browser marks fallback data stale and polls the published API; SharpAPI and Pinnacle behavior are unchanged.
 - Do not merge until existing pipeline tests, database bridge tests and read adapter tests pass, and concurrent reconciliation is synchronized to Supabase. Source controls and handicapper profiles reuse the separate personalized-sources branch; preferences remain local until Google OAuth and authenticated database synchronization are configured. No unverified candidate is activated by a source preference.
+
+## Account setup
+Signal uses the existing RLS-protected user_profiles table to synchronize source preferences. Google sign-in is hidden until the provider is enabled in the dedicated Signal Supabase project. Configure Google OAuth in Supabase Auth > Providers, add the Supabase callback https://fczibzjmsmiwiuiifigb.supabase.co/auth/v1/callback in Google Cloud, and allow https://signal.pourcue.com/api/account?action=callback in Supabase Auth URL configuration. The public API never returns service-role keys or session tokens. After cutover a missing writer secret fails closed; frozen JSON remains a release rollback fallback only.

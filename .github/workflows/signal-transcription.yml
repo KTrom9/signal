@@ -20,6 +20,8 @@ on:
       - 'scripts/publish-transcript.py'
       - 'scripts/signal-db.py'
       - 'scripts/test-signal-db.py'
+      - 'api/account.js'
+      - 'scripts/test-account.mjs'
 permissions:
   contents: write
 concurrency:
@@ -38,7 +40,7 @@ jobs:
         run: |
           python scripts/test-pipeline.py
           python scripts/test-signal-db.py
-          node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs
+          node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs
           node scripts/check-release.mjs
       - name: Verify Signal secret with private read and empty atomic write
         env:
@@ -57,6 +59,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Require Signal database credentials after cutover
+        run: test -n "$SIGNAL_SUPABASE_SERVICE_ROLE_KEY"
       - name: Open private transcript branch
         run: |
           git config user.name 'Signal Transcription'
@@ -118,14 +122,5 @@ jobs:
             fi
           fi
       - name: Persist normalized intelligence without a deployment
-        if: success() && env.SIGNAL_SUPABASE_SERVICE_ROLE_KEY != ''
+        if: success()
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
-      - name: Publish legacy rollback snapshot only before database credentials are configured
-        if: success() && env.SIGNAL_SUPABASE_SERVICE_ROLE_KEY == ''
-        run: |
-          if test -d /tmp/signal-publish && ! git -C /tmp/signal-publish diff --quiet -- data.json index.html; then
-            git -C /tmp/signal-publish add data.json index.html
-            git -C /tmp/signal-publish commit -m 'Publish explicit podcast selections; contextual review pending'
-            # Non-force push: if another publisher changed main, leave the full private transcript for recovery.
-            git -C /tmp/signal-publish push origin HEAD:refs/heads/main
-          fi
