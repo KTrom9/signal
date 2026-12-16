@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {normalizeSharp,sharpRequest,matchQuotes,activePicks,allowedSlot,slotPath,visibleQuotes,priorSlotTimes,privateComparisons} from '../lib/market-intelligence.js';
+import {normalizeSharp,sharpRequest,matchQuotes,activePicks,allowedSlot,slotPath,visibleQuotes,priorSlotTimes,privateComparisons,readActivePublishedPicks,visibleObservations} from '../lib/market-intelligence.js';
 const now=Date.parse('2026-12-15T19:00:00Z');
 const row={sportsbook:'draftkings',league:'nfl',event_id:'e1',home_team:'BUF Bills',away_team:'CHI Bears',home:{name:'Buffalo Bills'},away:{name:'Chicago Bears'},market_type:'point_spread',selection:'BUF Bills',selection_type:'home',line:-3,odds_american:-110,is_live:false,is_main_line:true,event_start_time:'2026-12-15T22:00:00Z',timestamp:'2026-12-15T18:59:00Z'};
 const pick={id:'p',sport:'NFL',market:'spreads',team:'Buffalo Bills',opponent:'Chicago Bears',line:-2.5,startTime:row.event_start_time,status:'pending'};
@@ -33,4 +33,19 @@ test('totals comparison sign and private fields never leak to read-only feed',()
  assert.equal(privateComparisons([p],snap)[0].pointAdvantageVsLatest,side==='over'?1:-1);
  snap.quotes[0].privateNote='never exposed';assert.equal(visibleQuotes(snap,now)[0].privateNote,undefined);
  }
+});
+
+test('Supabase collector inventory only returns published pending, scheduled supported markets',async()=>{
+ const calls=[];const opts={url:'https://example.supabase.co',key:'sb_publishable_test',fetcher:async(u,o)=>{calls.push([u,o]);return {ok:true,json:async()=>[{...pick,result:'pending'}, {...pick,id:'settled',result:'win'}, {...pick,id:'started',result:'pending',startTime:'2026-12-14T00:00Z'}]}}};
+ const rows=await readActivePublishedPicks(opts,now);assert.deepEqual(rows.map(p=>p.id),['p']);assert.equal(calls[0][0].searchParams.get('result'),'eq.pending');assert.equal(calls[0][1].headers.Authorization,undefined);
+ await assert.rejects(readActivePublishedPicks({...opts,fetcher:async()=>({ok:false})},now));
+ await assert.rejects(readActivePublishedPicks({url:null,key:null},now));
+});
+test('public history contains only real, matched pregame observations, no private fields',()=>{
+ const oldAt=now-1800000, old={status:'available',provider:'SharpAPI',fetchedAt:new Date(oldAt).toISOString(),quotes:matchQuotes([pick],normalizeSharp([{...row,timestamp:new Date(oldAt-1000).toISOString(),line:-2.5}],oldAt))};
+ const snap={status:'available',provider:'SharpAPI',fetchedAt:new Date(now).toISOString(),quotes:matchQuotes([pick],normalizeSharp([row],now))};
+ snap.privateComparisons=privateComparisons([pick],snap,[old]);
+ const publicHistory=visibleObservations(snap,now);assert.equal(publicHistory.length,1);assert.deepEqual(publicHistory[0].points.map(x=>x.line),[-2.5,-3]);assert.equal(publicHistory[0].eventId,'e1');assert.equal(publicHistory[0].clv,undefined);assert.equal(publicHistory[0].originalPodcast,undefined);
+ assert.deepEqual(visibleObservations({...snap,privateComparisons:[{...snap.privateComparisons[0],eventId:'another-event'}]},now),[]);
+ assert.deepEqual(visibleObservations(snap,now+7200000),[]);
 });

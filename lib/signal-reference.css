@@ -662,3 +662,96 @@ main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
  #sources .source-person-compact .source-reference-metrics strong{font-size:16px}
  #performance .cal-grid .cal-day{min-height:49px}
 }
+/* Shared chart treatment: a separate diffuse neon halo behind a fine luminous core.
+   Duplicate only the recorded path, never interpolate new observations or enlarge the core. */
+.signal-chart-tone-gold{--signal-chart-neon:#e8bb45;--signal-chart-core:#fff1b1;--signal-chart-aura:#e8c66abb}
+.signal-chart-tone-green{--signal-chart-neon:#39ef9b;--signal-chart-core:#9bffcb;--signal-chart-aura:#39d98abb}
+.signal-chart-tone-red{--signal-chart-neon:#ff6565;--signal-chart-core:#ffacac;--signal-chart-aura:#f87171bb}
+.signal-chart-tone-blue{--signal-chart-neon:#74b5ff;--signal-chart-core:#c3e0ff;--signal-chart-aura:#83a9c8bb}
+.signal-chart-tone-neutral{--signal-chart-neon:#a4a4a4;--signal-chart-core:#d7d7d7;--signal-chart-aura:#a4a4a488}
+.signal-chart-halo{stroke:var(--signal-chart-neon,#e8bb45);stroke-width:7;vector-effect:non-scaling-stroke;opacity:.58;filter:blur(2.8px);pointer-events:none}
+.signal-chart-line{stroke:var(--signal-chart-core,#fff1b1);stroke-width:1.35;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .65px var(--signal-chart-aura,#e8c66abb))}
+.source-spark .signal-chart-halo{stroke-width:6;filter:blur(1.5px);opacity:.55}
+.signal-chart-halo.signal-chart-tone-gold{stroke-width:8;filter:blur(3px);opacity:.76}
+.source-spark .signal-chart-halo.signal-chart-tone-gold{stroke-width:7;filter:blur(1.65px);opacity:.72}
+.track-svg,.reference-plot,.source-spark{overflow:visible}
+.signal-chart-guide{stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.65}
+.signal-chart-selection{stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.3px #e8c66a66)}
+.source-spark .signal-chart-selection{r:2.1px}
+.signal-chart-range[type="range"]{appearance:none;-webkit-appearance:none;--signal-chart-progress:100%;background:transparent}
+.signal-chart-range::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,#e8c66a 0%,#e8c66a var(--signal-chart-progress),#353b43 var(--signal-chart-progress),#353b43 100%);box-shadow:0 0 4px #d4af3733}
+.signal-chart-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:1px solid #f4df9a;border-radius:50%;background:#e8c66a;box-shadow:0 0 6px #d4af3755}
+.signal-chart-range::-moz-range-track{height:4px;border-radius:999px;background:#353b43}
+.signal-chart-range::-moz-range-progress{height:4px;border-radius:999px;background:#e8c66a;box-shadow:0 0 4px #d4af3733}
+.signal-chart-range::-moz-range-thumb{width:12px;height:12px;border:1px solid #f4df9a;border-radius:50%;background:#e8c66a;box-shadow:0 0 6px #d4af3755}
+.signal-chart-range:disabled{opacity:.55;cursor:default}
+@media(forced-colors:active){.signal-chart-halo{display:none}.signal-chart-line,.signal-chart-selection{filter:none}.signal-chart-range[type="range"]{appearance:auto;-webkit-appearance:auto}}
+
+/* Signal navigation: full-height modal edge tray, not a header popover. */
+.signal-menu-tray{position:fixed;inset:0 auto 0 0;margin:0;width:min(330px,86vw);max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(18px + env(safe-area-inset-top,0px)) 15px calc(20px + env(safe-area-inset-bottom,0px));border:0;border-right:1px solid #4b4535;background:linear-gradient(150deg,#181d25,#0c1016 68%);color:#f5f3eb;box-shadow:12px 0 45px #0009}
+.signal-menu-tray[open]{animation:signalMenuSlide .23s cubic-bezier(.2,.75,.28,1) both}
+.signal-menu-tray::backdrop{background:#0009;backdrop-filter:blur(2px)}
+@keyframes signalMenuSlide{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.signal-menu-head,.signal-menu-head>div{display:flex;align-items:center;gap:10px}
+.signal-menu-head{justify-content:space-between;padding:0 4px 17px;border-bottom:1px solid #353b45}
+.signal-menu-head strong{font-size:24px;font-style:italic;letter-spacing:.3px}
+.signal-menu-close{min-width:42px;height:42px;border:1px solid #3b4350;border-radius:10px;background:#171b23;color:#e8c66a;font-size:26px;line-height:1;cursor:pointer}
+.signal-menu-nav{display:grid;gap:4px;padding:14px 0}
+.signal-menu-nav button{display:block;width:100%;text-align:left;min-height:48px;padding:12px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#e1e5eb;font:inherit;font-weight:640;cursor:pointer}
+.signal-menu-nav button[aria-current="page"]{color:#e8c66a;background:#d4af3714;border-color:#d4af3750}
+.signal-menu-nav button:hover,.signal-menu-nav button:focus-visible{color:#e8c66a;background:#1e232b;outline:1px solid #e8c66a55}
+.signal-menu-tray .signal-menu-info{padding:12px 10px;border-top:1px solid #353b45;color:#aeb7c4;font-size:12px;line-height:1.5}
+.signal-menu-tray .signal-menu-info summary{font-weight:700;color:#d4af37;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.signal-menu-tray[open]{animation:none}}
+/* Newer mobile browsers also animate dismissal as the dialog leaves the top layer. */
+@supports (transition-behavior:allow-discrete){
+ .signal-menu-tray{transform:translateX(-100%);transition:transform .23s cubic-bezier(.2,.75,.28,1),display .23s allow-discrete,overlay .23s allow-discrete}
+ .signal-menu-tray[open]{animation:none;transform:translateX(0)}
+ @starting-style{.signal-menu-tray[open]{transform:translateX(-100%)}}
+ @media(prefers-reduced-motion:reduce){.signal-menu-tray{transition:none}}
+}
+
+/* Signal 2.0: restrained native-app surface system; reserve gold for focus and navigation. */
+:root{--ref-bg:#0b0e12;--ref-card:#12161c;--ref-line:#303741;--ref-sub:#b9c0ca;--ref-gold:#e8c66a;--ref-win:#3cdaa0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+header{background:#0b0e12}
+header .brand-wordmark{font-style:italic;font-weight:900;letter-spacing:-.7px}
+main .hero{padding:19px 0 12px}
+main .hero h1{font-size:clamp(27px,6.8vw,35px);font-weight:800;letter-spacing:-.9px}
+#today .reference-pick,#history .past-card,#market .reference-market-card,#sources .source-person-compact,#performance .performance-hero{background:#12161c;border-color:#303741;box-shadow:none}
+#today .reference-pick:before{height:2px;background:linear-gradient(90deg,#5c4828,#dab765 36%,#f2d493 55%,#66502b)}
+#today .reference-pick .reference-head{padding:12px 36px 9px 12px;background:#12161c}
+#today .reference-source b{font-size:16px;letter-spacing:-.2px}
+#today .reference-pick .reference-body{padding:12px}
+#today .reference-selection h3{font-size:clamp(19px,5.3vw,25px);letter-spacing:-.45px;font-weight:800}
+#today .reference-selection .signal-team-art{background:transparent;border-color:transparent}
+#today .reference-selection .signal-team-art:not(:has(img.loaded)){background:#1c2129;border-color:#353d49}
+#today .reference-selection .signal-team-art .signal-identity-image{padding:0;filter:none}
+#today .reference-card-actions{display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.signal-verified-label{display:inline-flex;align-items:center;color:#65e1a9;background:#102820;border:1px solid #235941;font-size:9px;font-weight:700;letter-spacing:.15px;text-transform:uppercase;padding:4px 6px;border-radius:6px;white-space:nowrap}
+#today .reference-quote{background:#191e25;border-left:2px solid #c9a650;border-radius:5px;font-size:13px;padding:9px 10px}
+#today .reference-stats strong,#sources .source-reference-metrics strong,#performance .performance-hero .stat,#market .signal-move-figures strong{font-family:inherit;font-weight:750;letter-spacing:-.35px}
+#today .signal-odds-pill{border-radius:6px;font-family:inherit;font-size:12px}
+#today .reference-pick .reference-stats{background:#10151b}
+#today .reference-pick .reference-stats:has(>div:only-child){background:transparent}
+#today .personal-scope-buttons button,#today .signal-sport-pills button,#sources .source-tabs button{border-radius:18px}
+#market .market-segments{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px;padding:4px 0}
+#market .market-segments button{min-height:38px;background:#151a20;color:#d4d8e0;border:1px solid #303741;border-radius:6px;font-weight:650;font-size:12px}
+#market .market-segments button[aria-pressed="true"]:not(:disabled){color:#f0d084;background:#292319;border-color:#a28345}
+#market .market-segments button:disabled{opacity:.4;cursor:not-allowed}
+#market .reference-matchup .signal-team-art{background:transparent;border-color:transparent}
+#sources .signal-show-group{display:grid;gap:0;min-width:0;border:1px solid #303741;border-radius:12px;background:#12161c;overflow:hidden}
+#sources .signal-show-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 13px;color:#e8c66a;border-bottom:1px solid #303741}
+#sources .signal-show-heading strong{font-weight:750;font-size:15px}
+#sources .signal-show-heading small{font-size:11px;color:var(--ref-sub)}
+#sources .signal-show-group>.source-person-compact{border:0!important;border-radius:0!important}
+#sources .signal-show-group>.source-person-compact+.source-person-compact{border-top:1px solid #303741!important}
+#sources .source-person-compact .source-person-title strong{font-size:16px}
+#sources .source-person-compact .source-follow{border-radius:17px}
+#handicapperProfile .profile-section-title h3{border-left:3px solid #d1ac59;padding-left:8px;text-transform:uppercase;font-size:13px;letter-spacing:.2px}
+#handicapperProfile .profile-primary-metrics strong{font-family:inherit;font-size:clamp(18px,4.8vw,25px)}
+.bottom-nav{background:#0d1117}
+.bottom-nav button.active{color:var(--ref-gold)}
+.bottom-nav button.active:after{height:2px;background:#e8c66a}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e8c66a;outline-offset:2px}
+@media(max-width:400px){#today .reference-source b{font-size:14px}#today .reference-card-actions{gap:1px}.signal-verified-label{font-size:8px;padding:3px 5px}#today .reference-pick .reference-head{gap:7px;padding-right:32px}#today .reference-pick .reference-body{padding:11px}#today .reference-selection h3{font-size:20px}}

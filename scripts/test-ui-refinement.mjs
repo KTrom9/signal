@@ -12,7 +12,7 @@ test('use only channel artwork with HTTPS and retain a real thumbnail fallback',
  const u=globalThis.SignalUIIcons;u.setFeedArt([{source:'Show',status:'ok',artwork:'https://example.com/show.jpg'},{source:'Bad',status:'ok',artwork:'javascript:alert(1)'}]);assert.match(u.sourceBadge('Show'),/https:\/\/example.com\/show.jpg/);assert.doesNotMatch(u.sourceBadge('Bad'),/<img/);assert.doesNotMatch(u.avatar('Unknown','UN'),/<img/);u.setFeedArt([]);
 });
 class Element{
- constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.dataset={};this.listeners={};this.textContent='';this.innerHTML=''}
+ constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.dataset={};this.style={setProperty:(k,v)=>{this.style[k]=v}};this.listeners={};this.textContent='';this.innerHTML=''}
  append(...els){this.children.push(...els)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=String(v)}addEventListener(k,v){this.listeners[k]=v}querySelector(tag){return this.children.find(x=>x.tag===tag)}
  getScreenCTM(){return {inverse:()=>null}}createSVGPoint(){return {matrixTransform(){return this}}}
 }
@@ -32,7 +32,7 @@ test('date scrubber keeps a selected recorded date across refresh and exposes ex
  const document={createElement:t=>new Element(t),createElementNS:(_,t)=>new Element(t)};const attach=new Function('document',code+';return attachSignalChartScrubber;')(document);
  const root=new Element('div'),svg=new Element('svg');root.append(svg);
  const points=[{x:10,y:5,date:'Dec 1',value:'+1u',detail:'1 graded'},{x:20,y:9,date:'Dec 2',value:'—',detail:'No graded data'},{x:30,y:10,date:'Dec 3',value:'-1u',detail:'1 graded'}];attach(root,points,{label:'Explore dates',top:0,bottom:20});
- let range=root.children[1].children[0].children[0],out=root.children[1].children[2];assert.equal(range.value,'2');range.value='1';range.listeners.input();assert.equal(out.children[0].textContent,'Dec 2');assert.equal(out.children[1].textContent,'—');assert.equal(root.dataset.signalChartPoint,'Dec 2');
+ let range=root.children[1].children[0].children[0],out=root.children[1].children[2];assert.equal(range.value,'2');assert.equal(range.style['--signal-chart-progress'],'100%');range.value='1';range.listeners.input();assert.equal(range.style['--signal-chart-progress'],'50%');assert.equal(out.children[0].textContent,'Dec 2');assert.equal(out.children[1].textContent,'—');assert.equal(root.dataset.signalChartPoint,'Dec 2');
  root.replaceChildren();root.append(new Element('svg'));attach(root,points,{label:'Explore dates',top:0,bottom:20});range=root.children[1].children[0].children[0];assert.equal(range.value,'1');
 });
 
@@ -55,8 +55,34 @@ test("Source cards retain an attributed miniature trend, expand evidence on dema
   const ui=globalThis.mountSignalSources(),data={history:[]},feed={feeds:[{source:"Show",status:"ok",latest:{title:"Latest real episode",publishedAt:"2026-12-16T13:00:00Z"}}]};
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
   const root=get("sourcelist"),html=root.innerHTML;
-  assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
+  assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
   root.querySelectorAll=selector=>selector.includes("details.signal-source-detail")?[{dataset:{sourceDetail:person.id}}]:[];
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);assert.match(root.innerHTML,/data-source-detail="person:test" open>/);
  }finally{Object.assign(globalThis,original)}
+});
+
+test('all performance line variants use a non-scaling luminous stroke without changing recorded values',()=>{
+ const source=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const code=source.slice(source.indexOf('function drawChart('),source.indexOf('function renderPremium('));
+ const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Element('div'));return nodes.get(id)};
+ let observed;const draw=new Function('$','e','units','record','signalChartDate','attachSignalChartScrubber',code+';return drawChart;')(get,String,n=>n+'u',p=>p.n+' graded',String,(_root,points)=>{observed=points});
+ const rows=[{day:'2026-12-01',n:1,u:1,cum:1,draw:0,rolling:100},{day:'2026-12-02',n:1,u:-2,cum:-1,draw:-2,rolling:50}];
+ for(const [id,key,type,tone,expected] of [['chart','cum','step','gold','Cumulative P/L: -1u'],['drawchart','draw','line','red','Drawdown: -2u'],['ratechart','rolling','rate','blue','Rolling win rate: 50.0%']]){
+   draw(id,rows,key,type);const markup=get(id).innerHTML;
+   assert.match(markup,new RegExp('signal-chart-line signal-chart-tone-'+tone));
+   assert.match(markup,new RegExp('signal-chart-halo signal-chart-tone-'+tone));
+   const layers=[...markup.matchAll(/<(?:path|polyline) class="signal-chart-(halo|line)"?[^>]*?(?: d| points)="([^"]+)"/g)];
+   assert.equal(layers.length,2);assert.equal(layers[0][2],layers[1][2],'glow preserves exact data path');
+   assert.match(markup,/stroke-width="1.35" vector-effect="non-scaling-stroke"/);
+   assert.equal(observed.length,rows.length);assert.equal(observed.at(-1).date,rows.at(-1).day);assert.equal(observed.at(-1).value,expected);
+   assert.ok(observed.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+ }
+ draw('dailychart',rows,'u','bar');assert.doesNotMatch(get('dailychart').innerHTML,/signal-chart-line/);assert.equal(observed.at(-1).value,'Daily P/L: -2u');
+ const css=readFileSync(new URL('../lib/signal-reference.css',import.meta.url),'utf8');
+ assert.match(css,/\.signal-chart-line\{stroke:[^;]+;stroke-width:1\.35;vector-effect:non-scaling-stroke;filter:drop-shadow/);
+ assert.match(css,/\.signal-chart-halo\{[^}]*stroke-width:7;[^}]*opacity:\.58;[^}]*filter:blur\(2\.8px\)/);
+ assert.match(css,/\.signal-chart-halo\.signal-chart-tone-gold\{stroke-width:8;filter:blur\(3px\);opacity:\.76\}/);
+ assert.match(css,/\.signal-chart-range::-webkit-slider-runnable-track\{height:4px/);
+ assert.match(css,/\.signal-chart-range::-moz-range-track\{height:4px/);
+ assert.match(source,/signal-chart-tone-gold" d="M'\+x1[\s\S]{0,200}stroke-dasharray="5 5"/);
 });
