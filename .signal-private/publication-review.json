@@ -13839,9 +13839,10 @@
     "transcriptId": "d36fb5c29796e1529bf87228",
     "transcriptVersion": "2026-12-15T21:56:54.899990+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "boomerPredictionRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13987,9 +13988,45 @@
       }
     ],
     "reviewLeadCount": 12,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Jets",
+        "opponentAlias": "Miami",
+        "market": "spreads",
+        "direction": null,
+        "line": -6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 748,
+        "quotation": "I'm going to take Jets",
+        "context": "Jets lay in six and a half in Miami | I'm going to take Jets",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Brown's",
+        "opponentAlias": "Raiders",
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 914,
+        "quotation": "I'm going to take the Browns",
+        "context": "Brown's laying four and a half against the Raiders | I'll trust the Browns and they screw us over, but I'm going to take the Browns",
+        "boomerPredictionEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 13
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-7e1ac81d7ea9f88504b8",
+      "AUTO-c3d7fefff5b797c21f72"
+    ]
   },
   "89d7925f-c96f-4469-bb5b-b4fe0072b851": {
     "source": "The Daily Juice",
@@ -15619,9 +15656,10 @@
     "transcriptId": "7f25c4163076c210d1300e7d",
     "transcriptVersion": "2026-12-15T23:40:26.613091+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 3,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "boomerPredictionRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -15801,9 +15839,59 @@
       }
     ],
     "reviewLeadCount": 14,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Titans",
+        "opponentAlias": "Cowboys",
+        "market": "spreads",
+        "direction": null,
+        "line": 8.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 339,
+        "quotation": "I'm going to take the Titans",
+        "context": "Cowboys laying eight and a half to the Titans | And the reason I'm going to take the Titans, even though Mike Petten is now calling the defensive plays for the Cowboys, I just don't think they're very good on defense",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Ravens",
+        "opponentAlias": "Panthers",
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 482,
+        "quotation": "I'll take the Ravens",
+        "context": "Panthers lay in two and a half against the Ravens | I'll take the Ravens over the Panthers",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Jets",
+        "opponentAlias": "Chargers",
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 704,
+        "quotation": "I'm going to take the Jets",
+        "context": "The Chargers lay at three and a half against the Jets | I'm going to take the Jets here on the road",
+        "boomerPredictionEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 17
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-b9f127be3fbba48b7bdb",
+      "AUTO-3660da009d1ae8255d32",
+      "AUTO-ecfdc16aa6d13c83af65"
+    ]
   },
   "q5b17PaEULY3BHMF1xJHYZ6AZ1nk6GD7": {
     "source": "Kickoff with Boomer and Valenti",
@@ -15815,6 +15903,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "boomerPredictionRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -15935,6 +16024,7 @@
       }
     ],
     "reviewLeadCount": 9,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "laying 7.5 Jags I am NOT",
@@ -15947,11 +16037,37 @@
         "seconds": 968,
         "quotation": "I'll lay the seven and a half Jags I am NOT laying seven and a half.",
         "context": "30 seconds, Jags laying seven and a half against the Steelers. How is that even possible? I I think they're telling you the Steelers are extremely fake and inept I mean and the Jags have to bounce back and they're schedule merchants. I'll lay the seven and a half Jags I am NOT laying seven and a half. I've you know why you know why I say this because you know The Steelers the last two weeks that that is stealer football as boring as it may be I'm thinking of Steelers. I'll take the seven and a half points All right, look, we have our game of the week coming up, Bills and Packers, I can't wait to talk about it."
+      },
+      {
+        "alias": "Colts",
+        "opponentAlias": "Eagles",
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 605,
+        "quotation": "Give me the Colts",
+        "context": "Eagles laying two and a half against the Colts | Give me the Colts here",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Seahawks",
+        "opponentAlias": "Giants",
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 889,
+        "quotation": "I'm going to take the Seahawks",
+        "context": "Seahawks lay in seven and a half against the Giants | So I'm going to take the Seahawks and I'm going to lay the seven and a half points",
+        "boomerPredictionEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 3,
     "scheduleCoverage": {
-      "NFL": 15
+      "NFL": 17
     },
     "evaluationComplete": true,
     "rejectedCandidates": [
@@ -15968,7 +16084,9 @@
         "context": "30 seconds, Jags laying seven and a half against the Steelers. How is that even possible? I I think they're telling you the Steelers are extremely fake and inept I mean and the Jags have to bounce back and they're schedule merchants. I'll lay the seven and a half Jags I am NOT laying seven and a half. I've you know why you know why I say this because you know The Steelers the last two weeks that that is stealer football as boring as it may be I'm thinking of Steelers. I'll take the seven and a half points All right, look, we have our game of the week coming up, Bills and Packers, I can't wait to talk about it.",
         "reason": "conflicting_or_withdrawn_declaration"
       }
-    ]
+    ],
+    "unresolvedCandidates": [],
+    "existingMatches": 2
   },
   "d328V72VgaY7BYiTDP1Ssh1joqwbJXgf": {
     "source": "Kickoff with Boomer and Valenti",
@@ -15977,9 +16095,10 @@
     "transcriptId": "62642c58059f7b9c3724b9f3",
     "transcriptVersion": "2026-12-16T02:55:13.431526+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 3,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "boomerPredictionRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -16176,8 +16295,86 @@
     ],
     "reviewLeadCount": 16,
     "reviewResolutions": [],
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "declarations": [
+      {
+        "alias": "Saints",
+        "opponentAlias": "Caroline",
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 526,
+        "quotation": "I'm gonna take the Saints",
+        "context": "Saints lay in two and a half against Caroline | This is the one division that has me upside down every week and I feel like I want to take the Saints here I feel like they're the better team now all of a sudden I thought that Bryce young got off to a great start and he looked like he was ready to turn the corner now of Sudden that team has got injuries that defense hasn't been the same I think I'm gonna take I think I'm gonna take the Saints",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Browns",
+        "opponentAlias": "Texans",
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 657,
+        "quotation": "I'll take the Browns",
+        "context": "Texans lay in four and a half, they go to take on the Browns | I'll take the Browns",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Dallas",
+        "opponentAlias": "Niners",
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 790,
+        "quotation": "I'm going to take the Cowboys",
+        "context": "Niners lay in four and a half in Dallas | I'm going to take the Cowboys",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Chargers",
+        "opponentAlias": "Ravens",
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 942,
+        "quotation": "I'm gonna take the Chargers",
+        "context": "Ravens laying four and a half against the Chargers | So obviously Jacobi did that with the Cardinals earlier in the year and I believe he'll win this game against the Chargers but I think the game's gonna be within the number so I'm gonna take the Chargers and the points",
+        "boomerPredictionEvidence": true
+      }
+    ],
+    "explicitCandidates": 4,
+    "scheduleCoverage": {
+      "NFL": 14
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Saints",
+        "opponentAlias": "Caroline",
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 526,
+        "quotation": "I'm gonna take the Saints",
+        "context": "Saints lay in two and a half against Caroline | This is the one division that has me upside down every week and I feel like I want to take the Saints here I feel like they're the better team now all of a sudden I thought that Bryce young got off to a great start and he looked like he was ready to turn the corner now of Sudden that team has got injuries that defense hasn't been the same I think I'm gonna take I think I'm gonna take the Saints",
+        "boomerPredictionEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:41:57.746062+00:00",
+    "autoVerifiedIds": [
+      "AUTO-09cfeafa6d6d50b4d917",
+      "AUTO-b5bee60f57b4d9b36ee1",
+      "AUTO-73fe51fe2adc8d1480ef"
+    ]
   }
 }
