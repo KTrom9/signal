@@ -6622,9 +6622,10 @@
     "transcriptId": "bd67add01285bc8ff2489e1e",
     "transcriptVersion": "2026-12-15T20:58:27.771193+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "repeatedCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6700,6 +6701,7 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Kansas",
@@ -6712,20 +6714,36 @@
         "seconds": 653,
         "quotation": "but I will take Kansas team total over 93 and a half.",
         "context": "They ended up losing to Tennessee the following week in the Sweet 16. But what a win for the ninth-seeded Panthers from Northern Iowa. They're not doing that again today. but I will take Kansas team total over 93 and a half. There are books that will allow you to play an alt number. 95 and a half is the current number at most books, but some books will let you move it, move it to 93 and a half and play over."
+      },
+      {
+        "alias": "Colorado",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 721,
+        "quotation": "Colorado Moneyline against the Bruins in the NHL",
+        "context": "So we'll do that on a Tuesday for pushing the odds beginning at 11 a.m. Eastern time later on this morning. Once again, we're playing James Harden over two and a half made threes. Colorado Moneyline against the Bruins in the NHL and Kansas team total over Northern Iowa. 93.5 for KU men's basketball up against Northern Iowa tonight at Fog Allen. My name is Matt Peralta.",
+        "cardEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 0,
       "NCAAF": 0,
-      "NBA": 8,
-      "NCAAB": 66,
-      "NHL": 9,
+      "NBA": 19,
+      "NCAAB": 137,
+      "NHL": 12,
       "MLB": 0
     },
     "evaluationComplete": true,
+    "existingMatches": 1,
     "unresolvedCandidates": [],
-    "existingMatches": 1
+    "autoVerifiedIds": [
+      "AUTO-dc055a10ecc0f27afaab"
+    ]
   },
   "af3d43a8-d65a-4f89-beda-b5130133b3a1": {
     "source": "Sharp or Square",
@@ -14059,9 +14077,10 @@
     "transcriptId": "f2d25f461f163c6fe3f834f4",
     "transcriptVersion": "2026-12-15T21:52:59.734651+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "repeatedCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14137,7 +14156,7 @@
           157
         ],
         "startSeconds": 469.78,
-        "endSeconds": 499,
+        "endSeconds": 499.0,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -14191,9 +14210,79 @@
       }
     ],
     "reviewLeadCount": 10,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "BYU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -7.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 643,
+        "quotation": "BYU minus the seven",
+        "context": "A reminder that you guys will hear me later on this morning in the Discord channel chat coming up 8 a.m. Pacific, 11 a.m. Eastern time for week eight of college football. Once again, we are going and playing BYU minus the seven, UCLA minus 14 and a half, South Carolina minus two and a half. We're playing favorites here this week. Rays on the hedge in the.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "UCLA",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -14.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 643,
+        "quotation": "UCLA minus 14 and a half",
+        "context": "A reminder that you guys will hear me later on this morning in the Discord channel chat coming up 8 a.m. Pacific, 11 a.m. Eastern time for week eight of college football. Once again, we are going and playing BYU minus the seven, UCLA minus 14 and a half, South Carolina minus two and a half. We're playing favorites here this week. Rays on the hedge in the.",
+        "cardEvidence": true
+      },
+      {
+        "alias": "South Carolina",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 643,
+        "quotation": "South Carolina minus two and a half.",
+        "context": "A reminder that you guys will hear me later on this morning in the Discord channel chat coming up 8 a.m. Pacific, 11 a.m. Eastern time for week eight of college football. Once again, we are going and playing BYU minus the seven, UCLA minus 14 and a half, South Carolina minus two and a half. We're playing favorites here this week. Rays on the hedge in the.",
+        "cardEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 12,
+      "NCAAF": 44,
+      "NBA": 15,
+      "NCAAB": 0,
+      "NHL": 17,
+      "MLB": 1
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "BYU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -7.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 643,
+        "quotation": "BYU minus the seven",
+        "context": "A reminder that you guys will hear me later on this morning in the Discord channel chat coming up 8 a.m. Pacific, 11 a.m. Eastern time for week eight of college football. Once again, we are going and playing BYU minus the seven, UCLA minus 14 and a half, South Carolina minus two and a half. We're playing favorites here this week. Rays on the hedge in the.",
+        "cardEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T02:44:56.536373+00:00",
+    "autoVerifiedIds": [
+      "AUTO-295f89727a1c12eaf06f",
+      "AUTO-7bc775600d16a2980073"
+    ]
   },
   "0b8989eb-a735-4b25-b090-b4f0005b2d7f": {
     "source": "The Daily Juice",
