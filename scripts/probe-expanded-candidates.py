@@ -77,7 +77,7 @@ def bounded_candidate(c, source, row, transcript_url):
     evidence.update(sourceId=source["id"],publicationId=row["id"],publicationUrl=row["link"],publishedAt=row["published"],transcriptUrl=transcript_url,
                     evidenceExcerpt=" ".join(c.get("quotation","").split()[:20]),attributionStatus="identity_anchor_requires_independent_review" if c.get("verifiedSpeaker") else "unresolved",
                     publicationStatus="held_for_source_qualification")
-    key=[source["id"],row["id"],c["seconds"],c["alias"],c["market"],c["line"],c.get("direction")]
+    key=[source["id"],row["id"],c["seconds"],c.get("verifiedSpeaker"),c.get("speakerLabel"),c["alias"],c["market"],c["line"],c.get("direction")]
     evidence["id"]=hashlib.sha256(json.dumps(key,ensure_ascii=False).encode()).hexdigest()[:24]
     return evidence
 

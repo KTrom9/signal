@@ -140,7 +140,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
                 evidence.append(e)
             record={"sourceId":show["id"],"publicationUrl":url,"publishedAt":timestamp,"title":title,"candidates":evidence}
             work.append((record,leads,row))
-        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"profileMatches":profiles,"errors":errors})
+        summaries.append({"sourceId":show["id"],"rssEpisodes":len(rows),"pagesAttempted":len(seen),"pagesFetched":len(pages),"articleLinksDiscovered":len(discovered),"linksNotAttempted":len(discovered-seen),"pendingArticleUrls":sorted(discovered-seen),"profileMatches":profiles,"errors":errors})
     eligible=[x for x in work if x[2]["published"]]
     eligible.sort(key=lambda x:x[2]["published"],reverse=True)
     requests=verify_records(eligible,extractor,grader,now,max_requests=120)
@@ -158,7 +158,7 @@ def run(shows,now,probe,extractor,verify_records,bounded_candidate,output):
            "uniqueMatchedPersonSelections":len(groups),"repeatEvidence":sum(len(g)-1 for g in groups.values()),"scoreboardRequests":requests,"publishedSelections":0}
     pathlib.Path(output).write_text(json.dumps({"asOf":now.isoformat(),"mode":"qualification_only","sources":summaries,"totals":total,"publications":[r for r,_,_ in work]},indent=2)+"\n")
     print("WRITTEN_CARD_TOTAL "+json.dumps(total),flush=True)
-    for s in summaries:print("WRITTEN_CARD_SOURCE "+json.dumps({**s,"errors":s["errors"][:5],"errorCount":len(s["errors"])}),flush=True)
+    for s in summaries:print("WRITTEN_CARD_SOURCE "+json.dumps({**{k:v for k,v in s.items() if k!="pendingArticleUrls"},"errors":s["errors"][:5],"errorCount":len(s["errors"])}),flush=True)
 
 def test(extractor):
     show={"writtenCards":{"headings":["Our Picks"],"identityProfiles":{"Example Analyst":"https://example.org/person","Second Analyst":"https://example.org/second"}}}
