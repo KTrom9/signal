@@ -478,7 +478,42 @@
       }
     ],
     "explicitCandidates": 3,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "New Orleans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 389,
+        "quotation": "Give me New Orleans at plus 5.5 here."
+      },
+      {
+        "alias": "Raiders",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -3.0,
+        "quotedPrice": -110,
+        "reportedUnits": 1.1,
+        "seconds": 591,
+        "quotation": "Give me the Raiders laying three at minus 110 for 1.1 units."
+      },
+      {
+        "alias": "them",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 685,
+        "quotation": "I will bet them at plus 2.5 as well to win this game to cover."
+      }
+    ]
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
     "source": "The Daily Juice",
@@ -1689,7 +1724,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Devils",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": -156,
+        "reportedUnits": null,
+        "seconds": 388,
+        "quotation": "Give me the Devils on the money line at minus 156."
+      },
+      {
+        "alias": "Devils",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 627,
+        "quotation": "We're taking the Devils on the money line at home against the Montreal Canadiens and the NHL in the Buffalo Bulls at home in Maction tonight in college football."
+      }
+    ]
   },
   "d53b5c65-9816-4c36-9b8f-b5160076b820": {
     "source": "The Daily Juice",
@@ -1795,7 +1854,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "North Dakota State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 10.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 738,
+        "quotation": "Give me North Dakota State at plus 10."
+      }
+    ]
   },
   "33fc8ab0-e527-416d-8b7d-b50b0018071c": {
     "source": "Sharp or Square",
@@ -2528,7 +2600,7 @@
     "transcriptId": "5e25c3a322bb4d783ed313eb",
     "transcriptVersion": "2026-12-15T20:58:27.080064+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 5,
     "activeBackfill": true,
@@ -2637,7 +2709,23 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Navy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 397,
+        "quotation": "I'm laying two and a half with Navy here to beat Army in Army-Navy, and I'm taking the team total for Navy, and I'm going over 18 and a half at minus 110."
+      }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-d8a39d749889bd3e53bf"
+    ]
   },
   "5761d89c-7921-45eb-85d3-b50400194674": {
     "source": "Sharp or Square",
@@ -3085,7 +3173,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Tennessee",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 8.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 974,
+        "quotation": "Give me Tennessee plus eight and a half."
+      },
+      {
+        "alias": "bears",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -11.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1927,
+        "quotation": "Give me the bears minus 11 and a half."
+      }
+    ]
   },
   "e5ad7d06-8f92-4b43-9f85-b505006c208f": {
     "source": "The Daily Juice",
@@ -3302,7 +3414,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Seahawks",
+        "opponentAlias": "minus 6.5 and the",
+        "market": "totals",
+        "direction": "under",
+        "line": 51.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 614,
+        "quotation": "I'm taking the Seahawks at minus 6.5 and the under 51.5."
+      }
+    ]
   },
   "a25b3054-90f0-4488-b320-b503008b7dbd": {
     "source": "The Daily Juice",
@@ -3311,7 +3436,7 @@
     "transcriptId": "714ef04a21087cec4c3a9f3f",
     "transcriptVersion": "2026-12-15T20:58:28.917398+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 5,
     "activeBackfill": true,
@@ -3441,7 +3566,23 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "the Seahawks",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 606,
+        "quotation": "I'll lay the six and a half points with the Seahawks at minus one 10."
+      }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-d803e40295f95bc206d6"
+    ]
   },
   "c256e078-3626-45ec-bf33-b5150120714d": {
     "source": "Sharp or Square",
@@ -3609,7 +3750,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "New York football Giants here",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 2360,
+        "quotation": "We're taking the New York football Giants here at plus six and a half."
+      },
+      {
+        "alias": "New York Giants",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3412,
+        "quotation": "I'm going with the New York Giants plus six and a half."
+      }
+    ]
   },
   "0ccbae60-d55a-491a-a0d2-b50a0088a05a": {
     "source": "The Daily Juice",
@@ -3724,7 +3889,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "laying 3 with the Chargers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -1.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 592,
+        "quotation": "I'm laying the three with the Chargers at minus one, 10 chargers at home against the jets, get the win and the cover."
+      }
+    ]
   },
   "20caac96-c5b0-4c14-af73-b51d006b1259": {
     "source": "The Daily Juice",
@@ -3830,7 +4008,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Boston",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 579,
+        "quotation": "Give me Boston plus two."
+      }
+    ]
   },
   "8d069a41-13c2-4c44-b771-b508006300bb": {
     "source": "The Daily Juice",
@@ -4008,7 +4199,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Kansas City a",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 581,
+        "quotation": "And I'm taking Kansas City a plus two and a half for minus one ten."
+      }
+    ]
   },
   "75842df3-c409-4264-b750-b50c00751a9c": {
     "source": "The Daily Juice",
@@ -4328,7 +4532,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "lines",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3804,
+        "quotation": "Give me the lines minus two and a half."
+      }
+    ]
   },
   "7b94718e-bc1d-4d53-a686-b5040058c19f": {
     "source": "The Daily Juice",
@@ -4429,7 +4646,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Chargers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 299,
+        "quotation": "Give me the Chargers plus five at minus 110."
+      }
+    ]
   },
   "2e6400c4-e004-49ae-a49a-b520006a8db8": {
     "source": "The Daily Juice",
@@ -4550,7 +4780,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Jags",
+        "opponentAlias": null,
+        "market": "team total",
+        "direction": "over",
+        "line": 21.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 670,
+        "quotation": "Give me Jags team total over 21 and a half."
+      },
+      {
+        "alias": "Edmonton",
+        "opponentAlias": "Montreal",
+        "market": "totals",
+        "direction": "over",
+        "line": 6.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 968,
+        "quotation": "We are going with Edmonton, Montreal, over six."
+      }
+    ]
   },
   "9297118f-223e-448e-9dd4-b51900189365": {
     "source": "Sharp or Square",
@@ -5524,7 +5778,42 @@
       }
     ],
     "explicitCandidates": 3,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "the Bengals",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -9.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 474,
+        "quotation": "I'll lay the nine and a half points with the Bengals."
+      },
+      {
+        "alias": "Falcons",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 556,
+        "quotation": "I'll take the Falcons at plus seven here to keep this game close just because this offense, it's not, I mean, look, we saw it last time out."
+      },
+      {
+        "alias": "my Michael Penix",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 593,
+        "quotation": "Give me my Michael Penix at plus seven at minus 110 for one."
+      }
+    ]
   },
   "d4c147c2-1132-42ce-8f53-b51a01391aad": {
     "source": "Sharp or Square",
@@ -5840,7 +6129,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Panthers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1615,
+        "quotation": "give me the Panthers minus five and a half."
+      }
+    ]
   },
   "b7f2f207-1e58-48de-8f50-b5110111fa64": {
     "source": "Sharp or Square",
@@ -6127,7 +6429,42 @@
       }
     ],
     "explicitCandidates": 3,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Wake Forest",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": -120,
+        "reportedUnits": null,
+        "seconds": 416,
+        "quotation": "Give me Wake Forest at plus three and a half at minus 120."
+      },
+      {
+        "alias": "Wake Forest",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 777,
+        "quotation": "But I will take Wake Forest on the money line."
+      },
+      {
+        "alias": "we're going to Creighton Blue Jays",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1075,
+        "quotation": "Our plays for today, we're going to Creighton Blue Jays on the money line."
+      }
+    ]
   },
   "1eecd62e-df0f-4888-921f-b51300727de5": {
     "source": "The Daily Juice",
@@ -6136,7 +6473,7 @@
     "transcriptId": "bd67add01285bc8ff2489e1e",
     "transcriptVersion": "2026-12-15T20:58:27.771193+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 5,
     "activeBackfill": true,
@@ -6228,7 +6565,10 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "autoVerifiedIds": [
+      "AUTO-7df8e1a22c487b26a79e"
+    ]
   },
   "af3d43a8-d65a-4f89-beda-b5130133b3a1": {
     "source": "Sharp or Square",
@@ -7049,7 +7389,21 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "pit",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 1.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 830,
+        "quotation": "I'll take pit plus one and a half against West Virginia."
+      }
+    ],
+    "existingMatches": 1
   },
   "8845c809-ab65-4c72-8352-b515006a365a": {
     "source": "The Daily Juice",
@@ -7058,7 +7412,7 @@
     "transcriptId": "ed47b9cfff2103a4b2914ae4",
     "transcriptVersion": "2026-12-15T20:58:27.602726+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 5,
     "activeBackfill": true,
@@ -7136,7 +7490,10 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "autoVerifiedIds": [
+      "AUTO-dd9da6f39594783cae35"
+    ]
   },
   "798828b9-c140-4d54-a90b-b50a01111f0e": {
     "source": "Sharp or Square",
@@ -7414,7 +7771,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Giants",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 474,
+        "quotation": "Give me the Giants at plus four and a half."
+      },
+      {
+        "alias": "Texans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 672,
+        "quotation": "Give me the Texans minus two at minus 110."
+      }
+    ]
   },
   "59084268-ac5e-4782-b341-b4fd0018de8c": {
     "source": "Sharp or Square",
@@ -8396,7 +8777,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "North Carolina",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 14.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 483,
+        "quotation": "Give me North Carolina plus 14 and a half at minus one ten."
+      },
+      {
+        "alias": "Northwestern",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 606,
+        "quotation": "Give me Northwestern plus four."
+      }
+    ]
   },
   "0ea628f0-df96-41ba-8532-b4eb01176d85": {
     "source": "Sharp or Square",
@@ -8689,7 +9094,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Denver",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3975,
+        "quotation": "I'll take Denver minus four."
+      }
+    ]
   },
   "fba1757b-b820-4313-b491-b4f9012b0513": {
     "source": "Sharp or Square",
@@ -8994,7 +9412,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Bucs",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.0,
+        "quotedPrice": -110,
+        "reportedUnits": 1.1,
+        "seconds": 469,
+        "quotation": "We're taking the Bucs plus three at minus 110 for 1.1 units."
+      },
+      {
+        "alias": "the 49ers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 610,
+        "quotation": "I'll lay the two and a half with the 49ers."
+      }
+    ]
   },
   "bfa51ec1-219b-4e31-9881-b4ec00557f85": {
     "source": "The Daily Juice",
@@ -9091,7 +9533,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "the Celtics",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 485,
+        "quotation": "I'll lay the 2.5 with the Celtics."
+      },
+      {
+        "alias": "Boston Celtics",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 535,
+        "quotation": "I'll take the Boston Celtics laying two and a half at the Knicks."
+      }
+    ]
   },
   "5fc18c61-762f-4a4c-bae8-b4fc006e2ef2": {
     "source": "The Daily Juice",
@@ -9698,7 +10164,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "SMU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 584,
+        "quotation": "We're going with SMU laying 5.5 at home tonight."
+      }
+    ]
   },
   "b6f943fc-88a5-4156-a250-b4f3005363d9": {
     "source": "The Daily Juice",
@@ -10002,7 +10481,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "points for Dallas",
+        "opponentAlias": "Green Bay",
+        "market": "totals",
+        "direction": "over",
+        "line": 53.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 561,
+        "quotation": "We're going with points for Dallas and Green Bay over 53 and a half."
+      }
+    ]
   },
   "35cdab2c-96f7-4c89-be6a-b4f8006cbf3c": {
     "source": "The Daily Juice",
@@ -10421,7 +10913,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Bruins",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 802,
+        "quotation": "And we're going with the Bruins on the money line against the Vegas Golden Knights here."
+      }
+    ]
   },
   "26679cd0-bf4d-4660-9850-b4ee01019951": {
     "source": "Sharp or Square",
@@ -11090,7 +11595,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Orlando",
+        "opponentAlias": "Atlanta",
+        "market": "totals",
+        "direction": "over",
+        "line": 235.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 608,
+        "quotation": "We're going with Orlando and Atlanta over 235."
+      }
+    ]
   },
   "e4a9f0a1-b705-4e89-9248-b4f6001871f9": {
     "source": "Sharp or Square",
@@ -12209,7 +12727,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Pittsburgh to come here",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": -105,
+        "reportedUnits": 1.05,
+        "seconds": 629,
+        "quotation": "Give me Pittsburgh to come here on the money line at minus 105 for 1.05 units."
+      }
+    ]
   },
   "o5quOW2G26qnfi83hKGo2ktO5rdUUGrB": {
     "source": "Kickoff with Boomer and Valenti",
@@ -12554,7 +13085,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Falcons",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 723,
+        "quotation": "We're taking the Falcons at plus two and a half on the road against the Bucs."
+      }
+    ]
   },
   "cc5447a8-914d-488b-8c59-b4f201188047": {
     "source": "Sharp or Square",
@@ -13289,7 +13833,31 @@
       }
     ],
     "explicitCandidates": 2,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Kings",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1078,
+        "quotation": "Give me the Kings plus five and a half on the road against the Pelicans."
+      },
+      {
+        "alias": "Kings",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1092,
+        "quotation": "Give me the Kings at plus five and a half on the road against the Pelicans coming up here for tonight."
+      }
+    ]
   },
   "8fd932c6-c138-4c8a-b3f0-b4ed0073743c": {
     "source": "The Daily Juice",
@@ -13553,7 +14121,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Bruins on the puck line at plus 1",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 1.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 547,
+        "quotation": "Give me the Bruins on the puck line at plus one plus one and a half goals."
+      }
+    ]
   },
   "76a8c8e6-daeb-4a5b-9dbc-b4fb008598fa": {
     "source": "The Daily Juice",
@@ -13748,7 +14329,20 @@
       }
     ],
     "explicitCandidates": 1,
-    "blocker": "Independent schedule coverage incomplete"
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Philadelphia",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 542,
+        "quotation": "We're taking Philadelphia minus four and a half in the NBA."
+      }
+    ]
   },
   "8sTtFJMKxbo7xDE9e0jLDKxAhX5ujdku": {
     "source": "Kickoff with Boomer and Valenti",

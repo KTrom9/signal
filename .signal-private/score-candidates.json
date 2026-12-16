@@ -1,5 +1,47 @@
 {
-  "checkedAt": "2026-12-16T00:05:35.601850+00:00",
-  "candidates": {},
+  "checkedAt": "2026-12-16T00:07:04.070942+00:00",
+  "candidates": {
+    "AUTO-d8a39d749889bd3e53bf": {
+      "id": "AUTO-d8a39d749889bd3e53bf",
+      "gameDate": "2026-12-12",
+      "score": 68.0,
+      "opponentScore": 66.0,
+      "result": "Win",
+      "eventId": "401918952",
+      "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401918952/louisville-kentucky",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-dd9da6f39594783cae35": {
+      "id": "AUTO-dd9da6f39594783cae35",
+      "gameDate": "2026-12-03",
+      "score": 78.0,
+      "opponentScore": 73.0,
+      "result": "Win",
+      "eventId": "401920696",
+      "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920696/princeton-vermont",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-7df8e1a22c487b26a79e": {
+      "id": "AUTO-7df8e1a22c487b26a79e",
+      "gameDate": "2026-12-01",
+      "score": 80.0,
+      "opponentScore": 57.0,
+      "result": "Loss",
+      "eventId": "401909790",
+      "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401909790/northern-iowa-kansas",
+      "status": "independent_score_candidate",
+      "observed": 80.0
+    },
+    "AUTO-d803e40295f95bc206d6": {
+      "id": "AUTO-d803e40295f95bc206d6",
+      "gameDate": "2026-11-15",
+      "score": 70.0,
+      "opponentScore": 77.0,
+      "result": "Loss",
+      "eventId": "401917528",
+      "scoreUrl": "https://www.espn.com/mens-college-basketball/game/_/gameId/401917528/idaho-st-seattle-u",
+      "status": "independent_score_candidate"
+    }
+  },
   "errors": []
 }
