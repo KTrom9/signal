@@ -1,0 +1,21 @@
+name: Candidate audio qualification pilot
+on:
+  push:
+    branches: [qa/candidate-qualification]
+    paths: ['scripts/probe-candidate-audio.py', '.github/workflows/candidate-audio-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio-sample:
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && github.ref == 'refs/heads/qa/candidate-qualification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install existing open-source CPU transcription dependencies
+        run: python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
+      - name: Sample public candidate audio without publication
+        run: python scripts/probe-candidate-audio.py
