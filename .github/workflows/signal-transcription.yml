@@ -18,6 +18,8 @@ on:
       - 'scripts/score-candidates.py'
       - 'scripts/test-pipeline.py'
       - 'scripts/publish-transcript.py'
+      - 'scripts/signal-db.py'
+      - 'scripts/test-signal-db.py'
 permissions:
   contents: write
 concurrency:
@@ -29,6 +31,9 @@ jobs:
     if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 28
+    env:
+      SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
+      SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -44,7 +49,7 @@ jobs:
             git switch -c signal-transcripts
           fi
           mkdir -p /tmp/signal-pipeline
-          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -53,7 +58,9 @@ jobs:
           # Retain the current deploy exclusion in this private branch.
           git show "${GITHUB_SHA}:vercel.json" > vercel.json
       - name: Test score matching and pipeline safeguards
-        run: python /tmp/signal-pipeline/test-pipeline.py
+        run: |
+          python /tmp/signal-pipeline/test-pipeline.py
+          python /tmp/signal-pipeline/test-signal-db.py
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Inventory all three feeds and select next audio chunk
@@ -76,6 +83,7 @@ jobs:
         run: |
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
+          if test -n "$SIGNAL_SUPABASE_SERVICE_ROLE_KEY"; then python /tmp/signal-pipeline/signal-db.py hydrate /tmp/signal-publish; fi
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
         if: success()
@@ -90,8 +98,11 @@ jobs:
               git push origin HEAD:refs/heads/signal-transcripts
             fi
           fi
-      - name: Publish verified subset without another schedule
-        if: success()
+      - name: Persist normalized intelligence without a deployment
+        if: success() && env.SIGNAL_SUPABASE_SERVICE_ROLE_KEY != ''
+        run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
+      - name: Publish legacy rollback snapshot only before database credentials are configured
+        if: success() && env.SIGNAL_SUPABASE_SERVICE_ROLE_KEY == ''
         run: |
           if test -d /tmp/signal-publish && ! git -C /tmp/signal-publish diff --quiet -- data.json index.html; then
             git -C /tmp/signal-publish add data.json index.html
