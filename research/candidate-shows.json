@@ -30,7 +30,23 @@
       "evidence": "https://www.sportsgamblingpodcast.com/podcasts/sports-gambling-podcast/",
       "active": false,
       "observedFeedUrl": "https://feeds.simplecast.com/MqvHchJZ",
-      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967"
+      "inventoryEvidence": "https://github.com/KTrom9/signal/actions/runs/49786684967",
+      "writtenCards": {
+        "origins": [
+          "sportsgamblingpodcast.com"
+        ],
+        "headings": [
+          "Our Picks"
+        ],
+        "identityProfiles": {
+          "Sean Green": "https://www.sportsgamblingpodcast.com/author/seantgreen/",
+          "Ryan Kramer": "https://www.sportsgamblingpodcast.com/author/kramercentric/"
+        },
+        "discoverySeeds": [
+          "https://www.sportsgamblingpodcast.com/podcasts/sports-gambling-podcast/"
+        ],
+        "maxArticles": 180
+      }
     },
     {
       "id": "action",
@@ -51,7 +67,11 @@
       "transcriptOrigins": [
         "omny.fm",
         "omnycontent.com"
-      ]
+      ],
+      "identityProfiles": {
+        "Brandon Anderson": "https://www.actionnetwork.com/article/author/brandon-anderson",
+        "Stuckey": "https://www.actionnetwork.com/article/author/george-stuckey"
+      }
     },
     {
       "id": "buckets",

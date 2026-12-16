@@ -2,7 +2,7 @@ name: Expanded candidate inventory
 on:
   push:
     branches: [qa/candidate-qualification]
-    paths: ['scripts/probe-expanded-candidates.py', '.github/workflows/expanded-candidate-inventory.yml']
+    paths: ['scripts/probe-expanded-candidates.py', 'scripts/written-card-qualification.py', 'research/candidate-shows.json', '.github/workflows/expanded-candidate-inventory.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,11 +22,15 @@ jobs:
           python scripts/probe-expanded-candidates.py --test-full
       - name: Process advertised 60-day publisher transcripts without publication
         run: python scripts/probe-expanded-candidates.py --full-transcripts
+      - name: Process public named written cards
+        run: python scripts/probe-expanded-candidates.py --written-cards
       - name: Preserve structured qualification evidence (no raw transcripts)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: signal-transcript-backfill-evidence
-          path: transcript-backfill-report.json
+          path: |
+            transcript-backfill-report.json
+            written-card-report.json
           retention-days: 7
           if-no-files-found: error

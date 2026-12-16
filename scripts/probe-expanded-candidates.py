@@ -221,7 +221,10 @@ if __name__=="__main__":
     shows=json.loads((ROOT/"research/candidate-shows.json").read_text())["shows"]
     extractor=probe.module("publish-transcript.py","publisher")
     now=dt.datetime.now(probe.UTC)
-    if "--test-full" in sys.argv:test_full()
+    if "--test-full" in sys.argv:
+        test_full()
+        probe.module("written-card-qualification.py","written").test(extractor)
+    elif "--written-cards" in sys.argv:probe.module("written-card-qualification.py","written").run(shows,now,probe,extractor,verify_records,bounded_candidate,"written-card-report.json")
     elif "--full-transcripts" in sys.argv:full_transcripts(shows,now,extractor,"transcript-backfill-report.json")
     else:
         for show in shows:
