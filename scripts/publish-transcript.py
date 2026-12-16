@@ -1,6 +1,6 @@
 """Immediate conservative transcript publisher. No AI, odds requests or paid service.
 Verified subsets publish independently; unsupported and ambiguous language stays private."""
-import datetime as dt, hashlib, json, pathlib, re, sys, urllib.parse, urllib.request
+import datetime as dt, hashlib, json, pathlib, re, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 ET=ZoneInfo("America/Detroit")
 UTC=dt.timezone.utc
@@ -218,7 +218,50 @@ def declarations(episode):
   found.extend(boomer_declarations(episode))
  if episode.get("source") in SOURCES:
   found.extend(conversational_declarations(episode,rows))
+  found.extend(named_pick_declarations(episode,rows))
  return found
+# A named official pick can be phrased as "A and B over X for our pick of the day".
+# Require the literal named matchup, direction, number and explicit forward-looking cue.
+NAMED_PICK=re.compile(r"^(?:the\s+)?(?P<body>.+?)\s+(?:here\s+)?for\s+(?:our|my|the)\s+(?:[a-z]+\s+)?(?:official\s+)?(?:pick|play|bet) of the day[.!]?$",re.I)
+def named_pick_declarations(episode,rows):
+ if re.search(r"\b(?:recap|reactions?)\b",episode.get("title",""),re.I):return []
+ out=[]
+ for i,(stamp,original) in enumerate(rows):
+  raw=original.strip().replace("’","'")
+  m=NAMED_PICK.fullmatch(raw)
+  if not m or BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
+  if i and RECAP_FRAME.search(rows[i-1][1].strip()):continue
+  if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+  context=" ".join(x[1] for x in rows[max(0,i-3):i+2])[:1500]
+  for c in declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+m["body"]+"."}]}):
+   if c["market"]!="totals" or not c.get("opponentAlias"):continue
+   c.update(quotation=original[:240],context=context,cardEvidence=True)
+   # Only use an unambiguous league explicitly stated in nearby speech.
+   leagues=title_sports(context)
+   if len(leagues)==1:c["explicitSport"]=next(iter(leagues))
+   out.append(c)
+ return out
+
+def announced_count(title):
+ m=re.search(r"\btop\s+(\d+)\s+bets\b",title,re.I)
+ return int(m[1]) if m and not re.search(r"\b(?:recap|reactions?)\b",title,re.I) else None
+
+def deferred_publication(episode):
+ # Report a source's explicit deferral; never treat it as a verified selection.
+ for _,sentence in sentences(episode.get("segments",[])):
+  if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
+ return False
+
+def linked_count(data,guid):
+ return len({p["id"] for p in data.get("history",[])+data.get("pendingPicks",[]) if p.get("episodeGuid")==guid and p.get("id")})
+
+def retry_review(item,prior,now,reason):
+ attempts=int(prior.get("reviewAttempts",0))+1
+ item.update(reviewAttempts=attempts,lastReviewAttempt=now.isoformat(),retryReason=reason)
+ fresh=item.get("date","")>=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
+ minutes=min(360 if fresh else 1440,30*2**min(attempts-1,6))
+ item["retryAfter"]=(now+dt.timedelta(minutes=minutes)).isoformat()
+
 # Explicit current-day closing card; do not treat analysis, ads, or historical recaps as cards.
 REPEATED_CARD_FRAME=re.compile(r"\bonce again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)\b",re.I)
 CARD_FRAME=re.compile(r"\b(?:once again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)|our plays(?: for (?:us|today|tonight))?|plays for us(?: coming up here)?(?: today| tonight)?|our picks for (?:today|tonight))\b",re.I)
@@ -570,9 +613,16 @@ def main(root,transcript_root,queue_path):
  data=json.loads((root/"data.json").read_text(encoding="utf-8"))
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
  changed=False;cache={};evaluated=0;new_count=0;candidate_count=0
+ deadline=time.monotonic()+180
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
- for path,ep in sorted(episodes,key=lambda pair:pair[1].get("publishedAt",""),reverse=True):
+ today=now.astimezone(ET).date().isoformat()
+ recent=(now.astimezone(ET).date()-dt.timedelta(days=2)).isoformat()
+ def rank(pair):
+  ep=pair[1];prior=queue.get(ep.get("guid"),{})
+  return (0 if ep.get("date")==today else 1 if ep.get("date","")>=recent else 2, prior.get("lastReviewAttempt",""), -iso(ep["publishedAt"]).timestamp() if ep.get("publishedAt") else 0)
+ for path,ep in sorted(episodes,key=rank):
+  if evaluated>=16 or time.monotonic()>deadline:break
   guid=ep.get("guid")
   if not guid or ep.get("source") not in SOURCES or not completed(ep) or not ep.get("date"):continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
@@ -584,7 +634,11 @@ def main(root,transcript_root,queue_path):
   prior=queue.get(guid,{})
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
   due=prior.get("retryAfter")
-  retry_due=bool(prior.get("unresolvedCandidates") and due and iso(due)<=now)
+  retry_due=bool(due and iso(due)<=now)
+  expected=announced_count(ep.get("title",""))
+  previous_count=linked_count(data,guid)
+  incomplete=(prior.get("state") in ("full_review_required","announced_card_reviewed_unresolved") or bool(prior.get("blocker")) or (expected is not None and previous_count<expected))
+  retry_due=retry_due or (incomplete and not due)
   # Re-evaluate only episodes affected by the newly supported repeated-card phrase.
   repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
   conversational=conversational_declarations(ep,list(sentences(ep.get("segments",[]))))
@@ -596,12 +650,16 @@ def main(root,transcript_root,queue_path):
   boomer=boomer_declarations(ep)
   boomer_due=bool(boomer) and prior.get("boomerPredictionRevision")!=2
   parser_due=(repeated_card and prior.get("repeatedCardRevision")!=1) or conversational_due or weekend_due or contest_due or boomer_due
-  if prior.get("candidateVersion")==9 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
+  if prior.get("candidateVersion")==10 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and not retry_due and not parser_due and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
   evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=9
+  item["candidateVersion"]=10
+  item["autoVerifiedIds"]=[i for i in prior.get("autoVerifiedIds",[]) if i in existing_ids]
+  item["expectedAnnouncedCount"]=expected
+  item["deferredPublication"]=deferred_publication(ep)
+  item["lastReviewAttempt"]=now.isoformat()
   if repeated_card:item["repeatedCardRevision"]=1
   if conversational:item["conversationalRevision"]=1
   if weekend_card:item["weekendCardRevision"]=1
@@ -626,9 +684,13 @@ def main(root,transcript_root,queue_path):
   item["explicitCandidates"]=len(candidates)
   candidate_count+=len(candidates)
   if not candidates:
-   item["evaluationComplete"]=True;continue
+   item["evaluationComplete"]=True
+   item["linkedSelectionCount"]=previous_count
+   retry_review(item,prior,now,"source_deferred_or_no_explicit_public_declarations" if item["deferredPublication"] else "no_explicit_declarations")
+   continue
   if ep["source"]=="Kickoff with Boomer and Valenti" and not re.search(r"\b(?:picks|best bets|predictions)\b",ep.get("title",""),re.I):
-   item["blocker"]="Dedicated picks episode required";item["evaluationComplete"]=True;continue
+   item["blocker"]="Dedicated picks episode required";item["evaluationComplete"]=True
+   retry_review(item,prior,now,"no_dedicated_picks_episode");continue
   # Search all relevant leagues, so an ambiguous team name never silently selects a sport.
   # NFL-specific episode titles constrain to NFL only when the title contains no other league.
   sports=list(LEAGUES)
@@ -652,7 +714,9 @@ def main(root,transcript_root,queue_path):
     day=dt.date.fromisoformat(ep["date"])+dt.timedelta(days=offset)
     key=(sport,day)
     try:
-     if key not in cache:cache[key]=schedule(sport,day)
+     if key not in cache:
+      if time.monotonic()>deadline:raise TimeoutError("review time budget reached")
+      cache[key]=schedule(sport,day)
      rows,url=cache[key]
      coverage[sport]=coverage.get(sport,0)+len(rows)
      for e in rows:
@@ -664,9 +728,7 @@ def main(root,transcript_root,queue_path):
   item["scheduleCoverage"]=coverage
   if failures:
    item["scheduleErrors"]=failures
-   item["blocker"]="Independent schedule coverage incomplete"
    print("Schedule coverage incomplete",ep["source"],ep["date"],json.dumps(failures),flush=True)
-   continue
   calls=[]
   item["evaluationComplete"]=True
   seen=set()
@@ -690,7 +752,7 @@ def main(root,transcript_root,queue_path):
      if re.search(r"\b"+alias_words+r"\b",sentence,re.I):
       pair_context+=" "+" ".join(s for _,s in transcript_rows[max(0,idx-1):idx+2])
    explicit=title_sports(c.get("quotation",""))
-   candidate_constraint=sorted(explicit) if len(explicit)==1 else (constraint if ep["source"]!="The Daily Juice" else [])
+   candidate_constraint=[c["explicitSport"]] if c.get("explicitSport") else sorted(explicit) if len(explicit)==1 else (constraint if ep["source"]!="The Daily Juice" else [])
    pub=iso(ep["publishedAt"])
    target=day_hint(c,pub)
    # Candidate-specific league can override a misleading episode title.
@@ -706,6 +768,11 @@ def main(root,transcript_root,queue_path):
     opts["sportConstraint"]=sorted(title_hint)
    if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
     opts.update(sameDay=False,requirePair=True)
+   # Unrelated league outages must not block a candidate with explicit sport evidence.
+   # For ambiguous candidates all leagues remain required for unique matching.
+   relevant=opts.get("sportConstraint") or sports
+   if any(f["sport"] in relevant for f in failures):
+    item.setdefault("unresolvedCandidates",[]).append(dict(c,reason="independent_schedule_unavailable"));continue
    result=match(opts,events,now,pub)
    if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
     result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
@@ -769,13 +836,19 @@ def main(root,transcript_root,queue_path):
    if len({x["line"] for x in group})>1:
     item.setdefault("conflictingCandidates",[]).extend(group);continue
    calls.append(group[0])
-  if item.get("unresolvedCandidates"):item["retryAfter"]=(now+dt.timedelta(hours=24)).isoformat()
   if merge(data,ep,calls,now):
    changed=True;item["autoPrepared"]=len(calls);new_count+=len(calls)
    ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
-   item["autoVerifiedIds"]=[c["id"] for c in calls if c["id"] in ids]
+   item["autoVerifiedIds"]=sorted(set(item["autoVerifiedIds"])|{c["id"] for c in calls if c["id"] in ids})
+  item["linkedSelectionCount"]=linked_count(data,guid)
+  if expected is not None and item["linkedSelectionCount"]>=expected and not any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors")) and not item["deferredPublication"]:
+   item["state"]="announced_card_reviewed";item["reviewedAt"]=now.isoformat()
+  if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("unresolved") or item.get("scheduleErrors") or item["state"]=="full_review_required" or (expected is not None and item["linkedSelectionCount"]<expected):
+   reason="source_deferred" if item["deferredPublication"] else "unresolved_evidence" if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("scheduleErrors") else "coverage_or_context_review_pending"
+   retry_review(item,prior,now,reason)
  queue_path.parent.mkdir(parents=True,exist_ok=True)
  queue_path.write_text(json.dumps(queue,indent=2)+"\n",encoding="utf-8")
  if changed:write_snapshot(root,data)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+

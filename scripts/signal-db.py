@@ -125,8 +125,8 @@ def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_
   unresolved=sum(len(review.get(k,[])) for k in ("unresolved","unresolvedCandidates","conflictingCandidates"))
   batch["processing"].append({"episode_id":eid,"transcript_status":ep.get("state"),"review_status":review.get("state"),"transcript_id":tid,"transcript_version":version,
    "private_ref":"signal-transcripts:.signal-private/transcripts/"+tid+".json" if tid else None,"unresolved_count":unresolved if review else None,
-   "inventory":{},"review":{},"source_revision":revision,"audio_url":ep.get("audioUrl"),"eligible":ep.get("eligible"),"priority":str(ep.get("priority")) if ep.get("priority") is not None else None,
-   "last_attempt":ep.get("lastAttempt"),"reviewed_at":review.get("reviewedAt")})
+   "inventory":{k:ep[k] for k in ("retryAfter","publisherRetryAfter","lastAttempt") if k in ep},"review":{k:review[k] for k in ("evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","deferredPublication") if k in review},"source_revision":revision,"audio_url":ep.get("audioUrl"),"eligible":ep.get("eligible"),"priority":str(ep.get("priority")) if ep.get("priority") is not None else None,
+   "last_attempt":review.get("lastReviewAttempt") or ep.get("lastAttempt"),"reviewed_at":review.get("reviewedAt")})
   for i,lead in enumerate(review.get("reviewLeads",[]),1):
    ck=f"lead:{i}"
    prior_lead=known_leads.get((eid,ck))
@@ -159,3 +159,4 @@ def persist(root):
 if __name__=="__main__":
  action,root=sys.argv[1:]
  {"hydrate":hydrate,"persist":persist}[action](root)
+

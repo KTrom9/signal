@@ -1,5 +1,5 @@
 """Signal private podcast queue: all three feeds, bounded CPU chunks, durable inventory."""
-import argparse, datetime as dt, email.utils, hashlib, json, pathlib, re, tempfile, time
+import argparse, datetime as dt, email.utils, hashlib, json, os, pathlib, re, tempfile, time
 import urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
@@ -66,6 +66,22 @@ def read_feed(source,url,now):
   eligible=eligible or bool(links)
   rows.append(dict(transcriptLinks=links,id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority))
  return rows
+def feed_alternates():
+ # Owner-configured alternate public RSS feeds, not arbitrary scraped URLs.
+ raw=json.loads(os.environ.get("SIGNAL_ALTERNATE_FEEDS","{}") or "{}")
+ if not isinstance(raw,dict):raise ValueError("Alternate feeds must be a source-to-list mapping")
+ return {source:[u for u in urls if isinstance(u,str) and urllib.parse.urlparse(u).scheme=="https" and urllib.parse.urlparse(u).hostname][:3] for source,urls in raw.items() if source in FEEDS and isinstance(urls,list)}
+
+def discover_feed(source,primary,now,alternates,fetch=read_feed):
+ errors=[]
+ for url in [primary]+[u for u in alternates.get(source,[]) if u!=primary]:
+  try:
+   rows=fetch(source,url,now)
+   if not rows:raise ValueError("Feed returned no eligible episodes in the active window")
+   return rows,url,errors
+  except Exception as err:errors.append({"host":urllib.parse.urlparse(url).hostname,"reason":str(err)[:160]})
+ return [],None,errors
+
 def complete(row):
  path=ROOT/(row["id"]+".json")
  obj=load(path,{})
@@ -85,7 +101,7 @@ def choose_next(ready,state,now,partial):
  preferred=preferred_source(now)
  def rank(r):
   isfresh=r["date"]>=fresh
-  return (0 if isfresh else 1,
+  return (0 if r["date"]==now.astimezone(ET_ZONE).date().isoformat() else 1 if isfresh else 2,
           0 if isfresh else r.get("priority",0),
           0 if isfresh or r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 1,
           0 if isfresh and r["source"]==preferred else 1,
@@ -100,13 +116,15 @@ def choose_next(ready,state,now,partial):
 def discover(now=None):
  now=now or dt.datetime.now(UTC)
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
+ alternates=feed_alternates()
  for source,url in FEEDS.items():
   try:
-   rows=read_feed(source,url,now)
+   rows,used,errors=discover_feed(source,url,now,alternates)
+   if not used:raise RuntimeError("All configured feeds unavailable: "+json.dumps(errors))
    for row in rows:
     prior=state["episodes"].get(row["id"],{})
     state["episodes"][row["id"]]={**prior,**row}
-   state["sources"][source]={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows)}
+   state["sources"][source]={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows),"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors}
   except Exception as err:
    state["sources"][source]={"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220]}
  for row in state["episodes"].values():
@@ -175,8 +193,9 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50):
    group=rows[i:min(i+4,max_items)]
    for row,result in zip(group,pool.map(fetch,group)):
     if result:
-     save_publisher(row,result);row["state"]="transcribed";row.pop("publisherRetryAfter",None);row.pop("retryAfter",None);count+=1
+     save_publisher(row,result);row["state"]="transcribed";row.pop("publisherRetryAfter",None);row.pop("publisherError",None);row.pop("retryAfter",None);count+=1
     else:
+     row["publisherError"]="No accessible timestamped publisher transcript; audio fallback remains eligible"
      row["publisherRetryAfter"]=(now+dt.timedelta(hours=6)).isoformat()
    save(STATE,state)
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
@@ -224,7 +243,7 @@ def transcribe(row):
  return False
 
 def main():
- p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--batch-publisher",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--batch-publisher",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");p.add_argument("--max-publisher-items",type=int,default=50);args=p.parse_args()
  candidate=pathlib.Path(args.candidate)
  if args.discover:
   row=discover()
@@ -234,7 +253,7 @@ def main():
  if args.batch_publisher:
   state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
   now=dt.datetime.now(UTC)
-  batch_publisher(state,now)
+  batch_publisher(state,now,max_items=max(1,min(50,args.max_publisher_items)))
   ready=[r for r in state["episodes"].values() if r.get("audioUrl","").startswith("https://") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
   row=choose_next(ready,state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
   if row:save(candidate,row)
@@ -255,3 +274,4 @@ def main():
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
