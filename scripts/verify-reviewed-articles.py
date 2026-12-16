@@ -51,6 +51,9 @@ def run(path):
             settled=grader.settle(dict(evidence),[events[event][1]])
             if settled:evidence["provisionalGrade"]={k:settled[k] for k in ("result","score","opponentScore","scoreUrl")}
         else:evidence["matchReason"]="no_unique_context_supported_event"
+        if item.get("selectionCondition"):
+            evidence["selectionCondition"]=item["selectionCondition"]
+            evidence["publicationFormat"]="conditional_threshold_review"
         records.append({"sourceId":show["id"],"publicationUrl":url,"publishedAt":pub.isoformat(),"title":row["title"],"candidates":[evidence]})
     report={"mode":"qualification_only","sources":[],"publications":records}
     rows,summary=store.build([("written_card",report)],os.environ["GITHUB_SHA"])
