@@ -250,3 +250,13 @@ main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
  #market .reference-matchup .signal-team-art{width:40px;height:40px}
  #sources .source-avatar.signal-portrait{width:44px;height:44px}
 }
+
+/* Browser fixture review: a single metric should read like a compact stat, not an empty panel. */
+#today .reference-pick .reference-stats:has(>div:only-child){display:block;border:0;background:transparent;padding:0;margin:8px 0}
+#today .reference-pick .reference-stats>div:only-child{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #353d49;background:#151a21;border-radius:6px}
+#today .reference-pick .reference-stats>div:only-child strong{font-size:14px;margin:0}
+#today .reference-pick .reference-stats>div:only-child small{font-size:10px}
+#today .reference-pick .reference-head{border-bottom:1px solid #2b323d}
+#today .reference-pick .reference-selection.team-pair{align-items:center}
+#today .reference-pick .reference-selection h3{overflow-wrap:break-word}
+#market .reference-plot text{font-family:ui-monospace,Consolas,monospace}
