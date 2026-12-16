@@ -281,4 +281,58 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(g.next_scoreboard_day("2026-11-25"),"2026-11-26")
   self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
   self.assertIsNone(g.settle(dict(self.pick,gameDate="2026-12-16"),[self.event]))
+
+ def test_discovery_uses_alternate_when_primary_empty(self):
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  def fetch(source,url,now):
+   return [] if url.endswith("primary") else [{"id":"episode"}]
+  rows,url,errors=p.discover_feed("The Daily Juice","https://example.invalid/primary",now,{"The Daily Juice":["https://example.invalid/alternate"]},fetch)
+  self.assertEqual(rows,[{"id":"episode"}]);self.assertTrue(url.endswith("alternate"));self.assertEqual(len(errors),1)
+ def test_named_pick_and_deferred_recommendations(self):
+  ep={"source":"The Daily Juice","title":"Top 3 Bets for Today","complete":True,"segments":[
+   {"start":1,"text":"Today's NHL matchup is the Sharks and Golden Knights."},
+   {"start":3,"text":"Vegas and San Jose over six and a half here for our pick of the day."},
+   {"start":10,"text":"Three other bets will be posted on the Discord channel."}]}
+  c=self.q.declarations(ep)
+  self.assertEqual([(x["alias"],x["opponentAlias"],x["line"],x["market"]) for x in c],[("Vegas","San Jose",6.5,"totals")])
+  self.assertTrue(self.q.deferred_publication(ep))
+  for phrase in ("Vegas and San Jose over six and a half if the goalie starts for our pick of the day.","Vegas and San Jose over six and a half might be for our pick of the day."):
+   self.assertEqual(self.q.declarations(dict(ep,segments=[{"start":1,"text":phrase}])),[])
+ def test_recovery_zero_candidates_becomes_due(self):
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  item={"date":"2026-12-16"}
+  self.q.retry_review(item,{},now,"no_explicit_declarations")
+  self.assertEqual(item["reviewAttempts"],1)
+  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
+  self.q.retry_review(item,dict(item,reviewAttempts=99),now,"still_pending")
+  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(hours=6))
+ def test_episode_review_retries_and_publishes_verified_subset(self):
+  import tempfile,json
+  from unittest.mock import patch
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  ep={"source":"The Daily Juice","title":"Top 3 Bets for Wednesday","date":"2026-12-16","guid":"g","publishedAt":"2026-12-16T06:00:00Z","transcribedAt":"2026-12-16T07:00:00Z","sourceUrl":"https://example.invalid/episode","complete":True,"segments":[
+   {"start":1,"text":"In the NHL, Sharks face Golden Knights."},
+   {"start":3,"text":"Vegas and San Jose over six and a half here for our pick of the day."},
+   {"start":10,"text":"Three other bets will be posted on the Discord channel."}]}
+  event={"id":"e","date":"2026-12-17T02:00:00Z","competitions":[{"status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Vegas Golden Knights","location":"Vegas","name":"Golden Knights"}},{"team":{"displayName":"San Jose Sharks","location":"San Jose","name":"Sharks"}}]}]}
+  def schedule(sport,day):
+   if sport!="NHL":raise RuntimeError("unrelated league outage")
+   return ([event],"https://example.invalid/scoreboard")
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);t=root/"transcripts";t.mkdir();(t/"episode.json").write_text(json.dumps(ep))
+   data={"history":[],"pendingPicks":[],"episodes":[]};(root/"data.json").write_text(json.dumps(data))
+   (root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   q=root/"queue.json";q.write_text(json.dumps({"g":{"state":"full_review_required","candidateVersion":9,"evaluationComplete":True,"transcriptVersion":ep["transcribedAt"]}}))
+   class Clock(self.q.dt.datetime):
+    @classmethod
+    def now(cls,tz=None):return now
+   with patch.object(self.q.dt,"datetime",Clock),patch.object(self.q,"schedule",schedule):
+    self.q.main(root,t,q)
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+    row=json.loads(q.read_text())["g"]
+    self.assertEqual(row["linkedSelectionCount"],1);self.assertTrue(row["deferredPublication"]);self.assertIn("retryAfter",row)
+    self.q.main(root,t,q)
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+
 if __name__=="__main__":unittest.main()
+
