@@ -1,11 +1,11 @@
 {
-  "window_start": "2026-10-17",
-  "window_end": "2026-12-15",
+  "window_start": "2026-10-18",
+  "window_end": "2026-12-16",
   "sources": {
     "The Daily Juice": {
-      "episodes": 58,
-      "transcribed": 58,
-      "review_flags": 58
+      "episodes": 57,
+      "transcribed": 57,
+      "review_flags": 57
     },
     "Sharp or Square": {
       "episodes": 34,
@@ -33,23 +33,9 @@
     "2026-11-17",
     "2026-11-19",
     "2026-11-20",
-    "2026-11-24",
-    "2026-11-27"
+    "2026-11-24"
   ],
   "review_queue": [
-    {
-      "episode_id": "b5119d381479f6c2ca8c9d2f",
-      "source": "The Daily Juice",
-      "date": "2026-10-17",
-      "title": "Top 4 Bets for Saturday | NCAA Football Best Bets & Week 8 CFB Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 3,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation"
-      ]
-    },
     {
       "episode_id": "1c69eaae760da06233ee80f3",
       "source": "Sharp or Square",
