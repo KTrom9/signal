@@ -70,7 +70,8 @@ def apply_settlements(data,verified):
  return data
 def scoreboard_url(sport,day):
  params={"dates":day.replace("-",""),"limit":500}
- if sport in ("NCAAF","NCAAB"):params["groups"]=50
+ if sport=="NCAAF":params["groups"]=80
+ elif sport=="NCAAB":params["groups"]=50
  return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
 def main(path):
  d=json.loads(pathlib.Path(path).read_text())

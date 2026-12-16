@@ -100,6 +100,8 @@ def declarations(episode):
     if market in ("puck line","run line") and abs(line)!=1.5:continue
    if line is not None and (not 0<abs(line)<=400 or abs(line*2-round(line*2))>1e-9):continue
    alias=re.sub(r"^the\s+","",alias,flags=re.I).strip()
+   alias=re.sub(r"^(?:points for|we're going to)\s+","",alias,flags=re.I).strip()
+   alias=re.sub(r"\s+(?:to come here|here|a)$","",alias,flags=re.I).strip()
    if norm(alias) in {"them","it","him","her","us","points","thepoints"}:continue
    suffix=body[m.end():]
    pm=re.match(r"\s*(?:points?\s*)?(?:at\s+)?\(?\s*(minus|plus|[+-])\s*(\d{3,4})\b",suffix,re.I)
@@ -118,6 +120,36 @@ def declarations(episode):
    break
   # Multiple independent bets in one card are not assumed to be separate official plays.
   found.extend(candidates)
+ if episode.get("source")=="The Daily Juice":
+  found.extend(closing_declarations(episode,rows))
+ return found
+# Explicit current-day closing card; do not treat analysis, ads, or historical recaps as cards.
+CARD_FRAME=re.compile(r"\b(?:our plays(?: for (?:us|today|tonight))?|plays for us(?: coming up here)?(?: today| tonight)?|our picks for (?:today|tonight))\b",re.I)
+CARD_END=re.compile(r"\b(?:my name is|you guys can follow|every morning|sign up|promo code|i will talk|i'll talk|you can follow|i like road dogs|we will talk|it is the daily juice)\b",re.I)
+CARD_PREFIX=re.compile(r"^(?:(?:and|so|once again|on a (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|today|for today|coming up here)[, :]+|(?:we(?:'re| are) (?:taking|going with|going|playing|dropping)|we (?:have|got)|we've got|i(?:'m| am) (?:taking|playing)|the)\s+)+",re.I)
+def closing_declarations(episode,rows):
+ # A final card only supplies a candidate. The event must still match independently.
+ if len(rows)<4:return []
+ end=rows[-1][0]
+ frames=[i for i,(stamp,raw) in enumerate(rows) if stamp>=end*.65 and CARD_FRAME.search(raw) and not BLOCK.search(raw)]
+ if not frames:return []
+ i=frames[-1];found=[]
+ for j,(stamp,raw) in enumerate(rows[i:i+5],i):
+  stop=CARD_END.search(raw)
+  if stop:raw=raw[:stop.start()]
+  if j==i:raw=raw[CARD_FRAME.search(raw).end():]
+  if BLOCK.search(raw):break
+  for clause in re.split(r"[,;](?!\d)|\s+and (?=(?:the )?[A-Z][A-Za-z])",raw):
+   fragment=CARD_PREFIX.sub("",clause.strip(" ,:.")).strip()
+   if not fragment or len(fragment)>160:continue
+   # Keep the original clause, not synthetic text, as evidence. Do not infer a
+   # missing puck/run line or a player/period market from a score.
+   fragment=re.sub(r"\b(?:catching|getting)\s+(?=\d|[a-z])","plus ",fragment,flags=re.I)
+   parsed=declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+fragment.rstrip(".")+". "}]})
+   for c in parsed:
+    c.update(quotation=clause.strip()[:240],context=" ".join(x[1] for x in rows[max(0,j-3):j+3])[:1500],cardEvidence=True)
+    found.append(c)
+  if stop:break
  return found
 # Broad conversational cues are private review leads, never automatic selections.
 # Include nearby context and keep all full transcripts accessible to reviewers.
@@ -148,7 +180,8 @@ def review_window(day,now):
  return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
 def scoreboard_url(sport,day):
  params={"dates":day.strftime("%Y%m%d"),"limit":500}
- if sport in ("NCAAF","NCAAB"):params["groups"]=50
+ if sport=="NCAAF":params["groups"]=80
+ elif sport=="NCAAB":params["groups"]=50
  return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
 def schedule(sport,day):
  url=scoreboard_url(sport,day)
@@ -162,6 +195,7 @@ def team_aliases(team):
  full=norm(team.get("displayName",""))
  for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
   if full==actual:names.add(nickname)
+ if full=="newyorkgiants":names.add("newyorkfootballgiants")
  return names
 def title_sports(title):
  patterns={"NFL":r"\bNFL\b|(?:Monday|Thursday|Sunday) Night Football","NCAAF":r"\b(?:NCAAF|CFB|college football|NCAA football|Army vs Navy)\b","NBA":r"\bNBA\b","NCAAB":r"\b(?:NCAAB|college basketball|NCAA basketball)\b","NHL":r"\bNHL\b","MLB":r"\bMLB\b|World Series"}
@@ -201,6 +235,10 @@ def match(candidate,events,now,published):
      if norm(candidate["alias"]) not in names:continue
      if candidate.get("opponentAlias") and norm(candidate["opponentAlias"]) not in team_aliases(other):continue
      if not opponent_compatible(candidate,other):continue
+     if candidate.get("cardEvidence") and not candidate.get("opponentAlias"):
+      # Closing cards may omit the opponent. Require the matchup in the card's
+      # local context or a separate nearby declaration; do not use title alone.
+      if not alias_in_text(other,candidate.get("cardContext","")):continue
      if candidate.get("requireContext") and not candidate.get("sportConstraint") and not candidate.get("opponentAlias"):
       if norm(candidate["alias"])!=norm(team.get("displayName","")) and not alias_in_text(other,candidate.get("context","")):continue
      if not team.get("displayName") or not other.get("displayName") or not e.get("id"):continue
@@ -280,12 +318,12 @@ def main(root,transcript_root,queue_path):
    continue
   prior=queue.get(guid,{})
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
-  if prior.get("candidateVersion")==7 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
+  if prior.get("candidateVersion")==8 and prior.get("transcriptVersion")==version and prior.get("evaluationComplete") and set(prior.get("autoVerifiedIds",[]))<=existing_ids:
    prior["activeBackfill"]=True
    continue
   evaluated+=1
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
-  item["candidateVersion"]=7
+  item["candidateVersion"]=8
   item["activeBackfill"]=True
   item["priority"]=ep.get("priority",0)
   item["reviewLeads"]=review_leads(ep)
@@ -338,7 +376,15 @@ def main(root,transcript_root,queue_path):
   calls=[]
   item["evaluationComplete"]=True
   for c in candidates:
-   result=match(dict(c,context=c.get("context","")+" "+title,sameDay=ep["source"]=="The Daily Juice",sportConstraint=constraint,requireContext=True),events,now,iso(ep["publishedAt"]))
+   # A card can reference a previously stated opponent elsewhere in the same
+   # episode; accept only a nearby team/opponent co-mention (not the whole text).
+   card_context=c.get("context","")
+   if c.get("cardEvidence"):
+    alias_words=re.escape(c["alias"])
+    for _,sentence in sentences(ep.get("segments",[])):
+     if re.search(r"\b"+alias_words+r"\b",sentence,re.I):
+      card_context+=" "+sentence
+   result=match(dict(c,cardContext=card_context,context=c.get("context","")+" "+title,sameDay=ep["source"]=="The Daily Juice",sportConstraint=constraint,requireContext=True),events,now,iso(ep["publishedAt"]))
    if not result:
     item.setdefault("unresolvedCandidates",[]).append(c);continue
    sport,event,team,opp,start,url=result

@@ -136,6 +136,8 @@ class PipelineTests(unittest.TestCase):
    self.assertIn("dates=20261213&",url)
    self.assertNotIn("groups=",url)
    self.assertIn("groups=50",self.q.scoreboard_url("NCAAB",day))
+   self.assertIn("groups=80",self.q.scoreboard_url("NCAAF",day))
+   self.assertEqual(g.scoreboard_url("NCAAF","2026-12-13"),self.q.scoreboard_url("NCAAF",day))
    self.assertEqual(g.scoreboard_url("NFL","2026-12-13"),url)
    self.assertEqual(get.call_args.args[0].full_url,url)
  def test_cross_sport_wrong_opponent_rejected(self):
@@ -162,4 +164,17 @@ class PipelineTests(unittest.TestCase):
  def test_no_fractional_prefix_or_pronoun(self):
   ep={"complete":True,"segments":[{"start":1,"text":"Give me the Bills minus 3.5 unrelated words."},{"start":5,"text":"I will bet them at plus 2.5 as well."}]}
   self.assertEqual(self.q.declarations(ep),[])
+ def test_closing_card_current_not_historical(self):
+  ep={"source":"The Daily Juice","complete":True,"segments":[{"start":1,"text":"Last week we lost three games."},{"start":10,"text":"Today we discuss Boston against New York."},{"start":80,"text":"Our plays for today, Boston minus two against New York, Dallas plus three and a half against Chicago."},{"start":95,"text":"My name is Matt."}]}
+  rows=[x for x in self.q.declarations(ep) if x.get("cardEvidence")]
+  self.assertEqual([(x["alias"],x["line"]) for x in rows],[("Boston",-2),("Dallas",3.5)])
+  self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
+  ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
+  self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_card_requires_opponent_context(self):
+  pub=self.q.iso("2026-12-13T12:00:00Z")
+  e={"id":"1","competitions":[{"date":"2026-12-13T18:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
+  c={"alias":"Bills","cardEvidence":True,"sportConstraint":["NFL"],"sameDay":True}
+  self.assertIsNone(self.q.match(c,[("NFL",e,"url")],pub,pub))
+  self.assertIsNotNone(self.q.match(dict(c,cardContext="Buffalo Bills against Chicago Bears"),[("NFL",e,"url")],pub,pub))
 if __name__=="__main__":unittest.main()
