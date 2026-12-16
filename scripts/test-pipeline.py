@@ -177,4 +177,22 @@ class PipelineTests(unittest.TestCase):
   c={"alias":"Bills","cardEvidence":True,"sportConstraint":["NFL"],"sameDay":True}
   self.assertIsNone(self.q.match(c,[("NFL",e,"url")],pub,pub))
   self.assertIsNotNone(self.q.match(dict(c,cardContext="Buffalo Bills against Chicago Bears"),[("NFL",e,"url")],pub,pub))
+ def test_context_corroborated_fuzzy_alias(self):
+  pub=self.q.iso("2026-11-12T18:00:00Z")
+  e={"id":"1","competitions":[{"date":"2026-11-15T18:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Detroit Lions","name":"Lions"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
+  c={"alias":"lines","allowFuzzy":True,"sportConstraint":["NFL"],"localContext":"I came down to the Lions."}
+  self.assertIsNotNone(self.q.match(c,[("NFL",e,"url")],pub,pub))
+  self.assertIsNone(self.q.match(dict(c,localContext="Give me the lines."),[("NFL",e,"url")],pub,pub))
+  self.assertIsNone(self.q.match(dict(c,sportConstraint=[]),[("NFL",e,"url")],pub,pub))
+ def test_candidate_rejections(self):
+  self.assertEqual(self.q.candidate_rejection({"alias":"Jags","quotation":"I am NOT laying seven and a half."}),"conflicting_or_withdrawn_declaration")
+  self.assertEqual(self.q.candidate_rejection({"alias":"under in the SEC championship game"}),"malformed_team_or_market")
+  self.assertIsNone(self.q.candidate_rejection({"alias":"Boston Celtics","quotation":"Give me the Celtics plus two."}))
+ def test_forward_date_requires_matchup(self):
+  pub=self.q.iso("2026-11-25T04:42:48Z")
+  self.assertEqual(self.q.day_hint({"quotation":"Packers plus two and a half on Wednesday."},pub).isoformat(),"2026-11-25")
+  e={"id":"1","competitions":[{"date":"2026-11-25T23:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Green Bay Packers","name":"Packers"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
+  c={"alias":"Packers","sportConstraint":["NFL"],"requirePair":True,"targetDay":self.q.day_hint({"quotation":"Packers plus two and a half on Wednesday."},pub)}
+  self.assertIsNone(self.q.match(c,[("NFL",e,"url")],pub,pub))
+  self.assertIsNotNone(self.q.match(dict(c,pairContext="Packers against Bears"),[("NFL",e,"url")],pub,pub))
 if __name__=="__main__":unittest.main()
