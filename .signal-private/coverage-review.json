@@ -14,7 +14,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "episodes": 32,
-      "transcribed": 5,
+      "transcribed": 6,
       "review_flags": 32
     }
   },
@@ -889,10 +889,10 @@
       "date": "2026-11-06",
       "title": "Week 9 Picks and Preview",
       "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "review_leads": 0,
+      "linked_selection_count": 1,
+      "review_leads": 13,
       "flags": [
-        "transcript_missing_or_partial"
+        "full_context_review_pending"
       ]
     },
     {
@@ -1028,7 +1028,7 @@
       "date": "2026-11-13",
       "title": "NFL Week 10 Picks: Lions-Patriots, Bills-Jets, Packers-Vikings & More",
       "expected_announced_count": null,
-      "linked_selection_count": 3,
+      "linked_selection_count": 4,
       "review_leads": 16,
       "flags": [
         "full_context_review_pending",
@@ -1403,11 +1403,11 @@
       "date": "2026-12-04",
       "title": "NFL Week 13 Picks: Bears-Jaguars, 49ers-Giants, Seahawks-Cowboys & More",
       "expected_announced_count": null,
-      "linked_selection_count": 0,
+      "linked_selection_count": 1,
       "review_leads": 15,
       "flags": [
         "full_context_review_pending",
-        "selection_episode_without_linked_records"
+        "unresolved_evidence"
       ]
     },
     {

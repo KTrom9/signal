@@ -1481,9 +1481,10 @@
     "transcriptId": "2a033b1ddaa09a02d431fe09",
     "transcriptVersion": "2026-12-15T21:03:46.395502+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1657,9 +1658,60 @@
       }
     ],
     "reviewLeadCount": 15,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Commanders",
+        "opponentAlias": "Tennessee",
+        "market": "spreads",
+        "direction": null,
+        "line": -3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 132,
+        "quotation": "I'm going to take the commanders",
+        "context": "Commanders lay in three and a half as they travel to Tennessee | Um, I think, uh, I'm going to take the commanders here and I'm going to lay the points on the road",
+        "boomerPredictionEvidence": true
+      },
+      {
+        "alias": "Bangles",
+        "opponentAlias": "Browns",
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 639,
+        "quotation": "Give me the bangles",
+        "context": "Bangles lay in seven and a half against the Browns | Give me the bangles",
+        "boomerPredictionEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 14
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Bangles",
+        "opponentAlias": "Browns",
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 639,
+        "quotation": "Give me the bangles",
+        "context": "Bangles lay in seven and a half against the Browns | Give me the bangles",
+        "boomerPredictionEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:48:01.850804+00:00",
+    "autoVerifiedIds": [
+      "AUTO-2bd21caf9d18e4805636"
+    ]
   },
   "ddd4a7e8-7186-4515-ac9e-b5120060d466": {
     "source": "The Daily Juice",
@@ -13839,10 +13891,10 @@
     "transcriptId": "d36fb5c29796e1529bf87228",
     "transcriptVersion": "2026-12-15T21:56:54.899990+00:00",
     "state": "full_review_required",
-    "autoPrepared": 2,
+    "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
-    "boomerPredictionRevision": 1,
+    "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14023,10 +14075,7 @@
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "autoVerifiedIds": [
-      "AUTO-7e1ac81d7ea9f88504b8",
-      "AUTO-c3d7fefff5b797c21f72"
-    ]
+    "existingMatches": 2
   },
   "89d7925f-c96f-4469-bb5b-b4fe0072b851": {
     "source": "The Daily Juice",
@@ -15656,10 +15705,10 @@
     "transcriptId": "7f25c4163076c210d1300e7d",
     "transcriptVersion": "2026-12-15T23:40:26.613091+00:00",
     "state": "full_review_required",
-    "autoPrepared": 3,
+    "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
-    "boomerPredictionRevision": 1,
+    "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -15866,32 +15915,15 @@
         "quotation": "I'll take the Ravens",
         "context": "Panthers lay in two and a half against the Ravens | I'll take the Ravens over the Panthers",
         "boomerPredictionEvidence": true
-      },
-      {
-        "alias": "Jets",
-        "opponentAlias": "Chargers",
-        "market": "spreads",
-        "direction": null,
-        "line": 3.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 704,
-        "quotation": "I'm going to take the Jets",
-        "context": "The Chargers lay at three and a half against the Jets | I'm going to take the Jets here on the road",
-        "boomerPredictionEvidence": true
       }
     ],
-    "explicitCandidates": 3,
+    "explicitCandidates": 2,
     "scheduleCoverage": {
       "NFL": 17
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "autoVerifiedIds": [
-      "AUTO-b9f127be3fbba48b7bdb",
-      "AUTO-3660da009d1ae8255d32",
-      "AUTO-ecfdc16aa6d13c83af65"
-    ]
+    "existingMatches": 2,
+    "unresolvedCandidates": []
   },
   "q5b17PaEULY3BHMF1xJHYZ6AZ1nk6GD7": {
     "source": "Kickoff with Boomer and Valenti",
@@ -15903,7 +15935,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
-    "boomerPredictionRevision": 1,
+    "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -16095,10 +16127,10 @@
     "transcriptId": "62642c58059f7b9c3724b9f3",
     "transcriptVersion": "2026-12-16T02:55:13.431526+00:00",
     "state": "full_review_required",
-    "autoPrepared": 3,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 9,
-    "boomerPredictionRevision": 1,
+    "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -16297,6 +16329,19 @@
     "reviewResolutions": [],
     "declarations": [
       {
+        "alias": "Lions",
+        "opponentAlias": "Pats",
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 176,
+        "quotation": "give me the Lions",
+        "context": "Lions lay in two and a half against the Pats | Now look, their offense hasn't been great the last few weeks, but I'm with I just haven't seen quality football from the Patriots give me the Lions I think I think they can just wear them down",
+        "boomerPredictionEvidence": true
+      },
+      {
         "alias": "Saints",
         "opponentAlias": "Caroline",
         "market": "spreads",
@@ -16304,9 +16349,9 @@
         "line": -2.5,
         "quotedPrice": null,
         "reportedUnits": null,
-        "seconds": 526,
-        "quotation": "I'm gonna take the Saints",
-        "context": "Saints lay in two and a half against Caroline | This is the one division that has me upside down every week and I feel like I want to take the Saints here I feel like they're the better team now all of a sudden I thought that Bryce young got off to a great start and he looked like he was ready to turn the corner now of Sudden that team has got injuries that defense hasn't been the same I think I'm gonna take I think I'm gonna take the Saints",
+        "seconds": 537,
+        "quotation": "I'll take the Saints",
+        "context": "Saints lay in two and a half against Caroline | I have to I'm gonna go with you I'm gonna go with you not cuz I want to I just think it's the only I can't take Carolina on the road I don't like the way they're playing and only the way the offense is playing I'm with you, I'll take the Saints, that's disgusting",
         "boomerPredictionEvidence": true
       },
       {
@@ -16320,19 +16365,6 @@
         "seconds": 657,
         "quotation": "I'll take the Browns",
         "context": "Texans lay in four and a half, they go to take on the Browns | I'll take the Browns",
-        "boomerPredictionEvidence": true
-      },
-      {
-        "alias": "Dallas",
-        "opponentAlias": "Niners",
-        "market": "spreads",
-        "direction": null,
-        "line": 4.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 790,
-        "quotation": "I'm going to take the Cowboys",
-        "context": "Niners lay in four and a half in Dallas | I'm going to take the Cowboys",
         "boomerPredictionEvidence": true
       },
       {
@@ -16363,18 +16395,225 @@
         "line": -2.5,
         "quotedPrice": null,
         "reportedUnits": null,
-        "seconds": 526,
-        "quotation": "I'm gonna take the Saints",
-        "context": "Saints lay in two and a half against Caroline | This is the one division that has me upside down every week and I feel like I want to take the Saints here I feel like they're the better team now all of a sudden I thought that Bryce young got off to a great start and he looked like he was ready to turn the corner now of Sudden that team has got injuries that defense hasn't been the same I think I'm gonna take I think I'm gonna take the Saints",
+        "seconds": 537,
+        "quotation": "I'll take the Saints",
+        "context": "Saints lay in two and a half against Caroline | I have to I'm gonna go with you I'm gonna go with you not cuz I want to I just think it's the only I can't take Carolina on the road I don't like the way they're playing and only the way the offense is playing I'm with you, I'll take the Saints, that's disgusting",
         "boomerPredictionEvidence": true,
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "retryAfter": "2026-12-17T03:41:57.746062+00:00",
+    "existingMatches": 2,
+    "retryAfter": "2026-12-17T03:48:01.850804+00:00",
     "autoVerifiedIds": [
-      "AUTO-09cfeafa6d6d50b4d917",
-      "AUTO-b5bee60f57b4d9b36ee1",
-      "AUTO-73fe51fe2adc8d1480ef"
+      "AUTO-39186d6d3b5e3cd39a89"
+    ]
+  },
+  "c3T7wk4DRcgVpJSwfWir7NiC6Vkxx1Wn": {
+    "source": "Kickoff with Boomer and Valenti",
+    "date": "2026-11-06",
+    "title": "Week 9 Picks and Preview",
+    "transcriptId": "8500a389357b9a5ff9fe019b",
+    "transcriptVersion": "2026-12-16T03:48:00.587807+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 1,
+    "reviewedAt": null,
+    "candidateVersion": 9,
+    "boomerPredictionRevision": 2,
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 9,
+        "endIndex": 17,
+        "cueIndexes": [
+          12,
+          13
+        ],
+        "startSeconds": 23.96,
+        "endSeconds": 61.24,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 19,
+        "endIndex": 27,
+        "cueIndexes": [
+          22,
+          23
+        ],
+        "startSeconds": 64.12,
+        "endSeconds": 86.52,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 28,
+        "endIndex": 45,
+        "cueIndexes": [
+          31,
+          32,
+          39,
+          40,
+          41
+        ],
+        "startSeconds": 86.52,
+        "endSeconds": 173.44,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 46,
+        "endIndex": 54,
+        "cueIndexes": [
+          49,
+          50
+        ],
+        "startSeconds": 173.44,
+        "endSeconds": 205.54,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 61,
+        "endIndex": 78,
+        "cueIndexes": [
+          64,
+          65,
+          66,
+          67,
+          73,
+          74
+        ],
+        "startSeconds": 223.04,
+        "endSeconds": 281.76,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 81,
+        "endIndex": 89,
+        "cueIndexes": [
+          84,
+          85
+        ],
+        "startSeconds": 289.64,
+        "endSeconds": 320.32,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 109,
+        "endIndex": 117,
+        "cueIndexes": [
+          112,
+          113
+        ],
+        "startSeconds": 380.74,
+        "endSeconds": 419.78,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 152,
+        "endIndex": 160,
+        "cueIndexes": [
+          155,
+          156
+        ],
+        "startSeconds": 504.42,
+        "endSeconds": 518.1,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 193,
+        "endIndex": 209,
+        "cueIndexes": [
+          196,
+          197,
+          204,
+          205
+        ],
+        "startSeconds": 598.32,
+        "endSeconds": 674.88,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 213,
+        "endIndex": 228,
+        "cueIndexes": [
+          216,
+          217,
+          223,
+          224
+        ],
+        "startSeconds": 685.56,
+        "endSeconds": 783.76,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 241,
+        "endIndex": 249,
+        "cueIndexes": [
+          244,
+          245
+        ],
+        "startSeconds": 822.68,
+        "endSeconds": 851.8,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 258,
+        "endIndex": 267,
+        "cueIndexes": [
+          261,
+          262,
+          263
+        ],
+        "startSeconds": 889.88,
+        "endSeconds": 924.14,
+        "status": "candidate_only_context_review_required"
+      },
+      {
+        "startIndex": 270,
+        "endIndex": 285,
+        "cueIndexes": [
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          280,
+          281
+        ],
+        "startSeconds": 933.2,
+        "endSeconds": 996.7,
+        "status": "candidate_only_context_review_required"
+      }
+    ],
+    "reviewLeadCount": 13,
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Broncos",
+        "opponentAlias": "Panthers",
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 510,
+        "quotation": "I'm taking the Broncos",
+        "context": "Broncos lay in two and a half at the Panthers | I'm taking the Broncos",
+        "boomerPredictionEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 15,
+      "NCAAF": 122,
+      "NBA": 65,
+      "NCAAB": 516,
+      "NHL": 64,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-b54ff7324e471adb4be4"
     ]
   }
 }
