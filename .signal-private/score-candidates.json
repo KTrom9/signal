@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T03:09:00.948537+00:00",
+  "checkedAt": "2026-12-16T03:35:50.194016+00:00",
   "candidates": {
     "AUTO-d8a39d749889bd3e53bf": {
       "id": "AUTO-d8a39d749889bd3e53bf",
@@ -552,6 +552,137 @@
       "result": "Loss",
       "eventId": "401873023",
       "scoreUrl": "https://www.espn.com/nfl/game/_/gameId/401873023/panthers-packers",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-3cc9eee59b3a0bebe33e": {
+      "id": "AUTO-3cc9eee59b3a0bebe33e",
+      "gameDate": "2026-11-28",
+      "score": 10.0,
+      "opponentScore": 45.0,
+      "result": "Loss",
+      "eventId": "401858543",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858543/usc-ucla",
+      "status": "independent_score_candidate",
+      "observed": 55.0
+    },
+    "AUTO-4f2ad966a94c594e1dbe": {
+      "id": "AUTO-4f2ad966a94c594e1dbe",
+      "gameDate": "2026-11-28",
+      "score": 14.0,
+      "opponentScore": 34.0,
+      "result": "Loss",
+      "eventId": "401864548",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401864548/nevada-unlv",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-d93701e56b64ad715585": {
+      "id": "AUTO-d93701e56b64ad715585",
+      "gameDate": "2026-11-21",
+      "score": 24.0,
+      "opponentScore": 27.0,
+      "result": "Loss",
+      "eventId": "401858535",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858535/indiana-washington",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-33668b99be23c8b3daa8": {
+      "id": "AUTO-33668b99be23c8b3daa8",
+      "gameDate": "2026-11-21",
+      "score": 17.0,
+      "opponentScore": 38.0,
+      "result": "Loss",
+      "eventId": "401856872",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401856872/utah-tcu",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-2f450c0f03b04ce326f9": {
+      "id": "AUTO-2f450c0f03b04ce326f9",
+      "gameDate": "2026-11-14",
+      "score": 22.0,
+      "opponentScore": 46.0,
+      "result": "Loss",
+      "eventId": "401861967",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401861967/james-madison-uconn",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-691ab1ac4e86dec42d3d": {
+      "id": "AUTO-691ab1ac4e86dec42d3d",
+      "gameDate": "2026-11-14",
+      "score": 21.0,
+      "opponentScore": 22.0,
+      "result": "Loss",
+      "eventId": "401856885",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401856885/texas-lsu",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-d866d45bdfa9e5f70f85": {
+      "id": "AUTO-d866d45bdfa9e5f70f85",
+      "gameDate": "2026-11-07",
+      "score": 24.0,
+      "opponentScore": 10.0,
+      "result": "Win",
+      "eventId": "401858513",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858513/iowa-northwestern",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-b72a0c1fdc0307724c1f": {
+      "id": "AUTO-b72a0c1fdc0307724c1f",
+      "gameDate": "2026-11-07",
+      "score": 42.0,
+      "opponentScore": 7.0,
+      "result": "Win",
+      "eventId": "401856741",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401856741/georgia-ole-miss",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-827e3c7c0df45c4f31d1": {
+      "id": "AUTO-827e3c7c0df45c4f31d1",
+      "gameDate": "2026-11-07",
+      "score": 28.0,
+      "opponentScore": 41.0,
+      "result": "Loss",
+      "eventId": "401858514",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858514/oregon-ohio-state",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-1620289d39865946bae0": {
+      "id": "AUTO-1620289d39865946bae0",
+      "gameDate": "2026-11-07",
+      "score": 20.0,
+      "opponentScore": 34.0,
+      "result": "Loss",
+      "eventId": "401856743",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401856743/texas-missouri",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-191d48043158b4d39f1c": {
+      "id": "AUTO-191d48043158b4d39f1c",
+      "gameDate": "2026-10-17",
+      "score": 15.0,
+      "opponentScore": 19.0,
+      "result": "Loss",
+      "eventId": "401858488",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858488/ohio-state-indiana",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-c22c04d1ba0a5385cc03": {
+      "id": "AUTO-c22c04d1ba0a5385cc03",
+      "gameDate": "2026-10-17",
+      "score": 49.0,
+      "opponentScore": 22.0,
+      "result": "Win",
+      "eventId": "401869957",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401869957/georgia-st-james-madison",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-3b6f5ef7eedde1d2c678": {
+      "id": "AUTO-3b6f5ef7eedde1d2c678",
+      "gameDate": "2026-10-17",
+      "score": 17.0,
+      "opponentScore": 7.0,
+      "result": "Win",
+      "eventId": "401858494",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858494/wisconsin-ucla",
       "status": "independent_score_candidate"
     }
   },

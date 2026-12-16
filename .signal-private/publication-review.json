@@ -525,9 +525,10 @@
     "transcriptId": "09a0c7a6ae68502471cd50b7",
     "transcriptVersion": "2026-12-15T20:58:28.302690+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -593,9 +594,83 @@
       }
     ],
     "reviewLeadCount": 4,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Indiana",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 858,
+        "quotation": "Indiana laying seven and a half here on the road against Washington.",
+        "context": ", we're going with Houston, West Virginia over. That's the first half, by the way, that that is not on the graphic. It's Houston, West Virginia, first half over, not game over first half over thirty five and a half. Indiana laying seven and a half here on the road against Washington. TCU catching nine and a half at home against Utah. And the play market pick of the day is Nebraska at home, catching three and a half up against Ohio State. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "TCU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 9.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 864,
+        "quotation": "TCU catching nine and a half at home against Utah.",
+        "context": ", we're going with Houston, West Virginia over. That's the first half, by the way, that that is not on the graphic. It's Houston, West Virginia, first half over, not game over first half over thirty five and a half. Indiana laying seven and a half here on the road against Washington. TCU catching nine and a half at home against Utah. And the play market pick of the day is Nebraska at home, catching three and a half up against Ohio State. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "play market pick of the day is Nebraska at home",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 868,
+        "quotation": "And the play market pick of the day is Nebraska at home, catching three and a half up against Ohio State.",
+        "context": ", we're going with Houston, West Virginia over. That's the first half, by the way, that that is not on the graphic. It's Houston, West Virginia, first half over, not game over first half over thirty five and a half. Indiana laying seven and a half here on the road against Washington. TCU catching nine and a half at home against Utah. And the play market pick of the day is Nebraska at home, catching three and a half up against Ohio State. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 11,
+      "NCAAF": 58,
+      "NBA": 13,
+      "NCAAB": 99,
+      "NHL": 19,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "rejectedCandidates": [
+      {
+        "alias": "play market pick of the day is Nebraska at home",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 868,
+        "quotation": "And the play market pick of the day is Nebraska at home, catching three and a half up against Ohio State.",
+        "context": ", we're going with Houston, West Virginia over. That's the first half, by the way, that that is not on the graphic. It's Houston, West Virginia, first half over, not game over first half over thirty five and a half. Indiana laying seven and a half here on the road against Washington. TCU catching nine and a half at home against Utah. And the play market pick of the day is Nebraska at home, catching three and a half up against Ohio State. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true,
+        "reason": "malformed_team_or_market"
+      }
+    ],
+    "autoVerifiedIds": [
+      "AUTO-d93701e56b64ad715585",
+      "AUTO-33668b99be23c8b3daa8"
+    ]
   },
   "94ebfb66-5ef2-44c8-a246-b5180112d67e": {
     "source": "Sharp or Square",
@@ -1174,10 +1249,11 @@
     "transcriptId": "2936795f544ca9546511608c",
     "transcriptVersion": "2026-12-15T20:58:28.926915+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
     "candidateVersion": 9,
     "conversationalRevision": 1,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1274,23 +1350,26 @@
         "line": -4.5,
         "quotedPrice": null,
         "reportedUnits": null,
-        "seconds": 502,
-        "quotation": "I like JMU minus four and a half here.",
-        "context": "I'm going to lay it. I think if Texas, if LSU wins, I don't think LSU is going to have to worry too much about what's going on here. I think LSU gets a big W, and I think they potentially blow out Texas and have some payback on their minds for what happened. I like JMU minus four and a half here. Sorry, LSU rather. Four and a half here at home against Texas.",
-        "conversationalEvidence": true
-      }
-    ],
-    "explicitCandidates": 1,
-    "scheduleCoverage": {
-      "NFL": 12,
-      "NCAAF": 56,
-      "NBA": 14,
-      "NCAAB": 115,
-      "NHL": 19,
-      "MLB": 0
-    },
-    "evaluationComplete": true,
-    "unresolvedCandidates": [
+        "seconds": 724,
+        "quotation": "JMU laying four and a half points.",
+        "context": " Amanda Nunes to get a W to win her fight against Kayla Harrison. JMU laying four and a half points. James Madison to get a win. LSU laying four and a half points at home, looking for them to win in cover today. And SMU is laying just one today. We've got three favorites that we're going to ride one dog in the fight game coming up. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "LSU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 728,
+        "quotation": "LSU laying four and a half points at home",
+        "context": " Amanda Nunes to get a W to win her fight against Kayla Harrison. JMU laying four and a half points. James Madison to get a win. LSU laying four and a half points at home, looking for them to win in cover today. And SMU is laying just one today. We've got three favorites that we're going to ride one dog in the fight game coming up. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
       {
         "alias": "JMU",
         "opponentAlias": null,
@@ -1302,11 +1381,25 @@
         "seconds": 502,
         "quotation": "I like JMU minus four and a half here.",
         "context": "I'm going to lay it. I think if Texas, if LSU wins, I don't think LSU is going to have to worry too much about what's going on here. I think LSU gets a big W, and I think they potentially blow out Texas and have some payback on their minds for what happened. I like JMU minus four and a half here. Sorry, LSU rather. Four and a half here at home against Texas.",
-        "conversationalEvidence": true,
-        "reason": "no_unique_context_supported_event"
+        "conversationalEvidence": true
       }
     ],
-    "retryAfter": "2026-12-17T03:08:39.206609+00:00"
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 12,
+      "NCAAF": 56,
+      "NBA": 14,
+      "NCAAB": 115,
+      "NHL": 19,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "duplicateCandidateCount": 1,
+    "autoVerifiedIds": [
+      "AUTO-2f450c0f03b04ce326f9",
+      "AUTO-691ab1ac4e86dec42d3d"
+    ]
   },
   "fFJOXZSbiKF2i6FV4YLQegb7yZcfHw3a": {
     "source": "Kickoff with Boomer and Valenti",
@@ -6554,9 +6647,10 @@
     "transcriptId": "b9cfd25a374c08cf0656abe1",
     "transcriptVersion": "2026-12-15T20:58:27.431859+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6640,6 +6734,21 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [
+      {
+        "transcriptVersion": "2026-12-15T20:58:27.431859+00:00",
+        "alias": "Wake Forest",
+        "seconds": 777,
+        "market": "moneyline",
+        "line": null,
+        "direction": null,
+        "quotation": "But I will take Wake Forest on the money line.",
+        "status": "already_recorded",
+        "selectionId": "AUTO-d4699af7f16051ac9529",
+        "reason": "Identical transcript timestamp, team, market and quotation already in the stored record; not an additional selection. Original official-selection attribution remains subject to full-card review.",
+        "reviewedBy": "contextual reconciliation"
+      }
+    ],
     "declarations": [
       {
         "alias": "Wake Forest",
@@ -6702,20 +6811,34 @@
         "quotation": "the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday.",
         "context": "Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today. We are pausing that for the foreseeable future.",
         "cardEvidence": true
+      },
+      {
+        "alias": "under in the SEC championship game in Wake Forest",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1080,
+        "quotation": "the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday.",
+        "context": ", we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
       }
     ],
-    "explicitCandidates": 5,
+    "explicitCandidates": 6,
     "scheduleCoverage": {
-      "NFL": 0,
+      "NFL": 12,
       "NCAAF": 5,
-      "NBA": 2,
-      "NCAAB": 121,
-      "NHL": 12,
+      "NBA": 9,
+      "NCAAB": 162,
+      "NHL": 18,
       "MLB": 0
     },
     "evaluationComplete": true,
+    "existingMatches": 4,
     "unresolvedCandidates": [],
-    "existingMatches": 2,
     "rejectedCandidates": [
       {
         "alias": "under in the SEC championship game in Wake Forest",
@@ -6730,24 +6853,21 @@
         "context": "Deposit $ 10 and you will receive a $ 25 gift. excuse me, dollar bonus. Our plays for today, we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. A reminder, there is no Discord channel chat coming up here for today. We are pausing that for the foreseeable future.",
         "cardEvidence": true,
         "reason": "malformed_team_or_market"
-      }
-    ],
-    "autoVerifiedIds": [
-      "AUTO-b6708d4c51de9458b747"
-    ],
-    "reviewResolutions": [
+      },
       {
-        "transcriptVersion": "2026-12-15T20:58:27.431859+00:00",
-        "alias": "Wake Forest",
-        "seconds": 777,
-        "market": "moneyline",
-        "line": null,
+        "alias": "under in the SEC championship game in Wake Forest",
+        "opponentAlias": null,
+        "market": "spreads",
         "direction": null,
-        "quotation": "But I will take Wake Forest on the money line.",
-        "status": "already_recorded",
-        "selectionId": "AUTO-d4699af7f16051ac9529",
-        "reason": "Identical transcript timestamp, team, market and quotation already in the stored record; not an additional selection. Original official-selection attribution remains subject to full-card review.",
-        "reviewedBy": "contextual reconciliation"
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1080,
+        "quotation": "the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday.",
+        "context": ", we're going to Creighton Blue Jays on the money line. We're taking the under in the Big Ten championship game, the under in the SEC championship game in Wake Forest at plus three and a half for us here on a Saturday. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true,
+        "reason": "malformed_team_or_market"
       }
     ]
   },
@@ -7491,9 +7611,10 @@
     "transcriptId": "e32ba40362c9deab6bddb3f5",
     "transcriptVersion": "2026-12-15T20:58:27.941027+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 2,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7569,9 +7690,52 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "USC",
+        "opponentAlias": "UCLA",
+        "market": "totals",
+        "direction": "under",
+        "line": 46.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 684,
+        "quotation": "we're going with the under 46.5 for USC and UCLA.",
+        "context": ", we're going with the under 46.5 for USC and UCLA. Missouri on the money line as a hedge, but also I think Missouri is going to win against Oklahoma. Nevada catching 5.5 from UNLV in the fight for the Red Cannon game. Nevada plus 5.5 at minus 110. And the under for Ohio State in Michigan, under 37.5. That's going to be a rock fight there. between two quarterbacks who were somewhat inexperienced. Ohio State Michigan under 37 and a half. So ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "Nevada",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.5,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 700,
+        "quotation": "Nevada plus 5.5 at minus 110.",
+        "context": ", we're going with the under 46.5 for USC and UCLA. Missouri on the money line as a hedge, but also I think Missouri is going to win against Oklahoma. Nevada catching 5.5 from UNLV in the fight for the Red Cannon game. Nevada plus 5.5 at minus 110. And the under for Ohio State in Michigan, under 37.5. That's going to be a rock fight there. between two quarterbacks who were somewhat inexperienced. Ohio State Michigan under 37 and a half. So ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NFL": 10,
+      "NCAAF": 53,
+      "NBA": 15,
+      "NCAAB": 126,
+      "NHL": 15,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-3cc9eee59b3a0bebe33e",
+      "AUTO-4f2ad966a94c594e1dbe"
+    ]
   },
   "95c6ea5b-94fe-4897-b4d0-b51b005fb758": {
     "source": "The Daily Juice",
@@ -7999,6 +8163,7 @@
     "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8091,6 +8256,7 @@
       }
     ],
     "reviewLeadCount": 5,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Giants",
@@ -8109,26 +8275,57 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -2,
+        "line": -2.0,
         "quotedPrice": -110,
         "reportedUnits": null,
         "seconds": 672,
         "quotation": "Give me the Texans minus two at minus 110.",
         "context": "CJ Stroud has played very well this year. Nico Collins has played really well this year, even with that defense for Pittsburgh. I'll lay the two points. Give me the Texans minus two at minus 110. And I am going to give. You a teaser."
+      },
+      {
+        "alias": "Texans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 908,
+        "quotation": "Texans laying two against the against the Steelers on the road following the road favorite trend and Denver laying 11 tees with Detroit at minus a half a point.",
+        "context": ", four of them. I've got nine at least. I got a full card. I'll give you guys coming up in the live stream with Debro and I at noon Eastern time. But Packers minus three and a half in the first half on the road against the Saints. Giants plus four and a half in the first half up against the 49ers. Texans laying two against the against the Steelers on the road following the road favorite trend and Denver laying 11 tees with Detroit at minus a half a point. here for them up against the Falcons, Denver at home against the Miami Dolphins. Should be a really fun live show coming up at noon Eastern with Debro and myself. A lot of betting opportunities, a lot of picks and plays coming at you guys later on today. Hope to see you on the Betting Pros YouTube channel at noon Eastern time. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
       }
     ],
-    "explicitCandidates": 2,
+    "explicitCandidates": 3,
     "scheduleCoverage": {
-      "NFL": 12,
+      "NFL": 13,
       "NCAAF": 0,
-      "NBA": 7,
-      "NCAAB": 41,
-      "NHL": 6,
+      "NBA": 11,
+      "NCAAB": 61,
+      "NHL": 10,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "unresolvedCandidates": [
+      {
+        "alias": "Texans",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 908,
+        "quotation": "Texans laying two against the against the Steelers on the road following the road favorite trend and Denver laying 11 tees with Detroit at minus a half a point.",
+        "context": ", four of them. I've got nine at least. I got a full card. I'll give you guys coming up in the live stream with Debro and I at noon Eastern time. But Packers minus three and a half in the first half on the road against the Saints. Giants plus four and a half in the first half up against the 49ers. Texans laying two against the against the Steelers on the road following the road favorite trend and Denver laying 11 tees with Detroit at minus a half a point. here for them up against the Falcons, Denver at home against the Miami Dolphins. Should be a really fun live show coming up at noon Eastern with Debro and myself. A lot of betting opportunities, a lot of picks and plays coming at you guys later on today. Hope to see you on the Betting Pros YouTube channel at noon Eastern time. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "retryAfter": "2026-12-17T03:35:39.971469+00:00"
   },
   "59084268-ac5e-4782-b341-b4fd0018de8c": {
     "source": "Sharp or Square",
@@ -12255,9 +12452,10 @@
     "transcriptId": "b5119d381479f6c2ca8c9d2f",
     "transcriptVersion": "2026-12-15T21:53:00.085492+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 3,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -12338,9 +12536,67 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Indiana",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 650,
+        "quotation": "we're going Indiana plus three and a half",
+        "context": ", we're going Indiana plus three and a half, James Madison minus eight and a half, UCLA minus two and a half, and the Polymarket pick of the day is West Virginia, Cincinnati, first quarter over 13 and a half. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "James Madison",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -8.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 654,
+        "quotation": "James Madison minus eight and a half",
+        "context": ", we're going Indiana plus three and a half, James Madison minus eight and a half, UCLA minus two and a half, and the Polymarket pick of the day is West Virginia, Cincinnati, first quarter over 13 and a half. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "UCLA",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 654,
+        "quotation": "UCLA minus two and a half",
+        "context": ", we're going Indiana plus three and a half, James Madison minus eight and a half, UCLA minus two and a half, and the Polymarket pick of the day is West Virginia, Cincinnati, first quarter over 13 and a half. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NFL": 12,
+      "NCAAF": 52,
+      "NBA": 0,
+      "NCAAB": 0,
+      "NHL": 16,
+      "MLB": 2
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-191d48043158b4d39f1c",
+      "AUTO-c22c04d1ba0a5385cc03",
+      "AUTO-3b6f5ef7eedde1d2c678"
+    ]
   },
   "89c7dd4a-4c4d-406e-8628-b4fe0136c336": {
     "source": "Sharp or Square",
@@ -14622,9 +14878,10 @@
     "transcriptId": "fd92373b796da11e4b3beeae",
     "transcriptVersion": "2026-12-15T21:52:58.753004+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 4,
     "reviewedAt": null,
     "candidateVersion": 9,
+    "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14709,9 +14966,96 @@
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [],
-    "explicitCandidates": 0,
-    "evaluationComplete": true
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "Iowa",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 620,
+        "quotation": "We're going Iowa minus two and a half at home.",
+        "context": " on a Saturday. We're going Iowa minus two and a half at home. Big game for the Hawkeyes against Northwestern. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "Georgia",
+        "opponentAlias": "Ole Miss",
+        "market": "spreads",
+        "direction": null,
+        "line": -3.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 627,
+        "quotation": "Georgia on the road at Ole Miss laying three and a half.",
+        "context": " on a Saturday. We're going Iowa minus two and a half at home. Big game for the Hawkeyes against Northwestern. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "Ohio State",
+        "opponentAlias": "Oregon",
+        "market": "spreads",
+        "direction": null,
+        "line": -7.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 631,
+        "quotation": "Ohio State at home against Oregon. laying seven and a half",
+        "context": " on a Saturday. We're going Iowa minus two and a half at home. Big game for the Hawkeyes against Northwestern. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "Missouri",
+        "opponentAlias": "Texas",
+        "market": "spreads",
+        "direction": null,
+        "line": 3.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 635,
+        "quotation": "and Missouri at home against Texas, catching three",
+        "context": " on a Saturday. We're going Iowa minus two and a half at home. Big game for the Hawkeyes against Northwestern. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      },
+      {
+        "alias": "Missouri",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 3.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 639,
+        "quotation": "Missouri plus three.",
+        "context": " on a Saturday. We're going Iowa minus two and a half at home. Big game for the Hawkeyes against Northwestern. Georgia on the road at Ole Miss laying three and a half. Ohio State at home against Oregon. laying seven and a half, and Missouri at home against Texas, catching three, Missouri plus three. ",
+        "cardEvidence": true,
+        "weekendCardEvidence": true
+      }
+    ],
+    "explicitCandidates": 5,
+    "scheduleCoverage": {
+      "NFL": 13,
+      "NCAAF": 51,
+      "NBA": 14,
+      "NCAAB": 97,
+      "NHL": 18,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "autoVerifiedIds": [
+      "AUTO-d866d45bdfa9e5f70f85",
+      "AUTO-b72a0c1fdc0307724c1f",
+      "AUTO-827e3c7c0df45c4f31d1",
+      "AUTO-1620289d39865946bae0"
+    ]
   },
   "5b89e66e-f3b2-4f24-a26d-b4f100525335": {
     "source": "The Daily Juice",
