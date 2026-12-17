@@ -203,7 +203,7 @@ jobs:
       - name: Publish current podcast coverage status
         if: ${{ always() && !cancelled() }}
         env:
-          SIGNAL_RUN_FAILED: ${{ failure() }}
+          SIGNAL_RUN_FAILED: ${{ job.status == 'failure' && 'true' || 'false' }}
         run: python /tmp/signal-pipeline/podcast-health.py publish
       - name: Audit transcript retention eligibility without deletion
         if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
