@@ -1378,7 +1378,7 @@
       "guid": "VISOPmZMlgOwdN5kMSIX28rjlHj89dQI",
       "eligible": true,
       "priority": 1,
-      "state": "queued",
+      "state": "partial",
       "transcriptLinks": [],
       "lastAttempt": "2026-12-16T02:44:53.282026+00:00"
     },
@@ -16812,7 +16812,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "2e428c10c38de5e55c4711be": {
       "transcriptLinks": [
@@ -16852,7 +16852,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "8d01538af80c6d94038c160f": {
       "transcriptLinks": [
@@ -16892,7 +16892,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "bdd33beac72f221f15dfa91b": {
       "transcriptLinks": [
@@ -16932,7 +16932,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "13322415d824b1328bad4d8b": {
       "transcriptLinks": [
@@ -16972,7 +16972,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "7ad50948c8948d81161d8274": {
       "transcriptLinks": [
@@ -17012,7 +17012,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "907902aa6e3920301138adae": {
       "transcriptLinks": [
@@ -17052,7 +17052,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "bb7932c682c57535fe6c7473": {
       "transcriptLinks": [
@@ -17092,7 +17092,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "transcribed"
     },
     "8885987f9209db2fb003c6a9": {
       "transcriptLinks": [
@@ -17840,7 +17840,7 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 58,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -17848,7 +17848,7 @@
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 32,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
@@ -17856,7 +17856,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 32,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -17864,7 +17864,7 @@
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 410,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -17872,7 +17872,7 @@
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 18,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -17880,7 +17880,7 @@
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 25,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -17888,7 +17888,7 @@
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 3,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -17896,7 +17896,7 @@
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 1,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -17904,7 +17904,7 @@
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 1,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
@@ -17912,7 +17912,7 @@
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 24,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -17920,7 +17920,7 @@
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 27,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -17928,7 +17928,7 @@
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:37:40.215688+00:00",
+      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
       "discovered": 1,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,

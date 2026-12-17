@@ -1,0 +1,5073 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a49f2b46-8049-4051-8047-b513018457fe/transcript?format=SubRip&t=1796189050",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a49f2b46-8049-4051-8047-b513018457fe/transcript?format=WebVTT&t=1796189050",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a49f2b46-8049-4051-8047-b513018457fe/transcript?format=TextWithTimestamps&t=1796189050",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a49f2b46-8049-4051-8047-b513018457fe/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "13322415d824b1328bad4d8b",
+  "title": "BBOC 6th Gear | Conference Championship Weekend",
+  "publishedAt": "2026-12-02T06:55:00+00:00",
+  "date": "2026-12-02",
+  "source": "Big Bets On Campus",
+  "sourceUrl": "https://omny.fm/shows/big-bets-on-campus/bboc-6th-gear-conference-championship-weekend",
+  "audioUrl": "https://podtrac.com/pts/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/61403825-97cd-4547-b4f2-b3ec011d3f83/a49f2b46-8049-4051-8047-b513018457fe/audio.mp3?utm_source=Podcast&in_playlist=b96a4573-5dc1-4181-add2-b3ec011d3f8a",
+  "guid": "a49f2b46-8049-4051-8047-b513018457fe",
+  "eligible": true,
+  "priority": 0,
+  "registeredSource": true,
+  "sourcePlatform": "Podcast",
+  "registeredHosts": [
+    "Stuckey",
+    "Collin Wilson"
+  ],
+  "metadataRelevant": true,
+  "metadataOnly": false,
+  "publisherOnly": true,
+  "state": "queued",
+  "transcribedAt": "2026-12-17T11:39:06.408144+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a49f2b46-8049-4051-8047-b513018457fe/transcript?format=SubRip&t=1796189050",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 3082,
+  "segments": [
+    {
+      "start": 0.27,
+      "end": 12.0,
+      "text": "Speaker 1: The Big Bets on Campus Podcast. Podcast. Podcast. All right,"
+    },
+    {
+      "start": 12.24,
+      "end": 14.66,
+      "text": "Speaker 1: here we go. 15, 20, 25, 30, 35, 40, 45, 50."
+    },
+    {
+      "start": 14.66,
+      "end": 33.72,
+      "text": "Speaker 1: And the kick is blocked. To the corner on the"
+    },
+    {
+      "start": 33.82,
+      "end": 34.26,
+      "text": "Speaker 1: end zone!"
+    },
+    {
+      "start": 34.32,
+      "end": 40.06,
+      "text": "Speaker 2: Can you believe that? They're not going to keep him"
+    },
+    {
+      "start": 40.18,
+      "end": 41.8,
+      "text": "Speaker 2: off the field tonight!"
+    },
+    {
+      "start": 41.86,
+      "end": 43.94,
+      "text": "Speaker 1: Holy cow! It's not the size of the dog in"
+    },
+    {
+      "start": 44.02,
+      "end": 47.56,
+      "text": "Speaker 1: the fight. It's the size of the fight in the dog."
+    },
+    {
+      "start": 48.12,
+      "end": 50.32,
+      "text": "Speaker 1: Welcome to the Big Bets on Campus podcast. I'm your host,"
+    },
+    {
+      "start": 50.36,
+      "end": 53.42,
+      "text": "Speaker 1: Mike Calabrese, joined as always by Duck. This is the"
+    },
+    {
+      "start": 53.479,
+      "end": 56.55,
+      "text": "Speaker 1: sixth year we're going to hit every single G6 conference"
+    },
+    {
+      "start": 56.62,
+      "end": 59.49,
+      "text": "Speaker 1: title bout. And you can also tune in for Colin"
+    },
+    {
+      "start": 59.61,
+      "end": 62.27,
+      "text": "Speaker 1: and Stuck, who are going to walk through all 10"
+    },
+    {
+      "start": 62.27,
+      "end": 66.48,
+      "text": "Speaker 1: of the conference championships here. Regular season's now behind us, Duck,"
+    },
+    {
+      "start": 66.66,
+      "end": 69.5,
+      "text": "Speaker 1: and that also means that the coaching carousel is heating up."
+    },
+    {
+      "start": 69.56,
+      "end": 71.7,
+      "text": "Speaker 1: And in lieu of guys naming dudes, we're going to"
+    },
+    {
+      "start": 71.72,
+      "end": 75.28,
+      "text": "Speaker 1: do a few farewells to our G6 supercoaches, Jason Eck"
+    },
+    {
+      "start": 75.459,
+      "end": 78.5,
+      "text": "Speaker 1: off to Dallas-Fort Worth to coach up the Horned Frogs,"
+    },
+    {
+      "start": 78.53999999999999,
+      "end": 82.199,
+      "text": "Speaker 1: Jeff Traylor to Waco to coach up Baylor, Lance Taylor"
+    },
+    {
+      "start": 82.34,
+      "end": 85.399,
+      "text": "Speaker 1: to Maryland. And then that kind of leaves G.J. Kinney"
+    },
+    {
+      "start": 85.53999999999999,
+      "end": 87.42,
+      "text": "Speaker 1: as of recording. He hasn't made a move yet, but"
+    },
+    {
+      "start": 87.44,
+      "end": 91.72,
+      "text": "Speaker 1: that UTSA job's open, Cincinnati, you know, the Florida State"
+    },
+    {
+      "start": 91.84,
+      "end": 94.479,
+      "text": "Speaker 1: OC job, maybe a package deal with Brad Jackson moving"
+    },
+    {
+      "start": 94.52000000000001,
+      "end": 96.38,
+      "text": "Speaker 1: in there. And the last thing I want to kind"
+    },
+    {
+      "start": 96.4,
+      "end": 99.24000000000001,
+      "text": "Speaker 1: of highlight, I love that more teams are doing this."
+    },
+    {
+      "start": 99.28,
+      "end": 101.979,
+      "text": "Speaker 1: We've seen it from the FCS to FBF's ranks, but"
+    },
+    {
+      "start": 102.22,
+      "end": 106.16,
+      "text": "Speaker 1: New Mexico State hiring Colorado State Pueblo's Phillip Vigil, a"
+    },
+    {
+      "start": 106.2,
+      "end": 108.56,
+      "text": "Speaker 1: guy who just knows how to win. I think it's"
+    },
+    {
+      "start": 108.64,
+      "end": 111.05,
+      "text": "Speaker 1: nice to see that these guys getting these opportunities to"
+    },
+    {
+      "start": 111.12,
+      "end": 114.91,
+      "text": "Speaker 1: jump up from D2, D3, There's a lot of innovators,"
+    },
+    {
+      "start": 115.00999999999999,
+      "end": 116.94,
+      "text": "Speaker 1: but at the end of the day, it really comes"
+    },
+    {
+      "start": 117.0,
+      "end": 120.68,
+      "text": "Speaker 1: down to your organizational skills and really, arguably, the kind"
+    },
+    {
+      "start": 120.72,
+      "end": 122.76,
+      "text": "Speaker 1: of coordinator hires that you make, particularly if you're not"
+    },
+    {
+      "start": 122.78,
+      "end": 125.2,
+      "text": "Speaker 1: a play caller yourself. I think that's what will probably"
+    },
+    {
+      "start": 125.22,
+      "end": 130.56,
+      "text": "Speaker 1: end up directing X new regime with TCU, either to"
+    },
+    {
+      "start": 130.62,
+      "end": 133.88,
+      "text": "Speaker 1: success or failure. How good are you at recruiting coaches"
+    },
+    {
+      "start": 133.94,
+      "end": 138.579,
+      "text": "Speaker 1: specifically and spending that money wisely? But, Duck, any closing words,"
+    },
+    {
+      "start": 138.62,
+      "end": 143.48,
+      "text": "Speaker 1: some words of farewell to these coaches that We really, honestly,"
+    },
+    {
+      "start": 143.5,
+      "end": 146.32,
+      "text": "Speaker 1: it made this season so much more fun with the"
+    },
+    {
+      "start": 146.34,
+      "end": 149.25,
+      "text": "Speaker 1: quality of coaching. It was nice in this last two,"
+    },
+    {
+      "start": 149.37,
+      "end": 153.649,
+      "text": "Speaker 1: three-year run where New Mexico was suddenly competent. I'm going"
+    },
+    {
+      "start": 153.66899999999998,
+      "end": 156.99,
+      "text": "Speaker 1: to be honest. I'm sad to see Eck leave New Mexico,"
+    },
+    {
+      "start": 157.03,
+      "end": 158.32999999999998,
+      "text": "Speaker 1: but it was always a pipe dream to keep him"
+    },
+    {
+      "start": 158.35,
+      "end": 160.51,
+      "text": "Speaker 1: there in Albuquerque. Yeah."
+    },
+    {
+      "start": 161.13,
+      "end": 164.25,
+      "text": "Speaker 2: Jason Eck has pulled the right levers everywhere that he's coached,"
+    },
+    {
+      "start": 164.31,
+      "end": 168.88,
+      "text": "Speaker 2: and he's bounced around so many different places in during"
+    },
+    {
+      "start": 168.91899999999998,
+      "end": 172.2,
+      "text": "Speaker 2: his time as a coordinator from South Dakota State to"
+    },
+    {
+      "start": 173.0,
+      "end": 177.94,
+      "text": "Speaker 2: Minnesota State, Mankato, to head coach at Idaho, and everywhere"
+    },
+    {
+      "start": 178.0,
+      "end": 180.97,
+      "text": "Speaker 2: he's gone, he's done all the right things. I think"
+    },
+    {
+      "start": 181.03,
+      "end": 184.63,
+      "text": "Speaker 2: the TCU fit, I thought, was interesting. It just seems"
+    },
+    {
+      "start": 184.669,
+      "end": 188.17,
+      "text": "Speaker 2: like Jason Eck is a guy who should be coaching"
+    },
+    {
+      "start": 188.23,
+      "end": 191.25,
+      "text": "Speaker 2: a run-oriented team in the cold, and I would have"
+    },
+    {
+      "start": 191.27,
+      "end": 194.459,
+      "text": "Speaker 2: suspected him to maybe hold out for a Big Ten job,"
+    },
+    {
+      "start": 194.54,
+      "end": 198.59,
+      "text": "Speaker 2: but I'm sure he'll win there. Jeff Traylor is long"
+    },
+    {
+      "start": 198.69,
+      "end": 201.98,
+      "text": "Speaker 2: overdue to get this bump up to the power four."
+    },
+    {
+      "start": 202.04,
+      "end": 205.48,
+      "text": "Speaker 2: He has stuck around at UTSA much longer than I"
+    },
+    {
+      "start": 205.52,
+      "end": 208.82,
+      "text": "Speaker 2: would have anticipated. And I want to pour one out"
+    },
+    {
+      "start": 208.86,
+      "end": 212.2,
+      "text": "Speaker 2: for Chris Creighton. What the hell is EMU doing firing"
+    },
+    {
+      "start": 212.26,
+      "end": 216.87,
+      "text": "Speaker 2: Chris Creighton, the best coach that's ever roamed the sidelines"
+    },
+    {
+      "start": 217.29,
+      "end": 219.85,
+      "text": "Speaker 2: in Ypsilanti, and they are never going to find a"
+    },
+    {
+      "start": 219.89,
+      "end": 223.29,
+      "text": "Speaker 2: better I don't know what Eastern Michigan thinks their ceiling is,"
+    },
+    {
+      "start": 223.39,
+      "end": 226.32999999999998,
+      "text": "Speaker 2: but it is 6-6, and anything better than that is"
+    },
+    {
+      "start": 226.37,
+      "end": 229.3,
+      "text": "Speaker 2: a miracle with what Eastern Michigan has to work with."
+    },
+    {
+      "start": 229.76,
+      "end": 232.12,
+      "text": "Speaker 2: What Chris Creighton had done with the program, turning them"
+    },
+    {
+      "start": 232.16,
+      "end": 235.86,
+      "text": "Speaker 2: from a complete bottom feeder to a competent, relevant team"
+    },
+    {
+      "start": 235.9,
+      "end": 238.46,
+      "text": "Speaker 2: in the MAAC year in and year out, was stunning."
+    },
+    {
+      "start": 239.32,
+      "end": 242.71,
+      "text": "Speaker 2: Shame on them for firing Chris Creighton. So we'll pour"
+    },
+    {
+      "start": 242.77,
+      "end": 245.45,
+      "text": "Speaker 2: one out for him. Lance Taylor to Maryland?"
+    },
+    {
+      "start": 245.93,
+      "end": 246.53,
+      "text": "Speaker 1: Eh, we'll see."
+    },
+    {
+      "start": 247.53,
+      "end": 250.97,
+      "text": "Speaker 2: Could You could see the injection of youth and life"
+    },
+    {
+      "start": 251.03,
+      "end": 256.15,
+      "text": "Speaker 2: into that program, hiring him. TBD on the rest, but"
+    },
+    {
+      "start": 256.17,
+      "end": 258.45,
+      "text": "Speaker 2: I think they're good hires, and it's good to see"
+    },
+    {
+      "start": 258.54,
+      "end": 261.719,
+      "text": "Speaker 2: some of these G6 coaches deservedly getting called to the"
+    },
+    {
+      "start": 261.76,
+      "end": 264.48,
+      "text": "Speaker 2: Power 4 level, as we see the players do every year."
+    },
+    {
+      "start": 264.58,
+      "end": 267.98,
+      "text": "Speaker 2: So the G6 continues to get looted and raided, and"
+    },
+    {
+      "start": 269.06,
+      "end": 270.58,
+      "text": "Speaker 2: we'll sit back and wait for the next wave."
+    },
+    {
+      "start": 270.96,
+      "end": 273.28,
+      "text": "Speaker 1: When you bring up the Maryland job in passing, I"
+    },
+    {
+      "start": 273.44,
+      "end": 276.94,
+      "text": "Speaker 1: can't remember who brought it up on Twitter, but for all..."
+    },
+    {
+      "start": 277.339,
+      "end": 279.46,
+      "text": "Speaker 1: the money that they got for joining the big 10"
+    },
+    {
+      "start": 279.46,
+      "end": 282.76,
+      "text": "Speaker 1: and leaving the ACC and arguably leaving a much better"
+    },
+    {
+      "start": 282.82,
+      "end": 286.31,
+      "text": "Speaker 1: situation in terms of cultural fit for basketball, where they"
+    },
+    {
+      "start": 286.39,
+      "end": 288.21,
+      "text": "Speaker 1: used to, I mean, when I was growing up, at"
+    },
+    {
+      "start": 288.25,
+      "end": 291.05,
+      "text": "Speaker 1: least in high school, those matchups between, you know, Juan"
+    },
+    {
+      "start": 291.07,
+      "end": 295.51,
+      "text": "Speaker 1: Dixon and those Duke teams at Cole, it was incredible."
+    },
+    {
+      "start": 295.69,
+      "end": 298.729,
+      "text": "Speaker 1: And now they kind of feel like an Eastern outpost"
+    },
+    {
+      "start": 299.05,
+      "end": 302.32,
+      "text": "Speaker 1: of the big 10. They're forgotten about in nearly every sport."
+    },
+    {
+      "start": 302.339,
+      "end": 304.22,
+      "text": "Speaker 1: It doesn't mean that they can't put together some good"
+    },
+    {
+      "start": 304.26,
+      "end": 308.099,
+      "text": "Speaker 1: basketball teams and, you know, having, queen recently who went"
+    },
+    {
+      "start": 308.12,
+      "end": 311.36,
+      "text": "Speaker 1: to the nba like it's a great story but it's"
+    },
+    {
+      "start": 311.68,
+      "end": 313.86,
+      "text": "Speaker 1: now a stepping stone job like it used to be"
+    },
+    {
+      "start": 314.279,
+      "end": 317.66,
+      "text": "Speaker 1: um a really sought after head coaching position in basketball"
+    },
+    {
+      "start": 318.06,
+      "end": 321.0,
+      "text": "Speaker 1: and football was really the the tail wagging the dog"
+    },
+    {
+      "start": 321.06,
+      "end": 324.36,
+      "text": "Speaker 1: and for all that money they're kind of like third"
+    },
+    {
+      "start": 324.42,
+      "end": 326.339,
+      "text": "Speaker 1: in line to get a g6 coach if you can't"
+    },
+    {
+      "start": 326.36,
+      "end": 329.24,
+      "text": "Speaker 1: even beat out tcu for the hottest name and jason"
+    },
+    {
+      "start": 329.26,
+      "end": 331.82,
+      "text": "Speaker 1: neck and that was a poorly kept secret that maryland"
+    },
+    {
+      "start": 331.839,
+      "end": 334.32,
+      "text": "Speaker 1: was interested in his services like that just speaks to"
+    },
+    {
+      "start": 334.339,
+      "end": 337.05,
+      "text": "Speaker 1: you sold your soul for nothing so Sorry if there's"
+    },
+    {
+      "start": 337.07,
+      "end": 340.07,
+      "text": "Speaker 1: any Terps fans listening, but I can't put too much"
+    },
+    {
+      "start": 340.31,
+      "end": 343.599,
+      "text": "Speaker 1: of a silver lining on their offseason. Let's jump right"
+    },
+    {
+      "start": 343.62,
+      "end": 345.48,
+      "text": "Speaker 1: into it though, Duck, because we have a lot to cover."
+    },
+    {
+      "start": 345.52,
+      "end": 350.32,
+      "text": "Speaker 1: We have all six of these title bouts. The true"
+    },
+    {
+      "start": 350.42,
+      "end": 352.919,
+      "text": "Speaker 1: triple option. It's kind of like we don't know."
+    },
+    {
+      "start": 352.82,
+      "end": 353.52,
+      "text": "Speaker 2: Who to tackle."
+    },
+    {
+      "start": 353.62,
+      "end": 356.1,
+      "text": "Speaker 1: You better stop the apex of the offense. There's no"
+    },
+    {
+      "start": 356.12,
+      "end": 359.02,
+      "text": "Speaker 1: stopping us now. We're on a roll. Let's start with"
+    },
+    {
+      "start": 359.06,
+      "end": 362.26,
+      "text": "Speaker 1: Conference USA. This is a league that I think at"
+    },
+    {
+      "start": 362.42,
+      "end": 364.66,
+      "text": "Speaker 1: least at the very end here of the rainbow, we"
+    },
+    {
+      "start": 364.7,
+      "end": 367.2,
+      "text": "Speaker 1: got the two best teams in the title game, which"
+    },
+    {
+      "start": 367.26,
+      "end": 370.559,
+      "text": "Speaker 1: is nice. We've moved away from these divisions in most"
+    },
+    {
+      "start": 370.72,
+      "end": 373.38,
+      "text": "Speaker 1: of college football, where sometimes you get these uneven matchups"
+    },
+    {
+      "start": 373.7,
+      "end": 376.02,
+      "text": "Speaker 1: in the title game and you get double digit kind"
+    },
+    {
+      "start": 376.06,
+      "end": 378.62,
+      "text": "Speaker 1: of spreads. But in this particular one, I think the"
+    },
+    {
+      "start": 378.66,
+      "end": 381.16,
+      "text": "Speaker 1: two best teams ended up getting there. Please set the table."
+    },
+    {
+      "start": 381.44,
+      "end": 382.67,
+      "text": "Speaker 1: And if you have a pick, lay it out for us."
+    },
+    {
+      "start": 383.36,
+      "end": 386.42,
+      "text": "Speaker 2: Yeah. And frankly, I miss the division play in all"
+    },
+    {
+      "start": 386.44,
+      "end": 388.38,
+      "text": "Speaker 2: of the conferences. It makes it a lot easier to"
+    },
+    {
+      "start": 388.42,
+      "end": 391.6,
+      "text": "Speaker 2: nail down futures and find value in futures and I"
+    },
+    {
+      "start": 391.64,
+      "end": 393.54,
+      "text": "Speaker 2: don't think anyone's ever going back to it, but I"
+    },
+    {
+      "start": 393.6,
+      "end": 395.979,
+      "text": "Speaker 2: do miss the division play with all the different various"
+    },
+    {
+      "start": 396.15999999999997,
+      "end": 400.37,
+      "text": "Speaker 2: conferences in FBS. This is truly the dream matchup in"
+    },
+    {
+      "start": 400.43,
+      "end": 403.21,
+      "text": "Speaker 2: Conference USA. The top two teams in the league rose"
+    },
+    {
+      "start": 403.23,
+      "end": 404.95,
+      "text": "Speaker 2: to the top. They did not play each other during"
+    },
+    {
+      "start": 404.97,
+      "end": 406.969,
+      "text": "Speaker 2: the regular season, and we're going to have a good"
+    },
+    {
+      "start": 407.01,
+      "end": 409.61,
+      "text": "Speaker 2: matchup here. Neither one of these offenses between Liberty and"
+    },
+    {
+      "start": 410.3,
+      "end": 414.56,
+      "text": "Speaker 2: Jacksonville State are very explosive. Liberty's just 99th nationally in"
+    },
+    {
+      "start": 414.62,
+      "end": 420.52,
+      "text": "Speaker 2: offensive explosiveness registered. Jacksonville State, 91st. and really Jacksonville State's"
+    },
+    {
+      "start": 420.58,
+      "end": 425.9,
+      "text": "Speaker 2: defense does not allow any explosive plays on defense. Just"
+    },
+    {
+      "start": 425.9,
+      "end": 430.02,
+      "text": "Speaker 2: 34 plays against the Gamecocks all season in excess of"
+    },
+    {
+      "start": 430.02,
+      "end": 432.69,
+      "text": "Speaker 2: 20 yards, and just 12 of those plays went longer"
+    },
+    {
+      "start": 432.73,
+      "end": 435.73,
+      "text": "Speaker 2: than 30 yards all season. You look at Deshaun Purdy"
+    },
+    {
+      "start": 435.77,
+      "end": 438.37,
+      "text": "Speaker 2: for Liberty coming off his best two performances of the season,"
+    },
+    {
+      "start": 438.73,
+      "end": 442.6,
+      "text": "Speaker 2: but you have to consider the competition faced with Western Kentucky,"
+    },
+    {
+      "start": 442.69,
+      "end": 445.84,
+      "text": "Speaker 2: who had just really saw their season go down the"
+    },
+    {
+      "start": 445.86,
+      "end": 448.04,
+      "text": "Speaker 2: toilet very quickly and kind of wave the white flag"
+    },
+    {
+      "start": 448.08,
+      "end": 450.22,
+      "text": "Speaker 2: very early on. And then Missouri state, those are two"
+    },
+    {
+      "start": 450.24,
+      "end": 452.69,
+      "text": "Speaker 2: of the worst defensive teams in the conference and in"
+    },
+    {
+      "start": 452.73,
+      "end": 455.989,
+      "text": "Speaker 2: the country for that matter, neither Western Kentucky or Missouri"
+    },
+    {
+      "start": 456.03,
+      "end": 458.27,
+      "text": "Speaker 2: state was able to get any pressure on Purdy. And"
+    },
+    {
+      "start": 458.29,
+      "end": 460.45,
+      "text": "Speaker 2: that is something Jacksonville state will be able to do."
+    },
+    {
+      "start": 460.87,
+      "end": 463.23,
+      "text": "Speaker 2: You look at the Gamecocks that have had nine or"
+    },
+    {
+      "start": 463.31,
+      "end": 466.58,
+      "text": "Speaker 2: more tackles for loss in four straight games, along with"
+    },
+    {
+      "start": 466.58,
+      "end": 469.9,
+      "text": "Speaker 2: 15 sacks registered over that stretch, the pass rush is,"
+    },
+    {
+      "start": 470.25,
+      "end": 472.75,
+      "text": "Speaker 2: And the run-stopping ability of Jacksonville State is going to"
+    },
+    {
+      "start": 472.79,
+      "end": 475.93,
+      "text": "Speaker 2: be a problem here for Liberty's offense. And really, it's"
+    },
+    {
+      "start": 475.99,
+      "end": 479.11,
+      "text": "Speaker 2: something that they have not faced this season since the"
+    },
+    {
+      "start": 479.15,
+      "end": 482.24,
+      "text": "Speaker 2: season opener against James Madison. On the other side, Liberty"
+    },
+    {
+      "start": 482.28,
+      "end": 486.3,
+      "text": "Speaker 2: defensively has played pretty well this season down-to-down. They themselves"
+    },
+    {
+      "start": 486.34,
+      "end": 487.82,
+      "text": "Speaker 2: are allowing just 15.7 points per game and 48% of"
+    },
+    {
+      "start": 487.84,
+      "end": 489.78,
+      "text": "Speaker 2: opponent red zone trips. Only 48% have resulted in touchdowns."
+    },
+    {
+      "start": 495.05,
+      "end": 498.71,
+      "text": "Speaker 2: I do not like how Jayville is using DeAndre Johnson,"
+    },
+    {
+      "start": 498.73,
+      "end": 502.45,
+      "text": "Speaker 2: their 6'8 receiver. He's had just one game this season"
+    },
+    {
+      "start": 502.5,
+      "end": 506.46,
+      "text": "Speaker 2: with 100 yards receiving and only five touchdown receptions this year."
+    },
+    {
+      "start": 506.52,
+      "end": 509.34,
+      "text": "Speaker 2: He should have 70 or 80 catches in this league,"
+    },
+    {
+      "start": 509.38,
+      "end": 512.66,
+      "text": "Speaker 2: and yet he sits there with just 33. Jacksonville State"
+    },
+    {
+      "start": 512.679,
+      "end": 514.94,
+      "text": "Speaker 2: also has a turnover problem, 17 of them, and they"
+    },
+    {
+      "start": 514.96,
+      "end": 517.599,
+      "text": "Speaker 2: had eight other fumbles that they didn't lose. And I"
+    },
+    {
+      "start": 517.679,
+      "end": 520.199,
+      "text": "Speaker 2: think we'll see that rear its ugly head here in"
+    },
+    {
+      "start": 520.22,
+      "end": 523.12,
+      "text": "Speaker 2: this game. But you look at Liberty and their offense,"
+    },
+    {
+      "start": 523.41,
+      "end": 526.189,
+      "text": "Speaker 2: which is a huge concern that doesn't get talked about enough."
+    },
+    {
+      "start": 526.25,
+      "end": 529.33,
+      "text": "Speaker 2: Liberty is a very heavily penalized bunch. Eight times they"
+    },
+    {
+      "start": 529.35,
+      "end": 532.49,
+      "text": "Speaker 2: have had seven or more accepted penalties against them this season,"
+    },
+    {
+      "start": 533.05,
+      "end": 535.6,
+      "text": "Speaker 2: and many of those have come on offense, and many"
+    },
+    {
+      "start": 535.62,
+      "end": 538.54,
+      "text": "Speaker 2: of those have come in the red zone. I expect"
+    },
+    {
+      "start": 538.58,
+      "end": 540.62,
+      "text": "Speaker 2: a gaffe or two in the red zone for each"
+    },
+    {
+      "start": 540.66,
+      "end": 543.94,
+      "text": "Speaker 2: of these teams, and I do expect field goals to"
+    },
+    {
+      "start": 544.0,
+      "end": 545.78,
+      "text": "Speaker 2: have to be kicked as both of these red zone"
+    },
+    {
+      "start": 545.83,
+      "end": 549.599,
+      "text": "Speaker 2: defenses are very solid per Conference USA standards. In the"
+    },
+    {
+      "start": 549.64,
+      "end": 552.32,
+      "text": "Speaker 2: fourth quarter, if Liberty has any sort of lead, I"
+    },
+    {
+      "start": 552.38,
+      "end": 554.48,
+      "text": "Speaker 2: expect them to salt this game away on the ground."
+    },
+    {
+      "start": 554.86,
+      "end": 557.0,
+      "text": "Speaker 2: We're going to have to see Liberty move the ball"
+    },
+    {
+      "start": 557.04,
+      "end": 561.55,
+      "text": "Speaker 2: methodically without the benefit of explosives. And Jamie Chadwell is"
+    },
+    {
+      "start": 561.61,
+      "end": 564.29,
+      "text": "Speaker 2: not the guy to punch one in unnecessarily late in"
+    },
+    {
+      "start": 564.33,
+      "end": 566.27,
+      "text": "Speaker 2: the game. This is going to be a close game,"
+    },
+    {
+      "start": 566.33,
+      "end": 568.45,
+      "text": "Speaker 2: a fun game. I do think Liberty will win. They"
+    },
+    {
+      "start": 568.49,
+      "end": 570.92,
+      "text": "Speaker 2: may end up winning by 7-10 points. But I like"
+    },
+    {
+      "start": 571.1,
+      "end": 573.5,
+      "text": "Speaker 2: under 51.5 here in this matchup. You're going to get"
+    },
+    {
+      "start": 573.52,
+      "end": 576.02,
+      "text": "Speaker 2: a lot of run action. Should be a quick moving clock."
+    },
+    {
+      "start": 576.67,
+      "end": 578.579,
+      "text": "Speaker 2: Field goals will have to be kicked. Let's call it 27-16."
+    },
+    {
+      "start": 578.61,
+      "end": 579.7090000000001,
+      "text": "Speaker 2: Put you on the."
+    },
+    {
+      "start": 580.49,
+      "end": 583.3389999999999,
+      "text": "Speaker 1: Spot real quick. Say Boise loses to San Diego State."
+    },
+    {
+      "start": 583.46,
+      "end": 585.48,
+      "text": "Speaker 1: Do you put Liberty in the G6 slot, or do"
+    },
+    {
+      "start": 585.5,
+      "end": 586.66,
+      "text": "Speaker 1: you give it to the winner of the Mountain West"
+    },
+    {
+      "start": 586.679,
+      "end": 587.099,
+      "text": "Speaker 1: title game?"
+    },
+    {
+      "start": 587.84,
+      "end": 593.47,
+      "text": "Speaker 2: I think it's either New Mexico. If they lose, UTSA."
+    },
+    {
+      "start": 594.59,
+      "end": 598.37,
+      "text": "Speaker 2: And if they lose, oh boy, then it's real trouble."
+    },
+    {
+      "start": 599.17,
+      "end": 601.23,
+      "text": "Speaker 1: All right, up next. the Sun Belt. We just talked"
+    },
+    {
+      "start": 601.27,
+      "end": 604.21,
+      "text": "Speaker 1: about divisions. They still have them. East and West champions"
+    },
+    {
+      "start": 604.27,
+      "end": 607.25,
+      "text": "Speaker 1: meeting a rematch from last week. I'm not scared away"
+    },
+    {
+      "start": 607.29,
+      "end": 609.709,
+      "text": "Speaker 1: by last week's result, and I'll explain why, but I'm"
+    },
+    {
+      "start": 609.73,
+      "end": 612.91,
+      "text": "Speaker 1: going to take LATEC on the money line plus 125."
+    },
+    {
+      "start": 612.91,
+      "end": 615.13,
+      "text": "Speaker 1: You know, Tech traveled to Statesboro to play Georgia Southern"
+    },
+    {
+      "start": 615.17,
+      "end": 618.02,
+      "text": "Speaker 1: last Saturday as a one and a half point underdog. And,"
+    },
+    {
+      "start": 618.26,
+      "end": 619.979,
+      "text": "Speaker 1: you know, they came in with an eight game winning streak,"
+    },
+    {
+      "start": 620.059,
+      "end": 622.56,
+      "text": "Speaker 1: but motivation was called into question from the jump. They"
+    },
+    {
+      "start": 622.58,
+      "end": 624.82,
+      "text": "Speaker 1: had already booked their trip to the SBC title game."
+    },
+    {
+      "start": 625.24,
+      "end": 627.18,
+      "text": "Speaker 1: And by halftime, it was clear that Lotzak just didn't"
+    },
+    {
+      "start": 627.23,
+      "end": 629.17,
+      "text": "Speaker 1: care about this game. I mean, they gave the ball"
+    },
+    {
+      "start": 629.19,
+      "end": 633.23,
+      "text": "Speaker 1: away four times. They allowed 12 sacks. I don't care"
+    },
+    {
+      "start": 633.39,
+      "end": 636.17,
+      "text": "Speaker 1: what kind of team you are. After the sixth sack,"
+    },
+    {
+      "start": 636.35,
+      "end": 639.2,
+      "text": "Speaker 1: you start going max protect. You start getting the ball"
+    },
+    {
+      "start": 639.24,
+      "end": 641.099,
+      "text": "Speaker 1: out of your quarterback's hands faster if you're trying to"
+    },
+    {
+      "start": 641.12,
+      "end": 642.87,
+      "text": "Speaker 1: win the game. If you don't care, you just throw"
+    },
+    {
+      "start": 642.91,
+      "end": 644.87,
+      "text": "Speaker 1: up the white flag and you take another six sacks"
+    },
+    {
+      "start": 645.21,
+      "end": 647.7,
+      "text": "Speaker 1: in the second half. They also committed 82 yards worth"
+    },
+    {
+      "start": 647.72,
+      "end": 651.32,
+      "text": "Speaker 1: of penalties. Sonny Comby emptied his bench by the fourth quarter."
+    },
+    {
+      "start": 652.34,
+      "end": 655.679,
+      "text": "Speaker 1: I couldn't be more enthusiastic about taking all the stats"
+    },
+    {
+      "start": 656.26,
+      "end": 658.4,
+      "text": "Speaker 1: and advanced analytics from that game and throwing them out"
+    },
+    {
+      "start": 658.42,
+      "end": 661.699,
+      "text": "Speaker 1: the window because essentially it amounted to nothing. And that"
+    },
+    {
+      "start": 661.76,
+      "end": 665.2,
+      "text": "Speaker 1: notion is verified by the minuscule move in the market"
+    },
+    {
+      "start": 665.24,
+      "end": 669.62,
+      "text": "Speaker 1: between games. LaTeX closed basically as a plus 100 underdog"
+    },
+    {
+      "start": 669.72,
+      "end": 672.67,
+      "text": "Speaker 1: against Georgia Southern on Saturday. And after receiving a 38"
+    },
+    {
+      "start": 672.67,
+      "end": 675.27,
+      "text": "Speaker 1: point beating, those odds have climbed all the way to"
+    },
+    {
+      "start": 675.309,
+      "end": 678.43,
+      "text": "Speaker 1: plus 125. So I think everybody kind of knows what"
+    },
+    {
+      "start": 678.87,
+      "end": 681.78,
+      "text": "Speaker 1: was being played out there. And the fact of the"
+    },
+    {
+      "start": 681.82,
+      "end": 684.679,
+      "text": "Speaker 1: matter is, I think this game, if it was taken seriously,"
+    },
+    {
+      "start": 684.72,
+      "end": 686.86,
+      "text": "Speaker 1: the game that was played on Saturday, that kind of"
+    },
+    {
+      "start": 686.94,
+      "end": 689.26,
+      "text": "Speaker 1: whooping would move this into the three to four to"
+    },
+    {
+      "start": 689.34,
+      "end": 692.38,
+      "text": "Speaker 1: one neighborhood. But recency bias doesn't apply at all. So"
+    },
+    {
+      "start": 693.1,
+      "end": 695.87,
+      "text": "Speaker 1: let's put that aside. The real Law Tech, in my opinion,"
+    },
+    {
+      "start": 695.929,
+      "end": 698.27,
+      "text": "Speaker 1: is going to show up in Friday's rematch. The Bulldogs"
+    },
+    {
+      "start": 698.309,
+      "end": 700.51,
+      "text": "Speaker 1: have an elite passing attack by group of six standards."
+    },
+    {
+      "start": 700.84,
+      "end": 703.44,
+      "text": "Speaker 1: an offensive line that I think is capable of keeping"
+    },
+    {
+      "start": 703.5,
+      "end": 706.059,
+      "text": "Speaker 1: Blake Baker upright, and they're going to learn just from"
+    },
+    {
+      "start": 706.12,
+      "end": 708.52,
+      "text": "Speaker 1: some of the film, some of the stunts, some of"
+    },
+    {
+      "start": 708.54,
+      "end": 711.24,
+      "text": "Speaker 1: the blitzes that Georgia Southern were able to send, and"
+    },
+    {
+      "start": 711.26,
+      "end": 713.24,
+      "text": "Speaker 1: they're going to have some answers to it. By no"
+    },
+    {
+      "start": 713.3,
+      "end": 714.8389999999999,
+      "text": "Speaker 1: means do I think it's going to be a clean"
+    },
+    {
+      "start": 714.88,
+      "end": 717.86,
+      "text": "Speaker 1: game for Baker the whole way, but he took 18"
+    },
+    {
+      "start": 717.86,
+      "end": 720.88,
+      "text": "Speaker 1: sacks this year in two games against LSU and Georgia Southern,"
+    },
+    {
+      "start": 721.14,
+      "end": 723.679,
+      "text": "Speaker 1: and just 15 in the other nine games combined. So"
+    },
+    {
+      "start": 724.02,
+      "end": 726.429,
+      "text": "Speaker 1: I think there's going to be plenty of time in"
+    },
+    {
+      "start": 726.47,
+      "end": 729.63,
+      "text": "Speaker 1: a clean pocket for him, and when he was protected..."
+    },
+    {
+      "start": 729.55,
+      "end": 731.99,
+      "text": "Speaker 1: in those four and five man rush situations, he was elite."
+    },
+    {
+      "start": 732.27,
+      "end": 736.77,
+      "text": "Speaker 1: He completed 78% of his passes, 19 touchdowns, zero interceptions."
+    },
+    {
+      "start": 737.15,
+      "end": 741.33,
+      "text": "Speaker 1: He ranks eighth among qualified G6 quarterbacks when operating from"
+    },
+    {
+      "start": 741.37,
+      "end": 743.41,
+      "text": "Speaker 1: a clean pocket. So this is something that I think"
+    },
+    {
+      "start": 743.47,
+      "end": 745.43,
+      "text": "Speaker 1: is paramount for them. It's going to also be helped"
+    },
+    {
+      "start": 745.47,
+      "end": 747.03,
+      "text": "Speaker 1: out a little bit. I think they'll be more focused"
+    },
+    {
+      "start": 747.09,
+      "end": 750.37,
+      "text": "Speaker 1: on establishing the run. So these Georgia Southern pass rushers"
+    },
+    {
+      "start": 750.39,
+      "end": 752.65,
+      "text": "Speaker 1: can't just pin their ears back. And like I said,"
+    },
+    {
+      "start": 752.67,
+      "end": 755.37,
+      "text": "Speaker 1: they made zero adjustments to kind of combat the Eagles"
+    },
+    {
+      "start": 755.429,
+      "end": 758.72,
+      "text": "Speaker 1: aggressive blitzing style. They splits him on 41 plus percent"
+    },
+    {
+      "start": 758.74,
+      "end": 761.34,
+      "text": "Speaker 1: of his dropbacks. That's the game within the game. I"
+    },
+    {
+      "start": 761.38,
+      "end": 764.58,
+      "text": "Speaker 1: think if they're able to solve that and keep him,"
+    },
+    {
+      "start": 764.84,
+      "end": 766.89,
+      "text": "Speaker 1: let's call it three sacks or fewer, they're going to"
+    },
+    {
+      "start": 766.9,
+      "end": 771.95,
+      "text": "Speaker 1: win the Sunbelt Championship. And Louisiana Tech staff, once they"
+    },
+    {
+      "start": 771.97,
+      "end": 773.67,
+      "text": "Speaker 1: solve that puzzle, I think their offense is going to"
+    },
+    {
+      "start": 773.69,
+      "end": 776.35,
+      "text": "Speaker 1: return to their previous heights because they're scoring just about"
+    },
+    {
+      "start": 776.35,
+      "end": 778.43,
+      "text": "Speaker 1: 35 points per game, which is 21st in the country."
+    },
+    {
+      "start": 778.73,
+      "end": 780.65,
+      "text": "Speaker 1: I think that'll be enough to get them by the Eagles."
+    },
+    {
+      "start": 780.99,
+      "end": 782.929,
+      "text": "Speaker 1: I know that this was a game that the BBOC"
+    },
+    {
+      "start": 782.99,
+      "end": 786.77,
+      "text": "Speaker 1: family was split on on saturday between colin sucky and"
+    },
+    {
+      "start": 786.809,
+      "end": 789.47,
+      "text": "Speaker 1: yourself duck what were your thoughts overall i mean we've"
+    },
+    {
+      "start": 789.51,
+      "end": 792.36,
+      "text": "Speaker 1: all been parts of games where we know that one"
+    },
+    {
+      "start": 792.4,
+      "end": 794.22,
+      "text": "Speaker 1: team is mailing it in and you could tell pretty"
+    },
+    {
+      "start": 794.24,
+      "end": 796.76,
+      "text": "Speaker 1: quickly in that game but do you throw the baby"
+    },
+    {
+      "start": 796.8,
+      "end": 798.679,
+      "text": "Speaker 1: out with the bath water you just view it as"
+    },
+    {
+      "start": 799.36,
+      "end": 801.95,
+      "text": "Speaker 1: you know they were trying to be strategic and rest"
+    },
+    {
+      "start": 801.99,
+      "end": 803.949,
+      "text": "Speaker 1: themselves up for this title game bout."
+    },
+    {
+      "start": 804.35,
+      "end": 805.95,
+      "text": "Speaker 2: No i don't think that was it at all the"
+    },
+    {
+      "start": 806.13,
+      "end": 809.809,
+      "text": "Speaker 2: uh the sentiment around bboc at one point was that"
+    },
+    {
+      "start": 810.7,
+      "end": 813.6,
+      "text": "Speaker 2: the game didn't matter to Louisiana Tech and they simply"
+    },
+    {
+      "start": 813.64,
+      "end": 815.42,
+      "text": "Speaker 2: didn't care. And I don't believe it played out that"
+    },
+    {
+      "start": 815.46,
+      "end": 818.96,
+      "text": "Speaker 2: way at all. In the first half, Louisiana Tech had"
+    },
+    {
+      "start": 819.08,
+      "end": 824.39,
+      "text": "Speaker 2: two goal-to-goal situations, goal-to-go, that resulted in turnovers. So they"
+    },
+    {
+      "start": 824.41,
+      "end": 826.15,
+      "text": "Speaker 2: were getting the ball down there in the red zone."
+    },
+    {
+      "start": 826.71,
+      "end": 831.41,
+      "text": "Speaker 2: And then Georgia Southern's third touchdown of the game was"
+    },
+    {
+      "start": 831.45,
+      "end": 833.819,
+      "text": "Speaker 2: a fumble return for a touchdown on a fluky play"
+    },
+    {
+      "start": 833.86,
+      "end": 836.9,
+      "text": "Speaker 2: where the ball gets knocked out and then really nobody"
+    },
+    {
+      "start": 836.94,
+      "end": 839.97,
+      "text": "Speaker 2: notices that it's out. And then Georgia Southern's Defensive back"
+    },
+    {
+      "start": 840.49,
+      "end": 843.21,
+      "text": "Speaker 2: picks it up and runs it back. But through the"
+    },
+    {
+      "start": 843.25,
+      "end": 846.51,
+      "text": "Speaker 2: first three quarters, despite the game being a blowout due"
+    },
+    {
+      "start": 846.59,
+      "end": 851.41,
+      "text": "Speaker 2: to turnover variance and other fluky situations, the yardage was even."
+    },
+    {
+      "start": 852.1,
+      "end": 855.14,
+      "text": "Speaker 2: And Louisiana Tech, if you don't care about the game,"
+    },
+    {
+      "start": 855.6,
+      "end": 858.66,
+      "text": "Speaker 2: you're not playing your starting quarterback for as long as"
+    },
+    {
+      "start": 858.7,
+      "end": 863.67,
+      "text": "Speaker 2: they did. They're not keeping... Eli Finley and Jaden Mickens"
+    },
+    {
+      "start": 863.75,
+      "end": 866.61,
+      "text": "Speaker 2: out there, and you're not running the running back Rayshon Hurd,"
+    },
+    {
+      "start": 866.63,
+      "end": 868.77,
+      "text": "Speaker 2: and you're not keeping your first platoon on defense out"
+    },
+    {
+      "start": 868.79,
+      "end": 871.81,
+      "text": "Speaker 2: there if the game doesn't matter. The final score made"
+    },
+    {
+      "start": 871.85,
+      "end": 873.93,
+      "text": "Speaker 2: me look like a huge asshole because I said that"
+    },
+    {
+      "start": 874.32,
+      "end": 876.96,
+      "text": "Speaker 2: Louisiana Tech was going to compete. But when you look"
+    },
+    {
+      "start": 876.98,
+      "end": 878.92,
+      "text": "Speaker 2: at how the game played out, there was flukiness. And"
+    },
+    {
+      "start": 878.96,
+      "end": 881.1,
+      "text": "Speaker 2: I've got to tip your cap to Georgia Southern. Georgia"
+    },
+    {
+      "start": 881.14,
+      "end": 885.07,
+      "text": "Speaker 2: Southern thoroughly took it to Louisiana Tech. but it was"
+    },
+    {
+      "start": 885.11,
+      "end": 887.35,
+      "text": "Speaker 2: not because Louisiana Tech did not care. When you move"
+    },
+    {
+      "start": 887.37,
+      "end": 889.27,
+      "text": "Speaker 2: the ball into the red zone and you suffer two"
+    },
+    {
+      "start": 889.75,
+      "end": 892.93,
+      "text": "Speaker 2: red zone turnovers, which directly take points off the board,"
+    },
+    {
+      "start": 893.35,
+      "end": 896.78,
+      "text": "Speaker 2: and then you hand Georgia Southern a free touchdown, that's"
+    },
+    {
+      "start": 896.82,
+      "end": 898.98,
+      "text": "Speaker 2: why you went into the locker room down three touchdowns,"
+    },
+    {
+      "start": 899.02,
+      "end": 900.96,
+      "text": "Speaker 2: and then you kind of just play out the second half,"
+    },
+    {
+      "start": 901.46,
+      "end": 904.58,
+      "text": "Speaker 2: and it really doesn't go your way. So I don't"
+    },
+    {
+      "start": 904.82,
+      "end": 907.42,
+      "text": "Speaker 2: believe the game played out the way it played out"
+    },
+    {
+      "start": 907.57,
+      "end": 911.45,
+      "text": "Speaker 2: because Louisiana Tech was disinterested. They just had some variant"
+    },
+    {
+      "start": 911.49,
+      "end": 914.67,
+      "text": "Speaker 2: turnover ballgames, luck go against them. They handed them a"
+    },
+    {
+      "start": 914.71,
+      "end": 916.78,
+      "text": "Speaker 2: free touchdown, and that's kind of the way it went."
+    },
+    {
+      "start": 917.42,
+      "end": 919.5,
+      "text": "Speaker 2: But I do believe this game will play out differently"
+    },
+    {
+      "start": 919.54,
+      "end": 921.6,
+      "text": "Speaker 2: this time around, and I think there's things that both"
+    },
+    {
+      "start": 921.64,
+      "end": 924.58,
+      "text": "Speaker 2: teams will likely learn from the other side, because you"
+    },
+    {
+      "start": 924.6,
+      "end": 928.21,
+      "text": "Speaker 2: did get an honest half from Louisiana Tech. I think"
+    },
+    {
+      "start": 928.25,
+      "end": 930.39,
+      "text": "Speaker 2: Louisiana Tech's a very good football team, and they played"
+    },
+    {
+      "start": 930.43,
+      "end": 933.79,
+      "text": "Speaker 2: their worst game of the season last week, unfortunately. I"
+    },
+    {
+      "start": 933.83,
+      "end": 936.45,
+      "text": "Speaker 2: think they'll have a better showing this week. So yeah,"
+    },
+    {
+      "start": 936.75,
+      "end": 939.21,
+      "text": "Speaker 2: I think it's even teams, and getting plus 125 is"
+    },
+    {
+      "start": 939.23,
+      "end": 940.01,
+      "text": "Speaker 2: the side I would want."
+    },
+    {
+      "start": 940.91,
+      "end": 942.95,
+      "text": "Speaker 1: I'll double down on one part of this, and it's"
+    },
+    {
+      "start": 942.99,
+      "end": 947.65,
+      "text": "Speaker 1: just that I think LaTeX refused to put anything on"
+    },
+    {
+      "start": 947.77,
+      "end": 950.69,
+      "text": "Speaker 1: film that they really didn't want to give up in"
+    },
+    {
+      "start": 950.85,
+      "end": 954.84,
+      "text": "Speaker 1: a back-to-back kind of game situation. As I mentioned, once"
+    },
+    {
+      "start": 954.88,
+      "end": 958.68,
+      "text": "Speaker 1: you take your seventh sack, your eighth sack, if you"
+    },
+    {
+      "start": 958.82,
+      "end": 963.78,
+      "text": "Speaker 1: really wanted to be successful offensively, you change how you're operating."
+    },
+    {
+      "start": 963.82,
+      "end": 965.88,
+      "text": "Speaker 1: That's the kind of numbers that get put up when"
+    },
+    {
+      "start": 965.96,
+      "end": 969.28,
+      "text": "Speaker 1: Alabama's playing an FCS school in November. and they're just"
+    },
+    {
+      "start": 969.33,
+      "end": 971.19,
+      "text": "Speaker 1: determined to throw the ball 50 times. It's like you're"
+    },
+    {
+      "start": 971.21,
+      "end": 973.77,
+      "text": "Speaker 1: going to get sacked 12 times. Not for two teams"
+    },
+    {
+      "start": 973.83,
+      "end": 977.13,
+      "text": "Speaker 1: that are on even footing and are in the conference"
+    },
+    {
+      "start": 977.15,
+      "end": 979.73,
+      "text": "Speaker 1: title game of a G6 league. So I think there"
+    },
+    {
+      "start": 979.77,
+      "end": 982.45,
+      "text": "Speaker 1: was some gamesmanship. We can agree to disagree a little bit."
+    },
+    {
+      "start": 982.79,
+      "end": 985.19,
+      "text": "Speaker 1: I do appreciate that you bring up the point that"
+    },
+    {
+      "start": 985.57,
+      "end": 988.71,
+      "text": "Speaker 1: it's a totally different game if the fluky turnover and"
+    },
+    {
+      "start": 988.73,
+      "end": 990.43,
+      "text": "Speaker 1: the red zone plays go in the opposite direction. That"
+    },
+    {
+      "start": 990.45,
+      "end": 993.33,
+      "text": "Speaker 1: can be a 21-point swing in a game that really"
+    },
+    {
+      "start": 993.37,
+      "end": 993.97,
+      "text": "Speaker 1: got away from them."
+    },
+    {
+      "start": 994.01,
+      "end": 995.6,
+      "text": "Speaker 2: Exactly what it was. Yes."
+    },
+    {
+      "start": 996.53,
+      "end": 999.55,
+      "text": "Speaker 1: So I think that's a good recap. I feel confident"
+    },
+    {
+      "start": 999.61,
+      "end": 1001.55,
+      "text": "Speaker 1: in this. LaTeX was a team that I like. I"
+    },
+    {
+      "start": 1001.57,
+      "end": 1003.31,
+      "text": "Speaker 1: didn't play them last week because there was just too"
+    },
+    {
+      "start": 1003.35,
+      "end": 1006.5,
+      "text": "Speaker 1: much of a cloud over that game, whether it was gamesmanship,"
+    },
+    {
+      "start": 1006.52,
+      "end": 1009.46,
+      "text": "Speaker 1: whether it was effort, whether it was, you know, keeping"
+    },
+    {
+      "start": 1009.48,
+      "end": 1011.68,
+      "text": "Speaker 1: people healthy or not. Like coming into the game, I"
+    },
+    {
+      "start": 1011.7,
+      "end": 1014.3,
+      "text": "Speaker 1: just didn't know what to expect. At least in this case,"
+    },
+    {
+      "start": 1014.72,
+      "end": 1016.1,
+      "text": "Speaker 1: I think you're going to get the best showing and"
+    },
+    {
+      "start": 1016.2,
+      "end": 1019.17,
+      "text": "Speaker 1: mainly from the LaTeX staff. That's the part that I'm"
+    },
+    {
+      "start": 1019.19,
+      "end": 1021.13,
+      "text": "Speaker 1: kind of hanging my hat on here. All right, let's"
+    },
+    {
+      "start": 1021.17,
+      "end": 1023.81,
+      "text": "Speaker 1: hop to the next conference preview and you're going to"
+    },
+    {
+      "start": 1023.83,
+      "end": 1024.61,
+      "text": "Speaker 1: walk us through the Mountain West."
+    },
+    {
+      "start": 1025.02,
+      "end": 1027.6,
+      "text": "Speaker 2: Yeah, another great matchup here between North Dakota State and"
+    },
+    {
+      "start": 1027.66,
+      "end": 1029.399,
+      "text": "Speaker 2: New Mexico, and this is one where I think New"
+    },
+    {
+      "start": 1029.44,
+      "end": 1032.58,
+      "text": "Speaker 2: Mexico has some significant advantages. You start with North Dakota State,"
+    },
+    {
+      "start": 1033.01,
+      "end": 1035.77,
+      "text": "Speaker 2: and they have some significant quarterback concerns with Nathan Hayes,"
+    },
+    {
+      "start": 1036.19,
+      "end": 1040.31,
+      "text": "Speaker 2: who's been battling a lingering oblique injury. And you look"
+    },
+    {
+      "start": 1040.33,
+      "end": 1042.81,
+      "text": "Speaker 2: at the backup, Preston Brown, who threw the ball well"
+    },
+    {
+      "start": 1042.869,
+      "end": 1045.52,
+      "text": "Speaker 2: last week at times against San Jose State. He looked"
+    },
+    {
+      "start": 1045.56,
+      "end": 1047.84,
+      "text": "Speaker 2: really poised in the pocket. He moved well in the pocket."
+    },
+    {
+      "start": 1048.359,
+      "end": 1050.44,
+      "text": "Speaker 2: He threw a nice deep ball on the run against Jose,"
+    },
+    {
+      "start": 1051.14,
+      "end": 1054.59,
+      "text": "Speaker 2: and they averaged nearly 20 yards per pass completion. I"
+    },
+    {
+      "start": 1054.619,
+      "end": 1057.77,
+      "text": "Speaker 2: wouldn't be stunned if North Dakota State registers a few"
+    },
+    {
+      "start": 1057.83,
+      "end": 1060.91,
+      "text": "Speaker 2: pass explosives here in this game, but the big problem"
+    },
+    {
+      "start": 1060.97,
+      "end": 1064.31,
+      "text": "Speaker 2: for the Bison lie in the trenches on offense, where"
+    },
+    {
+      "start": 1064.33,
+      "end": 1067.36,
+      "text": "Speaker 2: the offensive line is not nearly as dominant at this"
+    },
+    {
+      "start": 1067.43,
+      "end": 1069.78,
+      "text": "Speaker 2: level of football as what we saw for 15 years"
+    },
+    {
+      "start": 1069.8,
+      "end": 1073.16,
+      "text": "Speaker 2: at FCS. North Dakota State would be able to hang"
+    },
+    {
+      "start": 1073.2,
+      "end": 1077.1,
+      "text": "Speaker 2: their hat for the entirety of their program on lining"
+    },
+    {
+      "start": 1077.18,
+      "end": 1080.95,
+      "text": "Speaker 2: up in 22 personnel, double tight end, throw a fullback"
+    },
+    {
+      "start": 1081.03,
+      "end": 1084.76,
+      "text": "Speaker 2: back there, and they would play power bully ball. against"
+    },
+    {
+      "start": 1084.96,
+      "end": 1087.72,
+      "text": "Speaker 2: everybody they faced in the second half at the FCS level,"
+    },
+    {
+      "start": 1088.4,
+      "end": 1090.83,
+      "text": "Speaker 2: and they have not done that at all this year"
+    },
+    {
+      "start": 1090.93,
+      "end": 1098.07,
+      "text": "Speaker 2: against anybody, despite having played Fordham, Air Force, Sacramento State, UTEP,"
+    },
+    {
+      "start": 1098.609,
+      "end": 1101.07,
+      "text": "Speaker 2: Northern Illinois. The list goes on and on and on"
+    },
+    {
+      "start": 1101.109,
+      "end": 1103.71,
+      "text": "Speaker 2: with all these weak defenses that North Dakota State has faced,"
+    },
+    {
+      "start": 1104.17,
+      "end": 1106.619,
+      "text": "Speaker 2: and they have not averaged five yards per carry in"
+    },
+    {
+      "start": 1106.68,
+      "end": 1110.3,
+      "text": "Speaker 2: any one game this entire season against anyone. It is"
+    },
+    {
+      "start": 1110.38,
+      "end": 1112.76,
+      "text": "Speaker 2: stunning to see, knowing what this program was at the"
+    },
+    {
+      "start": 1112.9,
+      "end": 1116.479,
+      "text": "Speaker 2: FCS level, But having North Dakota State only have eight"
+    },
+    {
+      "start": 1116.6,
+      "end": 1119.879,
+      "text": "Speaker 2: rushing attempts all season in excess of 20 yards, they"
+    },
+    {
+      "start": 1119.9,
+      "end": 1121.81,
+      "text": "Speaker 2: would have that in a single game at the FCS"
+    },
+    {
+      "start": 1121.85,
+      "end": 1124.409,
+      "text": "Speaker 2: level in the past. And they're not going to get"
+    },
+    {
+      "start": 1124.45,
+      "end": 1127.19,
+      "text": "Speaker 2: the rush explosives here because, frankly, New Mexico does not"
+    },
+    {
+      "start": 1127.23,
+      "end": 1130.29,
+      "text": "Speaker 2: give that up. They've allowed seven rushes all season in"
+    },
+    {
+      "start": 1130.33,
+      "end": 1132.79,
+      "text": "Speaker 2: excess of 20 yards. North Dakota State is going to"
+    },
+    {
+      "start": 1132.85,
+      "end": 1134.619,
+      "text": "Speaker 2: have to throw the ball to keep pace here, and"
+    },
+    {
+      "start": 1134.63,
+      "end": 1136.96,
+      "text": "Speaker 2: I do think that's where the New Mexico pass rush,"
+    },
+    {
+      "start": 1137.54,
+      "end": 1140.82,
+      "text": "Speaker 2: which has generated 32 sacks and 101 tackles for loss,"
+    },
+    {
+      "start": 1141.28,
+      "end": 1143.98,
+      "text": "Speaker 2: is going to take over. I like New Mexico to"
+    },
+    {
+      "start": 1144.02,
+      "end": 1146.6,
+      "text": "Speaker 2: win this game. I think they'll cover the number. They're"
+    },
+    {
+      "start": 1146.619,
+      "end": 1148.24,
+      "text": "Speaker 2: certainly going to win this game in the trenches, and"
+    },
+    {
+      "start": 1148.26,
+      "end": 1152.1,
+      "text": "Speaker 2: that's going to result in turnovers, quick possessions, sudden change."
+    },
+    {
+      "start": 1152.78,
+      "end": 1156.09,
+      "text": "Speaker 2: And I do think despite already having played in this venue,"
+    },
+    {
+      "start": 1156.109,
+      "end": 1158.25,
+      "text": "Speaker 2: you're going to get that fish out of water type"
+    },
+    {
+      "start": 1158.29,
+      "end": 1161.51,
+      "text": "Speaker 2: of feeling for North Dakota State. Really similarly to when"
+    },
+    {
+      "start": 1161.55,
+      "end": 1165.909,
+      "text": "Speaker 2: we saw these teams meet last month. Overall, though, I"
+    },
+    {
+      "start": 1165.97,
+      "end": 1168.169,
+      "text": "Speaker 2: do think the game flow is going to be different"
+    },
+    {
+      "start": 1168.23,
+      "end": 1171.5,
+      "text": "Speaker 2: because of the New Mexico offense and the switch at"
+    },
+    {
+      "start": 1171.56,
+      "end": 1177.06,
+      "text": "Speaker 2: quarterback since inserting Luke Moga into the fold has totally"
+    },
+    {
+      "start": 1177.16,
+      "end": 1180.58,
+      "text": "Speaker 2: changed the dynamic ability of this offense. And that is"
+    },
+    {
+      "start": 1180.6,
+      "end": 1182.97,
+      "text": "Speaker 2: going to be trouble for North Dakota's secondary, which has"
+    },
+    {
+      "start": 1183.01,
+      "end": 1186.21,
+      "text": "Speaker 2: surrendered 231, 260, and 306 passing yards against Hawaii, Northern Illinois,"
+    },
+    {
+      "start": 1190.119,
+      "end": 1192.72,
+      "text": "Speaker 2: and San Jose State the last three weeks. I'm not"
+    },
+    {
+      "start": 1192.78,
+      "end": 1194.399,
+      "text": "Speaker 2: convinced the Bison are going to be able to get"
+    },
+    {
+      "start": 1194.48,
+      "end": 1198.01,
+      "text": "Speaker 2: pressure on Boga. I'm not convinced the secondary can hold up."
+    },
+    {
+      "start": 1198.76,
+      "end": 1201.56,
+      "text": "Speaker 2: And New Mexico's receiver, Baylon George, is going to be"
+    },
+    {
+      "start": 1201.66,
+      "end": 1204.949,
+      "text": "Speaker 2: such a problem for this defense. I fully expect the"
+    },
+    {
+      "start": 1204.99,
+      "end": 1207.97,
+      "text": "Speaker 2: pass explosives to be there for New Mexico. The offense"
+    },
+    {
+      "start": 1208.01,
+      "end": 1210.23,
+      "text": "Speaker 2: has been revamped. The run action will come off of"
+    },
+    {
+      "start": 1210.27,
+      "end": 1213.67,
+      "text": "Speaker 2: the pass game. New Mexico is going to score points here,"
+    },
+    {
+      "start": 1213.73,
+      "end": 1217.31,
+      "text": "Speaker 2: and after back-to-back games of surpassing 400 yards, we're going"
+    },
+    {
+      "start": 1217.35,
+      "end": 1220.09,
+      "text": "Speaker 2: to see that happen in this game as well. Every"
+    },
+    {
+      "start": 1220.13,
+      "end": 1223.73,
+      "text": "Speaker 2: game this season in which the Lobos have surpassed 400 yards,"
+    },
+    {
+      "start": 1224.35,
+      "end": 1226.75,
+      "text": "Speaker 2: New Mexico has scored 70, 42, 61, 24, and 42 points,"
+    },
+    {
+      "start": 1226.77,
+      "end": 1228.73,
+      "text": "Speaker 2: an average of 48. But even if you remove the"
+    },
+    {
+      "start": 1229.13,
+      "end": 1236.659,
+      "text": "Speaker 2: Mercyhurst and the UTEP games, and then you reduce the"
+    },
+    {
+      "start": 1236.7,
+      "end": 1239.2,
+      "text": "Speaker 2: scoring output a little bit for mistakes or tight play"
+    },
+    {
+      "start": 1239.22,
+      "end": 1242.57,
+      "text": "Speaker 2: or whatever else, you still get to a number for"
+    },
+    {
+      "start": 1242.609,
+      "end": 1246.29,
+      "text": "Speaker 2: the Lobos of between 27 and 31, an overwhelming majority"
+    },
+    {
+      "start": 1246.31,
+      "end": 1248.409,
+      "text": "Speaker 2: of the time. So with their team total sitting at"
+    },
+    {
+      "start": 1248.41,
+      "end": 1251.169,
+      "text": "Speaker 2: 23 and a half, I'm going to Mexico team total"
+    },
+    {
+      "start": 1251.41,
+      "end": 1253.89,
+      "text": "Speaker 2: over 23 and a half. I think they win the game."
+    },
+    {
+      "start": 1253.91,
+      "end": 1255.69,
+      "text": "Speaker 2: I think they cover the number, but they're going to"
+    },
+    {
+      "start": 1255.73,
+      "end": 1256.91,
+      "text": "Speaker 2: score a decent amount of points here."
+    },
+    {
+      "start": 1257.49,
+      "end": 1261.73,
+      "text": "Speaker 1: All right. So Boise basically manipulated the standings to be"
+    },
+    {
+      "start": 1261.78,
+      "end": 1264.06,
+      "text": "Speaker 1: able to get San Diego State instead of Texas State."
+    },
+    {
+      "start": 1264.2,
+      "end": 1267.44,
+      "text": "Speaker 1: We've been on the record multiple times here at BBOC"
+    },
+    {
+      "start": 1267.52,
+      "end": 1271.119,
+      "text": "Speaker 1: saying that's what happens. Otherwise, it was coaching malpractice in"
+    },
+    {
+      "start": 1271.16,
+      "end": 1273.6,
+      "text": "Speaker 1: their late game meltdown against San Diego State that vaulted"
+    },
+    {
+      "start": 1273.619,
+      "end": 1276.959,
+      "text": "Speaker 1: the Aztecs into the title game and basically boxed out"
+    },
+    {
+      "start": 1277.0,
+      "end": 1280.5,
+      "text": "Speaker 1: the Bobcats. This is the matchup they wanted. I'm going"
+    },
+    {
+      "start": 1280.52,
+      "end": 1282.2,
+      "text": "Speaker 1: to believe in them that they're going to get it"
+    },
+    {
+      "start": 1282.24,
+      "end": 1286.469,
+      "text": "Speaker 1: done when they basically manipulated the situation. And instead of"
+    },
+    {
+      "start": 1286.77,
+      "end": 1290.53,
+      "text": "Speaker 1: looking for them to cover a big number, potentially get backdoored."
+    },
+    {
+      "start": 1290.55,
+      "end": 1291.949,
+      "text": "Speaker 1: I'm going to go in an opposite direction. I'm going"
+    },
+    {
+      "start": 1291.97,
+      "end": 1295.21,
+      "text": "Speaker 1: to go Boise team total over 37.5 because the Broncos"
+    },
+    {
+      "start": 1295.27,
+      "end": 1299.31,
+      "text": "Speaker 1: are in a college football playoff bake-off against Liberty, against UTSA,"
+    },
+    {
+      "start": 1299.63,
+      "end": 1301.929,
+      "text": "Speaker 1: and the Mountain West champion. That means they need to"
+    },
+    {
+      "start": 1301.97,
+      "end": 1305.05,
+      "text": "Speaker 1: win and win convincingly against San Diego State in this"
+    },
+    {
+      "start": 1305.109,
+      "end": 1307.889,
+      "text": "Speaker 1: game because the committee can say whatever they want. The"
+    },
+    {
+      "start": 1307.91,
+      "end": 1310.13,
+      "text": "Speaker 1: only thing that I've learned from the playoff committee since"
+    },
+    {
+      "start": 1310.17,
+      "end": 1313.03,
+      "text": "Speaker 1: its inception is that they just make up rules and"
+    },
+    {
+      "start": 1313.09,
+      "end": 1316.69,
+      "text": "Speaker 1: metrics and rubrics and talking points, and then they change"
+    },
+    {
+      "start": 1316.71,
+      "end": 1319.07,
+      "text": "Speaker 1: at the last minute and The bottom line is you"
+    },
+    {
+      "start": 1319.09,
+      "end": 1322.29,
+      "text": "Speaker 1: want to leave them with a striking final impression. And"
+    },
+    {
+      "start": 1322.31,
+      "end": 1324.989,
+      "text": "Speaker 1: I think Boise is poised to do that because when"
+    },
+    {
+      "start": 1325.01,
+      "end": 1328.139,
+      "text": "Speaker 1: you look at what the San Diego State defense is,"
+    },
+    {
+      "start": 1328.52,
+      "end": 1331.8,
+      "text": "Speaker 1: it's probably their worst of this century, of the 2000s."
+    },
+    {
+      "start": 1331.82,
+      "end": 1335.54,
+      "text": "Speaker 1: They're 127th in total defense, 114th in scoring defense. And"
+    },
+    {
+      "start": 1335.58,
+      "end": 1338.639,
+      "text": "Speaker 1: as I mentioned, I'm not interested in potentially getting backdoored"
+    },
+    {
+      "start": 1338.7,
+      "end": 1341.719,
+      "text": "Speaker 1: because I don't believe in the Broncos defense. They're 133rd"
+    },
+    {
+      "start": 1341.74,
+      "end": 1343.88,
+      "text": "Speaker 1: against the pass. I know that the Aztecs aren't world"
+    },
+    {
+      "start": 1343.9,
+      "end": 1346.48,
+      "text": "Speaker 1: beaters through the air, but everyone can throw on Boise's"
+    },
+    {
+      "start": 1346.5,
+      "end": 1349.669,
+      "text": "Speaker 1: pass defense. But I do have supreme faith that they"
+    },
+    {
+      "start": 1349.71,
+      "end": 1353.84,
+      "text": "Speaker 1: can score 40-plus against this SDSU outfit. And the Aztecs"
+    },
+    {
+      "start": 1353.88,
+      "end": 1355.76,
+      "text": "Speaker 1: are particularly bad against the run. I think that's the"
+    },
+    {
+      "start": 1355.8,
+      "end": 1357.76,
+      "text": "Speaker 1: difference here. Because you're going to get kind of that"
+    },
+    {
+      "start": 1357.84,
+      "end": 1361.6,
+      "text": "Speaker 1: traditional cold, windy, maybe a little sprinkle in the fourth quarter,"
+    },
+    {
+      "start": 1361.98,
+      "end": 1365.83,
+      "text": "Speaker 1: you know, southwest Idaho kind of weather. And that means"
+    },
+    {
+      "start": 1365.88,
+      "end": 1368.27,
+      "text": "Speaker 1: it's a Dylan Riley game. And he's fourth nationally in"
+    },
+    {
+      "start": 1368.31,
+      "end": 1370.69,
+      "text": "Speaker 1: rushing yards. He leads the group of six in all-purpose"
+    },
+    {
+      "start": 1370.71,
+      "end": 1372.31,
+      "text": "Speaker 1: yards per game at over 150. They're going to feed him."
+    },
+    {
+      "start": 1372.63,
+      "end": 1375.129,
+      "text": "Speaker 1: They're going to get him involved in the passing attack."
+    },
+    {
+      "start": 1375.48,
+      "end": 1377.22,
+      "text": "Speaker 1: He's probably going to go for two or three touchdowns"
+    },
+    {
+      "start": 1377.3,
+      "end": 1378.84,
+      "text": "Speaker 1: in this game. I'm just going to place my faith"
+    },
+    {
+      "start": 1378.88,
+      "end": 1382.1,
+      "text": "Speaker 1: in Riley, the Boise offense, which has reached 38 points,"
+    },
+    {
+      "start": 1382.16,
+      "end": 1384.679,
+      "text": "Speaker 1: by the way, five times in their last seven games."
+    },
+    {
+      "start": 1385.03,
+      "end": 1387.59,
+      "text": "Speaker 1: And that's without necessarily giving full effort in the fourth"
+    },
+    {
+      "start": 1387.609,
+      "end": 1390.189,
+      "text": "Speaker 1: quarter of every single game that they're playing in. This one,"
+    },
+    {
+      "start": 1390.23,
+      "end": 1392.99,
+      "text": "Speaker 1: they have every reason to sprint through the finish line tape."
+    },
+    {
+      "start": 1393.369,
+      "end": 1395.27,
+      "text": "Speaker 1: And I think they get past this 37 and a half."
+    },
+    {
+      "start": 1395.59,
+      "end": 1401.42,
+      "text": "Speaker 1: Any thoughts on this manufactured matchup between the Aztecs and Broncos? TBD."
+    },
+    {
+      "start": 1401.56,
+      "end": 1403.94,
+      "text": "Speaker 2: I think the offense will probably have a decent amount"
+    },
+    {
+      "start": 1403.98,
+      "end": 1407.47,
+      "text": "Speaker 2: of success, but trusting Boise State's defense to procure stops"
+    },
+    {
+      "start": 1407.53,
+      "end": 1409.629,
+      "text": "Speaker 2: and get their opponent off the field is not something"
+    },
+    {
+      "start": 1409.67,
+      "end": 1413.07,
+      "text": "Speaker 2: I'd be interested in doing. I took a large number"
+    },
+    {
+      "start": 1413.13,
+      "end": 1416.33,
+      "text": "Speaker 2: with San Diego State, but that's not to suggest that"
+    },
+    {
+      "start": 1416.39,
+      "end": 1417.97,
+      "text": "Speaker 2: Boise State won't score a lot of points."
+    },
+    {
+      "start": 1418.01,
+      "end": 1420.04,
+      "text": "Speaker 1: I would assume that they would. All right, let's talk"
+    },
+    {
+      "start": 1420.08,
+      "end": 1424.18,
+      "text": "Speaker 1: about our beloved MAAC. The MAACtion Tuesdays have now transitioned"
+    },
+    {
+      "start": 1424.24,
+      "end": 1427.639,
+      "text": "Speaker 1: to MAAC title game. What are your thoughts here in"
+    },
+    {
+      "start": 1427.68,
+      "end": 1430.43,
+      "text": "Speaker 1: this matchup that Honestly, this kind of felt like a"
+    },
+    {
+      "start": 1430.47,
+      "end": 1432.689,
+      "text": "Speaker 1: league where no one was going to emerge. Everyone was"
+    },
+    {
+      "start": 1432.73,
+      "end": 1435.23,
+      "text": "Speaker 1: kind of in the mix. And for starters, how do"
+    },
+    {
+      "start": 1435.25,
+      "end": 1438.55,
+      "text": "Speaker 1: you feel about these two teams being in the championship game?"
+    },
+    {
+      "start": 1439.109,
+      "end": 1441.57,
+      "text": "Speaker 1: And where do you see them moving forward beyond just"
+    },
+    {
+      "start": 1441.609,
+      "end": 1443.88,
+      "text": "Speaker 1: this season? Because it used to be that the MAAC"
+    },
+    {
+      "start": 1443.92,
+      "end": 1446.48,
+      "text": "Speaker 1: could kind of be program builders. But obviously in the"
+    },
+    {
+      "start": 1446.6,
+      "end": 1449.739,
+      "text": "Speaker 1: NIL era, if anyone's good, they're going to leave for"
+    },
+    {
+      "start": 1449.76,
+      "end": 1452.04,
+      "text": "Speaker 1: a bigger paycheck at a bigger school. So do you"
+    },
+    {
+      "start": 1452.06,
+      "end": 1454.9,
+      "text": "Speaker 1: think either of these schools could use a MAAC championship"
+    },
+    {
+      "start": 1454.92,
+      "end": 1457.5,
+      "text": "Speaker 1: to kind of establish a new kind of mini dynasty"
+    },
+    {
+      "start": 1457.54,
+      "end": 1458.22,
+      "text": "Speaker 1: in the Mid-American?"
+    },
+    {
+      "start": 1459.14,
+      "end": 1461.9,
+      "text": "Speaker 2: It's impossible in the MAAC to repeat, and we never"
+    },
+    {
+      "start": 1461.98,
+      "end": 1464.859,
+      "text": "Speaker 2: see it. We just never see repeat champions. We never"
+    },
+    {
+      "start": 1464.94,
+      "end": 1467.899,
+      "text": "Speaker 2: see teams consistently stay at the top. Part of that"
+    },
+    {
+      "start": 1467.94,
+      "end": 1470.32,
+      "text": "Speaker 2: was Jason Candle's fault because Toledo would always have the"
+    },
+    {
+      "start": 1470.359,
+      "end": 1473.46,
+      "text": "Speaker 2: best talent in the MAAC. But now you just have"
+    },
+    {
+      "start": 1473.48,
+      "end": 1477.13,
+      "text": "Speaker 2: a lot of bad football. And Miami, Ohio played terrible"
+    },
+    {
+      "start": 1477.17,
+      "end": 1480.05,
+      "text": "Speaker 2: at times. Ohio U was just so soft and wimpy"
+    },
+    {
+      "start": 1480.41,
+      "end": 1483.65,
+      "text": "Speaker 2: in the trenches at times. Western Michigan losing that game"
+    },
+    {
+      "start": 1483.69,
+      "end": 1485.31,
+      "text": "Speaker 2: at the end of the season with the way that"
+    },
+    {
+      "start": 1485.35,
+      "end": 1487.409,
+      "text": "Speaker 2: they had a chance to come back. They get all"
+    },
+    {
+      "start": 1487.43,
+      "end": 1489.72,
+      "text": "Speaker 2: the way down to the five-yard line. It just almost"
+    },
+    {
+      "start": 1489.76,
+      "end": 1492.48,
+      "text": "Speaker 2: made me want to puke, to be honest with you."
+    },
+    {
+      "start": 1493.359,
+      "end": 1493.84,
+      "text": "Speaker 1: You know what?"
+    },
+    {
+      "start": 1493.98,
+      "end": 1497.5,
+      "text": "Speaker 2: It's not pretty, and it's not fun to watch. Sometimes"
+    },
+    {
+      "start": 1497.56,
+      "end": 1501.72,
+      "text": "Speaker 2: it's downright jerky, but Buffalo was the benefactor, and Buffalo"
+    },
+    {
+      "start": 1501.76,
+      "end": 1504.08,
+      "text": "Speaker 2: is not the best team in the MAAC, but they"
+    },
+    {
+      "start": 1504.1,
+      "end": 1507.39,
+      "text": "Speaker 2: have a chance now to win the MAAC. I'm so"
+    },
+    {
+      "start": 1507.45,
+      "end": 1509.61,
+      "text": "Speaker 2: glad that they finally showed up and got it done."
+    },
+    {
+      "start": 1509.67,
+      "end": 1512.07,
+      "text": "Speaker 2: We can get Pete Lembo out of prison, out of"
+    },
+    {
+      "start": 1512.13,
+      "end": 1516.41,
+      "text": "Speaker 2: podcast prison for you, and What we thought we were"
+    },
+    {
+      "start": 1516.45,
+      "end": 1520.05,
+      "text": "Speaker 2: getting last year from the University at Buffalo finally showed"
+    },
+    {
+      "start": 1520.109,
+      "end": 1522.23,
+      "text": "Speaker 2: up this year in the form of a very consistent"
+    },
+    {
+      "start": 1522.29,
+      "end": 1525.65,
+      "text": "Speaker 2: defense and a solid ground attack for the Bulls. Messiah"
+    },
+    {
+      "start": 1525.69,
+      "end": 1528.39,
+      "text": "Speaker 2: Birch has come on the second half of the year."
+    },
+    {
+      "start": 1528.81,
+      "end": 1532.59,
+      "text": "Speaker 2: He's got 1,440 rushing yards, 10 rushing scores, and he's"
+    },
+    {
+      "start": 1532.67,
+      "end": 1535.689,
+      "text": "Speaker 2: averaging six yards per rushing attempt this season. If you"
+    },
+    {
+      "start": 1535.71,
+      "end": 1538.35,
+      "text": "Speaker 2: look at eight of his last nine games have resulted"
+    },
+    {
+      "start": 1538.39,
+      "end": 1543.47,
+      "text": "Speaker 2: in 100-yard performances, including 200-yard performances against Ball State and"
+    },
+    {
+      "start": 1543.52,
+      "end": 1547.7,
+      "text": "Speaker 2: Central Michigan. Toledo doesn't tackle exceptionally well, and I think"
+    },
+    {
+      "start": 1547.72,
+      "end": 1552.1,
+      "text": "Speaker 2: the defense has played well, but it's benefited from playing"
+    },
+    {
+      "start": 1552.16,
+      "end": 1556.12,
+      "text": "Speaker 2: against complete garbage competition. You look at Sacramento State, they"
+    },
+    {
+      "start": 1556.18,
+      "end": 1561.35,
+      "text": "Speaker 2: are horrific offensively. UMass, without Pop Watson, was a train"
+    },
+    {
+      "start": 1561.39,
+      "end": 1565.27,
+      "text": "Speaker 2: wreck when they played against Toledo. Bowling Green, come on now."
+    },
+    {
+      "start": 1565.47,
+      "end": 1568.09,
+      "text": "Speaker 2: I mean... There's no wonder the stop unit showed out"
+    },
+    {
+      "start": 1568.109,
+      "end": 1571.169,
+      "text": "Speaker 2: the last month of the season with a slate like that."
+    },
+    {
+      "start": 1571.99,
+      "end": 1575.47,
+      "text": "Speaker 2: But Toledo's stop unit, they were shredded in the second"
+    },
+    {
+      "start": 1575.51,
+      "end": 1580.1,
+      "text": "Speaker 2: half against Ohio, and they were very fortunate to have"
+    },
+    {
+      "start": 1580.119,
+      "end": 1582.34,
+      "text": "Speaker 2: won a couple of games in MAAC play earlier on"
+    },
+    {
+      "start": 1582.4,
+      "end": 1585.619,
+      "text": "Speaker 2: this season. I've not been impressed with John Allen Richter"
+    },
+    {
+      "start": 1585.68,
+      "end": 1588.02,
+      "text": "Speaker 2: over the last month of the season. The completion percentage"
+    },
+    {
+      "start": 1588.06,
+      "end": 1590.76,
+      "text": "Speaker 2: is way down. Each of the last four games, he's"
+    },
+    {
+      "start": 1590.78,
+      "end": 1594.51,
+      "text": "Speaker 2: been held under 60%. And the offensive performance from Toledo"
+    },
+    {
+      "start": 1594.55,
+      "end": 1598.34,
+      "text": "Speaker 2: has been poor. 20-17, they beat Sac State. Just 24"
+    },
+    {
+      "start": 1598.34,
+      "end": 1600.56,
+      "text": "Speaker 2: points against UMass. They were shut out in the second half."
+    },
+    {
+      "start": 1601.1,
+      "end": 1604.6,
+      "text": "Speaker 2: And 19 points, settling for four field goals against Bowling Green."
+    },
+    {
+      "start": 1605.14,
+      "end": 1608.31,
+      "text": "Speaker 2: It's a team that at times just goes through the motions."
+    },
+    {
+      "start": 1608.35,
+      "end": 1610.73,
+      "text": "Speaker 2: And they did that under Candle as well. So I'm"
+    },
+    {
+      "start": 1610.81,
+      "end": 1614.149,
+      "text": "Speaker 2: very surprised with the new coaching regime that Toledo has"
+    },
+    {
+      "start": 1614.23,
+      "end": 1617.45,
+      "text": "Speaker 2: continued to do that. But again, it's just a team..."
+    },
+    {
+      "start": 1617.64,
+      "end": 1620.12,
+      "text": "Speaker 2: That goes through the motions. They should not do that"
+    },
+    {
+      "start": 1620.2,
+      "end": 1623.6,
+      "text": "Speaker 2: here because University of Buffalo's defense has been playing very"
+    },
+    {
+      "start": 1623.64,
+      "end": 1627.8,
+      "text": "Speaker 2: rejuvenated football ever since the second half comeback against Miami, Ohio."
+    },
+    {
+      "start": 1628.48,
+      "end": 1631.57,
+      "text": "Speaker 2: Buffalo allowed zero points against Ball State and zero snaps"
+    },
+    {
+      "start": 1631.63,
+      "end": 1633.929,
+      "text": "Speaker 2: inside the red zone. Ball State's only score came on"
+    },
+    {
+      "start": 1633.97,
+      "end": 1637.15,
+      "text": "Speaker 2: a block punt return for a touchdown. Akron scored nine"
+    },
+    {
+      "start": 1637.21,
+      "end": 1640.19,
+      "text": "Speaker 2: points on these guys. And then the game against Central Michigan,"
+    },
+    {
+      "start": 1640.23,
+      "end": 1642.15,
+      "text": "Speaker 2: the Chips went right down the field the first drive"
+    },
+    {
+      "start": 1642.19,
+      "end": 1644.389,
+      "text": "Speaker 2: of the game, scored a touchdown, and then it was"
+    },
+    {
+      "start": 1644.41,
+      "end": 1648.1,
+      "text": "Speaker 2: 40-14 the rest of the way. I don't think Buffalo"
+    },
+    {
+      "start": 1648.16,
+      "end": 1651.28,
+      "text": "Speaker 2: is going to be intimidated here. These guys beat Toledo"
+    },
+    {
+      "start": 1651.34,
+      "end": 1654.92,
+      "text": "Speaker 2: fair and square on the road one week after losing"
+    },
+    {
+      "start": 1654.96,
+      "end": 1657.429,
+      "text": "Speaker 2: against Western Michigan on the final play of the game."
+    },
+    {
+      "start": 1657.85,
+      "end": 1660.369,
+      "text": "Speaker 2: They had every reason to be dejected. They had fourth"
+    },
+    {
+      "start": 1660.41,
+      "end": 1662.99,
+      "text": "Speaker 2: and goal on the two or three yard line. They"
+    },
+    {
+      "start": 1663.03,
+      "end": 1664.93,
+      "text": "Speaker 2: were down three, could have kicked a field goal. They"
+    },
+    {
+      "start": 1664.97,
+      "end": 1667.83,
+      "text": "Speaker 2: went for the win, didn't get it deflating loss. And"
+    },
+    {
+      "start": 1667.85,
+      "end": 1671.31,
+      "text": "Speaker 2: they go out the next week and they shut Toledo"
+    },
+    {
+      "start": 1671.47,
+      "end": 1675.06,
+      "text": "Speaker 2: out for 55 minutes and In the game against Buffalo,"
+    },
+    {
+      "start": 1675.1,
+      "end": 1678.16,
+      "text": "Speaker 2: Toledo ran 61 offensive plays, and only one of them"
+    },
+    {
+      "start": 1678.22,
+      "end": 1681.679,
+      "text": "Speaker 2: went for longer than 20 yards. Buffalo outgained Toledo. They"
+    },
+    {
+      "start": 1681.74,
+      "end": 1685.55,
+      "text": "Speaker 2: outpossessed the Rockets. They were better on third down, and frankly,"
+    },
+    {
+      "start": 1685.59,
+      "end": 1688.449,
+      "text": "Speaker 2: the score could have been worse. Buffalo, twice in the"
+    },
+    {
+      "start": 1688.47,
+      "end": 1691.27,
+      "text": "Speaker 2: first quarter, had goal to go, and they settled for"
+    },
+    {
+      "start": 1691.29,
+      "end": 1694.47,
+      "text": "Speaker 2: 22-yard field goals. They missed a field goal, and again,"
+    },
+    {
+      "start": 1694.53,
+      "end": 1696.869,
+      "text": "Speaker 2: the Rockets didn't score until five minutes were left in"
+    },
+    {
+      "start": 1696.89,
+      "end": 1700.43,
+      "text": "Speaker 2: the contest. So, You know, this time around, it might"
+    },
+    {
+      "start": 1700.49,
+      "end": 1702.79,
+      "text": "Speaker 2: look a little different. I fully expect Toledo to be"
+    },
+    {
+      "start": 1702.81,
+      "end": 1704.469,
+      "text": "Speaker 2: a little bit more engaged and have a little bit"
+    },
+    {
+      "start": 1704.51,
+      "end": 1707.109,
+      "text": "Speaker 2: more preparedness offensively, but it's not going to be an"
+    },
+    {
+      "start": 1707.17,
+      "end": 1710.08,
+      "text": "Speaker 2: explosive offensive show. This should be a low scoring bout."
+    },
+    {
+      "start": 1710.6,
+      "end": 1712.78,
+      "text": "Speaker 2: Buffalo has to find a way to run the football"
+    },
+    {
+      "start": 1712.82,
+      "end": 1715.32,
+      "text": "Speaker 2: better because in the first meeting, they could not run"
+    },
+    {
+      "start": 1715.359,
+      "end": 1717.84,
+      "text": "Speaker 2: it hardly at all. They averaged 3.8 yards per carry,"
+    },
+    {
+      "start": 1718.08,
+      "end": 1720.54,
+      "text": "Speaker 2: but 87 yards came on one rush. So if the"
+    },
+    {
+      "start": 1720.58,
+      "end": 1722.63,
+      "text": "Speaker 2: Bulls can run the ball, And if they can get"
+    },
+    {
+      "start": 1722.67,
+      "end": 1724.86,
+      "text": "Speaker 2: a little bit of effectiveness out of the pass game,"
+    },
+    {
+      "start": 1725.6,
+      "end": 1727.78,
+      "text": "Speaker 2: I like Buffalo's chances to win this game. And I"
+    },
+    {
+      "start": 1727.84,
+      "end": 1729.94,
+      "text": "Speaker 2: certainly like them catching seven and a half. So I"
+    },
+    {
+      "start": 1729.98,
+      "end": 1732.88,
+      "text": "Speaker 2: will take Buffalo at plus seven and a half. All right."
+    },
+    {
+      "start": 1732.92,
+      "end": 1736.64,
+      "text": "Speaker 1: We mentioned earlier one of the conference matchups. Let me"
+    },
+    {
+      "start": 1737.0,
+      "end": 1739.44,
+      "text": "Speaker 1: go through my notes real quick. Make sure I have"
+    },
+    {
+      "start": 1739.7,
+      "end": 1742.45,
+      "text": "Speaker 1: the right one here. Yeah, Jason Eck. So he's going"
+    },
+    {
+      "start": 1742.47,
+      "end": 1745.45,
+      "text": "Speaker 1: to stay and coach New Mexico in the game, even"
+    },
+    {
+      "start": 1745.47,
+      "end": 1749.4,
+      "text": "Speaker 1: though he's accepted his next job offer. The same thing"
+    },
+    {
+      "start": 1749.44,
+      "end": 1752.66,
+      "text": "Speaker 1: is at play here in the American with trailer going"
+    },
+    {
+      "start": 1752.68,
+      "end": 1755.88,
+      "text": "Speaker 1: to Baylor, but basically as a part of his negotiation saying,"
+    },
+    {
+      "start": 1755.94,
+      "end": 1757.82,
+      "text": "Speaker 1: I would like to coach these guys one last time"
+    },
+    {
+      "start": 1758.22,
+      "end": 1760.83,
+      "text": "Speaker 1: in the title game. Now, UTSA lay in seven and"
+    },
+    {
+      "start": 1760.87,
+      "end": 1764.21,
+      "text": "Speaker 1: a half. We get Alamo Dome, Owen McCown, 11 and"
+    },
+    {
+      "start": 1764.33,
+      "end": 1766.85,
+      "text": "Speaker 1: one straight up in his last 12 home starts. This"
+    },
+    {
+      "start": 1766.89,
+      "end": 1771.21,
+      "text": "Speaker 1: season at home, 71% completion percentage, 277 total yards per game,"
+    },
+    {
+      "start": 1771.21,
+      "end": 1775.74,
+      "text": "Speaker 1: 11 TDs, only two giveaways. This offense hums in San Antonio,"
+    },
+    {
+      "start": 1775.74,
+      "end": 1778.28,
+      "text": "Speaker 1: 39 points per game. 4-1-1 against the spread at home."
+    },
+    {
+      "start": 1780.3,
+      "end": 1783.22,
+      "text": "Speaker 1: on the fast turf of the Alamo Dome. As I mentioned,"
+    },
+    {
+      "start": 1783.24,
+      "end": 1786.58,
+      "text": "Speaker 1: trailer coaching his last game. He's earned it. He's not"
+    },
+    {
+      "start": 1786.62,
+      "end": 1790.03,
+      "text": "Speaker 1: some job-hopping hoe like Lane Kiffin. I think this is"
+    },
+    {
+      "start": 1790.12,
+      "end": 1792.65,
+      "text": "Speaker 1: different because he has been there for so long. The"
+    },
+    {
+      "start": 1792.67,
+      "end": 1794.83,
+      "text": "Speaker 1: players are going to understand it. It's also a different era."
+    },
+    {
+      "start": 1795.09,
+      "end": 1797.75,
+      "text": "Speaker 1: It's not 2010. These guys can pack up and leave,"
+    },
+    {
+      "start": 1797.81,
+      "end": 1799.97,
+      "text": "Speaker 1: and most of them would have anyway. whether these guys"
+    },
+    {
+      "start": 1799.99,
+      "end": 1802.41,
+      "text": "Speaker 1: were graduating, going to try for the NFL or try"
+    },
+    {
+      "start": 1802.45,
+      "end": 1805.31,
+      "text": "Speaker 1: for greener pastures with the emphasis on the green and"
+    },
+    {
+      "start": 1805.33,
+      "end": 1807.38,
+      "text": "Speaker 1: the money they were going to make. This was his"
+    },
+    {
+      "start": 1807.43,
+      "end": 1809.72,
+      "text": "Speaker 1: first head coaching gig at the college level. He gave"
+    },
+    {
+      "start": 1809.78,
+      "end": 1813.14,
+      "text": "Speaker 1: San Antonio seven great years. He won double digit games"
+    },
+    {
+      "start": 1813.5,
+      "end": 1816.239,
+      "text": "Speaker 1: three times. This could be his third conference title for"
+    },
+    {
+      "start": 1816.26,
+      "end": 1818.26,
+      "text": "Speaker 1: a program that had never won a bowl game before"
+    },
+    {
+      "start": 1818.3,
+      "end": 1820.1,
+      "text": "Speaker 1: he arrived. That was in the shadow of all the"
+    },
+    {
+      "start": 1820.12,
+      "end": 1822.87,
+      "text": "Speaker 1: big boy programs in the Lone Star State. He elevated"
+    },
+    {
+      "start": 1822.93,
+      "end": 1826.03,
+      "text": "Speaker 1: this team, this brand. He couldn't have done more. So"
+    },
+    {
+      "start": 1826.09,
+      "end": 1828.27,
+      "text": "Speaker 1: I think in terms of like a proper sendoff, you're"
+    },
+    {
+      "start": 1828.29,
+      "end": 1831.34,
+      "text": "Speaker 1: going to get maximum effort. out of the Roadrunners. In 2018,"
+    },
+    {
+      "start": 1831.32,
+      "end": 1834.3,
+      "text": "Speaker 1: like I said, maybe there would be some bad blood"
+    },
+    {
+      "start": 1834.38,
+      "end": 1837.01,
+      "text": "Speaker 1: from a situation like this if he was kind of"
+    },
+    {
+      "start": 1837.05,
+      "end": 1840.07,
+      "text": "Speaker 1: hopping jobs. But the fact that it's so clear cut"
+    },
+    {
+      "start": 1840.33,
+      "end": 1842.31,
+      "text": "Speaker 1: to go from G6 to a better job at the"
+    },
+    {
+      "start": 1842.33,
+      "end": 1846.45,
+      "text": "Speaker 1: P4 level, I think everybody is going to feel pretty"
+    },
+    {
+      "start": 1846.47,
+      "end": 1847.78,
+      "text": "Speaker 1: good about this. I don't think there's going to be"
+    },
+    {
+      "start": 1847.82,
+      "end": 1850.04,
+      "text": "Speaker 1: any jilted feelings. And like I said, I think they're"
+    },
+    {
+      "start": 1850.06,
+      "end": 1852.219,
+      "text": "Speaker 1: going to give it their last full effort to try"
+    },
+    {
+      "start": 1852.24,
+      "end": 1854.88,
+      "text": "Speaker 1: to go out as conference champions. North Texas, though, on"
+    },
+    {
+      "start": 1854.9,
+      "end": 1857.33,
+      "text": "Speaker 1: the other side of the coin, They were a machine"
+    },
+    {
+      "start": 1857.35,
+      "end": 1860.15,
+      "text": "Speaker 1: gun just mowing down teams before Taven Jackson got hurt."
+    },
+    {
+      "start": 1860.71,
+      "end": 1863.54,
+      "text": "Speaker 1: Now he's doing everything in his power to get back"
+    },
+    {
+      "start": 1863.6,
+      "end": 1865.56,
+      "text": "Speaker 1: on the field, but a collarbone injury for a quarterback"
+    },
+    {
+      "start": 1865.6,
+      "end": 1867.48,
+      "text": "Speaker 1: is a tough one to play through no matter which"
+    },
+    {
+      "start": 1867.56,
+      "end": 1870.8,
+      "text": "Speaker 1: side of the body it's on. And UNT's best running back,"
+    },
+    {
+      "start": 1870.82,
+      "end": 1873.34,
+      "text": "Speaker 1: Jaheim White, is also battling through an ankle injury. I"
+    },
+    {
+      "start": 1873.4,
+      "end": 1875.68,
+      "text": "Speaker 1: expect both of them to give it a go here."
+    },
+    {
+      "start": 1876.08,
+      "end": 1878.1,
+      "text": "Speaker 1: Can they be effective, though? Because the last time that"
+    },
+    {
+      "start": 1878.12,
+      "end": 1880.08,
+      "text": "Speaker 1: they played, they were both banged up. He had some"
+    },
+    {
+      "start": 1880.18,
+      "end": 1884.42,
+      "text": "Speaker 1: in-game injuries, and UTSA still won on their home turf 35-16."
+    },
+    {
+      "start": 1884.85,
+      "end": 1887.89,
+      "text": "Speaker 1: Jess Lepp's defense registered nine tackles for loss in that game."
+    },
+    {
+      "start": 1888.19,
+      "end": 1891.45,
+      "text": "Speaker 1: They shredded this run defense going for 241 yards and"
+    },
+    {
+      "start": 1891.49,
+      "end": 1893.35,
+      "text": "Speaker 1: four scores on the ground. So they didn't even really"
+    },
+    {
+      "start": 1893.55,
+      "end": 1896.39,
+      "text": "Speaker 1: use the full complement of their passing attack with McCown."
+    },
+    {
+      "start": 1896.65,
+      "end": 1898.03,
+      "text": "Speaker 1: So I think they left meat on the bone in"
+    },
+    {
+      "start": 1898.05,
+      "end": 1900.41,
+      "text": "Speaker 1: that regard. And that's what I expect here. I think"
+    },
+    {
+      "start": 1900.57,
+      "end": 1903.05,
+      "text": "Speaker 1: the more physical team are the roadrunners. I think they're"
+    },
+    {
+      "start": 1903.07,
+      "end": 1906.09,
+      "text": "Speaker 1: going to be able to bruise and batter a UN"
+    },
+    {
+      "start": 1906.13,
+      "end": 1909.14,
+      "text": "Speaker 1: team that's already you know, kind of struggling with their"
+    },
+    {
+      "start": 1909.16,
+      "end": 1911.87,
+      "text": "Speaker 1: own injuries and a defense that just really hasn't looked"
+    },
+    {
+      "start": 1911.91,
+      "end": 1916.03,
+      "text": "Speaker 1: good against quality American offenses like UTSA, but also FAU"
+    },
+    {
+      "start": 1916.07,
+      "end": 1918.57,
+      "text": "Speaker 1: put up a big number, Navy, Tulsa scored a ton"
+    },
+    {
+      "start": 1918.59,
+      "end": 1921.19,
+      "text": "Speaker 1: of points. All of them lit up the mean green defense."
+    },
+    {
+      "start": 1921.27,
+      "end": 1922.93,
+      "text": "Speaker 1: I think that's going to continue here. I think it's"
+    },
+    {
+      "start": 1922.95,
+      "end": 1925.469,
+      "text": "Speaker 1: going to be a coronation, carry them off the field"
+    },
+    {
+      "start": 1925.61,
+      "end": 1927.81,
+      "text": "Speaker 1: with a double digit win. So I don't mind laying"
+    },
+    {
+      "start": 1927.83,
+      "end": 1930.41,
+      "text": "Speaker 1: the seven and a half. Meep, meep. One more time,"
+    },
+    {
+      "start": 1930.45,
+      "end": 1933.33,
+      "text": "Speaker 1: Coach Traylor. We'd love to hear it, BBOC. The college"
+    },
+    {
+      "start": 1933.35,
+      "end": 1935.47,
+      "text": "Speaker 1: football season is in full swing, and we've teamed up"
+    },
+    {
+      "start": 1935.49,
+      "end": 1937.87,
+      "text": "Speaker 1: with DraftKings to bring you a brand new offer. Whether"
+    },
+    {
+      "start": 1937.91,
+      "end": 1940.81,
+      "text": "Speaker 1: you're watching rivalry games, top 25 matchups, or cheering on"
+    },
+    {
+      "start": 1940.83,
+      "end": 1944.03,
+      "text": "Speaker 1: your alma mater every Saturday, DraftKings is now available in"
+    },
+    {
+      "start": 1944.05,
+      "end": 1946.79,
+      "text": "Speaker 1: all 50 states, from New York to California. So no"
+    },
+    {
+      "start": 1946.81,
+      "end": 1949.43,
+      "text": "Speaker 1: matter where you are, you can stay connected to college football."
+    },
+    {
+      "start": 1949.99,
+      "end": 1952.53,
+      "text": "Speaker 1: If you're new to DraftKings, sign up with code BBOC."
+    },
+    {
+      "start": 1952.89,
+      "end": 1954.13,
+      "text": "Speaker 1: Spend $ 5 and get $ 150 in total rewards. That's code BBOC."
+    },
+    {
+      "start": 1958.21,
+      "end": 1961.29,
+      "text": "Speaker 1: Download the DraftKings Sports app today and keep college football"
+    },
+    {
+      "start": 1961.35,
+      "end": 1965.29,
+      "text": "Speaker 1: at your fingertips all season long. DraftKings, the crown is yours."
+    },
+    {
+      "start": 1966.03,
+      "end": 1968.51,
+      "text": "Speaker 2: Hey, it's Duck with BBOC. One of my favorite tools"
+    },
+    {
+      "start": 1968.55,
+      "end": 1971.89,
+      "text": "Speaker 2: we offer for Action Pro subscribers is my FCS game"
+    },
+    {
+      "start": 1971.93,
+      "end": 1975.73,
+      "text": "Speaker 2: projections available exclusively through Action Pro. I put these projections"
+    },
+    {
+      "start": 1975.79,
+      "end": 1978.84,
+      "text": "Speaker 2: together to give you my expected spreads for FCS games"
+    },
+    {
+      "start": 1979.2,
+      "end": 1981.96,
+      "text": "Speaker 2: so you can compare my numbers against the live sportsbook"
+    },
+    {
+      "start": 1982.02,
+      "end": 1984.54,
+      "text": "Speaker 2: offerings and quickly see where I'm finding the biggest edges."
+    },
+    {
+      "start": 1985.14,
+      "end": 1988.02,
+      "text": "Speaker 2: You'll also get real-time betting percentages showing you where the"
+    },
+    {
+      "start": 1988.06,
+      "end": 1990.7,
+      "text": "Speaker 2: money's going and how the market is shaping up, keeping"
+    },
+    {
+      "start": 1990.74,
+      "end": 1993.4,
+      "text": "Speaker 2: you one step ahead. If you're looking for even more"
+    },
+    {
+      "start": 1993.54,
+      "end": 1996.98,
+      "text": "Speaker 2: FCS betting content, Action Pro subscribers get access to our"
+    },
+    {
+      "start": 1997.02,
+      "end": 1999.76,
+      "text": "Speaker 2: brand new FCS betting show, where I will be joined"
+    },
+    {
+      "start": 1999.8,
+      "end": 2002.78,
+      "text": "Speaker 2: by Mike Calabrese to break down the games. and give"
+    },
+    {
+      "start": 2002.82,
+      "end": 2006.76,
+      "text": "Speaker 2: out exclusive FCS picks available only inside the Action Network Discord."
+    },
+    {
+      "start": 2006.96,
+      "end": 2009.22,
+      "text": "Speaker 2: We'll also be welcoming Jordan Vanek, who will be giving"
+    },
+    {
+      "start": 2009.26,
+      "end": 2012.3,
+      "text": "Speaker 2: college football player props. So if you're betting FCS football"
+    },
+    {
+      "start": 2012.34,
+      "end": 2014.4,
+      "text": "Speaker 2: this season, sign up for Action Pro today and get"
+    },
+    {
+      "start": 2014.48,
+      "end": 2017.959,
+      "text": "Speaker 2: access to our FCS game projections, the weekend warm-up, and"
+    },
+    {
+      "start": 2018.06,
+      "end": 2021.2,
+      "text": "Speaker 2: all of our other premium betting tools and content. Sign"
+    },
+    {
+      "start": 2021.26,
+      "end": 2023.26,
+      "text": "Speaker 2: up for Action Pro today, and I'll see you guys"
+    },
+    {
+      "start": 2023.3,
+      "end": 2029.92,
+      "text": "Speaker 2: at the window. Turning good weekends into great weekends."
+    },
+    {
+      "start": 2030.56,
+      "end": 2034.12,
+      "text": "Speaker 1: It's time for the Moneyline Parlay. All right, it's time"
+    },
+    {
+      "start": 2034.14,
+      "end": 2037.95,
+      "text": "Speaker 1: for the Underdog Moneyline Parlay. Duck, get us started with"
+    },
+    {
+      "start": 2038.01,
+      "end": 2040.07,
+      "text": "Speaker 1: a pick that I absolutely love, Guns Up."
+    },
+    {
+      "start": 2040.83,
+      "end": 2043.13,
+      "text": "Speaker 2: Yeah, and to be honest with you, we're venturing out"
+    },
+    {
+      "start": 2043.17,
+      "end": 2046.43,
+      "text": "Speaker 2: of the G6 here because we're just so limited in"
+    },
+    {
+      "start": 2047.05,
+      "end": 2051.81,
+      "text": "Speaker 2: outright underdogs. that you're trying to pair up with something"
+    },
+    {
+      "start": 2051.85,
+      "end": 2054.069,
+      "text": "Speaker 2: you like. So I'm going to go Texas Tech here,"
+    },
+    {
+      "start": 2054.11,
+      "end": 2056.79,
+      "text": "Speaker 2: and I feel like the Red Raiders are in must-win mode."
+    },
+    {
+      "start": 2057.489,
+      "end": 2059.79,
+      "text": "Speaker 2: And while Utah would certainly like to win this game,"
+    },
+    {
+      "start": 2059.87,
+      "end": 2063.11,
+      "text": "Speaker 2: TTU really needs a good showing here. I love the"
+    },
+    {
+      "start": 2063.18,
+      "end": 2067.02,
+      "text": "Speaker 2: emergence of the explosive plays we've seen since Thomas Castellanos"
+    },
+    {
+      "start": 2067.06,
+      "end": 2071.48,
+      "text": "Speaker 2: has been inserted at quarterback. We've seen Texas Tech take"
+    },
+    {
+      "start": 2071.54,
+      "end": 2074.52,
+      "text": "Speaker 2: and connect on so many more deep shots. The defense"
+    },
+    {
+      "start": 2074.58,
+      "end": 2077.45,
+      "text": "Speaker 2: is playing very good football right now. Really, a lot"
+    },
+    {
+      "start": 2077.469,
+      "end": 2080.75,
+      "text": "Speaker 2: of the production that was surrendered against Oklahoma State and"
+    },
+    {
+      "start": 2080.79,
+      "end": 2085.669,
+      "text": "Speaker 2: TCU came with the games well decided. And I just"
+    },
+    {
+      "start": 2085.75,
+      "end": 2087.92,
+      "text": "Speaker 2: really like the way Texas Tech has been playing right now."
+    },
+    {
+      "start": 2088.06,
+      "end": 2091.22,
+      "text": "Speaker 2: I know Utah has been tested, and they've been tested heavily."
+    },
+    {
+      "start": 2091.26,
+      "end": 2095.1,
+      "text": "Speaker 2: They were very fortunate to have defeated Houston, BYU, Colorado even,"
+    },
+    {
+      "start": 2095.239,
+      "end": 2097.739,
+      "text": "Speaker 2: and Arizona. Could be a tricky spot here. I think"
+    },
+    {
+      "start": 2097.78,
+      "end": 2101.81,
+      "text": "Speaker 2: this is one which is pretty even teams. People are still..."
+    },
+    {
+      "start": 2102.969,
+      "end": 2109.4,
+      "text": "Speaker 2: The anti-Texas Tech... sentiment has just been so terrible all season."
+    },
+    {
+      "start": 2109.739,
+      "end": 2114.6,
+      "text": "Speaker 2: And it's really just a shame that the one horrific"
+    },
+    {
+      "start": 2114.7,
+      "end": 2116.82,
+      "text": "Speaker 2: game that they had, you know, they started the season"
+    },
+    {
+      "start": 2116.86,
+      "end": 2119.719,
+      "text": "Speaker 2: slow in the non-conference. The offense looked jerky until they"
+    },
+    {
+      "start": 2119.739,
+      "end": 2123.31,
+      "text": "Speaker 2: got the quarterback situation figured out with Tommy C. It's"
+    },
+    {
+      "start": 2123.35,
+      "end": 2126.21,
+      "text": "Speaker 2: a shame the gaffe came against Cincinnati, which cost us"
+    },
+    {
+      "start": 2126.25,
+      "end": 2129.07,
+      "text": "Speaker 2: the regular season win total under. But the last five weeks,"
+    },
+    {
+      "start": 2129.57,
+      "end": 2133.7,
+      "text": "Speaker 2: Texas Tech has played predominantly exquisite football. They had that"
+    },
+    {
+      "start": 2133.739,
+      "end": 2137.26,
+      "text": "Speaker 2: back and forth game against WVU, who had the offense cranking."
+    },
+    {
+      "start": 2137.3,
+      "end": 2140.719,
+      "text": "Speaker 2: But Texas Tech in this building, I think they'll have"
+    },
+    {
+      "start": 2140.76,
+      "end": 2143.89,
+      "text": "Speaker 2: the crowd advantage. They are in a situation where they"
+    },
+    {
+      "start": 2144.15,
+      "end": 2147.71,
+      "text": "Speaker 2: really need to win this game. And Utah is firmly,"
+    },
+    {
+      "start": 2147.79,
+      "end": 2150.93,
+      "text": "Speaker 2: squarely in the playoff. They would like to win. But"
+    },
+    {
+      "start": 2150.989,
+      "end": 2152.989,
+      "text": "Speaker 2: I think Texas Tech is the better team. And so"
+    },
+    {
+      "start": 2153.61,
+      "end": 2155.14,
+      "text": "Speaker 2: you're getting three. That's one thing."
+    },
+    {
+      "start": 2155.18,
+      "end": 2156.64,
+      "text": "Speaker 1: But I think they can win this game outright."
+    },
+    {
+      "start": 2156.66,
+      "end": 2156.779,
+      "text": "Speaker 2: Mm-hmm."
+    },
+    {
+      "start": 2157.42,
+      "end": 2159.96,
+      "text": "Speaker 1: I'm going to tack on Louisiana Tech plus 125 on"
+    },
+    {
+      "start": 2159.98,
+      "end": 2161.8,
+      "text": "Speaker 1: the money line. I talked about it at the top."
+    },
+    {
+      "start": 2162.64,
+      "end": 2165.98,
+      "text": "Speaker 1: They had just kind of everything go against them in"
+    },
+    {
+      "start": 2166.0,
+      "end": 2168.52,
+      "text": "Speaker 1: the first half against Georgia Southern and the second half"
+    },
+    {
+      "start": 2168.84,
+      "end": 2171.739,
+      "text": "Speaker 1: based on the guys that saw the field and the"
+    },
+    {
+      "start": 2171.78,
+      "end": 2174.4,
+      "text": "Speaker 1: fact that they made zero adjustments to their pass protection."
+    },
+    {
+      "start": 2174.78,
+      "end": 2177.48,
+      "text": "Speaker 1: Taking 12 sacks in a single game when you're as"
+    },
+    {
+      "start": 2177.52,
+      "end": 2180.649,
+      "text": "Speaker 1: good as Louisiana Tech is a choice. I'm just going"
+    },
+    {
+      "start": 2180.69,
+      "end": 2182.56,
+      "text": "Speaker 1: on the record saying that. They're not going to give"
+    },
+    {
+      "start": 2182.6,
+      "end": 2184.52,
+      "text": "Speaker 1: up more than five sacks in this game. I know"
+    },
+    {
+      "start": 2184.54,
+      "end": 2187.18,
+      "text": "Speaker 1: that Georgia Southern has a good pass rush. It made"
+    },
+    {
+      "start": 2187.219,
+      "end": 2189.779,
+      "text": "Speaker 1: them look like the Lawrence Taylor-led New York Giants from"
+    },
+    {
+      "start": 2189.8,
+      "end": 2193.509,
+      "text": "Speaker 1: the 1980s. That was an apparition. That has artificially moved"
+    },
+    {
+      "start": 2193.53,
+      "end": 2195.529,
+      "text": "Speaker 1: this number, but only by a little bit. And I"
+    },
+    {
+      "start": 2195.55,
+      "end": 2198.19,
+      "text": "Speaker 1: think that is Vegas sending us a signal on this one."
+    },
+    {
+      "start": 2198.51,
+      "end": 2201.469,
+      "text": "Speaker 1: When a team gets beat down by 38 points and"
+    },
+    {
+      "start": 2201.489,
+      "end": 2205.16,
+      "text": "Speaker 1: they go from a plus 100 underdog to only plus 125,"
+    },
+    {
+      "start": 2205.16,
+      "end": 2207.62,
+      "text": "Speaker 1: that is indicating that there's some things under the hood"
+    },
+    {
+      "start": 2207.66,
+      "end": 2210.669,
+      "text": "Speaker 1: that Lotte can get done in this game. Namely, Their"
+    },
+    {
+      "start": 2210.71,
+      "end": 2213.469,
+      "text": "Speaker 1: passing attack, I believe in Baker, but I really believe"
+    },
+    {
+      "start": 2213.489,
+      "end": 2216.95,
+      "text": "Speaker 1: in Eli Finley, the number one rated tight end for PFF."
+    },
+    {
+      "start": 2217.39,
+      "end": 2219.23,
+      "text": "Speaker 1: He went for 80 yards in this game and they"
+    },
+    {
+      "start": 2219.25,
+      "end": 2221.529,
+      "text": "Speaker 1: basically didn't use him in the fourth quarter. They're going"
+    },
+    {
+      "start": 2221.55,
+      "end": 2224.27,
+      "text": "Speaker 1: to target him double digits in this game. He's going"
+    },
+    {
+      "start": 2224.29,
+      "end": 2226.95,
+      "text": "Speaker 1: to abuse their linebackers and safeties. And I think you're"
+    },
+    {
+      "start": 2226.969,
+      "end": 2228.97,
+      "text": "Speaker 1: going to see a Louisiana Tech team that's a lot"
+    },
+    {
+      "start": 2229.01,
+      "end": 2231.58,
+      "text": "Speaker 1: closer to the one that pumped in five touchdowns per"
+    },
+    {
+      "start": 2231.62,
+      "end": 2234.48,
+      "text": "Speaker 1: game this fall, as opposed to the one that was"
+    },
+    {
+      "start": 2234.54,
+      "end": 2236.8,
+      "text": "Speaker 1: nothing more than a speed bump in the regular season"
+    },
+    {
+      "start": 2236.82,
+      "end": 2239.529,
+      "text": "Speaker 1: finale that got Georgia Southern into the title game But"
+    },
+    {
+      "start": 2239.57,
+      "end": 2242.509,
+      "text": "Speaker 1: now in this rematch, everything is at stake here. I"
+    },
+    {
+      "start": 2242.55,
+      "end": 2244.339,
+      "text": "Speaker 1: think the Bulldogs are going to play their best football."
+    },
+    {
+      "start": 2244.58,
+      "end": 2246.279,
+      "text": "Speaker 1: This is a team that at one point had won"
+    },
+    {
+      "start": 2246.4,
+      "end": 2248.32,
+      "text": "Speaker 1: eight games in a row. I think they're going to"
+    },
+    {
+      "start": 2248.34,
+      "end": 2252.219,
+      "text": "Speaker 1: make it a rematch victory over Georgia Southern on their"
+    },
+    {
+      "start": 2252.26,
+      "end": 2255.88,
+      "text": "Speaker 1: home turf. We're ready for power. That's for big boys."
+    },
+    {
+      "start": 2256.2,
+      "end": 2258.009,
+      "text": "Speaker 2: Time to level up. Yeah, it's time to take it"
+    },
+    {
+      "start": 2258.05,
+      "end": 2258.95,
+      "text": "Speaker 2: to the next level."
+    },
+    {
+      "start": 2259.93,
+      "end": 2264.37,
+      "text": "Speaker 1: All right, Duck, let's level up quickly for our P4 plays. And,"
+    },
+    {
+      "start": 2264.55,
+      "end": 2267.15,
+      "text": "Speaker 1: you know, there's some interesting matchups in the power four"
+    },
+    {
+      "start": 2267.989,
+      "end": 2271.56,
+      "text": "Speaker 1: to grab from. Georgia, Texas, to me, I know this"
+    },
+    {
+      "start": 2271.64,
+      "end": 2275.58,
+      "text": "Speaker 1: is your pick. This one has so many variations in"
+    },
+    {
+      "start": 2275.6,
+      "end": 2279.259,
+      "text": "Speaker 1: terms of outcome because you have the question of what"
+    },
+    {
+      "start": 2279.3,
+      "end": 2282.17,
+      "text": "Speaker 1: exactly is on both coaching staff's minds in terms of"
+    },
+    {
+      "start": 2282.19,
+      "end": 2284.71,
+      "text": "Speaker 1: the playoff, because obviously this is going to impact seeding."
+    },
+    {
+      "start": 2285.45,
+      "end": 2288.81,
+      "text": "Speaker 1: And I don't think there's any inclination from either side"
+    },
+    {
+      "start": 2289.07,
+      "end": 2290.93,
+      "text": "Speaker 1: that they're not going to play 100% and try to"
+    },
+    {
+      "start": 2290.969,
+      "end": 2293.049,
+      "text": "Speaker 1: win this game. But the other piece of it is"
+    },
+    {
+      "start": 2293.09,
+      "end": 2295.549,
+      "text": "Speaker 1: that Kirby has basically owned Stark in some of these"
+    },
+    {
+      "start": 2295.61,
+      "end": 2299.219,
+      "text": "Speaker 1: recent meetings. And every time Sark and the offense and"
+    },
+    {
+      "start": 2299.28,
+      "end": 2302.279,
+      "text": "Speaker 1: Arch Manning in particular looks like they're drawing dead, if"
+    },
+    {
+      "start": 2302.78,
+      "end": 2305.97,
+      "text": "Speaker 1: they can just hang around into the fourth quarter, everyone"
+    },
+    {
+      "start": 2306.01,
+      "end": 2308.93,
+      "text": "Speaker 1: kind of, I think, mentally and spiritually, when Arch was"
+    },
+    {
+      "start": 2308.969,
+      "end": 2310.65,
+      "text": "Speaker 1: starting to come up in recruiting and he was this"
+    },
+    {
+      "start": 2310.69,
+      "end": 2314.27,
+      "text": "Speaker 1: five-star kid, people went with Peyton. To me, I think"
+    },
+    {
+      "start": 2314.31,
+      "end": 2316.669,
+      "text": "Speaker 1: he's a lot closer to Eli, where he can look"
+    },
+    {
+      "start": 2316.79,
+      "end": 2318.13,
+      "text": "Speaker 1: kind of like a dope. He kind of has that"
+    },
+    {
+      "start": 2318.17,
+      "end": 2320.18,
+      "text": "Speaker 1: dopey face where it's like, I don't know why I'm"
+    },
+    {
+      "start": 2320.2,
+      "end": 2322.8,
+      "text": "Speaker 1: throwing the ball and it's five yards behind a receiver"
+    },
+    {
+      "start": 2322.82,
+      "end": 2324.72,
+      "text": "Speaker 1: in the first quarter. But all of a sudden, he"
+    },
+    {
+      "start": 2324.76,
+      "end": 2328.739,
+      "text": "Speaker 1: becomes an absolute psycho killer in the fourth quarter. All"
+    },
+    {
+      "start": 2328.78,
+      "end": 2331.42,
+      "text": "Speaker 1: the decisions are right. When you give him four downs"
+    },
+    {
+      "start": 2331.46,
+      "end": 2333.12,
+      "text": "Speaker 1: to play with and he doesn't have to worry about"
+    },
+    {
+      "start": 2333.16,
+      "end": 2335.46,
+      "text": "Speaker 1: punting and he can just, you know, throw caution to"
+    },
+    {
+      "start": 2335.48,
+      "end": 2337.299,
+      "text": "Speaker 1: the wind. All of a sudden, he starts playing some"
+    },
+    {
+      "start": 2337.32,
+      "end": 2340.16,
+      "text": "Speaker 1: really great football against Ohio State at full strength earlier"
+    },
+    {
+      "start": 2340.18,
+      "end": 2343.109,
+      "text": "Speaker 1: in the year. That comeback win against LSU, they were"
+    },
+    {
+      "start": 2343.2,
+      "end": 2346.69,
+      "text": "Speaker 1: dead in the water in that game. So with that"
+    },
+    {
+      "start": 2346.73,
+      "end": 2349.43,
+      "text": "Speaker 1: being said, I think if Georgia wants to win this game,"
+    },
+    {
+      "start": 2349.71,
+      "end": 2352.01,
+      "text": "Speaker 1: they got to win going away and not leave the door."
+    },
+    {
+      "start": 2352.21,
+      "end": 2355.18,
+      "text": "Speaker 1: Even an inch open in the fourth quarter, because you"
+    },
+    {
+      "start": 2355.219,
+      "end": 2358.0,
+      "text": "Speaker 1: can see Arch and Sark busting through like the Kool-Aid"
+    },
+    {
+      "start": 2358.02,
+      "end": 2360.62,
+      "text": "Speaker 1: men and finding a way to win this game. You're"
+    },
+    {
+      "start": 2360.68,
+      "end": 2362.839,
+      "text": "Speaker 1: going the other side, though. You think Georgia lays the"
+    },
+    {
+      "start": 2362.88,
+      "end": 2367.23,
+      "text": "Speaker 1: hammer down. They're the better team, despite, their loss to Auburn."
+    },
+    {
+      "start": 2367.25,
+      "end": 2369.93,
+      "text": "Speaker 1: They've had some issues offensively, and we can talk about"
+    },
+    {
+      "start": 2369.989,
+      "end": 2372.23,
+      "text": "Speaker 1: Mike Bobo and getting off to slow starts. You think"
+    },
+    {
+      "start": 2372.27,
+      "end": 2374.29,
+      "text": "Speaker 1: they're the class in this SEC matchup."
+    },
+    {
+      "start": 2374.69,
+      "end": 2378.99,
+      "text": "Speaker 2: Yeah, and quite frankly, the class of college football in 2026-2027."
+    },
+    {
+      "start": 2380.67,
+      "end": 2384.85,
+      "text": "Speaker 2: You mentioned the comeback wins for Texas, and they needed comebacks."
+    },
+    {
+      "start": 2385.75,
+      "end": 2388.77,
+      "text": "Speaker 2: They were dead to rights offensively. against Missouri on the road."
+    },
+    {
+      "start": 2389.21,
+      "end": 2392.21,
+      "text": "Speaker 2: And the LSU performance was poor until the fourth quarter."
+    },
+    {
+      "start": 2392.87,
+      "end": 2395.81,
+      "text": "Speaker 2: And Ohio State, none of these defenses are anywhere close"
+    },
+    {
+      "start": 2395.85,
+      "end": 2399.5,
+      "text": "Speaker 2: to what Georgia lines out there. Kirby Smart owns Texas"
+    },
+    {
+      "start": 2399.6,
+      "end": 2402.339,
+      "text": "Speaker 2: and puts the offense in a blender game after game"
+    },
+    {
+      "start": 2402.38,
+      "end": 2404.819,
+      "text": "Speaker 2: when these two teams square up. And now you get"
+    },
+    {
+      "start": 2404.86,
+      "end": 2407.7,
+      "text": "Speaker 2: the dogs playing in that venue where they are so"
+    },
+    {
+      "start": 2407.739,
+      "end": 2410.22,
+      "text": "Speaker 2: good year after year. It's almost a Georgia home game."
+    },
+    {
+      "start": 2411.04,
+      "end": 2416.029,
+      "text": "Speaker 2: And you know what, Mike? Kirby just strikes me as..."
+    },
+    {
+      "start": 2417.03,
+      "end": 2419.79,
+      "text": "Speaker 2: A guy, an old school type of guy where the"
+    },
+    {
+      "start": 2419.85,
+      "end": 2426.18,
+      "text": "Speaker 2: conference championship stuff still matters. And with conference championships going away,"
+    },
+    {
+      "start": 2426.7,
+      "end": 2430.08,
+      "text": "Speaker 2: you got the flagship program in the SEC playing in"
+    },
+    {
+      "start": 2430.1,
+      "end": 2433.14,
+      "text": "Speaker 2: the Georgia Dome for the conference title one last time."
+    },
+    {
+      "start": 2433.82,
+      "end": 2436.74,
+      "text": "Speaker 2: And you think these guys want to let Texas walk"
+    },
+    {
+      "start": 2436.9,
+      "end": 2442.46,
+      "text": "Speaker 2: off with the last SEC conference championship? No way this"
+    },
+    {
+      "start": 2442.52,
+      "end": 2445.96,
+      "text": "Speaker 2: team is not going no holds barred. and they're going"
+    },
+    {
+      "start": 2445.98,
+      "end": 2450.0,
+      "text": "Speaker 2: to make mincemeat out of Texas' offensive line. Texas' offense"
+    },
+    {
+      "start": 2450.06,
+      "end": 2453.3,
+      "text": "Speaker 2: looked good against Arkansas, but again, this group struggled badly"
+    },
+    {
+      "start": 2453.34,
+      "end": 2457.18,
+      "text": "Speaker 2: against A & M, LSU, Missouri on the road, Ohio State."
+    },
+    {
+      "start": 2457.2,
+      "end": 2459.049,
+      "text": "Speaker 2: I mean, the list goes on and on about how"
+    },
+    {
+      "start": 2459.09,
+      "end": 2463.23,
+      "text": "Speaker 2: this offense has had struggles this season against quality competition"
+    },
+    {
+      "start": 2463.27,
+      "end": 2467.71,
+      "text": "Speaker 2: and sometimes non-quality competition. Oh, and especially away from home."
+    },
+    {
+      "start": 2468.46,
+      "end": 2471.239,
+      "text": "Speaker 2: The sack and havoc numbers are going to show up"
+    },
+    {
+      "start": 2471.28,
+      "end": 2473.54,
+      "text": "Speaker 2: here for Georgia's defensive front in this game, and I"
+    },
+    {
+      "start": 2473.6,
+      "end": 2475.719,
+      "text": "Speaker 2: fully expect the defensive line to put the heat on"
+    },
+    {
+      "start": 2475.78,
+      "end": 2479.72,
+      "text": "Speaker 2: Arch Manning. You look at Georgia's D-line, 33 sacks registered"
+    },
+    {
+      "start": 2479.78,
+      "end": 2483.049,
+      "text": "Speaker 2: and 73 tackles for loss. The Dogs are allowing just"
+    },
+    {
+      "start": 2483.09,
+      "end": 2485.49,
+      "text": "Speaker 2: three yards per carry on the ground this season, 20"
+    },
+    {
+      "start": 2485.489,
+      "end": 2489.89,
+      "text": "Speaker 2: turnovers forced. This is a nasty bunch. And, Mike, when"
+    },
+    {
+      "start": 2489.93,
+      "end": 2492.93,
+      "text": "Speaker 2: you look at the teams in the country offensively that"
+    },
+    {
+      "start": 2492.95,
+      "end": 2496.76,
+      "text": "Speaker 2: have allowed– The most havoc, the most tackles for loss,"
+    },
+    {
+      "start": 2496.78,
+      "end": 2500.83,
+      "text": "Speaker 2: the most sack yardage, whatever else. You've got Old Dominion, UTEP,"
+    },
+    {
+      "start": 2501.69,
+      "end": 2505.39,
+      "text": "Speaker 2: Sam Houston State, Clemson, UAB, and Bowling Green. These are"
+    },
+    {
+      "start": 2505.41,
+      "end": 2507.87,
+      "text": "Speaker 2: teams that allow a lot of pressure and negative plays,"
+    },
+    {
+      "start": 2508.01,
+      "end": 2511.94,
+      "text": "Speaker 2: and these teams can not score. You look at Texas."
+    },
+    {
+      "start": 2512.64,
+      "end": 2514.54,
+      "text": "Speaker 2: They're right in the middle of those teams. I listed"
+    },
+    {
+      "start": 2514.58,
+      "end": 2517.96,
+      "text": "Speaker 2: the bottom seven in all of FBS. I listed the"
+    },
+    {
+      "start": 2518.0,
+      "end": 2522.16,
+      "text": "Speaker 2: bottom six. Texas is fourth from the bottom. 91 tackles"
+    },
+    {
+      "start": 2522.2,
+      "end": 2526.21,
+      "text": "Speaker 2: for loss surrendered, and 33 sacks allowed for Texas. This"
+    },
+    {
+      "start": 2526.29,
+      "end": 2531.11,
+      "text": "Speaker 2: is major, major trouble for Texas offensively. Georgia's offense is"
+    },
+    {
+      "start": 2531.19,
+      "end": 2533.73,
+      "text": "Speaker 2: cranking right now, 400 or more yards in seven of"
+    },
+    {
+      "start": 2533.77,
+      "end": 2538.29,
+      "text": "Speaker 2: eight games, 7.5 yards per play this season. Georgia is"
+    },
+    {
+      "start": 2538.61,
+      "end": 2541.149,
+      "text": "Speaker 2: far superior, too strong, and they should win this."
+    },
+    {
+      "start": 2541.07,
+      "end": 2542.13,
+      "text": "Speaker 1: Game by three touchdowns."
+    },
+    {
+      "start": 2542.23,
+      "end": 2544.09,
+      "text": "Speaker 2: I will happily lay nine and a half with Georgia."
+    },
+    {
+      "start": 2544.65,
+      "end": 2546.129,
+      "text": "Speaker 1: I can go with a player prop that I think"
+    },
+    {
+      "start": 2546.23,
+      "end": 2549.989,
+      "text": "Speaker 1: is flagrantly mispriced, and it's Charlie Becker to get into"
+    },
+    {
+      "start": 2550.01,
+      "end": 2553.259,
+      "text": "Speaker 1: the paint. Touchdown at any point in the game, minus"
+    },
+    {
+      "start": 2553.26,
+      "end": 2558.14,
+      "text": "Speaker 1: 135 against UCLA. If anybody watched them against USC, believe"
+    },
+    {
+      "start": 2558.18,
+      "end": 2561.68,
+      "text": "Speaker 1: your eyes. UCLA is a sinking ship right now. They"
+    },
+    {
+      "start": 2561.719,
+      "end": 2564.839,
+      "text": "Speaker 1: know that their offense is broken because of their quarterback situation."
+    },
+    {
+      "start": 2565.16,
+      "end": 2567.02,
+      "text": "Speaker 1: It's all on the defense, and it looks like they're"
+    },
+    {
+      "start": 2567.06,
+      "end": 2570.88,
+      "text": "Speaker 1: wilting under that pressure. And Charlie Becker... If there was"
+    },
+    {
+      "start": 2571.06,
+      "end": 2574.4,
+      "text": "Speaker 1: ever a Mr. November, it's this guy. The last two Novembers,"
+    },
+    {
+      "start": 2574.78,
+      "end": 2579.04,
+      "text": "Speaker 1: he has 500 yard games. He has six total touchdowns"
+    },
+    {
+      "start": 2579.14,
+      "end": 2581.08,
+      "text": "Speaker 1: in his last four games. They use him in the"
+    },
+    {
+      "start": 2581.12,
+      "end": 2583.64,
+      "text": "Speaker 1: jet sweep run game. They'll find ways to hit him"
+    },
+    {
+      "start": 2583.84,
+      "end": 2587.09,
+      "text": "Speaker 1: explosives downfield. He's a red zone threat. He can score"
+    },
+    {
+      "start": 2587.12,
+      "end": 2589.59,
+      "text": "Speaker 1: from anywhere on the field. And I think we get"
+    },
+    {
+      "start": 2589.63,
+      "end": 2592.59,
+      "text": "Speaker 1: the discount because he quote unquote doesn't look as athletic"
+    },
+    {
+      "start": 2592.67,
+      "end": 2594.95,
+      "text": "Speaker 1: as some of the other all American wide receivers out"
+    },
+    {
+      "start": 2594.969,
+      "end": 2597.52,
+      "text": "Speaker 1: there in the country. This guy is an absolute dog."
+    },
+    {
+      "start": 2597.8,
+      "end": 2600.12,
+      "text": "Speaker 1: They're going to give him an opportunity or two in"
+    },
+    {
+      "start": 2600.16,
+      "end": 2602.009,
+      "text": "Speaker 1: the red zone. I don't even think it's a crazy"
+    },
+    {
+      "start": 2602.07,
+      "end": 2604.67,
+      "text": "Speaker 1: ladder strategy to say that he goes ballistic in this game."
+    },
+    {
+      "start": 2604.71,
+      "end": 2607.469,
+      "text": "Speaker 1: Of course, two or three touchdowns. And Indiana, I think,"
+    },
+    {
+      "start": 2607.61,
+      "end": 2610.63,
+      "text": "Speaker 1: is on the revenge tour at this point because they"
+    },
+    {
+      "start": 2610.67,
+      "end": 2612.81,
+      "text": "Speaker 1: have been written off. They've been pushed out of the"
+    },
+    {
+      "start": 2612.83,
+      "end": 2616.149,
+      "text": "Speaker 1: committee's top 12. Now that they're back in the driver's seat,"
+    },
+    {
+      "start": 2616.19,
+      "end": 2619.469,
+      "text": "Speaker 1: now they're angling a little bit for seating. And we"
+    },
+    {
+      "start": 2619.51,
+      "end": 2622.83,
+      "text": "Speaker 1: haven't really seen what a Signetti team looks like when"
+    },
+    {
+      "start": 2622.85,
+      "end": 2626.36,
+      "text": "Speaker 1: they're truly disrespected. Because last year, at some point throughout"
+    },
+    {
+      "start": 2626.41,
+      "end": 2628.489,
+      "text": "Speaker 1: the season, we kind of just shrugged our shoulders. I"
+    },
+    {
+      "start": 2628.53,
+      "end": 2630.31,
+      "text": "Speaker 1: guess this is the number one team. Then they do"
+    },
+    {
+      "start": 2630.33,
+      "end": 2631.89,
+      "text": "Speaker 1: what they do against Ohio State in the Big Ten"
+    },
+    {
+      "start": 2631.91,
+      "end": 2634.009,
+      "text": "Speaker 1: title game. And then everybody was kind of on the"
+    },
+    {
+      "start": 2634.05,
+      "end": 2636.049,
+      "text": "Speaker 1: bandwagon and patting them on the back all the way"
+    },
+    {
+      "start": 2636.07,
+      "end": 2638.989,
+      "text": "Speaker 1: through their championship run. This year, it was a little"
+    },
+    {
+      "start": 2639.01,
+      "end": 2641.23,
+      "text": "Speaker 1: bit like, see, I knew they weren't quite as good."
+    },
+    {
+      "start": 2641.29,
+      "end": 2644.81,
+      "text": "Speaker 1: And all the jokes when Cignetti doesn't have 25-year-old super seniors,"
+    },
+    {
+      "start": 2644.83,
+      "end": 2646.89,
+      "text": "Speaker 1: this is what it looks like. I think he's starting"
+    },
+    {
+      "start": 2646.91,
+      "end": 2648.76,
+      "text": "Speaker 1: to flip the switch a little bit. And the best"
+    },
+    {
+      "start": 2648.86,
+      "end": 2651.46,
+      "text": "Speaker 1: player to do it in the passing game is Charlie Becker."
+    },
+    {
+      "start": 2651.5,
+      "end": 2653.969,
+      "text": "Speaker 1: So minus 135. I think it's an absolute gift. If"
+    },
+    {
+      "start": 2653.989,
+      "end": 2656.14,
+      "text": "Speaker 1: you like Indiana in the game, attacking that on is"
+    },
+    {
+      "start": 2656.16,
+      "end": 2658.26,
+      "text": "Speaker 1: the same game parlay. I don't think it's the worst"
+    },
+    {
+      "start": 2658.42,
+      "end": 2661.239,
+      "text": "Speaker 1: way to go forward. Just real quick, Duck, we don't"
+    },
+    {
+      "start": 2661.28,
+      "end": 2663.259,
+      "text": "Speaker 1: talk much about the power four, but what do you"
+    },
+    {
+      "start": 2663.3,
+      "end": 2666.8,
+      "text": "Speaker 1: make of UCLA? We've seen this plenty throughout our time"
+    },
+    {
+      "start": 2666.86,
+      "end": 2671.03,
+      "text": "Speaker 1: covering college football, where a team builds a reputation. They"
+    },
+    {
+      "start": 2671.18,
+      "end": 2673.87,
+      "text": "Speaker 1: maybe perhaps are a little overvalued in the polls. They're"
+    },
+    {
+      "start": 2673.89,
+      "end": 2675.97,
+      "text": "Speaker 1: taking a bunch of negativity. And then when the bottom"
+    },
+    {
+      "start": 2676.01,
+      "end": 2678.29,
+      "text": "Speaker 1: drops out, it can really drop out on a team."
+    },
+    {
+      "start": 2678.77,
+      "end": 2681.81,
+      "text": "Speaker 1: And UCLA, it's two factors at once. One, They took advantage."
+    },
+    {
+      "start": 2681.83,
+      "end": 2683.67,
+      "text": "Speaker 1: You can only play who's on your schedule. They took"
+    },
+    {
+      "start": 2683.69,
+      "end": 2687.27,
+      "text": "Speaker 1: advantage of a fortuitous early schedule. They didn't stub their toe."
+    },
+    {
+      "start": 2687.61,
+      "end": 2690.88,
+      "text": "Speaker 1: But once they did and the quarterback injury started to mount,"
+    },
+    {
+      "start": 2690.98,
+      "end": 2693.54,
+      "text": "Speaker 1: forget about a playoff team or a team that's the"
+    },
+    {
+      "start": 2693.68,
+      "end": 2695.92,
+      "text": "Speaker 1: best in the Big Ten. I have a feeling that"
+    },
+    {
+      "start": 2695.94,
+      "end": 2698.84,
+      "text": "Speaker 1: the team that's going to show up on this title"
+    },
+    {
+      "start": 2698.88,
+      "end": 2701.12,
+      "text": "Speaker 1: game is going to be closer to a 7-5 team."
+    },
+    {
+      "start": 2701.6,
+      "end": 2703.489,
+      "text": "Speaker 1: If you went back in August and said, hey, this"
+    },
+    {
+      "start": 2703.51,
+      "end": 2705.25,
+      "text": "Speaker 1: team's 7-5 and they win a bowl game to get"
+    },
+    {
+      "start": 2705.27,
+      "end": 2707.41,
+      "text": "Speaker 1: to eight games, you'd be like, great job, Chesney. Incredible."
+    },
+    {
+      "start": 2707.67,
+      "end": 2710.59,
+      "text": "Speaker 1: I think just the The goalposts have moved so much"
+    },
+    {
+      "start": 2711.07,
+      "end": 2713.23,
+      "text": "Speaker 1: that I think people aren't accepting what's right in front"
+    },
+    {
+      "start": 2713.25,
+      "end": 2715.13,
+      "text": "Speaker 1: of them, that UCLA's just not very good right now."
+    },
+    {
+      "start": 2715.45,
+      "end": 2717.93,
+      "text": "Speaker 2: Well, I accepted it on the BBOC live show last"
+    },
+    {
+      "start": 2717.969,
+      "end": 2722.399,
+      "text": "Speaker 2: Saturday when I talked about the problems that UCLA has"
+    },
+    {
+      "start": 2722.44,
+      "end": 2726.319,
+      "text": "Speaker 2: defensively and how the metrics love the pass defense. But"
+    },
+    {
+      "start": 2726.9,
+      "end": 2731.78,
+      "text": "Speaker 2: the pass defense had to defend against teams like Michigan, Minnesota, Nevada,"
+    },
+    {
+      "start": 2731.82,
+      "end": 2738.399,
+      "text": "Speaker 2: Michigan State, Wisconsin, Oregon without a quarterback, Maryland. San Diego State, California,"
+    },
+    {
+      "start": 2738.42,
+      "end": 2740.2,
+      "text": "Speaker 2: and that clown show. The list goes on and on"
+    },
+    {
+      "start": 2740.219,
+      "end": 2743.16,
+      "text": "Speaker 2: and on. The one team with a somewhat halfway competent"
+    },
+    {
+      "start": 2743.2,
+      "end": 2747.069,
+      "text": "Speaker 2: passing offense was Purdue, who shredded these guys. And I"
+    },
+    {
+      "start": 2747.13,
+      "end": 2750.85,
+      "text": "Speaker 2: talked about USC being able to do that. The real"
+    },
+    {
+      "start": 2750.89,
+      "end": 2754.2,
+      "text": "Speaker 2: concern I have here is UCLA could not run the"
+    },
+    {
+      "start": 2754.239,
+      "end": 2758.52,
+      "text": "Speaker 2: ball last week against USC. And I think Indiana's defensive"
+    },
+    {
+      "start": 2758.56,
+      "end": 2762.399,
+      "text": "Speaker 2: line could just absolutely make mincemeat out of UCLA's offensive line."
+    },
+    {
+      "start": 2762.95,
+      "end": 2766.549,
+      "text": "Speaker 2: And I don't see any possible path to UCLA being"
+    },
+    {
+      "start": 2766.59,
+      "end": 2770.57,
+      "text": "Speaker 2: able to move the ball. I'm stunned that Ty Dieffenbach"
+    },
+    {
+      "start": 2770.61,
+      "end": 2773.41,
+      "text": "Speaker 2: went out there and played. It looked like he needed crutches."
+    },
+    {
+      "start": 2774.3,
+      "end": 2777.52,
+      "text": "Speaker 2: It was hazardous to have him out there. And they"
+    },
+    {
+      "start": 2777.56,
+      "end": 2781.34,
+      "text": "Speaker 2: couldn't trot Madden Ayamayeva out there for one friggin' play"
+    },
+    {
+      "start": 2781.38,
+      "end": 2783.92,
+      "text": "Speaker 2: to get your passing yardage under to the window. It"
+    },
+    {
+      "start": 2783.96,
+      "end": 2786.64,
+      "text": "Speaker 2: was unbelievable that that guy couldn't play a single snap."
+    },
+    {
+      "start": 2787.73,
+      "end": 2789.989,
+      "text": "Speaker 2: And I don't think the quarterback play is going to"
+    },
+    {
+      "start": 2790.03,
+      "end": 2792.7,
+      "text": "Speaker 2: be any better this week. I think Indiana's going to"
+    },
+    {
+      "start": 2792.739,
+      "end": 2794.7,
+      "text": "Speaker 2: win this game, and I don't think it's going to"
+    },
+    {
+      "start": 2794.739,
+      "end": 2798.1,
+      "text": "Speaker 2: be particularly close. I laid the 12.5 or 13.5 or"
+    },
+    {
+      "start": 2798.14,
+      "end": 2800.839,
+      "text": "Speaker 2: whatever it opened at, and I think Indiana wins this"
+    },
+    {
+      "start": 2800.94,
+      "end": 2804.219,
+      "text": "Speaker 2: game by scoring five or six touchdowns. I don't know"
+    },
+    {
+      "start": 2804.239,
+      "end": 2807.41,
+      "text": "Speaker 2: that UCLA gets to 14. I would lay the number."
+    },
+    {
+      "start": 2807.85,
+      "end": 2812.149,
+      "text": "Speaker 2: And of those five or six touchdowns, almost nearly unquestionably"
+    },
+    {
+      "start": 2812.25,
+      "end": 2814.65,
+      "text": "Speaker 2: one of them will be our friend Charlie Becker, who"
+    },
+    {
+      "start": 2814.89,
+      "end": 2818.27,
+      "text": "Speaker 2: is a clutch receiver. He gets open, and I don't"
+    },
+    {
+      "start": 2818.31,
+      "end": 2822.43,
+      "text": "Speaker 2: have the confidence in UCLA's pass defense. despite the metrics"
+    },
+    {
+      "start": 2822.53,
+      "end": 2824.93,
+      "text": "Speaker 2: liking it. And I do think that they can be"
+    },
+    {
+      "start": 2824.989,
+      "end": 2826.96,
+      "text": "Speaker 2: passed on. And I think Becker is the guy who's"
+    },
+    {
+      "start": 2826.98,
+      "end": 2828.259,
+      "text": "Speaker 2: going to beat him over the top."
+    },
+    {
+      "start": 2828.46,
+      "end": 2831.279,
+      "text": "Speaker 1: Just a reminder on Friday, the weekend warmup starts at"
+    },
+    {
+      "start": 2831.32,
+      "end": 2834.44,
+      "text": "Speaker 1: 3pm over on Duck's Twitter account. That's at step on"
+    },
+    {
+      "start": 2834.48,
+      "end": 2836.219,
+      "text": "Speaker 1: a duck. And then we head on over to the"
+    },
+    {
+      "start": 2836.26,
+      "end": 2838.38,
+      "text": "Speaker 1: Action Network Discord with Jordan Vanik. We're going to get"
+    },
+    {
+      "start": 2838.44,
+      "end": 2841.57,
+      "text": "Speaker 1: into all of our player props, including the Charlie Becker"
+    },
+    {
+      "start": 2841.66,
+      "end": 2845.91,
+      "text": "Speaker 1: one that we'd like for the title slate across all conferences,"
+    },
+    {
+      "start": 2845.969,
+      "end": 2848.39,
+      "text": "Speaker 1: all 10 of them. All right, let's close out the"
+    },
+    {
+      "start": 2848.43,
+      "end": 2851.51,
+      "text": "Speaker 1: show here in week 14 with our G6 best bets"
+    },
+    {
+      "start": 2851.73,
+      "end": 2854.529,
+      "text": "Speaker 1: presented by DraftKings. I'm going to make this simple. Let's"
+    },
+    {
+      "start": 2854.57,
+      "end": 2857.91,
+      "text": "Speaker 1: not overthink it. UTSA at home laying seven and a"
+    },
+    {
+      "start": 2857.93,
+      "end": 2861.48,
+      "text": "Speaker 1: half in Coach Traylor's final game. We get Alamo Dome"
+    },
+    {
+      "start": 2861.64,
+      "end": 2864.26,
+      "text": "Speaker 1: on McCown, 11 and one straight up in his last"
+    },
+    {
+      "start": 2864.26,
+      "end": 2869.549,
+      "text": "Speaker 1: 12 home starts. He is absolutely surgical. They score, score,"
+    },
+    {
+      "start": 2869.59,
+      "end": 2872.45,
+      "text": "Speaker 1: score on the fast turf there. They've also leaned on"
+    },
+    {
+      "start": 2872.469,
+      "end": 2874.37,
+      "text": "Speaker 1: the running game the last time they played North Texas."
+    },
+    {
+      "start": 2874.63,
+      "end": 2877.31,
+      "text": "Speaker 1: They pounded him for over 240 yards and four touchdowns"
+    },
+    {
+      "start": 2877.51,
+      "end": 2880.759,
+      "text": "Speaker 1: on the ground. And UNC is banged and bruised up."
+    },
+    {
+      "start": 2881.16,
+      "end": 2883.359,
+      "text": "Speaker 1: If Taven Jackson gives it a go, how long can"
+    },
+    {
+      "start": 2883.38,
+      "end": 2886.02,
+      "text": "Speaker 1: he play? Can he handle some hits with that collarbone injury?"
+    },
+    {
+      "start": 2886.26,
+      "end": 2888.68,
+      "text": "Speaker 1: Jaheim White, who gave them so much out of the"
+    },
+    {
+      "start": 2888.719,
+      "end": 2891.459,
+      "text": "Speaker 1: backfield this year and really made Neil Brown's offense go,"
+    },
+    {
+      "start": 2891.78,
+      "end": 2894.32,
+      "text": "Speaker 1: is battling through ankle injuries. This just seems like a"
+    },
+    {
+      "start": 2894.34,
+      "end": 2896.529,
+      "text": "Speaker 1: team that's headed in the wrong direction. And this is"
+    },
+    {
+      "start": 2896.55,
+      "end": 2899.73,
+      "text": "Speaker 1: the coronation. This is what Jeff Traylor was building. You know,"
+    },
+    {
+      "start": 2899.75,
+      "end": 2902.25,
+      "text": "Speaker 1: when he took over this program at the Conference USA level,"
+    },
+    {
+      "start": 2902.489,
+      "end": 2905.43,
+      "text": "Speaker 1: won two titles, moving up to the American, there was"
+    },
+    {
+      "start": 2905.469,
+      "end": 2907.069,
+      "text": "Speaker 1: always that question of would they be able to put"
+    },
+    {
+      "start": 2907.11,
+      "end": 2909.61,
+      "text": "Speaker 1: together a roster and have the overall kind of Texas"
+    },
+    {
+      "start": 2909.67,
+      "end": 2912.35,
+      "text": "Speaker 1: toughness they needed to win the AAC. I think they"
+    },
+    {
+      "start": 2912.39,
+      "end": 2913.95,
+      "text": "Speaker 1: finally have all the pieces. They're going to win this"
+    },
+    {
+      "start": 2913.969,
+      "end": 2916.77,
+      "text": "Speaker 1: by double digits. Give them a Rudy-like send-off. Carry him"
+    },
+    {
+      "start": 2916.81,
+      "end": 2918.97,
+      "text": "Speaker 1: off the field. Carry him all the way up to"
+    },
+    {
+      "start": 2919.01,
+      "end": 2921.08,
+      "text": "Speaker 1: Waco while you're at it. The guy has earned it"
+    },
+    {
+      "start": 2921.219,
+      "end": 2924.799,
+      "text": "Speaker 1: after seven successful years in San Antonio. What's your favorite"
+    },
+    {
+      "start": 2924.91,
+      "end": 2926.609,
+      "text": "Speaker 1: G6 bet to tag on here, Duck?"
+    },
+    {
+      "start": 2927.11,
+      "end": 2930.25,
+      "text": "Speaker 2: I like New Mexico's team total over 23.5. The first"
+    },
+    {
+      "start": 2930.29,
+      "end": 2933.67,
+      "text": "Speaker 2: time that these two teams met, New Mexico did not"
+    },
+    {
+      "start": 2933.87,
+      "end": 2938.969,
+      "text": "Speaker 2: have the capabilities of a passing offense whatsoever. Tawafieva was"
+    },
+    {
+      "start": 2939.07,
+      "end": 2946.54,
+      "text": "Speaker 2: a great serviceable... fill-in guy at the quarterback position to"
+    },
+    {
+      "start": 2946.6,
+      "end": 2949.16,
+      "text": "Speaker 2: try to lead the rushing offense and kind of manage"
+    },
+    {
+      "start": 2949.2,
+      "end": 2951.919,
+      "text": "Speaker 2: the game without making mistakes. But he could not throw"
+    },
+    {
+      "start": 2951.96,
+      "end": 2955.53,
+      "text": "Speaker 2: the ball, and we saw that via New Mexico's 92"
+    },
+    {
+      "start": 2955.53,
+      "end": 2958.55,
+      "text": "Speaker 2: passing yards against North Dakota State. But the team can"
+    },
+    {
+      "start": 2958.59,
+      "end": 2961.2,
+      "text": "Speaker 2: be passed on. And now you change your quarterback, you"
+    },
+    {
+      "start": 2961.239,
+      "end": 2965.419,
+      "text": "Speaker 2: change your life offensively for New Mexico. And Luke Moga"
+    },
+    {
+      "start": 2965.46,
+      "end": 2968.22,
+      "text": "Speaker 2: has been throwing the ball around really well. He looks poised."
+    },
+    {
+      "start": 2968.3,
+      "end": 2970.399,
+      "text": "Speaker 2: He looks very sharp in what he wants to do."
+    },
+    {
+      "start": 2970.92,
+      "end": 2973.28,
+      "text": "Speaker 2: I think that Jason Eck is playing chess and everyone"
+    },
+    {
+      "start": 2973.3,
+      "end": 2975.919,
+      "text": "Speaker 2: else is playing checkers. The offense can move the ball."
+    },
+    {
+      "start": 2975.96,
+      "end": 2978.12,
+      "text": "Speaker 2: They can throw it. They'll get some run action off"
+    },
+    {
+      "start": 2978.14,
+      "end": 2980.42,
+      "text": "Speaker 2: of that. And I do think the defensive line will"
+    },
+    {
+      "start": 2980.44,
+      "end": 2984.359,
+      "text": "Speaker 2: show up here and create some sudden change situations. Could"
+    },
+    {
+      "start": 2984.38,
+      "end": 2986.87,
+      "text": "Speaker 2: be a turnover, could be a deep sack, forcing a"
+    },
+    {
+      "start": 2987.51,
+      "end": 2992.89,
+      "text": "Speaker 2: bad punting situation, whatever else. But New Mexico's offense is cranking,"
+    },
+    {
+      "start": 2993.01,
+      "end": 2996.37,
+      "text": "Speaker 2: and when the offense gets humming, the Lobos score points."
+    },
+    {
+      "start": 2996.65,
+      "end": 3000.299,
+      "text": "Speaker 2: So I just really think a decent majority of the"
+    },
+    {
+      "start": 3000.34,
+      "end": 3003.36,
+      "text": "Speaker 2: time we're getting a point total in excess of 27"
+    },
+    {
+      "start": 3003.36,
+      "end": 3004.58,
+      "text": "Speaker 2: or 31. With it at 23.5, I'll happily go over"
+    },
+    {
+      "start": 3004.6,
+      "end": 3005.399,
+      "text": "Speaker 2: New Mexico's team totals."
+    },
+    {
+      "start": 3009.17,
+      "end": 3011.87,
+      "text": "Speaker 1: Those are our G6 Best Bets presented by DraftKings. Don't"
+    },
+    {
+      "start": 3011.89,
+      "end": 3014.17,
+      "text": "Speaker 1: forget to sign up for the DraftKings Sports app and"
+    },
+    {
+      "start": 3014.25,
+      "end": 3017.29,
+      "text": "Speaker 1: use the promo code BBOC for a great offer. DraftKings,"
+    },
+    {
+      "start": 3017.489,
+      "end": 3020.219,
+      "text": "Speaker 1: the crown is yours. That'll do it for us here"
+    },
+    {
+      "start": 3020.3,
+      "end": 3023.06,
+      "text": "Speaker 1: in Championship Week of the Sixth Gear on the Big"
+    },
+    {
+      "start": 3023.12,
+      "end": 3025.46,
+      "text": "Speaker 1: Bets on Campus podcast. Thanks so much for tuning in"
+    },
+    {
+      "start": 3025.54,
+      "end": 3028.5,
+      "text": "Speaker 1: as always. Don't forget to download the free award-winning Action"
+    },
+    {
+      "start": 3028.52,
+      "end": 3033.02,
+      "text": "Speaker 1: Network app wherever you are. And it's time to still"
+    },
+    {
+      "start": 3033.32,
+      "end": 3035.43,
+      "text": "Speaker 1: lock in with the BetSync. It's now back in the"
+    },
+    {
+      "start": 3035.53,
+      "end": 3037.42,
+      "text": "Speaker 1: app and better than ever. You can also take your"
+    },
+    {
+      "start": 3037.46,
+      "end": 3039.279,
+      "text": "Speaker 1: game up to the next level by signing up for"
+    },
+    {
+      "start": 3039.36,
+      "end": 3042.529,
+      "text": "Speaker 1: Action Pro and using the promo code POD20 for $ 20"
+    },
+    {
+      "start": 3042.45,
+      "end": 3045.61,
+      "text": "Speaker 1: off an annual subscription. Please join us Friday afternoon for"
+    },
+    {
+      "start": 3045.63,
+      "end": 3048.8,
+      "text": "Speaker 1: the BBOC weekend warm-up and Action Pro Discord show starting"
+    },
+    {
+      "start": 3048.84,
+      "end": 3052.44,
+      "text": "Speaker 1: at 3 p.m. over on X at Duck's account at"
+    },
+    {
+      "start": 3052.46,
+      "end": 3054.92,
+      "text": "Speaker 1: Step on a Duck. For Duck, I'm Mike Calabrese. Best"
+    },
+    {
+      "start": 3054.96,
+      "end": 3056.87,
+      "text": "Speaker 1: of luck with all your bets. See you at the window."
+    },
+    {
+      "start": 3074.18,
+      "end": 3078.64,
+      "text": "Speaker 1: Action Network reminds you, please gamble responsibly. If you or"
+    },
+    {
+      "start": 3078.68,
+      "end": 3081.46,
+      "text": "Speaker 1: someone you care about has a gambling problem, help is"
+    },
+    {
+      "start": 3081.5,
+      "end": 3082.35,
+      "text": "Speaker 1: available 24-7 at 1-800-GAMBLER."
+    }
+  ]
+}
