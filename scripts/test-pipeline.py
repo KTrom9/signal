@@ -355,6 +355,14 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep)],q),1)
   self.assertEqual(old["episodeGuid"],"g")
   self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep)],q),0)
+ def test_context_pair_and_opponent_after_line(self):
+  team={"displayName":"Denver Broncos","name":"Broncos"}
+  opponent={"displayName":"Carolina Panthers","name":"Panthers"}
+  c={"quotation":"I'm going against the professional money and take the Broncos laying 2.5 against the Panthers."}
+  self.assertTrue(self.q.opponent_compatible(c,opponent))
+  self.assertFalse(self.q.opponent_compatible(c,{"displayName":"Miami Dolphins","name":"Dolphins"}))
+  self.assertTrue(self.q.contextual_pair({"matchupWindows":["The Broncos face the Panthers."]},team,opponent))
+  self.assertFalse(self.q.contextual_pair({"matchupWindows":["Broncos discussion","Panthers discussion"]},team,opponent))
  def test_large_backlog_and_checkpoint(self):
   import tempfile,json
   from unittest.mock import patch
