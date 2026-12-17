@@ -18598,13 +18598,117 @@
       "metadataOnly": false,
       "publisherOnly": true,
       "state": "audio_unavailable"
+    },
+    "21ab92ef084f33b278584628": {
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94856859-575d-4d6a-a608-b523011dcce7/transcript?format=SubRip&t=1797529151",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94856859-575d-4d6a-a608-b523011dcce7/transcript?format=WebVTT&t=1797529151",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94856859-575d-4d6a-a608-b523011dcce7/transcript?format=TextWithTimestamps&t=1797529151",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/94856859-575d-4d6a-a608-b523011dcce7/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ],
+      "id": "21ab92ef084f33b278584628",
+      "title": "SHARP NFL Week 15 Bets: Bears-Bills, Lions-Vikings and more",
+      "publishedAt": "2026-12-17T17:39:00+00:00",
+      "date": "2026-12-17",
+      "source": "Sharp or Square",
+      "sourceUrl": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-15-bets-bears-bills-lions-vikings-and-more",
+      "audioUrl": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/291fe8ed-f80d-4107-9ee1-b34c015266d0/94856859-575d-4d6a-a608-b523011dcce7/audio.mp3?utm_source=Podcast&in_playlist=51f38aeb-0341-43f7-a21b-b34c01526b07",
+      "guid": "94856859-575d-4d6a-a608-b523011dcce7",
+      "eligible": true,
+      "priority": 0,
+      "state": "transcribed",
+      "lastAttempt": "2026-12-17T17:57:56.473982+00:00"
+    },
+    "0d89c160af7a1e7a167dbed3": {
+      "transcriptLinks": [],
+      "id": "0d89c160af7a1e7a167dbed3",
+      "title": "Best Bets For TNF",
+      "publishedAt": "2026-12-17T16:56:16+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9224380_2026-12-17-161620&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9224380/9224380_2026-12-17-161620.128.mp3?rssID=5320",
+      "guid": "r2DNcxwbKQ9P4CwIQ4JYcbGYmcyvMQa6",
+      "eligible": true,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": true,
+      "metadataOnly": false,
+      "publisherOnly": false,
+      "state": "queued"
+    },
+    "6950a3be5d2be75bea1600e0": {
+      "transcriptLinks": [],
+      "id": "6950a3be5d2be75bea1600e0",
+      "title": "Today's Social Submissions, Trivia, Today In Sports History",
+      "publishedAt": "2026-12-17T16:48:35+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9224316_2026-12-17-163516&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9224316/9224316_2026-12-17-163516.128.mp3?rssID=5320",
+      "guid": "o1MJdQmJc1PMUcNVSwrxixZqBX7wIDoO",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": false,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "metadata_filtered"
+    },
+    "7ebbd64045023aff1d92b6e3": {
+      "transcriptLinks": [],
+      "id": "7ebbd64045023aff1d92b6e3",
+      "title": "Brian Baldinger Joins The Show!",
+      "publishedAt": "2026-12-17T16:29:01+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9224197_2026-12-17-160137&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9224197/9224197_2026-12-17-160137.128.mp3?rssID=5320",
+      "guid": "rBdir1HuQ3fRrLoGLVyoEAfScsIOUF5A",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": true,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "audio_unavailable"
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 58,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18613,26 +18717,26 @@
           "etag": "W/\"5ee6a155a90ce6a514212a3c44f0111b7aa35f5b\""
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 32,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 33,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
       "priorFailures": [],
       "validators": {
         "https://omny.fm/shows/sharp-or-square/playlists/podcast.rss": {
-          "etag": "W/\"1eeba390d3d146d0dc92f0ce8ad72f2c8550d2db\""
+          "etag": "W/\"446e7e007dc6a63cf9ca5203f3c9775097de064c\""
         }
       },
       "unchanged": false
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 32,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18641,26 +18745,26 @@
           "etag": "W/\"e67a6-8lhT5vcFRrBNu1/KM6ZGJJY5Fyg\""
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 416,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 419,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
       "priorFailures": [],
       "validators": {
         "https://rss.amperwave.net/v2/feed/audacy/0c00ec031c6665734b6cbf5cb3619324": {
-          "etag": "W/\"f72dd-ku7S60GMKjqRomO+jqgNeYzxNJ0\""
+          "etag": "W/\"f735e-drQfq4uCV1v7wNeq0G1F8ePzbCw\""
         }
       },
       "unchanged": false
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 18,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18670,12 +18774,12 @@
           "lastModified": "Thu, 17 Dec 2026 00:52:15 GMT"
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 25,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18684,12 +18788,12 @@
           "etag": "W/\"3351812cf46578f3601207cd1b58820668b0a952\""
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 3,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18699,12 +18803,12 @@
           "lastModified": "Tue, 15 Dec 2026 03:55:30 GMT"
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 1,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18714,12 +18818,12 @@
           "lastModified": "Tue, 15 Dec 2026 03:23:40 GMT"
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 1,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18728,12 +18832,12 @@
           "lastModified": "Mon, 02 Nov 2026 03:52:43 GMT"
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 24,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18743,12 +18847,12 @@
           "lastModified": "Mon, 14 Dec 2026 21:39:25 GMT"
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 27,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18757,12 +18861,12 @@
           "etag": "W/\"c28025124822f1e930617a92d743900b65180e81\""
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
-      "discovered": 1,
+      "checkedAt": "2026-12-17T17:57:56.473982+00:00",
+      "discovered": 0,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18771,11 +18875,11 @@
           "etag": "W/\"1930f-zvU/twa8L+xR5KnU/na0kZdk3Bo\""
         }
       },
-      "unchanged": false
+      "unchanged": true
     }
   },
   "lastAttempt": {
-    "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
+    "Sharp or Square": "2026-12-17T17:57:56.473982+00:00",
     "The Daily Juice": "2026-12-17T11:33:40.144299+00:00",
     "Kickoff with Boomer and Valenti": "2026-12-17T01:20:50.972381+00:00",
     "Big Bets On Campus": "2026-12-17T11:37:40.215688+00:00",
