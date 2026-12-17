@@ -1,0 +1,10 @@
+{
+  "person:lucy-burdge": {
+    "status": "unavailable",
+    "platform": "X",
+    "checkedAt": "2026-12-17T01:20:53.575134+00:00",
+    "lastSuccessfulRetrievalAt": "2026-12-17T01:21:06.937116+00:00",
+    "lastFailure": "RuntimeError: public X profile request rejected (HTTP 403); browser fallback not attempted",
+    "retryAfter": "2026-12-17T01:35:53.575134+00:00"
+  }
+}

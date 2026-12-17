@@ -1,0 +1,9 @@
+{
+  "person:lucy-burdge": {
+    "attempts": 1,
+    "lastAttempt": "2026-12-17T01:20:53.575134+00:00",
+    "retryAfter": "2026-12-17T01:35:53.575134+00:00",
+    "reason": "RuntimeError: public X profile request rejected (HTTP 403); browser fallback not attempted",
+    "status": "retry_pending"
+  }
+}

@@ -12,7 +12,7 @@
     "autoVerifiedIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -282,9 +282,9 @@
     "explicitCandidates": 0,
     "evaluationComplete": true,
     "linkedSelectionCount": 3,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
+    "retryAfter": "2026-12-17T02:25:09.020084+00:00"
   },
   "c4ba8107-af2c-4c98-acce-b52100690d22": {
     "source": "The Daily Juice",
@@ -705,7 +705,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -848,9 +852,14 @@
       }
     ],
     "reviewLeadCount": 12,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "4ff01355-a738-4aac-b27e-b50301123c72": {
     "source": "Sharp or Square",
@@ -1254,9 +1263,15 @@
     "transcriptId": "28e46e83dc90844c22385f0e",
     "transcriptVersion": "2026-12-15T20:58:27.604795+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-b8fda318795ca8fd4965"
+    ],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -1343,10 +1358,11 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "autoVerifiedIds": [
-      "AUTO-b8fda318795ca8fd4965"
-    ]
+    "existingMatches": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "a1bd83f1-a82e-4b25-a742-b502006eba60": {
     "source": "The Daily Juice",
@@ -1514,9 +1530,15 @@
     "transcriptId": "2a033b1ddaa09a02d431fe09",
     "transcriptVersion": "2026-12-15T21:03:46.395502+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-2bd21caf9d18e4805636"
+    ],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
@@ -1725,6 +1747,7 @@
       "NFL": 14
     },
     "evaluationComplete": true,
+    "existingMatches": 1,
     "unresolvedCandidates": [
       {
         "alias": "Bangles",
@@ -1741,10 +1764,10 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "retryAfter": "2026-12-17T03:48:01.850804+00:00",
-    "autoVerifiedIds": [
-      "AUTO-2bd21caf9d18e4805636"
-    ]
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "unresolved_evidence",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "ddd4a7e8-7186-4515-ac9e-b5120060d466": {
     "source": "The Daily Juice",
@@ -1753,9 +1776,15 @@
     "transcriptId": "2df3b25dffaa61d9a09a0e99",
     "transcriptVersion": "2026-12-15T20:58:27.771809+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-9f8712e123bf71b83cf6"
+    ],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -1841,6 +1870,7 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Dallas",
@@ -1873,17 +1903,17 @@
     "scheduleCoverage": {
       "NFL": 1,
       "NCAAF": 0,
-      "NBA": 7,
-      "NCAAB": 15,
-      "NHL": 6,
+      "NBA": 15,
+      "NCAAB": 81,
+      "NHL": 15,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 1,
-    "autoVerifiedIds": [
-      "AUTO-9f8712e123bf71b83cf6"
-    ]
+    "existingMatches": 2,
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "7358ea47-ab55-4416-8358-b51f0112fca7": {
     "source": "Sharp or Square",
@@ -2289,7 +2319,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2315,7 +2349,7 @@
           29
         ],
         "startSeconds": 88.63,
-        "endSeconds": 115,
+        "endSeconds": 115.0,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -2370,13 +2404,14 @@
       }
     ],
     "reviewLeadCount": 6,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "North Dakota State",
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 10,
+        "line": 10.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 738,
@@ -2387,15 +2422,18 @@
     "explicitCandidates": 1,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 5,
-      "NBA": 2,
-      "NCAAB": 21,
-      "NHL": 4,
+      "NCAAF": 10,
+      "NBA": 4,
+      "NCAAB": 142,
+      "NHL": 16,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 1
+    "existingMatches": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "33fc8ab0-e527-416d-8b7d-b50b0018071c": {
     "source": "Sharp or Square",
@@ -4187,7 +4225,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4319,6 +4361,7 @@
       }
     ],
     "reviewLeadCount": 11,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "New York football Giants",
@@ -4351,7 +4394,11 @@
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "0ccbae60-d55a-491a-a0d2-b50a0088a05a": {
     "source": "The Daily Juice",
@@ -5294,7 +5341,7 @@
     "autoVerifiedIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5419,9 +5466,9 @@
     "unresolvedCandidates": [],
     "existingMatches": 2,
     "linkedSelectionCount": 3,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
+    "retryAfter": "2026-12-17T02:25:09.020084+00:00"
   },
   "9297118f-223e-448e-9dd4-b51900189365": {
     "source": "Sharp or Square",
@@ -5432,7 +5479,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5596,9 +5647,14 @@
       }
     ],
     "reviewLeadCount": 14,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "bebecbd2-9487-4078-a250-b507012494fc": {
     "source": "Sharp or Square",
@@ -6982,7 +7038,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -7202,7 +7262,11 @@
         "weekendCardEvidence": true,
         "reason": "malformed_team_or_market"
       }
-    ]
+    ],
+    "linkedSelectionCount": 3,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "1eecd62e-df0f-4888-921f-b51300727de5": {
     "source": "The Daily Juice",
@@ -7211,9 +7275,15 @@
     "transcriptId": "bd67add01285bc8ff2489e1e",
     "transcriptVersion": "2026-12-15T20:58:27.771193+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-dc055a10ecc0f27afaab"
+    ],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "repeatedCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -7328,11 +7398,11 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "existingMatches": 1,
-    "unresolvedCandidates": [],
-    "autoVerifiedIds": [
-      "AUTO-dc055a10ecc0f27afaab"
-    ]
+    "existingMatches": 2,
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "af3d43a8-d65a-4f89-beda-b5130133b3a1": {
     "source": "Sharp or Square",
@@ -7343,7 +7413,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7571,9 +7645,14 @@
       }
     ],
     "reviewLeadCount": 19,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "93632415-d989-46c6-ae3c-b51a006f578e": {
     "source": "The Daily Juice",
@@ -8261,7 +8340,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8276,7 +8359,7 @@
           107,
           108
         ],
-        "startSeconds": 302,
+        "startSeconds": 302.0,
         "endSeconds": 386.8,
         "status": "candidate_only_context_review_required"
       },
@@ -8323,6 +8406,21 @@
       }
     ],
     "reviewLeadCount": 4,
+    "reviewResolutions": [
+      {
+        "transcriptVersion": "2026-12-15T20:58:27.602726+00:00",
+        "alias": "Princeton",
+        "seconds": 716,
+        "market": "spreads",
+        "line": -1.5,
+        "direction": null,
+        "quotation": "We are going with Princeton laying one and a half on the road against Vermont Rams plus two at home on Thursday night football against the Chiefs under 43 for Kansas City and Los Angeles and Blake Corum over 16 and a half receiving yards he",
+        "status": "already_recorded",
+        "selectionId": "AUTO-dd9da6f39594783cae35",
+        "reason": "Same closing declaration, timestamp, spread and opponent Vermont already stored.",
+        "reviewedBy": "contextual reconciliation"
+      }
+    ],
     "declarations": [
       {
         "alias": "Princeton",
@@ -8339,31 +8437,19 @@
     ],
     "explicitCandidates": 1,
     "scheduleCoverage": {
-      "NFL": 13,
+      "NFL": 14,
       "NCAAF": 10,
-      "NBA": 14,
-      "NCAAB": 212,
-      "NHL": 34,
+      "NBA": 18,
+      "NCAAB": 232,
+      "NHL": 38,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "reviewResolutions": [
-      {
-        "transcriptVersion": "2026-12-15T20:58:27.602726+00:00",
-        "alias": "Princeton",
-        "seconds": 716,
-        "market": "spreads",
-        "line": -1.5,
-        "direction": null,
-        "quotation": "We are going with Princeton laying one and a half on the road against Vermont Rams plus two at home on Thursday night football against the Chiefs under 43 for Kansas City and Los Angeles and Blake Corum over 16 and a half receiving yards he",
-        "status": "already_recorded",
-        "selectionId": "AUTO-dd9da6f39594783cae35",
-        "reason": "Same closing declaration, timestamp, spread and opponent Vermont already stored.",
-        "reviewedBy": "contextual reconciliation"
-      }
-    ],
-    "existingMatches": 1
+    "existingMatches": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "798828b9-c140-4d54-a90b-b50a01111f0e": {
     "source": "Sharp or Square",
@@ -8607,7 +8693,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -8770,7 +8860,10 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "retryAfter": "2026-12-17T03:35:39.971469+00:00"
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   },
   "59084268-ac5e-4782-b341-b4fd0018de8c": {
     "source": "Sharp or Square",
@@ -16757,7 +16850,7 @@
     "transcriptId": "a12494bbe5c13432f2bb2c1f",
     "transcriptVersion": "2026-12-16T17:32:38.260690+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
     "candidateVersion": 10,
     "autoVerifiedIds": [
@@ -16765,7 +16858,7 @@
     ],
     "expectedAnnouncedCount": 3,
     "deferredPublication": true,
-    "lastReviewAttempt": "2026-12-16T23:27:46.066330+00:00",
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -16849,11 +16942,11 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
+    "existingMatches": 1,
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "source_deferred",
-    "retryAfter": "2026-12-16T23:57:46.066330+00:00"
+    "retryAfter": "2026-12-17T02:25:09.020084+00:00"
   },
   "88kRQOZEp2JCOeG9gnfXWKqRsH7M8C5O": {
     "source": "Kickoff with Boomer and Valenti",
@@ -17153,5 +17246,92 @@
       "AUTO-4211c1e28036378625ab",
       "AUTO-72d39d91638c2cff7bb8"
     ]
+  },
+  "x-status:2133233218803351898": {
+    "source": "Lucy Burdge",
+    "date": "2026-12-16",
+    "title": "Wednesday Bets! #DKPartner https://t.co/gUsP1Pax60",
+    "transcriptId": "77d24b843045bbbfe39879fd",
+    "transcriptVersion": "2026-12-17T01:21:14.892507+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 3,
+    "reviewedAt": null,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-566c20dfa6bb765f0eba",
+      "AUTO-9ef5fe5512dd818f9000",
+      "AUTO-c42335b68da435d55e7d"
+    ],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T01:25:09.020084+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 2,
+        "endIndex": 7,
+        "cueIndexes": [
+          5,
+          6
+        ],
+        "startSeconds": 6.51,
+        "endSeconds": 29.65,
+        "status": "candidate_only_context_review_required"
+      }
+    ],
+    "reviewLeadCount": 1,
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "grizzlies",
+        "market": "spreads",
+        "direction": null,
+        "line": 2.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 18,
+        "quotation": "grizzlies plus 2.5",
+        "context": " And they are all from draft Kings as I'm partnered with draft Kings the grizzlies plus 2.5 the pelicans plus 6.5 and the pistons the Detroit Pistons minus 5.5 stay dry out there guys",
+        "explicitSport": "NBA",
+        "announcedListEvidence": true
+      },
+      {
+        "alias": "pelicans",
+        "market": "spreads",
+        "direction": null,
+        "line": 6.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 20,
+        "quotation": "pelicans plus 6.5",
+        "context": " And they are all from draft Kings as I'm partnered with draft Kings the grizzlies plus 2.5 the pelicans plus 6.5 and the pistons the Detroit Pistons minus 5.5 stay dry out there guys",
+        "explicitSport": "NBA",
+        "announcedListEvidence": true
+      },
+      {
+        "alias": "Detroit Pistons",
+        "market": "spreads",
+        "direction": null,
+        "line": -5.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 20,
+        "quotation": "Detroit Pistons minus 5.5",
+        "context": " And they are all from draft Kings as I'm partnered with draft Kings the grizzlies plus 2.5 the pelicans plus 6.5 and the pistons the Detroit Pistons minus 5.5 stay dry out there guys",
+        "explicitSport": "NBA",
+        "announcedListEvidence": true
+      }
+    ],
+    "explicitCandidates": 3,
+    "scheduleCoverage": {
+      "NBA": 13
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "linkedSelectionCount": 3,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T01:55:09.020084+00:00"
   }
 }

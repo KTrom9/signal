@@ -14,8 +14,13 @@
     },
     "Kickoff with Boomer and Valenti": {
       "episodes": 32,
-      "transcribed": 7,
+      "transcribed": 8,
       "review_flags": 32
+    },
+    "Lucy Burdge": {
+      "episodes": 1,
+      "transcribed": 0,
+      "review_flags": 1
     }
   },
   "game_dates_without_graded_records": [
@@ -37,6 +42,21 @@
   ],
   "review_queue": [
     {
+      "episode_id": "x-status:2133233218803351898",
+      "source": "Lucy Burdge",
+      "date": "2026-12-16",
+      "title": "Wednesday Bets! #DKPartner https://t.co/gUsP1Pax60",
+      "expected_announced_count": null,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 0,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_leads": 1,
+      "flags": [
+        "transcript_missing_or_partial"
+      ]
+    },
+    {
       "episode_id": "a12494bbe5c13432f2bb2c1f",
       "source": "The Daily Juice",
       "date": "2026-12-16",
@@ -44,7 +64,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": "2026-12-17T02:25:09.020084+00:00",
       "review_retry_reason": "source_deferred",
       "review_leads": 4,
       "flags": [
@@ -61,7 +81,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": "2026-12-17T02:25:09.020084+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 22,
       "flags": [
@@ -76,7 +96,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": "2026-12-17T02:25:09.020084+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -305,8 +325,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
         "full_context_review_pending"
@@ -320,8 +340,8 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 12,
       "flags": [
         "full_context_review_pending",
@@ -338,14 +358,15 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 1,
-      "review_retry_after": "2026-12-17T03:35:39.971469+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "source_deferred",
       "review_leads": 5,
       "flags": [
         "full_context_review_pending",
         "unresolved_evidence",
         "announced_count_requires_reconciliation",
-        "legacy_records_require_episode_linkage"
+        "legacy_records_require_episode_linkage",
+        "source_deferred_additional_selections"
       ]
     },
     {
@@ -356,8 +377,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending"
@@ -401,8 +422,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T03:48:01.850804+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "unresolved_evidence",
       "review_leads": 15,
       "flags": [
         "full_context_review_pending",
@@ -432,8 +453,8 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
@@ -448,8 +469,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 11,
       "flags": [
         "full_context_review_pending"
@@ -463,8 +484,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
         "full_context_review_pending"
@@ -478,8 +499,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
         "full_context_review_pending"
@@ -493,8 +514,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 19,
       "flags": [
         "full_context_review_pending"
@@ -508,8 +529,8 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
@@ -524,8 +545,8 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
@@ -1788,7 +1809,9 @@
       "review_retry_reason": null,
       "review_leads": 0,
       "flags": [
-        "transcript_missing_or_partial"
+        "extraction_incomplete",
+        "full_context_review_pending",
+        "selection_episode_without_linked_records"
       ]
     },
     {
@@ -1955,18 +1978,27 @@
   "source_discovery": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
-      "discovered": 58
+      "checkedAt": "2026-12-17T01:20:50.972381+00:00",
+      "discovered": 58,
+      "feedHost": "www.omnycontent.com",
+      "fallbackUsed": false,
+      "priorFailures": []
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
-      "discovered": 34
+      "checkedAt": "2026-12-17T01:20:50.972381+00:00",
+      "discovered": 34,
+      "feedHost": "omny.fm",
+      "fallbackUsed": false,
+      "priorFailures": []
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
-      "discovered": 32
+      "checkedAt": "2026-12-17T01:20:50.972381+00:00",
+      "discovered": 32,
+      "feedHost": "rss.amperwave.net",
+      "fallbackUsed": false,
+      "priorFailures": []
     }
   },
   "note": "Counts are coverage signals, not proof of omissions. Unsupported markets, repeated picks, and future events may explain deficits."

@@ -4780,7 +4780,8 @@
       "guid": "FDZ6OWqmpiQLiwLwR9iXiIM0IKkvQMI7",
       "eligible": true,
       "priority": 0,
-      "state": "queued"
+      "state": "transcribed",
+      "lastAttempt": "2026-12-17T01:20:50.972381+00:00"
     },
     "a7e7f22af42c35ab15f2cec5": {
       "transcriptLinks": [],
@@ -5107,28 +5108,107 @@
       "priority": 0,
       "state": "transcribed",
       "lastAttempt": "2026-12-16T17:32:36.021445+00:00"
+    },
+    "x-status:2133233218803351898": {
+      "source": "Lucy Burdge",
+      "sourceId": "person:lucy-burdge",
+      "sourcePlatform": "X",
+      "registeredSource": true,
+      "personality": "Lucy Burdge",
+      "handle": "LucilleBurdge",
+      "platform": "X",
+      "guid": "x-status:2133233218803351898",
+      "postId": "2133233218803351898",
+      "sourceUrl": "https://x.com/LucilleBurdge/status/2133233218803351898",
+      "publishedAt": "2026-12-16T16:10:07+00:00",
+      "date": "2026-12-16",
+      "title": "Wednesday Bets! #DKPartner https://t.co/gUsP1Pax60",
+      "text": "Wednesday Bets! #DKPartner https://t.co/gUsP1Pax60",
+      "videoDetected": true,
+      "videoDurationMs": 33666,
+      "videoUrl": "https://video.twimg.com/amplify_video/2133233159714013184/vid/avc1/320x568/a8xVEoRQnamo32EG.mp4",
+      "transcriptOrigin": "local faster-whisper base.en int8",
+      "contentHash": "5244da14ad5f1b0cd412dc73692e62597eba0d422a6bf23d706741b93ae2a89a",
+      "updatedSourceContent": false,
+      "model": "local faster-whisper base.en int8",
+      "transcribedAt": "2026-12-17T01:21:14.892507+00:00",
+      "status": "machine_transcript_unreviewed",
+      "complete": true,
+      "nextOffset": 0,
+      "segments": [
+        {
+          "start": 0,
+          "end": 0,
+          "text": "Wednesday Bets! #DKPartner https://t.co/gUsP1Pax60"
+        },
+        {
+          "start": 0.27,
+          "end": 6.51,
+          "text": "Alright, hello, the fit for today is this as I came outside started to pour. It is pouring rain"
+        },
+        {
+          "start": 6.51,
+          "end": 9.27,
+          "text": "I was about to say what a nice warm day it is. Nope not so much"
+        },
+        {
+          "start": 9.63,
+          "end": 15.03,
+          "text": "So time is of the essence because I'm melting here. I'm melting three NBA bets for today"
+        },
+        {
+          "start": 15.03,
+          "end": 17.91,
+          "text": "And they are all from draft Kings as I'm partnered with"
+        },
+        {
+          "start": 18.43,
+          "end": 20.43,
+          "text": "draft Kings the grizzlies"
+        },
+        {
+          "start": 20.99,
+          "end": 27.41,
+          "text": "plus two and a half the pelicans plus six and a half and the pistons the Detroit Pistons minus five and"
+        },
+        {
+          "start": 27.41,
+          "end": 29.65,
+          "text": "And half stay dry out there guys"
+        }
+      ],
+      "retrievalError": null
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
-      "discovered": 58
+      "checkedAt": "2026-12-17T01:20:50.972381+00:00",
+      "discovered": 58,
+      "feedHost": "www.omnycontent.com",
+      "fallbackUsed": false,
+      "priorFailures": []
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
-      "discovered": 34
+      "checkedAt": "2026-12-17T01:20:50.972381+00:00",
+      "discovered": 34,
+      "feedHost": "omny.fm",
+      "fallbackUsed": false,
+      "priorFailures": []
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-16T17:32:36.021445+00:00",
-      "discovered": 32
+      "checkedAt": "2026-12-17T01:20:50.972381+00:00",
+      "discovered": 32,
+      "feedHost": "rss.amperwave.net",
+      "fallbackUsed": false,
+      "priorFailures": []
     }
   },
   "lastAttempt": {
     "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
     "The Daily Juice": "2026-12-16T17:32:36.021445+00:00",
-    "Kickoff with Boomer and Valenti": "2026-12-16T03:43:30.485211+00:00"
+    "Kickoff with Boomer and Valenti": "2026-12-17T01:20:50.972381+00:00"
   }
 }
