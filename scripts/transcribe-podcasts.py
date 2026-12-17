@@ -1,6 +1,6 @@
 """Signal private podcast queue: all three feeds, bounded CPU chunks, durable inventory."""
 import argparse, datetime as dt, email.utils, hashlib, json, os, pathlib, re, tempfile, time
-import urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 UTC=dt.timezone.utc
@@ -64,8 +64,31 @@ def short_pick_audio(item,title):
   return 0<duration<=1200
  except ValueError:return False
 
-def read_feed(source,url,now):
- root=ET.fromstring(read_url(url,12*1024*1024))
+def feed_validators(headers,prior=None):
+ validators=dict(prior or {})
+ for key,header in (("etag","ETag"),("lastModified","Last-Modified")):
+  value=headers.get(header) if headers else None
+  if value:validators[key]=value
+ return validators
+
+def read_feed(source,url,now,validators=None):
+ if urllib.parse.urlparse(url).scheme!="https":raise ValueError("HTTPS required")
+ validators=validators if isinstance(validators,dict) else {}
+ headers={"User-Agent":"SignalResearch/1.0"}
+ if isinstance(validators.get("etag"),str) and len(validators["etag"])<=1024 and "\r" not in validators["etag"] and "\n" not in validators["etag"]:headers["If-None-Match"]=validators["etag"]
+ if isinstance(validators.get("lastModified"),str) and len(validators["lastModified"])<=1024 and "\r" not in validators["lastModified"] and "\n" not in validators["lastModified"]:headers["If-Modified-Since"]=validators["lastModified"]
+ req=urllib.request.Request(url,headers=headers)
+ try:
+  with urllib.request.urlopen(req,timeout=45) as res:
+   if urllib.parse.urlparse(res.geturl()).scheme!="https":raise ValueError("Insecure redirect")
+   data=res.read(12*1024*1024+1)
+   if len(data)>12*1024*1024:raise ValueError("Response exceeds bounded size")
+   next_validators=feed_validators(res.headers)
+ except urllib.error.HTTPError as err:
+  if err.code!=304:raise
+  try:return None,feed_validators(err.headers,validators)
+  finally:err.close()
+ root=ET.fromstring(data)
  rows=[]
  floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
  for item in root.findall("./channel/item"):
@@ -99,22 +122,23 @@ def read_feed(source,url,now):
    row["publisherOnly"]=not fallback
    row["eligible"]=(bool(links) or fallback) and relevant and not row["metadataOnly"]
   rows.append(row)
- return rows
+ return rows,next_validators
 def feed_alternates():
  # Owner-configured alternate public RSS feeds, not arbitrary scraped URLs.
  raw=json.loads(os.environ.get("SIGNAL_ALTERNATE_FEEDS","{}") or "{}")
  if not isinstance(raw,dict):raise ValueError("Alternate feeds must be a source-to-list mapping")
  return {source:[u for u in urls if isinstance(u,str) and urllib.parse.urlparse(u).scheme=="https" and urllib.parse.urlparse(u).hostname][:3] for source,urls in raw.items() if source in FEEDS and isinstance(urls,list)}
 
-def discover_feed(source,primary,now,alternates,fetch=read_feed):
+def discover_feed(source,primary,now,alternates,validators=None,fetch=read_feed):
  errors=[]
+ validators_by_url=dict(validators or {})
  for url in [primary]+[u for u in alternates.get(source,[]) if u!=primary]:
   try:
-   rows=fetch(source,url,now)
-   if not rows and source not in REGISTERED:raise ValueError("Feed returned no eligible episodes in the active window")
-   return rows,url,errors
+   rows,response_validators=fetch(source,url,now,validators_by_url.get(url,{}))
+   if response_validators is not None:validators_by_url[url]=response_validators
+   return rows,url,errors,validators_by_url
   except Exception as err:errors.append({"host":urllib.parse.urlparse(url).hostname,"reason":str(err)[:160]})
- return [],None,errors
+ return [],None,errors,validators_by_url
 
 def complete(row):
  path=ROOT/(row["id"]+".json")
@@ -155,16 +179,21 @@ def discover(now=None,fresh_only=False):
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
  alternates=feed_alternates()
  with ThreadPoolExecutor(max_workers=4) as pool:
-  results=list(pool.map(lambda pair: discover_feed(pair[0],pair[1],now,alternates),FEEDS.items()))
- for (source,url),(rows,used,errors) in zip(FEEDS.items(),results):
+  results=list(pool.map(lambda pair: discover_feed(pair[0],pair[1],now,alternates,state["sources"].get(pair[0],{}).get("validators",{})),FEEDS.items()))
+ for (source,url),(rows,used,errors,validators) in zip(FEEDS.items(),results):
   try:
    if not used:raise RuntimeError("All configured feeds unavailable: "+json.dumps(errors))
+   if rows is None:
+    prior=state["sources"].get(source,{})
+    state["sources"][source]={**prior,"status":"ok","checkedAt":now.isoformat(),"discovered":0,"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors,"validators":validators,"unchanged":True}
+    continue
    for row in rows:
     prior=state["episodes"].get(row["id"],{})
     state["episodes"][row["id"]]={**prior,**row}
-   state["sources"][source]={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows),"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors}
+   state["sources"][source]={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows),"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors,"validators":validators,"unchanged":False}
   except Exception as err:
-   state["sources"][source]={"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220]}
+   prior=state["sources"].get(source,{})
+   state["sources"][source]={**prior,"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220],"validators":validators}
  podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
  for row in podcast_rows:
   if complete(row): row["state"]="transcribed"
