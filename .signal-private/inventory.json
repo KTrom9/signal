@@ -5221,7 +5221,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9216929_2026-12-16-161629&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9216929/9216929_2026-12-16-161629.128.mp3?rssID=5320",
       "guid": "oIhYvfvlwarNYjk6mPdpdHsHf9J1VKlW",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -5231,8 +5231,10 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "transcribed",
+      "registeredSpeakerAliases": {},
+      "lastAttempt": "2026-12-17T12:05:49.784977+00:00"
     },
     "91a864134e36e73d78720cae": {
       "transcriptLinks": [],
@@ -5255,7 +5257,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e2aef4377ac37887a3dc94fc": {
       "transcriptLinks": [],
@@ -5278,7 +5281,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c3a41933f4c22e32f1d87664": {
       "transcriptLinks": [],
@@ -5301,7 +5305,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9d866d3f5c50605778f81345": {
       "transcriptLinks": [],
@@ -5324,7 +5329,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7861419d11ce2caa7a48b37d": {
       "transcriptLinks": [],
@@ -5347,7 +5353,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "a60ea689f6a89ce630bb658b": {
       "transcriptLinks": [],
@@ -5370,7 +5377,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "26dee651f6d29f4c72386f78": {
       "transcriptLinks": [],
@@ -5393,7 +5401,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6930f6efd24eae24258e292d": {
       "transcriptLinks": [],
@@ -5416,7 +5425,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "546f3d899cc4ad24268bfb76": {
       "transcriptLinks": [],
@@ -5439,7 +5449,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "11b64f64afd143f4d74bb06b": {
       "transcriptLinks": [],
@@ -5462,7 +5473,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "16ce447423c127f9ae6c5bd1": {
       "transcriptLinks": [],
@@ -5485,7 +5497,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bb5f0cb84343f738e73321db": {
       "transcriptLinks": [],
@@ -5508,7 +5521,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3f4399119271ceb3b1ba9e62": {
       "transcriptLinks": [],
@@ -5531,7 +5545,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7e523dc5d9b3592aeb37ccd9": {
       "transcriptLinks": [],
@@ -5554,7 +5569,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c32e8b482823a2eea167c9d5": {
       "transcriptLinks": [],
@@ -5566,7 +5582,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9202294_2026-12-14-161334&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9202294/9202294_2026-12-14-161334.128.mp3?rssID=5320",
       "guid": "bJD1qn3RSgtMYa5RTAgaGLZeg1DU7cC7",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -5576,8 +5592,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "53b82442bcffb254bb63734d": {
       "transcriptLinks": [],
@@ -5600,7 +5617,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0836f74d0c8ab7bfec5e0778": {
       "transcriptLinks": [],
@@ -5623,7 +5641,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "08e969e53a576fbd2a14a0b4": {
       "transcriptLinks": [],
@@ -5646,7 +5665,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "57d2ebd40f7850506feb5195": {
       "transcriptLinks": [],
@@ -5669,7 +5689,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "22632b88f1a517c6f5c56bf0": {
       "transcriptLinks": [],
@@ -5692,7 +5713,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4a6cad72674c10f6c2716b2b": {
       "transcriptLinks": [],
@@ -5715,7 +5737,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "5085a58128973385234e775a": {
       "transcriptLinks": [],
@@ -5738,7 +5761,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "27dfafb8412eab4599d5f7fc": {
       "transcriptLinks": [],
@@ -5761,7 +5785,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7372401c9940289026ac4e76": {
       "transcriptLinks": [],
@@ -5773,7 +5798,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9197110_2026-12-13-171310&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9197110/9197110_2026-12-13-171310.128.mp3?rssID=5320",
       "guid": "24P8FIlyqApO98vPrmBSkB4y01jnbQU5",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -5783,8 +5808,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "23fb596586421558d96f8dc1": {
       "transcriptLinks": [],
@@ -5807,7 +5833,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a55450c0c579292bc068e3c2": {
       "transcriptLinks": [],
@@ -5830,7 +5857,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "67b0be584033e7d9019c653f": {
       "transcriptLinks": [],
@@ -5853,7 +5881,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "581a9a9a3ef28376062144af": {
       "transcriptLinks": [],
@@ -5876,7 +5905,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f807540592c930efa8dd5eec": {
       "transcriptLinks": [],
@@ -5899,7 +5929,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b1fad752ea8254280edfdfe4": {
       "transcriptLinks": [],
@@ -5922,7 +5953,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "656da529b4ed98604e2cfe3b": {
       "transcriptLinks": [],
@@ -5945,7 +5977,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "bb091d0e192743718c6b12b3": {
       "transcriptLinks": [],
@@ -5957,7 +5990,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9178785_2026-12-10-161025&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9178785/9178785_2026-12-10-161025.128.mp3?rssID=5320",
       "guid": "sfyZQydM4dkFpQVSkDQSaq5RJ7EznwJt",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -5967,8 +6000,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "4965f7f438f9d3a8ea500d91": {
       "transcriptLinks": [],
@@ -5991,7 +6025,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c836bc746e8753eb51e20bfe": {
       "transcriptLinks": [],
@@ -6014,7 +6049,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "0a530c5885be1c40b3e0c79c": {
       "transcriptLinks": [],
@@ -6037,7 +6073,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e603b18f467cac370769b37e": {
       "transcriptLinks": [],
@@ -6060,7 +6097,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "cff3793a8770583d9dbd2534": {
       "transcriptLinks": [],
@@ -6083,7 +6121,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "341a640ed27f6882ffbc2c4c": {
       "transcriptLinks": [],
@@ -6106,7 +6145,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "653d3effc7ee78e89f5461a2": {
       "transcriptLinks": [],
@@ -6129,7 +6169,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e1d38aa44c0a77428714fff0": {
       "transcriptLinks": [],
@@ -6152,7 +6193,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8a207702cd41dc8ef683b432": {
       "transcriptLinks": [],
@@ -6164,7 +6206,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9171265_2026-12-09-160305&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9171265/9171265_2026-12-09-160305.128.mp3?rssID=5320",
       "guid": "3CtOoIwlOjkpNdCsYfYXXLo7nOswbbCX",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -6174,8 +6216,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "968a0736fd3e070552dda9d7": {
       "transcriptLinks": [],
@@ -6198,7 +6241,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7c669eb69cfd3001cb5ca771": {
       "transcriptLinks": [],
@@ -6221,7 +6265,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "738d8fc5097af7540e06631f": {
       "transcriptLinks": [],
@@ -6244,7 +6289,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "b066e64039481f95835d0a23": {
       "transcriptLinks": [],
@@ -6267,7 +6313,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "430af9b722f31239572193a8": {
       "transcriptLinks": [],
@@ -6290,7 +6337,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a92064fdb8a93b074b2a42c6": {
       "transcriptLinks": [],
@@ -6313,7 +6361,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "38077eae6c0da018e8d17094": {
       "transcriptLinks": [],
@@ -6336,7 +6385,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0a983c3dee7a1a3ee54423b8": {
       "transcriptLinks": [],
@@ -6359,7 +6409,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "826f0b8a11131ff438316d42": {
       "transcriptLinks": [],
@@ -6371,7 +6422,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9163800_2026-12-08-163300&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9163800/9163800_2026-12-08-163300.128.mp3?rssID=5320",
       "guid": "H744BLAxJFN00cdQ6opQlpHa5TN1U31I",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -6381,8 +6432,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "9a661a7faee1337136da6707": {
       "transcriptLinks": [],
@@ -6405,7 +6457,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bc5ff8fe8f878a9ccd54fbea": {
       "transcriptLinks": [],
@@ -6428,7 +6481,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "6b1a5e97baf49f50dde06762": {
       "transcriptLinks": [],
@@ -6451,7 +6505,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c9c19566defd4972b7b413d6": {
       "transcriptLinks": [],
@@ -6474,7 +6529,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4785425d4843f827e9d418f2": {
       "transcriptLinks": [],
@@ -6497,7 +6553,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "9d0a870bc92f1b9120c18c26": {
       "transcriptLinks": [],
@@ -6520,7 +6577,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "93a738ed9726ecf9fe494435": {
       "transcriptLinks": [],
@@ -6543,7 +6601,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "79ed709182870cbe60d169ec": {
       "transcriptLinks": [],
@@ -6566,7 +6625,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "11fdc26ca307b4aee745080c": {
       "transcriptLinks": [],
@@ -6578,7 +6638,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9156549_2026-12-07-161649&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9156549/9156549_2026-12-07-161649.128.mp3?rssID=5320",
       "guid": "z9hbIMupdkOW9Fvhl3LtIXjdCnnNI1zr",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -6588,8 +6648,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "695d4725a109c1a7c116dfc8": {
       "transcriptLinks": [],
@@ -6612,7 +6673,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "af3126b29339eeab9f7d91a6": {
       "transcriptLinks": [],
@@ -6635,7 +6697,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2724f5e22c7385e9af8940fd": {
       "transcriptLinks": [],
@@ -6658,7 +6721,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0fcee9a141e0241ad04a5d89": {
       "transcriptLinks": [],
@@ -6681,7 +6745,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4ef898abc5fa16e2a746a0cc": {
       "transcriptLinks": [],
@@ -6704,7 +6769,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "01e6c1c0e5739aecbb8c652e": {
       "transcriptLinks": [],
@@ -6727,7 +6793,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4601c73a1ba735ed32c69c53": {
       "transcriptLinks": [],
@@ -6750,7 +6817,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "35f47399760ade578a94ae66": {
       "transcriptLinks": [],
@@ -6773,7 +6841,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e95dc324289c0f8666ad7bfe": {
       "transcriptLinks": [],
@@ -6785,7 +6854,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9151182_2026-12-06-172422&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9151182/9151182_2026-12-06-172422.128.mp3?rssID=5320",
       "guid": "v0F6LX772hJ6dDNaX2PM8IGORbOIrrD1",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -6795,8 +6864,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "85bd1f9a19290cd12cac17a3": {
       "transcriptLinks": [],
@@ -6819,7 +6889,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "aaddab5cb13e34b603e6bf05": {
       "transcriptLinks": [],
@@ -6831,7 +6902,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9140527_2026-12-04-161927&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9140527/9140527_2026-12-04-161927.128.mp3?rssID=5320",
       "guid": "8Ul92lkbNIRViS8jiDR31QSpnPDukE4q",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -6841,8 +6912,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "0f618991b6f5fa34e35a1f2c": {
       "transcriptLinks": [],
@@ -6865,7 +6937,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "6a766673927589b2e383c73e": {
       "transcriptLinks": [],
@@ -6888,7 +6961,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "50dbf3841877e000807a3d30": {
       "transcriptLinks": [],
@@ -6911,7 +6985,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "22bda37cda068f77a7db573f": {
       "transcriptLinks": [],
@@ -6934,7 +7009,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "859ea31884685b223f1fbcff": {
       "transcriptLinks": [],
@@ -6957,7 +7033,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a1e5e5890becd4b91e7532ae": {
       "transcriptLinks": [],
@@ -6980,7 +7057,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "511e9e434e4db0de4be680b2": {
       "transcriptLinks": [],
@@ -7003,7 +7081,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c59768dca5a061e659e2c7c7": {
       "transcriptLinks": [],
@@ -7026,7 +7105,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "ff184374617fc0c398c6ebbc": {
       "transcriptLinks": [],
@@ -7038,7 +7118,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9133412_2026-12-03-161712&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9133412/9133412_2026-12-03-161712.128.mp3?rssID=5320",
       "guid": "VeWSZ8hx3R86QwA1Pc6FprR1pPmpyvGG",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -7048,8 +7128,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "d4eafd323887583195b41ad0": {
       "transcriptLinks": [],
@@ -7072,7 +7153,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e1edad60a027c9da85692149": {
       "transcriptLinks": [],
@@ -7095,7 +7177,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "244ad0c07453ccf8b04f0de6": {
       "transcriptLinks": [],
@@ -7118,7 +7201,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "1660d09ddf9410715f766dcc": {
       "transcriptLinks": [],
@@ -7141,7 +7225,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8ebcea51ee9d49baa7122f40": {
       "transcriptLinks": [],
@@ -7164,7 +7249,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "cbe1d521f10d1d1b88cc01b2": {
       "transcriptLinks": [],
@@ -7187,7 +7273,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "943ae173fcfc0893a4a413c6": {
       "transcriptLinks": [],
@@ -7210,7 +7297,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "34bcdbdb70782790d5ec9147": {
       "transcriptLinks": [],
@@ -7222,7 +7310,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9125992_2026-12-02-163332&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9125992/9125992_2026-12-02-163332.128.mp3?rssID=5320",
       "guid": "2eFKbPuEHkhixkEC0QrN6wvSSY6KN00t",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -7232,8 +7320,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "c7c7a3192e0836098ca9cd36": {
       "transcriptLinks": [],
@@ -7256,7 +7345,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "b0a932be9ea05ce66c66de33": {
       "transcriptLinks": [],
@@ -7279,7 +7369,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "ad96912323cd156f56794d88": {
       "transcriptLinks": [],
@@ -7302,7 +7393,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "25a3ee0474756b38ac5a8895": {
       "transcriptLinks": [],
@@ -7325,7 +7417,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bb7488ed05c89698578fcb5b": {
       "transcriptLinks": [],
@@ -7348,7 +7441,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "673a8536672a717398586a61": {
       "transcriptLinks": [],
@@ -7371,7 +7465,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "abfcebfd31530436d7059796": {
       "transcriptLinks": [],
@@ -7394,7 +7489,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4b13497f6b7bc3b70120ac37": {
       "transcriptLinks": [],
@@ -7406,7 +7502,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9118335_2026-12-01-161635&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9118335/9118335_2026-12-01-161635.128.mp3?rssID=5320",
       "guid": "LTgho0WMUwAOWzlE7iIlgK1Zy5nnGlQD",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -7416,8 +7512,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "71f5b86cc5261196d81302b0": {
       "transcriptLinks": [],
@@ -7440,7 +7537,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "d4d491eaab79458cf275a2b3": {
       "transcriptLinks": [],
@@ -7463,7 +7561,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f0f3f6ddc168d40b4aa11e23": {
       "transcriptLinks": [],
@@ -7486,7 +7585,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4cf40fb714a7eb1222f64b3e": {
       "transcriptLinks": [],
@@ -7509,7 +7609,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9f619f4030ee7b7836f62c16": {
       "transcriptLinks": [],
@@ -7532,7 +7633,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "955072e8ddbbb7fb1721da42": {
       "transcriptLinks": [],
@@ -7555,7 +7657,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f5ed6766b6c3f0a34d6d9fa4": {
       "transcriptLinks": [],
@@ -7578,7 +7681,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "381d295b78b1579050bd647c": {
       "transcriptLinks": [],
@@ -7601,7 +7705,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "383b22d0b36e0220b922c80e": {
       "transcriptLinks": [],
@@ -7624,7 +7729,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2a0e60201f3658581ba958af": {
       "transcriptLinks": [],
@@ -7636,7 +7742,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9110968_2026-11-30-163308&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9110968/9110968_2026-11-30-163308.128.mp3?rssID=5320",
       "guid": "2cGt8R3kSylk4CfbQtD59LXKt0vb4ZaO",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -7646,8 +7752,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "3f64416749f9a6947e0124ba": {
       "transcriptLinks": [],
@@ -7670,7 +7777,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e4554b63a6e704143d73de2d": {
       "transcriptLinks": [],
@@ -7693,7 +7801,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "faf41e03bec6c73939bfbbbd": {
       "transcriptLinks": [],
@@ -7716,7 +7825,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "bb9407cc5071621880495248": {
       "transcriptLinks": [],
@@ -7739,7 +7849,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3fe5dd1f10c0daadd70dd506": {
       "transcriptLinks": [],
@@ -7762,7 +7873,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "6a081922907a45ced87edd3e": {
       "transcriptLinks": [],
@@ -7785,7 +7897,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3f4f97dd0f5f55641a7c1b30": {
       "transcriptLinks": [],
@@ -7808,7 +7921,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4dfb695229b8914244e4e662": {
       "transcriptLinks": [],
@@ -7831,7 +7945,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2c84e4feb8852cc1f7b9e0d0": {
       "transcriptLinks": [],
@@ -7843,7 +7958,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9105369_2026-11-29-175409&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9105369/9105369_2026-11-29-175409.128.mp3?rssID=5320",
       "guid": "KXgVgIy24EA46PPE2vJxUR2btFiQhZHb",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -7853,8 +7968,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "f657864262047b5288b0ab0e": {
       "transcriptLinks": [],
@@ -7877,7 +7993,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a01d5bfb2df0c597c78ac007": {
       "transcriptLinks": [],
@@ -7900,7 +8017,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "dc2d1d908f183ab14b63f828": {
       "transcriptLinks": [],
@@ -7923,7 +8041,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "66475ec7464d0d6a6d1a7db7": {
       "transcriptLinks": [],
@@ -7946,7 +8065,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "fc1a855e6f5daa7591e2c44d": {
       "transcriptLinks": [],
@@ -7969,7 +8089,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "cd9c323d56773ff5bc98543a": {
       "transcriptLinks": [],
@@ -7992,7 +8113,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "45498ec7871439a53630e951": {
       "transcriptLinks": [],
@@ -8015,7 +8137,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9b5139c1610bdff94866fbad": {
       "transcriptLinks": [],
@@ -8038,7 +8161,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4dd8b171b97084ddd8d30cfe": {
       "transcriptLinks": [],
@@ -8061,7 +8185,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e10addc318d70ed4910ff22a": {
       "transcriptLinks": [],
@@ -8084,7 +8209,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c10ccbe8f32ceb2eadb1c046": {
       "transcriptLinks": [],
@@ -8107,7 +8233,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9f7d381159bdf2f0d900a387": {
       "transcriptLinks": [],
@@ -8130,7 +8257,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "95b758ed2d4311d564307ed7": {
       "transcriptLinks": [],
@@ -8153,7 +8281,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "d163afe17bff50e6f4215db8": {
       "transcriptLinks": [],
@@ -8176,7 +8305,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "5f1252c0b7278309ca23f737": {
       "transcriptLinks": [],
@@ -8199,7 +8329,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e5a6f966abd6170623b23c03": {
       "transcriptLinks": [],
@@ -8222,7 +8353,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "71708e4ca36fb58e8346b85a": {
       "transcriptLinks": [],
@@ -8245,7 +8377,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "f6a562bad02257f644ca07fb": {
       "transcriptLinks": [],
@@ -8268,7 +8401,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "782c124dff94f92181650281": {
       "transcriptLinks": [],
@@ -8280,7 +8414,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9083859_2026-11-25-161659&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9083859/9083859_2026-11-25-161659.128.mp3?rssID=5320",
       "guid": "DRpCWEBEpYnyszIDxWxgRZ04sRSkSqJi",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -8290,8 +8424,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "4ad47c6413b05c4bb7f9ca59": {
       "transcriptLinks": [],
@@ -8314,7 +8449,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6b73f85f903e33955bb2336b": {
       "transcriptLinks": [],
@@ -8337,7 +8473,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "65eb33a312d7b6efecaf28c9": {
       "transcriptLinks": [],
@@ -8360,7 +8497,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "964f3dfbfcfb3676ae00354a": {
       "transcriptLinks": [],
@@ -8383,7 +8521,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a33ed08ef30a46aeafc9e3e6": {
       "transcriptLinks": [],
@@ -8406,7 +8545,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "314361b77955c7836a6fd678": {
       "transcriptLinks": [],
@@ -8429,7 +8569,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "ae1a45d3312e2e140464b475": {
       "transcriptLinks": [],
@@ -8452,7 +8593,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "ff91ac592c5c34719fbb25b8": {
       "transcriptLinks": [],
@@ -8475,7 +8617,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "fc69ddf906b92a19e1595b11": {
       "transcriptLinks": [],
@@ -8487,7 +8630,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9076280_2026-11-24-161620&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9076280/9076280_2026-11-24-161620.128.mp3?rssID=5320",
       "guid": "aQIt7w4UrIRDC41OpM3ZO4fybd6YDrlN",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -8497,8 +8640,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "0e9e823537ff721bc301556b": {
       "transcriptLinks": [],
@@ -8521,7 +8665,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8c10aa2b63c024066b2f1c3d": {
       "transcriptLinks": [],
@@ -8544,7 +8689,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "ec4bba20782db2a15a2a25ff": {
       "transcriptLinks": [],
@@ -8567,7 +8713,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "0a7789b48d13d53797dd0d05": {
       "transcriptLinks": [],
@@ -8590,7 +8737,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "589f2ae7ac64b2d5ca2003a8": {
       "transcriptLinks": [],
@@ -8613,7 +8761,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "96e42d0b60b42fa9eff73c10": {
       "transcriptLinks": [],
@@ -8636,7 +8785,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "163e12eec87d480b86f8a81c": {
       "transcriptLinks": [],
@@ -8659,7 +8809,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "09a5f3e300b6015dbb138e16": {
       "transcriptLinks": [],
@@ -8671,7 +8822,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9068796_2026-11-23-161236&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9068796/9068796_2026-11-23-161236.128.mp3?rssID=5320",
       "guid": "t7sDZ3H3nyVCM1WTyv3cno0Kx01qLzz7",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -8681,8 +8832,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "3c07fc0aca4db087791fe942": {
       "transcriptLinks": [],
@@ -8705,7 +8857,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8b1f1592a96a8e75b6304fb8": {
       "transcriptLinks": [],
@@ -8728,7 +8881,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a99be3c387c1a17afd97d4d4": {
       "transcriptLinks": [],
@@ -8751,7 +8905,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9af4c9e7ffc2d0a5b143d4cf": {
       "transcriptLinks": [],
@@ -8774,7 +8929,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "23403d6801a7e2c8cf020bcf": {
       "transcriptLinks": [],
@@ -8797,7 +8953,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "01c6fd89ee222ce5b876cf63": {
       "transcriptLinks": [],
@@ -8820,7 +8977,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "fc6b1af560a1b8dd154a0338": {
       "transcriptLinks": [],
@@ -8843,7 +9001,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3201f6f1e4ac2851c44cf282": {
       "transcriptLinks": [],
@@ -8866,7 +9025,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b4fde732d3963ba1002095e5": {
       "transcriptLinks": [],
@@ -8878,7 +9038,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9063343_2026-11-22-171143&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9063343/9063343_2026-11-22-171143.128.mp3?rssID=5320",
       "guid": "Gq4BudhkFwtv066tHwPvhrKB9vP4q9vT",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -8888,8 +9048,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "45459e5298c38c1b60c98a9f": {
       "transcriptLinks": [],
@@ -8912,7 +9073,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "38d192e4d9142b5bb18dfa1b": {
       "transcriptLinks": [],
@@ -8935,7 +9097,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "377ee3750505ee859e4bed6b": {
       "transcriptLinks": [],
@@ -8958,7 +9121,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a6af25a06236b19a65088f2e": {
       "transcriptLinks": [],
@@ -8981,7 +9145,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "043edc7aca7b7b186afc1e29": {
       "transcriptLinks": [],
@@ -9004,7 +9169,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2c4d04f76bb2587c44c4fc95": {
       "transcriptLinks": [],
@@ -9016,7 +9182,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9052466_2026-11-20-165606&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9052466/9052466_2026-11-20-165606.128.mp3?rssID=5320",
       "guid": "Dz7GQdWdXhIYRW0gDLA6JDaBEuxMcFhd",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -9026,8 +9192,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "db8a75b8004dcc040485980a": {
       "transcriptLinks": [],
@@ -9050,7 +9217,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8677340dcf29cec1e5bc4e8e": {
       "transcriptLinks": [],
@@ -9073,7 +9241,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "66067954a6922b2e6e064b41": {
       "transcriptLinks": [],
@@ -9096,7 +9265,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3f5bfd9da8d6cec6b3e5298d": {
       "transcriptLinks": [],
@@ -9119,7 +9289,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "304f716601fdf0523668cdc6": {
       "transcriptLinks": [],
@@ -9142,7 +9313,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "e45884725f4ee8a0235bacce": {
       "transcriptLinks": [],
@@ -9165,7 +9337,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0adbf60e16da4b67a24dd2c9": {
       "transcriptLinks": [],
@@ -9188,7 +9361,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "04d69710f3e39961bbac0ba1": {
       "transcriptLinks": [],
@@ -9211,7 +9385,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "694384469d67eeb579684d16": {
       "transcriptLinks": [],
@@ -9234,7 +9409,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "806646cf2de7ceb6635bea71": {
       "transcriptLinks": [],
@@ -9246,7 +9422,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9045104_2026-11-19-161204&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9045104/9045104_2026-11-19-161204.128.mp3?rssID=5320",
       "guid": "GdIPUWQ0lby9ToCkL8SBx8wxxraZY8Ei",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -9256,8 +9432,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "231e207a7ad19f635ea5b6d9": {
       "transcriptLinks": [],
@@ -9280,7 +9457,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "cc706b8c7f23aaefec0778a2": {
       "transcriptLinks": [],
@@ -9303,7 +9481,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "dcc2b608a5cf9c5a2684d771": {
       "transcriptLinks": [],
@@ -9326,7 +9505,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "474a842a59f9439c7224ae62": {
       "transcriptLinks": [],
@@ -9349,7 +9529,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "dc4d97dcf93a4d7107d187a7": {
       "transcriptLinks": [],
@@ -9372,7 +9553,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "89d3334ec1f038956d5bf915": {
       "transcriptLinks": [],
@@ -9395,7 +9577,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "f14e2e363d0613fc84132215": {
       "transcriptLinks": [],
@@ -9418,7 +9601,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "02bcd17a4d97dfd9989ca8bc": {
       "transcriptLinks": [],
@@ -9441,7 +9625,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "58851b42a4e71a5b6c83b093": {
       "transcriptLinks": [],
@@ -9453,7 +9638,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9037571_2026-11-18-161611&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9037571/9037571_2026-11-18-161611.128.mp3?rssID=5320",
       "guid": "85XPgWSbQ37jT0U2GKvzwXAEpwTRBggd",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -9463,8 +9648,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "14d698b1d5c3ac2ea724dfed": {
       "transcriptLinks": [],
@@ -9487,7 +9673,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6fbfab874e966614a58a3fa3": {
       "transcriptLinks": [],
@@ -9510,7 +9697,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "71d802c7f522594e6425007e": {
       "transcriptLinks": [],
@@ -9533,7 +9721,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3bca043f8c46d2af122105e2": {
       "transcriptLinks": [],
@@ -9556,7 +9745,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3b7856ced81111c19806106c": {
       "transcriptLinks": [],
@@ -9579,7 +9769,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "087027f18562c09f6a241fcd": {
       "transcriptLinks": [],
@@ -9602,7 +9793,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "63c1e70b22e547bafc7500c2": {
       "transcriptLinks": [],
@@ -9625,7 +9817,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7120558a332c442af674ad72": {
       "transcriptLinks": [],
@@ -9648,7 +9841,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "0aa450d2410622666b8b2b5b": {
       "transcriptLinks": [],
@@ -9671,7 +9865,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e40dd71462d27f03b1141ead": {
       "transcriptLinks": [],
@@ -9694,7 +9889,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a0fd706971c7b6d8fa386bb7": {
       "transcriptLinks": [],
@@ -9717,7 +9913,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "24eafedd7edb6543379ccaec": {
       "transcriptLinks": [],
@@ -9740,7 +9937,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "85bd126dc7e3a0a8d2c30154": {
       "transcriptLinks": [],
@@ -9763,7 +9961,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "0a0eda5672329075b303749d": {
       "transcriptLinks": [],
@@ -9786,7 +9985,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3774fe2d59f9af7d1a3ac186": {
       "transcriptLinks": [],
@@ -9809,7 +10009,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6e95f8f1894a93a383a95f01": {
       "transcriptLinks": [],
@@ -9832,7 +10033,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "fca6ce551edc77f8b9b1c467": {
       "transcriptLinks": [],
@@ -9855,7 +10057,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "717c03ae06333a80fa354e62": {
       "transcriptLinks": [],
@@ -9867,7 +10070,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9021834_2026-11-16-165634&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9021834/9021834_2026-11-16-165634.128.mp3?rssID=5320",
       "guid": "HfgAchNfF2RBwA3JA9lN9e9ia4JFwOce",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -9877,8 +10080,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "8d9d01716dce61eb2d952b69": {
       "transcriptLinks": [],
@@ -9901,7 +10105,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "15aabf31f4875e0e3a1f0567": {
       "transcriptLinks": [],
@@ -9924,7 +10129,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "ea70a34fdc76547e2520af4a": {
       "transcriptLinks": [],
@@ -9947,7 +10153,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7c18c2b470a67c9411624b8e": {
       "transcriptLinks": [],
@@ -9970,7 +10177,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6c044056eb2532c853c87c5e": {
       "transcriptLinks": [],
@@ -9993,7 +10201,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a2bff54f7b131fb0cf22b8dd": {
       "transcriptLinks": [],
@@ -10016,7 +10225,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "dcaa5547c6b9870727e33647": {
       "transcriptLinks": [],
@@ -10039,7 +10249,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "65510121bc377904c448eb0c": {
       "transcriptLinks": [],
@@ -10062,7 +10273,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "b55d551423eb5b8ec7fd06cb": {
       "transcriptLinks": [],
@@ -10074,7 +10286,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9016349_2026-11-15-173049&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9016349/9016349_2026-11-15-173049.128.mp3?rssID=5320",
       "guid": "OH6mCKYgY3aDOIDwTAGxZMHsJYuQuMde",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -10084,8 +10296,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "193af7c9b1808ec9d597bc28": {
       "transcriptLinks": [],
@@ -10108,7 +10321,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "157969f1c94ab36f347f6a83": {
       "transcriptLinks": [],
@@ -10131,7 +10345,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2d536ce2d76bfea35cdfec49": {
       "transcriptLinks": [],
@@ -10154,7 +10369,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "fb9f8dbbebea087c7c8d86c8": {
       "transcriptLinks": [],
@@ -10177,7 +10393,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f5f81478a0f39fed86a0d702": {
       "transcriptLinks": [],
@@ -10200,7 +10417,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2d4fae29e36a21dde52e6544": {
       "transcriptLinks": [],
@@ -10223,7 +10441,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b569c86ea62445e878ea66f7": {
       "transcriptLinks": [],
@@ -10235,7 +10454,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9003972_2026-11-13-163212&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/9003972/9003972_2026-11-13-163212.128.mp3?rssID=5320",
       "guid": "vqzt6IbuqlWMiLepOtNOOL141EkxKQVW",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -10245,8 +10464,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "d9c67dfbf147a2f430b83cc3": {
       "transcriptLinks": [],
@@ -10269,7 +10489,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2e47123cb1038accc2a7baeb": {
       "transcriptLinks": [],
@@ -10292,7 +10513,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "ad8962c215ca64ecffa1c7e4": {
       "transcriptLinks": [],
@@ -10315,7 +10537,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "221e4e809dca4d24d45fae6a": {
       "transcriptLinks": [],
@@ -10338,7 +10561,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "74b3f8093ba9e5f8aa4414ba": {
       "transcriptLinks": [],
@@ -10361,7 +10585,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8431788d185c40d76bf646e7": {
       "transcriptLinks": [],
@@ -10384,7 +10609,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6f41457e806876eb76a36c62": {
       "transcriptLinks": [],
@@ -10407,7 +10633,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "17c241f59e18a681a421345e": {
       "transcriptLinks": [],
@@ -10430,7 +10657,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6d1641a0e790d794bef0b2ae": {
       "transcriptLinks": [],
@@ -10442,7 +10670,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8996712_2026-11-12-161512&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8996712/8996712_2026-11-12-161512.128.mp3?rssID=5320",
       "guid": "M3bCbTmrmLafjLE2435LN9LzblfdVGN8",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -10452,8 +10680,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "6c44568b6c7a3d423637ef90": {
       "transcriptLinks": [],
@@ -10476,7 +10705,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c0ec961782c69bdc412cc55c": {
       "transcriptLinks": [],
@@ -10499,7 +10729,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3308d6b3af2ca0caf7f711cb": {
       "transcriptLinks": [],
@@ -10522,7 +10753,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "84d65086aaa473ecbeb0b41e": {
       "transcriptLinks": [],
@@ -10545,7 +10777,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "47ee990433a90f2e000c0146": {
       "transcriptLinks": [],
@@ -10568,7 +10801,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "ebfe31b4f5d0edd4a77dd4f9": {
       "transcriptLinks": [],
@@ -10591,7 +10825,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "518b6a24a48dc9887d2f8f97": {
       "transcriptLinks": [],
@@ -10614,7 +10849,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8736f6a3a43cf502f7faed79": {
       "transcriptLinks": [],
@@ -10637,7 +10873,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2a9d9e748cfc3b30c03b3e7c": {
       "transcriptLinks": [],
@@ -10649,7 +10886,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8989126_2026-11-11-160326&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8989126/8989126_2026-11-11-160326.128.mp3?rssID=5320",
       "guid": "kBhhG9sA44vHiE1aMkFkXGWFH6dO5pOE",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -10659,8 +10896,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "bc965b5b63108c786033f58a": {
       "transcriptLinks": [],
@@ -10683,7 +10921,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7245936da1073371b4c7ad46": {
       "transcriptLinks": [],
@@ -10706,7 +10945,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "04db19b1719e0fcfaddbd058": {
       "transcriptLinks": [],
@@ -10729,7 +10969,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "bf6fa3e63778beca118167c6": {
       "transcriptLinks": [],
@@ -10752,7 +10993,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "91e37b06a824dc707efa05ab": {
       "transcriptLinks": [],
@@ -10775,7 +11017,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "06b9622d73b023cfb9265979": {
       "transcriptLinks": [],
@@ -10798,7 +11041,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a071c075f72a8f48d7d9fdc8": {
       "transcriptLinks": [],
@@ -10821,7 +11065,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "dcae9ebbec98b21bf218a02a": {
       "transcriptLinks": [],
@@ -10844,7 +11089,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "dc567e8f7f9ecb3630c01be5": {
       "transcriptLinks": [],
@@ -10856,7 +11102,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8981296_2026-11-10-163236&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8981296/8981296_2026-11-10-163236.128.mp3?rssID=5320",
       "guid": "pS0qrxVGh7LfW6y6pY78pLewy6q4Nqgd",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -10866,8 +11112,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "f2a2b7e6e059b8986c08966b": {
       "transcriptLinks": [],
@@ -10890,7 +11137,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "98287ad6ea463b90e54833c2": {
       "transcriptLinks": [],
@@ -10913,7 +11161,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "72f1a89f9c11f36b0740ba80": {
       "transcriptLinks": [],
@@ -10925,7 +11174,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8980840_2026-11-10-155840&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8980840/8980840_2026-11-10-155840.128.mp3?rssID=5320",
       "guid": "YdNUK1pGDfaIO6TrSt6Ch2uc6hnxH7ru",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -10935,8 +11184,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "ee2228fa77d7b7040329cbc9": {
       "transcriptLinks": [],
@@ -10959,7 +11209,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4a42477b31163a78e7f9d79a": {
       "transcriptLinks": [],
@@ -10982,7 +11233,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c7cc542b59e54f0aaae0fd81": {
       "transcriptLinks": [],
@@ -11005,7 +11257,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8d64bdae2acf7b0dcc02c862": {
       "transcriptLinks": [],
@@ -11028,7 +11281,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "25048698c6b365dd89ecff7a": {
       "transcriptLinks": [],
@@ -11051,7 +11305,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3eec2ffd9e04b37cec4a908f": {
       "transcriptLinks": [],
@@ -11063,7 +11318,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8973852_2026-11-09-163752&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8973852/8973852_2026-11-09-163752.128.mp3?rssID=5320",
       "guid": "42GoTEoMzuihfMJdfODGl2Ek08dp332m",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11073,8 +11328,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "001dfffa9b68e1980f799c8e": {
       "transcriptLinks": [],
@@ -11097,7 +11353,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "e417e3c817bdcdad805d1875": {
       "transcriptLinks": [],
@@ -11120,7 +11377,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "6e3221ff1eb975fe0893973a": {
       "transcriptLinks": [],
@@ -11143,7 +11401,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "78cca56af5e06b95cabbc3fc": {
       "transcriptLinks": [],
@@ -11166,7 +11425,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "66583749033d3935729e612d": {
       "transcriptLinks": [],
@@ -11189,7 +11449,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "378a6ccfa8c5ddd61a5219e9": {
       "transcriptLinks": [],
@@ -11212,7 +11473,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e766679386586effd6ad3181": {
       "transcriptLinks": [],
@@ -11235,7 +11497,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9efe720aa8003c42d1a8f529": {
       "transcriptLinks": [],
@@ -11247,7 +11510,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8968420_2026-11-08-170120&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8968420/8968420_2026-11-08-170120.128.mp3?rssID=5320",
       "guid": "WB72s9SiOfIcnaY4j6qAYsWo7G3Ww0I9",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11257,8 +11520,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "9c59871e731da858b2e7b366": {
       "transcriptLinks": [],
@@ -11281,7 +11545,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "883c577160eb5d630c26200b": {
       "transcriptLinks": [],
@@ -11304,7 +11569,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "978c454a146ab5fb696690aa": {
       "transcriptLinks": [],
@@ -11327,7 +11593,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "29ad47c055357a799fd8e21d": {
       "transcriptLinks": [],
@@ -11350,7 +11617,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "9e9410aaa9cb43b97db3c99a": {
       "transcriptLinks": [],
@@ -11373,7 +11641,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "5060c7d65ddda20c2bc27d60": {
       "transcriptLinks": [],
@@ -11385,7 +11654,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8957471_2026-11-06-163911&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8957471/8957471_2026-11-06-163911.128.mp3?rssID=5320",
       "guid": "7UrKapTTFOCDXweMuuE00Y0dNt3oXRf7",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11395,8 +11664,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "c421faf693638c6fb30a8555": {
       "transcriptLinks": [],
@@ -11419,7 +11689,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "923d1d5cdfa000b3a7f91e27": {
       "transcriptLinks": [],
@@ -11442,7 +11713,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4493fb5279f256f4261a285d": {
       "transcriptLinks": [],
@@ -11454,7 +11726,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8956973_2026-11-06-155313&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8956973/8956973_2026-11-06-155313.128.mp3?rssID=5320",
       "guid": "t5l7id8YHUQMO8QVte1D8bgwWDK6vpPh",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11464,8 +11736,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "302b358d2443bec523811cd8": {
       "transcriptLinks": [],
@@ -11477,7 +11750,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8956835_2026-11-06-150535&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8956835/8956835_2026-11-06-150535.128.mp3?rssID=5320",
       "guid": "2899CmIOkqIiYllikYeF35q6nmTTD9pX",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11487,8 +11760,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "3d2b6eed1b7ad6de3a271158": {
       "transcriptLinks": [],
@@ -11511,7 +11785,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "dafaa980c374993fde27f1f8": {
       "transcriptLinks": [],
@@ -11534,7 +11809,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "af4d40e5526e84785e8e9495": {
       "transcriptLinks": [],
@@ -11557,7 +11833,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2b6863f403b8195cbc0f029e": {
       "transcriptLinks": [],
@@ -11580,7 +11857,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2c998a34931bd10c1ca78b5c": {
       "transcriptLinks": [],
@@ -11603,7 +11881,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "1219c65acbc39d953f58763c": {
       "transcriptLinks": [],
@@ -11615,7 +11894,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8950063_2026-11-05-165903&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8950063/8950063_2026-11-05-165903.128.mp3?rssID=5320",
       "guid": "L3mVh3aLuNDsuv1CnsNRUF3NZ3cnPwkz",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11625,8 +11904,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "03697d6cdc3fa2679bccad36": {
       "transcriptLinks": [],
@@ -11649,7 +11929,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a25e97548e15dd3c8e684410": {
       "transcriptLinks": [],
@@ -11672,7 +11953,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bd59cd59d27f210acda6bffd": {
       "transcriptLinks": [],
@@ -11695,7 +11977,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7e2fe0e9961e5467e222b3cf": {
       "transcriptLinks": [],
@@ -11718,7 +12001,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "54180b75f435a6eb16219ff6": {
       "transcriptLinks": [],
@@ -11741,7 +12025,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "46c4858a131e8df378e8dff8": {
       "transcriptLinks": [],
@@ -11764,7 +12049,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "52d009c9592355497236e4b2": {
       "transcriptLinks": [],
@@ -11787,7 +12073,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c839a5bba83cb9edd366a683": {
       "transcriptLinks": [],
@@ -11810,7 +12097,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0dc92299aea5e8afdd04ca46": {
       "transcriptLinks": [],
@@ -11822,7 +12110,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8942499_2026-11-04-162639&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8942499/8942499_2026-11-04-162639.128.mp3?rssID=5320",
       "guid": "aZGtvQue1tBW9GMGhDh0MyCWzpebI9Bs",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -11832,8 +12120,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "99dd15e38aa5b23ac9541da7": {
       "transcriptLinks": [],
@@ -11856,7 +12145,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "b6257ddd123fb7934547b8ca": {
       "transcriptLinks": [],
@@ -11879,7 +12169,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f86726f872eb6660ed4cd168": {
       "transcriptLinks": [],
@@ -11902,7 +12193,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0e6c1789a6c747270c293df1": {
       "transcriptLinks": [],
@@ -11925,7 +12217,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8aeaad5eea5d494545111a6a": {
       "transcriptLinks": [],
@@ -11948,7 +12241,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "1a4bd70775a5380eb3143774": {
       "transcriptLinks": [],
@@ -11971,7 +12265,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "9bf55f9213ebed43bc5a6ec0": {
       "transcriptLinks": [],
@@ -11994,7 +12289,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "adf11923ea0e647f8c34e008": {
       "transcriptLinks": [],
@@ -12017,7 +12313,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c121131c2cf7648681c6197e": {
       "transcriptLinks": [],
@@ -12040,7 +12337,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c89af8f8354bade9b7520cdc": {
       "transcriptLinks": [],
@@ -12063,7 +12361,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f2c345ebc8cb4bacfb104f80": {
       "transcriptLinks": [],
@@ -12086,7 +12385,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "63811fd34445f627dea86249": {
       "transcriptLinks": [],
@@ -12109,7 +12409,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4b603c0df2433809657f680f": {
       "transcriptLinks": [],
@@ -12132,7 +12433,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "44e9d39ba5edc9f6a2338ba3": {
       "transcriptLinks": [],
@@ -12155,7 +12457,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6d7191143f767134f3b54f45": {
       "transcriptLinks": [],
@@ -12178,7 +12481,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3befaae3b4ef5f0c4d4e6064": {
       "transcriptLinks": [],
@@ -12190,7 +12494,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8927691_2026-11-02-164431&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8927691/8927691_2026-11-02-164431.128.mp3?rssID=5320",
       "guid": "OB9iTtMK1NKjiN1A2skkPGseURCuTJ9B",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -12200,8 +12504,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "7e3bbb697c57bf6f018e93d1": {
       "transcriptLinks": [],
@@ -12224,7 +12529,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2b423430c079103da326277d": {
       "transcriptLinks": [],
@@ -12247,7 +12553,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4418f748c55db376179915af": {
       "transcriptLinks": [],
@@ -12270,7 +12577,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4d79aa5e127eb14491310b25": {
       "transcriptLinks": [],
@@ -12293,7 +12601,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8ed1ecc269114545c4d90544": {
       "transcriptLinks": [],
@@ -12316,7 +12625,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4e1051f57cb4ab889ed67a74": {
       "transcriptLinks": [],
@@ -12339,7 +12649,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "b397e331d18a5c4615db4e56": {
       "transcriptLinks": [],
@@ -12362,7 +12673,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "d6c7ff10333fd117fb1988ef": {
       "transcriptLinks": [],
@@ -12385,7 +12697,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "1563b726945b29e2a900eadb": {
       "transcriptLinks": [],
@@ -12397,7 +12710,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8922214_2026-11-01-175614&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8922214/8922214_2026-11-01-175614.128.mp3?rssID=5320",
       "guid": "HraeEspOuAXAjYiowQ9wRfAX39vMqHoo",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -12407,8 +12720,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "626ca53ea1bfbe9957bd2022": {
       "transcriptLinks": [],
@@ -12431,7 +12745,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "26357e480c0e47d3f5b4ec1d": {
       "transcriptLinks": [],
@@ -12454,7 +12769,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "1ccf4802cd3d1f9fde52a929": {
       "transcriptLinks": [],
@@ -12477,7 +12793,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "59b7618c707420e37d3c4740": {
       "transcriptLinks": [],
@@ -12500,7 +12817,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "d27d7a26071ad32a44e6b98c": {
       "transcriptLinks": [],
@@ -12523,7 +12841,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a85c4d164809732b739d5bad": {
       "transcriptLinks": [],
@@ -12535,7 +12854,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8911093_2026-10-30-152033&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8911093/8911093_2026-10-30-152033.128.mp3?rssID=5320",
       "guid": "C9FEp7A452WF74Kf9IXvOgz1WUtWL1mL",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -12545,8 +12864,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "db018859a6725b96360dbb14": {
       "transcriptLinks": [],
@@ -12569,7 +12889,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "78abf7bbd4be3c59511d7a9a": {
       "transcriptLinks": [],
@@ -12592,7 +12913,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "ed19548fd97b28c771c7e6f1": {
       "transcriptLinks": [],
@@ -12615,7 +12937,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "46e07e7dd4d67c1ef15a99ee": {
       "transcriptLinks": [],
@@ -12638,7 +12961,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "615bcff7034ab77f6f04cf2f": {
       "transcriptLinks": [],
@@ -12661,7 +12985,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e1e9b97c1f4eba7b81495b96": {
       "transcriptLinks": [],
@@ -12684,7 +13009,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "60461658131640ef494c7fbd": {
       "transcriptLinks": [],
@@ -12707,7 +13033,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7f0edf8eb6cbac19350285d8": {
       "transcriptLinks": [],
@@ -12719,7 +13046,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8903815_2026-10-29-151415&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8903815/8903815_2026-10-29-151415.128.mp3?rssID=5320",
       "guid": "MRoYrcXk9eKC9X3bVnJr9RZumxSLX1WO",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -12729,8 +13056,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "b856893798f9b3540da891fd": {
       "transcriptLinks": [],
@@ -12753,7 +13081,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "af38eca575ee61d7218f9613": {
       "transcriptLinks": [],
@@ -12776,7 +13105,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "55dfc4d267c4f5fbe4fa8a0f": {
       "transcriptLinks": [],
@@ -12799,7 +13129,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f334bd3d61bbebe6ffd96160": {
       "transcriptLinks": [],
@@ -12822,7 +13153,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "489e02ed0d72573f9c2c5a86": {
       "transcriptLinks": [],
@@ -12845,7 +13177,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bb01281442977ba29e4dea6f": {
       "transcriptLinks": [],
@@ -12868,7 +13201,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "710eabc9276920949cbb4664": {
       "transcriptLinks": [],
@@ -12891,7 +13225,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "9a7df259d5be0bf958491d66": {
       "transcriptLinks": [],
@@ -12914,7 +13249,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "3300702a7a038e1983aad8c2": {
       "transcriptLinks": [],
@@ -12926,7 +13262,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8896288_2026-10-28-153928&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8896288/8896288_2026-10-28-153928.128.mp3?rssID=5320",
       "guid": "RpUl7ZHZx4dm9xTTFyzSfSwnK59XEmJK",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -12936,8 +13272,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "986c2b40c0ea8336d2f3e2c4": {
       "transcriptLinks": [],
@@ -12960,7 +13297,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "daf65d2bdeae4d7c4be66e9e": {
       "transcriptLinks": [],
@@ -12983,7 +13321,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "435c2ba897f85b75b0b7df09": {
       "transcriptLinks": [],
@@ -13006,7 +13345,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8559ebc7232b83de4e84ca7e": {
       "transcriptLinks": [],
@@ -13029,7 +13369,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c9516d7bf7ac22204b1f79b1": {
       "transcriptLinks": [],
@@ -13052,7 +13393,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "0e47c7c52a6be725cee3b9b1": {
       "transcriptLinks": [],
@@ -13075,7 +13417,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "cf9c69bc5770189775952471": {
       "transcriptLinks": [],
@@ -13098,7 +13441,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "20c04bb065050ee69b6d5df4": {
       "transcriptLinks": [],
@@ -13121,7 +13465,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "16167742827b5cee665505b2": {
       "transcriptLinks": [],
@@ -13144,7 +13489,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "67534b3dda6cf92a3e49adf7": {
       "transcriptLinks": [],
@@ -13156,7 +13502,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8888704_2026-10-27-153804&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8888704/8888704_2026-10-27-153804.128.mp3?rssID=5320",
       "guid": "6O0XqqJkpHHLYLjbYOaBBTtrbsh6ueWE",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -13166,8 +13512,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "8a052c85d6053d1de322fd8d": {
       "transcriptLinks": [],
@@ -13190,7 +13537,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "15858b1b291c141142c4d58a": {
       "transcriptLinks": [],
@@ -13213,7 +13561,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "4ca23ff43c94606ee868e15a": {
       "transcriptLinks": [],
@@ -13236,7 +13585,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "22faa5a87cb02517a47035d2": {
       "transcriptLinks": [],
@@ -13259,7 +13609,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2445bb3b9ea0c215775e3d6a": {
       "transcriptLinks": [],
@@ -13282,7 +13633,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "0891bbc48d417699c7763b8d": {
       "transcriptLinks": [],
@@ -13305,7 +13657,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "03a7c15d2f658b42c32553b4": {
       "transcriptLinks": [],
@@ -13328,7 +13681,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "6402b15ec9d6588ef6f738a4": {
       "transcriptLinks": [],
@@ -13351,7 +13705,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "1bb8e4042f7b75c7896b6285": {
       "transcriptLinks": [],
@@ -13363,7 +13718,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8881416_2026-10-26-152916&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8881416/8881416_2026-10-26-152916.128.mp3?rssID=5320",
       "guid": "z7coiBAoEiLf98Y24soD6Y4kLpqx9qO5",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -13373,8 +13728,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "289592d96a5ac5ff0b30bf2a": {
       "transcriptLinks": [],
@@ -13397,7 +13753,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "af2c62917c473d0916effa00": {
       "transcriptLinks": [],
@@ -13420,7 +13777,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "91a92476a5ae75532e6f8160": {
       "transcriptLinks": [],
@@ -13443,7 +13801,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "8611ef824ca8a46e7549fa14": {
       "transcriptLinks": [],
@@ -13466,7 +13825,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "5ab1918649fa819e00e531d0": {
       "transcriptLinks": [],
@@ -13489,7 +13849,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "5c08e554261c844c7580fb1c": {
       "transcriptLinks": [],
@@ -13512,7 +13873,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8fdebd888714b391f3fc725e": {
       "transcriptLinks": [],
@@ -13535,7 +13897,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "378fd156ce7c05cbf0d860ad": {
       "transcriptLinks": [],
@@ -13558,7 +13921,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "aff23683899b716af54e017d": {
       "transcriptLinks": [],
@@ -13570,7 +13934,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8876129_2026-10-25-161429&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8876129/8876129_2026-10-25-161429.128.mp3?rssID=5320",
       "guid": "eCDy4jfWhhJZ7ps2OfslGQPQXO6vSA0k",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -13580,8 +13944,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "b2c3966ca5b9870accad2fc0": {
       "transcriptLinks": [],
@@ -13604,7 +13969,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "be4bb33c2738a0d5c0c0ff44": {
       "transcriptLinks": [],
@@ -13627,7 +13993,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "5dda0a1c7d5cc252103510f5": {
       "transcriptLinks": [],
@@ -13650,7 +14017,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "81fecf4b2b775a03441545dd": {
       "transcriptLinks": [],
@@ -13673,7 +14041,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b87b93749229d746f373b358": {
       "transcriptLinks": [],
@@ -13696,7 +14065,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c8f142eac58767191e284d15": {
       "transcriptLinks": [],
@@ -13708,7 +14078,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8865404_2026-10-23-154404&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8865404/8865404_2026-10-23-154404.128.mp3?rssID=5320",
       "guid": "wqE7INvVO8Dq2GVg6B0ud45twcA4F3eg",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -13718,8 +14088,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "2f96c0c69ea935e446327c89": {
       "transcriptLinks": [],
@@ -13742,7 +14113,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "45e640ebf9f0b3bc81b2b484": {
       "transcriptLinks": [],
@@ -13765,7 +14137,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7fdb7a1b79c4ff5352f32eef": {
       "transcriptLinks": [],
@@ -13788,7 +14161,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "355e13a26d42a08a030ead01": {
       "transcriptLinks": [],
@@ -13811,7 +14185,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "871deadee548d846d2e83a15": {
       "transcriptLinks": [],
@@ -13834,7 +14209,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "bdf02f5c62ebf2a7fa1f1d53": {
       "transcriptLinks": [],
@@ -13857,7 +14233,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e095a5ea84918f2c8ea59a92": {
       "transcriptLinks": [],
@@ -13880,7 +14257,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "e9a2e17782a8c8cb036b036c": {
       "transcriptLinks": [],
@@ -13903,7 +14281,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "94bdba7825f82569ee927291": {
       "transcriptLinks": [],
@@ -13915,7 +14294,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8858007_2026-10-22-152107&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8858007/8858007_2026-10-22-152107.128.mp3?rssID=5320",
       "guid": "rAbKpAPD4WZsBUWIIujNQRNzdy8yjAoF",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -13925,8 +14304,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "e3f7340c198f7e349b55fd8d": {
       "transcriptLinks": [],
@@ -13949,7 +14329,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "d84515f4071c216e2315fa77": {
       "transcriptLinks": [],
@@ -13972,7 +14353,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "567d698dc3520177c1f7457f": {
       "transcriptLinks": [],
@@ -13995,7 +14377,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "848f4a8dea50b4c346cacd6a": {
       "transcriptLinks": [],
@@ -14018,7 +14401,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c78163fcbda51948e6ce64cd": {
       "transcriptLinks": [],
@@ -14041,7 +14425,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "003094f63849c3dc36482ac2": {
       "transcriptLinks": [],
@@ -14064,7 +14449,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "980377705d79c9e643ac81ff": {
       "transcriptLinks": [],
@@ -14087,7 +14473,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "ac5d5fa86b45d77f6cadca75": {
       "transcriptLinks": [],
@@ -14099,7 +14486,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8850480_2026-10-21-150020&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8850480/8850480_2026-10-21-150020.128.mp3?rssID=5320",
       "guid": "GXKrUYUc9JjNep79N3ojN2iez9mgbxqO",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -14109,8 +14496,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "e4549f09b401ebae493c7509": {
       "transcriptLinks": [],
@@ -14133,7 +14521,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "d308f5d43caff0635e94c9e1": {
       "transcriptLinks": [],
@@ -14156,7 +14545,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "92f1e1ea7ab3e6a2a12c59d3": {
       "transcriptLinks": [],
@@ -14179,7 +14569,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2ec231e9daa96a3fe8055798": {
       "transcriptLinks": [],
@@ -14202,7 +14593,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "52249d2d530c30d1057f9f7f": {
       "transcriptLinks": [],
@@ -14225,7 +14617,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "81d05079525f82becc46af02": {
       "transcriptLinks": [],
@@ -14248,7 +14641,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "01cb83e35c2d29ce6cb24e61": {
       "transcriptLinks": [],
@@ -14260,7 +14654,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8841319_2026-10-20-152519&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8841319/8841319_2026-10-20-152519.128.mp3?rssID=5320",
       "guid": "cjISHl3oMnpxKmCkRZf4MiSDX6rkcZa3",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -14270,8 +14664,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "8031e90f94282d50a92f5f77": {
       "transcriptLinks": [],
@@ -14294,7 +14689,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3ec7d83f46eb91d30b2ad449": {
       "transcriptLinks": [],
@@ -14317,7 +14713,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2eaf4fd193a8de635aec4a0d": {
       "transcriptLinks": [],
@@ -14340,7 +14737,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "ef9580dcb0d45bde834f4737": {
       "transcriptLinks": [],
@@ -14363,7 +14761,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7b40f45cf8cab6e3ba89f44f": {
       "transcriptLinks": [],
@@ -14386,7 +14785,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "2755780e7226fd9ded03f941": {
       "transcriptLinks": [],
@@ -14409,7 +14809,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "965ed962c802ebcba3b27b3d": {
       "transcriptLinks": [],
@@ -14432,7 +14833,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "12e916f51763416d847485a1": {
       "transcriptLinks": [],
@@ -14444,7 +14846,7 @@
       "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F8833908_2026-10-19-153908&playerDisplay-logoType=Audacy",
       "audioUrl": "https://serve.castfire.com/audio/8833908/8833908_2026-10-19-153908.128.mp3?rssID=5320",
       "guid": "33JEtUDK6b38G0RUpV4naU7psLNMkcsv",
-      "eligible": false,
+      "eligible": true,
       "priority": 0,
       "registeredSource": true,
       "sourcePlatform": "Podcast",
@@ -14454,8 +14856,9 @@
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
-      "publisherOnly": true,
-      "state": "audio_unavailable"
+      "publisherOnly": false,
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "501e20fbc7123d74138672bd": {
       "transcriptLinks": [],
@@ -14478,7 +14881,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "51b2eb8c4dfb4d37488f8d4d": {
       "transcriptLinks": [],
@@ -14501,7 +14905,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7231014d280b1b54616ee74b": {
       "transcriptLinks": [],
@@ -14524,7 +14929,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "c88d8a5bbaffcaf389bff446": {
       "transcriptLinks": [],
@@ -14547,7 +14953,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "7c113bf1101398e6c3dd03c3": {
       "transcriptLinks": [],
@@ -14570,7 +14977,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "fa6448807208739662713b2c": {
       "transcriptLinks": [],
@@ -14593,7 +15001,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "eaf57fc7351409f238b00d64": {
       "transcriptLinks": [],
@@ -14616,7 +15025,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "98017ced3b0258b41ee33dd5": {
       "transcriptLinks": [],
@@ -14639,7 +15049,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "4498e777d942e5acea013974": {
       "transcriptLinks": [],
@@ -14661,7 +15072,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "5d8db400723700ec39e8dc64": {
       "transcriptLinks": [],
@@ -14683,7 +15095,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b7bb1a89a7d53918d67def39": {
       "transcriptLinks": [],
@@ -14705,7 +15118,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "68f31554fbc269ecf051f202": {
       "transcriptLinks": [],
@@ -14727,7 +15141,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3c4194d8d8b8a73371428de6": {
       "transcriptLinks": [],
@@ -14749,7 +15164,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bd904c7598d9b7f9cfb00043": {
       "transcriptLinks": [],
@@ -14771,7 +15187,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a45ba0d7635172054667d20a": {
       "transcriptLinks": [],
@@ -14793,7 +15210,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "347e0ce7982fcceecf018c4e": {
       "transcriptLinks": [],
@@ -14815,7 +15233,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b38570985f939376ace1ce4d": {
       "transcriptLinks": [],
@@ -14837,7 +15256,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "da89190067585b5a78548730": {
       "transcriptLinks": [],
@@ -14859,7 +15279,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "e751db74489800fb47c699c8": {
       "transcriptLinks": [],
@@ -14881,7 +15302,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3cdc1315e988a843291e3a7b": {
       "transcriptLinks": [],
@@ -14903,7 +15325,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "af7480cfc8d1370e2e0d2a03": {
       "transcriptLinks": [],
@@ -14925,7 +15348,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b484ed6fa75cf17897ff6190": {
       "transcriptLinks": [],
@@ -14947,7 +15371,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "461a011f31317e9e5437f8a5": {
       "transcriptLinks": [],
@@ -14969,7 +15394,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "73d60806c9dc91a6799b05b8": {
       "transcriptLinks": [],
@@ -14991,7 +15417,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "67fc8f5283042b20cf675e4a": {
       "transcriptLinks": [],
@@ -15013,7 +15440,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a6f6c4bbf7dc78be125d3384": {
       "transcriptLinks": [],
@@ -15035,7 +15463,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8fd72447fff1c2e55245dcac": {
       "transcriptLinks": [
@@ -15077,7 +15506,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "aecde41b797f11158f10759e": {
       "transcriptLinks": [
@@ -15119,7 +15549,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "72f1e83bd8a2b3daabc9854d": {
       "transcriptLinks": [
@@ -15161,7 +15592,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "6cdb2c0d9fccd274d2f5cb4c": {
       "transcriptLinks": [
@@ -15203,7 +15635,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "7d12f57b46c8fb5c9270b753": {
       "transcriptLinks": [
@@ -15245,7 +15678,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "a03d715c76a6e5029bb9c685": {
       "transcriptLinks": [
@@ -15287,7 +15721,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "5ec62ed2d5241082981e6eef": {
       "transcriptLinks": [
@@ -15329,7 +15764,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "e02e22224c704e003a585d25": {
       "transcriptLinks": [
@@ -15371,7 +15807,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "8711f7c0ca7d0fc8a018e30f": {
       "transcriptLinks": [
@@ -15413,7 +15850,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "676264f0e83a87e8c8dd5a4e": {
       "transcriptLinks": [
@@ -15455,7 +15893,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "e7b7e5d03bdf7bb20056480a": {
       "transcriptLinks": [
@@ -15497,7 +15936,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "162869d539a0ce5c94f2176c": {
       "transcriptLinks": [
@@ -15539,7 +15979,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "a6096de1cc64a53201ab3293": {
       "transcriptLinks": [
@@ -15581,7 +16022,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "685cc9c63fab33b38a6bfaa5": {
       "transcriptLinks": [
@@ -15623,7 +16065,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "8014545486c4c257cc90e539": {
       "transcriptLinks": [
@@ -15665,7 +16108,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "0c659d00e70086c3e3545162": {
       "transcriptLinks": [
@@ -15707,7 +16151,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "56af62b4106ce1ea7091e0f1": {
       "transcriptLinks": [
@@ -15749,7 +16194,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "7865e74c005ee137c92f27af": {
       "transcriptLinks": [
@@ -15791,7 +16237,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "627fa91846c611b9ed0d0a49": {
       "transcriptLinks": [
@@ -15833,7 +16280,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "cae06ebdda1c92811072a839": {
       "transcriptLinks": [
@@ -15875,7 +16323,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "82765238c4adc75a79b57e0c": {
       "transcriptLinks": [
@@ -15917,7 +16366,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "40598547af4c40f37de8b2a1": {
       "transcriptLinks": [
@@ -15959,7 +16409,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "9a68a46ebfcd04cc143c05f0": {
       "transcriptLinks": [
@@ -16001,7 +16452,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "8b25004bc5ce372007f09449": {
       "transcriptLinks": [
@@ -16043,7 +16495,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "9ef5a9dfdc4a2b55b87a616f": {
       "transcriptLinks": [
@@ -16085,7 +16538,8 @@
       "metadataRelevant": true,
       "metadataOnly": true,
       "publisherOnly": true,
-      "state": "metadata_only"
+      "state": "metadata_only",
+      "registeredSpeakerAliases": {}
     },
     "b5b55261e0a07ebed0c0218c": {
       "transcriptLinks": [],
@@ -16108,7 +16562,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "debd61e17fb6da798d2522fa": {
       "transcriptLinks": [],
@@ -16131,7 +16586,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "f33455c5bdc46714ad0db266": {
       "transcriptLinks": [],
@@ -16154,7 +16610,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "13cf61bd0c39dcb22c4ded3c": {
       "transcriptLinks": [],
@@ -16176,7 +16633,8 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     },
     "dba729bf8f787b5d44cb6bcb": {
       "transcriptLinks": [
@@ -16203,7 +16661,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {}
     },
     "ae1f5e04c945819c3fa0d0d3": {
       "transcriptLinks": [],
@@ -16225,7 +16684,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "bb0043f3e8d59cf253f7b48e": {
       "transcriptLinks": [],
@@ -16247,7 +16707,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "e7a378b1c7b0c5fb639ffab4": {
       "transcriptLinks": [],
@@ -16269,7 +16730,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "a7490df7173069ad2b452259": {
       "transcriptLinks": [],
@@ -16291,7 +16753,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "9a4bbc00c470f891c674f4fd": {
       "transcriptLinks": [],
@@ -16313,7 +16776,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "f60d090e8281f2130dec42f2": {
       "transcriptLinks": [],
@@ -16335,7 +16799,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "199a645d5986039e2e723c8e": {
       "transcriptLinks": [],
@@ -16357,7 +16822,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7ca1955e8aa27b5775f45e3e": {
       "transcriptLinks": [],
@@ -16379,7 +16845,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "819ceb740c98d816f6be18f1": {
       "transcriptLinks": [],
@@ -16401,7 +16868,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "8b6a35fe7be6be45afe0b8d7": {
       "transcriptLinks": [],
@@ -16423,7 +16891,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c212a8f42100aaf4f2768da8": {
       "transcriptLinks": [],
@@ -16445,7 +16914,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "e4d5cf03e9dc751ece85cca7": {
       "transcriptLinks": [],
@@ -16467,7 +16937,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "10c3692823a0f14064399031": {
       "transcriptLinks": [],
@@ -16489,7 +16960,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "cccf75ecb19d7f08d4180a7e": {
       "transcriptLinks": [],
@@ -16511,7 +16983,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "86bd2fb2cf95d5fdc207b0bf": {
       "transcriptLinks": [],
@@ -16533,7 +17006,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "912f3bffa50a4da1bdc3d64e": {
       "transcriptLinks": [],
@@ -16555,7 +17029,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "7e20cfb16eac6f15dd3a05e7": {
       "transcriptLinks": [],
@@ -16577,7 +17052,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "dc5cc6e0a659f8deea2f23a4": {
       "transcriptLinks": [],
@@ -16599,7 +17075,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "b787e8209d496e39e5106594": {
       "transcriptLinks": [],
@@ -16621,7 +17098,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "c5330330a4e0b4d59fd6bf7a": {
       "transcriptLinks": [],
@@ -16643,7 +17121,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "2b3535b187fe90487b6cf1b8": {
       "transcriptLinks": [],
@@ -16665,7 +17144,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "acf367bba5aa3de0a64e39bf": {
       "transcriptLinks": [],
@@ -16687,7 +17167,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "594fa88fc2f0f8efc00392e6": {
       "transcriptLinks": [],
@@ -16709,7 +17190,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "3b8c5c954cece784dfc167dd": {
       "transcriptLinks": [],
@@ -16731,7 +17213,8 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "audio_unavailable"
+      "state": "audio_unavailable",
+      "registeredSpeakerAliases": {}
     },
     "023a56acc375be4c01e88b2f": {
       "transcriptLinks": [
@@ -16766,13 +17249,18 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
       "state": "transcribed",
-      "lastAttempt": "2026-12-17T11:37:40.215688+00:00"
+      "lastAttempt": "2026-12-17T11:37:40.215688+00:00",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "48f112ef19c13e5acd709e17": {
       "transcriptLinks": [
@@ -16807,12 +17295,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "2e428c10c38de5e55c4711be": {
       "transcriptLinks": [
@@ -16847,12 +17340,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "8d01538af80c6d94038c160f": {
       "transcriptLinks": [
@@ -16887,12 +17385,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "bdd33beac72f221f15dfa91b": {
       "transcriptLinks": [
@@ -16927,12 +17430,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "13322415d824b1328bad4d8b": {
       "transcriptLinks": [
@@ -16967,12 +17475,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "7ad50948c8948d81161d8274": {
       "transcriptLinks": [
@@ -17007,12 +17520,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "907902aa6e3920301138adae": {
       "transcriptLinks": [
@@ -17047,12 +17565,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "bb7932c682c57535fe6c7473": {
       "transcriptLinks": [
@@ -17087,12 +17610,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "transcribed"
+      "state": "transcribed",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "8885987f9209db2fb003c6a9": {
       "transcriptLinks": [
@@ -17127,12 +17655,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "b946d63e624944e8e23ec14b": {
       "transcriptLinks": [
@@ -17167,12 +17700,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "e8872457c55d8dc753bead36": {
       "transcriptLinks": [
@@ -17207,12 +17745,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "a315fa83468bf9fcea221a89": {
       "transcriptLinks": [
@@ -17247,12 +17790,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "317bbdaf461ebec9c9d21bd6": {
       "transcriptLinks": [
@@ -17287,12 +17835,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "a7cae35017d3eff7ad16a6ec": {
       "transcriptLinks": [
@@ -17327,12 +17880,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "e2eba0c9582210e9789d92e5": {
       "transcriptLinks": [
@@ -17367,12 +17925,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "e90d9382475f49daf5285a5e": {
       "transcriptLinks": [
@@ -17407,12 +17970,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "d2b5d633d43b526250e0f12a": {
       "transcriptLinks": [
@@ -17447,12 +18015,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "39f429847adb041aa325d8d7": {
       "transcriptLinks": [
@@ -17487,12 +18060,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "bbca28e7b60f7771feff2f02": {
       "transcriptLinks": [
@@ -17527,12 +18105,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "ee62789e7b3c55c8b60003ce": {
       "transcriptLinks": [
@@ -17567,12 +18150,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "911c2564e096481bb608f50d": {
       "transcriptLinks": [
@@ -17607,12 +18195,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "97d84e5792062bc6d3f4cf12": {
       "transcriptLinks": [
@@ -17647,12 +18240,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "eab083a09fee7d75d60d42f8": {
       "transcriptLinks": [
@@ -17687,12 +18285,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "ce212300de188b944249e531": {
       "transcriptLinks": [
@@ -17727,12 +18330,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "4222dc39c2467ddfeab7b8d9": {
       "transcriptLinks": [
@@ -17767,12 +18375,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "0204b61ffdc70ed0ac4c0a1d": {
       "transcriptLinks": [
@@ -17807,12 +18420,17 @@
       "sourcePlatform": "Podcast",
       "registeredHosts": [
         "Stuckey",
-        "Collin Wilson"
+        "Collin Wilson",
+        "Mike Calabrese",
+        "Josh Nunn"
       ],
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued"
+      "state": "queued",
+      "registeredSpeakerAliases": {
+        "Duck": "Josh Nunn"
+      }
     },
     "9d1bc6058c9f30ab60325772": {
       "transcriptLinks": [],
@@ -17834,13 +18452,14 @@
       "metadataRelevant": false,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "metadata_filtered"
+      "state": "metadata_filtered",
+      "registeredSpeakerAliases": {}
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 58,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -17848,7 +18467,7 @@
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 32,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
@@ -17856,7 +18475,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 32,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -17864,7 +18483,7 @@
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 410,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -17872,7 +18491,7 @@
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 18,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -17880,7 +18499,7 @@
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 25,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -17888,7 +18507,7 @@
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 3,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -17896,7 +18515,7 @@
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 1,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -17904,7 +18523,7 @@
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 1,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
@@ -17912,7 +18531,7 @@
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 24,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -17920,7 +18539,7 @@
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 27,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -17928,7 +18547,7 @@
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-17T11:39:03.125369+00:00",
+      "checkedAt": "2026-12-17T12:05:49.784977+00:00",
       "discovered": 1,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
@@ -17939,6 +18558,7 @@
     "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
     "The Daily Juice": "2026-12-17T11:33:40.144299+00:00",
     "Kickoff with Boomer and Valenti": "2026-12-17T01:20:50.972381+00:00",
-    "Big Bets On Campus": "2026-12-17T11:37:40.215688+00:00"
+    "Big Bets On Campus": "2026-12-17T11:37:40.215688+00:00",
+    "You Better You Bet": "2026-12-17T12:05:49.784977+00:00"
   }
 }

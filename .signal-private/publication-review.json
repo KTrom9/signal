@@ -25666,5 +25666,69 @@
     "reviewAttempts": 1,
     "retryReason": "unresolved_evidence",
     "recoveryStatus": "classified"
+  },
+  "oIhYvfvlwarNYjk6mPdpdHsHf9J1VKlW": {
+    "source": "You Better You Bet",
+    "date": "2026-12-16",
+    "title": "Best Bets For Wednesday Night",
+    "transcriptId": "828e09e3c9b8095f500c5136",
+    "transcriptVersion": "2026-12-17T12:07:57.835785+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T12:07:59.411100+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 53,
+        "endIndex": 72,
+        "cueIndexes": [
+          56,
+          57,
+          60,
+          61,
+          67,
+          68
+        ],
+        "startSeconds": 203.92,
+        "endSeconds": 304.11,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 97,
+        "endIndex": 112,
+        "cueIndexes": [
+          100,
+          101,
+          107,
+          108
+        ],
+        "startSeconds": 354.93,
+        "endSeconds": 408.41,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 2,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
   }
 }
