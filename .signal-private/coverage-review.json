@@ -49,7 +49,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_after": "2026-12-17T02:58:41.188534+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 1,
       "flags": [
@@ -561,8 +561,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
         "full_context_review_pending"
@@ -576,8 +576,8 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 11,
       "flags": [
         "full_context_review_pending",
@@ -594,12 +594,13 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "source_deferred",
       "review_leads": 8,
       "flags": [
         "full_context_review_pending",
-        "announced_count_requires_reconciliation"
+        "announced_count_requires_reconciliation",
+        "source_deferred_additional_selections"
       ]
     },
     {
@@ -610,12 +611,13 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "source_deferred",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
-        "announced_count_requires_reconciliation"
+        "announced_count_requires_reconciliation",
+        "source_deferred_additional_selections"
       ]
     },
     {
@@ -656,8 +658,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 12,
       "flags": [
         "full_context_review_pending"
@@ -686,8 +688,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 23,
       "flags": [
         "full_context_review_pending"
@@ -701,8 +703,8 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
@@ -717,8 +719,8 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 4,
       "flags": [
         "full_context_review_pending",
@@ -734,8 +736,8 @@
       "expected_announced_count": 4,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T03:08:39.206609+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "unresolved_evidence",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
@@ -751,8 +753,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
         "full_context_review_pending"
@@ -766,8 +768,8 @@
       "expected_announced_count": 5,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": "2026-12-17T03:39:12.797878+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "unresolved_evidence",
       "review_leads": 11,
       "flags": [
         "full_context_review_pending",
@@ -784,8 +786,8 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
@@ -800,8 +802,8 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
         "full_context_review_pending",
@@ -846,8 +848,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 14,
       "flags": [
         "full_context_review_pending"
@@ -876,8 +878,8 @@
       "expected_announced_count": 2,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 2,
       "flags": [
         "full_context_review_pending",
