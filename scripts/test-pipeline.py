@@ -1,4 +1,5 @@
 import unittest,importlib.util
+from unittest.mock import patch
 from pathlib import Path
 def module(name,file):
  spec=importlib.util.spec_from_file_location(name,Path(__file__).with_name(file));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -310,12 +311,61 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
   self.assertIsNone(g.settle(dict(self.pick,gameDate="2026-12-16"),[self.event]))
 
- def test_discovery_uses_alternate_when_primary_empty(self):
+ def test_discovery_accepts_valid_empty_primary_without_using_alternate(self):
   now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
-  def fetch(source,url,now):
-   return [] if url.endswith("primary") else [{"id":"episode"}]
-  rows,url,errors=p.discover_feed("The Daily Juice","https://example.invalid/primary",now,{"The Daily Juice":["https://example.invalid/alternate"]},fetch)
-  self.assertEqual(rows,[{"id":"episode"}]);self.assertTrue(url.endswith("alternate"));self.assertEqual(len(errors),1)
+  calls=[]
+  def fetch(source,url,now,validators):
+   calls.append(url)
+   return [],{}
+  rows,url,errors,validators=p.discover_feed("The Daily Juice","https://example.invalid/primary",now,{"The Daily Juice":["https://example.invalid/alternate"]},fetch=fetch)
+  self.assertEqual(rows,[]);self.assertTrue(url.endswith("primary"));self.assertEqual(errors,[]);self.assertEqual(len(calls),1)
+ def test_discovery_uses_alternate_after_primary_failure(self):
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  def fetch(source,url,now,validators):
+   if url.endswith("primary"):raise OSError("temporarily unavailable")
+   return [{"id":"episode"}],{"etag":"v1"}
+  rows,url,errors,validators=p.discover_feed("The Daily Juice","https://example.invalid/primary",now,{"The Daily Juice":["https://example.invalid/alternate"]},fetch=fetch)
+  self.assertEqual(rows,[{"id":"episode"}]);self.assertTrue(url.endswith("alternate"));self.assertEqual(len(errors),1);self.assertEqual(validators["https://example.invalid/alternate"],{"etag":"v1"})
+ def test_read_feed_uses_conditional_headers_and_reuses_cached_feed_on_304(self):
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  url="https://example.invalid/feed"
+  validators={"etag":'"v1"',"lastModified":"Tue, 15 Dec 2026 18:00:00 GMT"}
+  error=p.urllib.error.HTTPError(url,304,"Not Modified",{},None)
+  with patch.object(p.urllib.request,"urlopen",side_effect=error) as request:
+   rows,updated=p.read_feed("The Daily Juice",url,now,validators)
+  sent=request.call_args.args[0]
+  self.assertIsNone(rows);self.assertEqual(updated,validators)
+  self.assertEqual(sent.get_header("If-none-match"),validators["etag"])
+  self.assertEqual(sent.get_header("If-modified-since"),validators["lastModified"])
+ def test_read_feed_captures_validators_from_successful_response(self):
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  url="https://example.invalid/feed"
+  body=b"<rss><channel><item><title>Fresh episode</title><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate><guid>episode-guid</guid></item></channel></rss>"
+  class Response:
+   headers={"ETag":'"v2"',"Last-Modified":"Wed, 16 Dec 2026 10:00:00 GMT"}
+   def __enter__(self):return self
+   def __exit__(self,*args):return None
+   def geturl(self):return url
+   def read(self,limit):return body
+  with patch.object(p.urllib.request,"urlopen",return_value=Response()):
+   rows,validators=p.read_feed("The Daily Juice",url,now,{"etag":'"v1"'})
+  self.assertEqual(rows[0]["guid"],"episode-guid")
+  self.assertEqual(validators,{"etag":'"v2"',"lastModified":"Wed, 16 Dec 2026 10:00:00 GMT"})
+ def test_unchanged_feed_preserves_inventory_and_marks_source_healthy(self):
+  import tempfile,json
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  url="https://example.invalid/feed"
+  with tempfile.TemporaryDirectory() as tmp:
+   state_path=Path(tmp)/"inventory.json"
+   previous={"episodes":{"episode":{"id":"episode","source":"The Daily Juice","date":"2026-12-16","eligible":False}},"sources":{"The Daily Juice":{"validators":{url:{"etag":'"v1"'}}}},"lastAttempt":{}}
+   state_path.write_text(json.dumps(previous))
+   with patch.object(p,"STATE",state_path),patch.object(p,"FEEDS",{"The Daily Juice":url}),patch.object(p,"feed_alternates",return_value={}),patch.object(p,"discover_feed",return_value=(None,url,[],{url:{"etag":'"v1"'}})):
+    self.assertIsNone(p.discover(now))
+   updated=json.loads(state_path.read_text())
+  self.assertIn("episode",updated["episodes"])
+  self.assertEqual(updated["sources"]["The Daily Juice"]["status"],"ok")
+  self.assertTrue(updated["sources"]["The Daily Juice"]["unchanged"])
+  self.assertEqual(updated["sources"]["The Daily Juice"]["discovered"],0)
  def test_named_pick_and_deferred_recommendations(self):
   ep={"source":"The Daily Juice","title":"Top 3 Bets for Today","complete":True,"segments":[
    {"start":1,"text":"Today's NHL matchup is the Sharks and Golden Knights."},
