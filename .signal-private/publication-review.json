@@ -30684,5 +30684,994 @@
     "reviewAttempts": 1,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
+  },
+  "sfyZQydM4dkFpQVSkDQSaq5RJ7EznwJt": {
+    "source": "You Better You Bet",
+    "date": "2026-12-10",
+    "title": "Best Bets For TNF",
+    "transcriptId": "bb091d0e192743718c6b12b3",
+    "transcriptVersion": "2026-12-17T23:35:58.126957+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T23:36:01.360675+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 0,
+        "endIndex": 4,
+        "cueIndexes": [
+          0
+        ],
+        "startSeconds": 0.0,
+        "endSeconds": 9.92,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 32,
+        "endIndex": 40,
+        "cueIndexes": [
+          35,
+          36
+        ],
+        "startSeconds": 71.01,
+        "endSeconds": 134.81,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 2,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
+  },
+  "b84edff5-8bee-4c6b-8171-b4eb01670752": {
+    "source": "Big Bets On Campus",
+    "date": "2026-10-22",
+    "title": "College Football Betting Preview | Week 8",
+    "transcriptId": "ce212300de188b944249e531",
+    "transcriptVersion": "2026-12-17T23:33:24.610886+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 1,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-d3866e07cf64d4987758"
+    ],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T23:36:01.360675+00:00",
+    "conversationalRevision": 1,
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 54,
+        "endIndex": 62,
+        "cueIndexes": [
+          57,
+          58
+        ],
+        "startSeconds": 179.53,
+        "endSeconds": 204.7,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 198,
+        "endIndex": 206,
+        "cueIndexes": [
+          201,
+          202
+        ],
+        "startSeconds": 603.36,
+        "endSeconds": 637.25,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 211,
+        "endIndex": 219,
+        "cueIndexes": [
+          214,
+          215
+        ],
+        "startSeconds": 651.39,
+        "endSeconds": 684.32,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 243,
+        "endIndex": 262,
+        "cueIndexes": [
+          246,
+          247,
+          251,
+          252,
+          257,
+          258
+        ],
+        "startSeconds": 760.6,
+        "endSeconds": 818.14,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 297,
+        "endIndex": 307,
+        "cueIndexes": [
+          300,
+          301,
+          302,
+          303
+        ],
+        "startSeconds": 921.88,
+        "endSeconds": 957.7,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 427,
+        "endIndex": 439,
+        "cueIndexes": [
+          430,
+          431,
+          434,
+          435
+        ],
+        "startSeconds": 1306.52,
+        "endSeconds": 1339.209,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 457,
+        "endIndex": 465,
+        "cueIndexes": [
+          460,
+          461
+        ],
+        "startSeconds": 1377.45,
+        "endSeconds": 1395.87,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 469,
+        "endIndex": 477,
+        "cueIndexes": [
+          472,
+          473
+        ],
+        "startSeconds": 1402.33,
+        "endSeconds": 1432.619,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 516,
+        "endIndex": 524,
+        "cueIndexes": [
+          519,
+          520
+        ],
+        "startSeconds": 1550.58,
+        "endSeconds": 1581.909,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 527,
+        "endIndex": 535,
+        "cueIndexes": [
+          530,
+          531
+        ],
+        "startSeconds": 1583.91,
+        "endSeconds": 1617.83,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 592,
+        "endIndex": 600,
+        "cueIndexes": [
+          595,
+          596
+        ],
+        "startSeconds": 1793.61,
+        "endSeconds": 1822.57,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 631,
+        "endIndex": 646,
+        "cueIndexes": [
+          634,
+          635,
+          641,
+          642
+        ],
+        "startSeconds": 1923.68,
+        "endSeconds": 1972.74,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 704,
+        "endIndex": 716,
+        "cueIndexes": [
+          707,
+          708,
+          709,
+          710,
+          711,
+          712
+        ],
+        "startSeconds": 2145.69,
+        "endSeconds": 2192.72,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 931,
+        "endIndex": 939,
+        "cueIndexes": [
+          934,
+          935
+        ],
+        "startSeconds": 2850.12,
+        "endSeconds": 2873.62,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 967,
+        "endIndex": 975,
+        "cueIndexes": [
+          970,
+          971
+        ],
+        "startSeconds": 2949.19,
+        "endSeconds": 2977.72,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 992,
+        "endIndex": 1005,
+        "cueIndexes": [
+          995,
+          996,
+          1000,
+          1001
+        ],
+        "startSeconds": 3039.81,
+        "endSeconds": 3080.56,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1017,
+        "endIndex": 1025,
+        "cueIndexes": [
+          1020,
+          1021
+        ],
+        "startSeconds": 3117.67,
+        "endSeconds": 3144.509,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1049,
+        "endIndex": 1057,
+        "cueIndexes": [
+          1052,
+          1053
+        ],
+        "startSeconds": 3221.03,
+        "endSeconds": 3239.299,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1271,
+        "endIndex": 1280,
+        "cueIndexes": [
+          1274,
+          1275,
+          1276
+        ],
+        "startSeconds": 3822.11,
+        "endSeconds": 3843.73,
+        "status": "candidate_only_context_review_required",
+        "disposition": "parsed_declaration_window",
+        "candidateIndexes": [
+          0
+        ],
+        "reason": "See candidate-specific verification dispositions; one window may include analysis or repeated calls."
+      },
+      {
+        "startIndex": 1305,
+        "endIndex": 1313,
+        "cueIndexes": [
+          1308,
+          1309
+        ],
+        "startSeconds": 3905.82,
+        "endSeconds": 3930.53,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1329,
+        "endIndex": 1337,
+        "cueIndexes": [
+          1332,
+          1333
+        ],
+        "startSeconds": 3971.64,
+        "endSeconds": 3996.37,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1340,
+        "endIndex": 1355,
+        "cueIndexes": [
+          1343,
+          1344,
+          1350,
+          1351
+        ],
+        "startSeconds": 4002.15,
+        "endSeconds": 4045.71,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1439,
+        "endIndex": 1447,
+        "cueIndexes": [
+          1442,
+          1443
+        ],
+        "startSeconds": 4293.729,
+        "endSeconds": 4312.83,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1454,
+        "endIndex": 1462,
+        "cueIndexes": [
+          1457,
+          1458
+        ],
+        "startSeconds": 4325.31,
+        "endSeconds": 4347.37,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1465,
+        "endIndex": 1474,
+        "cueIndexes": [
+          1468,
+          1469,
+          1470
+        ],
+        "startSeconds": 4352.77,
+        "endSeconds": 4379.54,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1495,
+        "endIndex": 1503,
+        "cueIndexes": [
+          1498,
+          1499
+        ],
+        "startSeconds": 4432.56,
+        "endSeconds": 4461.64,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1520,
+        "endIndex": 1530,
+        "cueIndexes": [
+          1523,
+          1524,
+          1525,
+          1526
+        ],
+        "startSeconds": 4507.05,
+        "endSeconds": 4550.059,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 27,
+    "reviewResolutions": [],
+    "declarations": [
+      {
+        "alias": "NIU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3834,
+        "quotation": "We're playing NIU plus four and a half.",
+        "context": "All right, trash... It's been hot this year, 65-49-3 overall. We're going with just two, and we're going to my beloved Mac. We're playing NIU plus four and a half. Do I know if their quarterback is playing? No."
+      },
+      {
+        "alias": "Vandy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 11.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 2109,
+        "quotation": "I took Vandy plus 11.5.",
+        "context": "But for you and I, and our purposes, yeah, Cincinnati, 11 or better. Vandy, Kentucky. My cats burned me last week. I faded them this week. I took Vandy plus 11.5. This is mainly a spot play.",
+        "registeredWagerEvidence": true
+      }
+    ],
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NCAAF": 61
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [
+      {
+        "alias": "Vandy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 11.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 2109,
+        "quotation": "I took Vandy plus 11.5.",
+        "context": "But for you and I, and our purposes, yeah, Cincinnati, 11 or better. Vandy, Kentucky. My cats burned me last week. I faded them this week. I took Vandy plus 11.5. This is mainly a spot play.",
+        "registeredWagerEvidence": true,
+        "candidateIndex": 1,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "duplicateCandidateCount": 0,
+    "candidateDispositions": [
+      {
+        "alias": "NIU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3834,
+        "quotation": "We're playing NIU plus four and a half.",
+        "context": "All right, trash... It's been hot this year, 65-49-3 overall. We're going with just two, and we're going to my beloved Mac. We're playing NIU plus four and a half. Do I know if their quarterback is playing? No.",
+        "candidateIndex": 0,
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-d3866e07cf64d4987758"
+        ]
+      },
+      {
+        "alias": "Vandy",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 11.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 2109,
+        "quotation": "I took Vandy plus 11.5.",
+        "context": "But for you and I, and our purposes, yeah, Cincinnati, 11 or better. Vandy, Kentucky. My cats burned me last week. I faded them this week. I took Vandy plus 11.5. This is mainly a spot play.",
+        "registeredWagerEvidence": true,
+        "candidateIndex": 1,
+        "disposition": "unresolved",
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "unresolved_evidence",
+    "recoveryStatus": "classified"
+  },
+  "846357e3-f97b-4a3c-b328-b4ea003933b3": {
+    "source": "Big Bets On Campus",
+    "date": "2026-10-21",
+    "title": "BBOC 6th Gear | CFB Week 8",
+    "transcriptId": "4222dc39c2467ddfeab7b8d9",
+    "transcriptVersion": "2026-12-17T23:33:24.613810+00:00",
+    "state": "announced_card_reviewed",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-17T23:36:01.360675+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 138,
+        "endIndex": 146,
+        "cueIndexes": [
+          141,
+          142
+        ],
+        "startSeconds": 430.41,
+        "endSeconds": 466.5,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 298,
+        "endIndex": 306,
+        "cueIndexes": [
+          301,
+          302
+        ],
+        "startSeconds": 922.76,
+        "endSeconds": 945.25,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 312,
+        "endIndex": 320,
+        "cueIndexes": [
+          315,
+          316
+        ],
+        "startSeconds": 964.15,
+        "endSeconds": 990.88,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 346,
+        "endIndex": 354,
+        "cueIndexes": [
+          349,
+          350
+        ],
+        "startSeconds": 1074.55,
+        "endSeconds": 1101.53,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 415,
+        "endIndex": 423,
+        "cueIndexes": [
+          418,
+          419
+        ],
+        "startSeconds": 1270.45,
+        "endSeconds": 1294.68,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 485,
+        "endIndex": 499,
+        "cueIndexes": [
+          488,
+          489,
+          494,
+          495
+        ],
+        "startSeconds": 1502.19,
+        "endSeconds": 1554.11,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 545,
+        "endIndex": 553,
+        "cueIndexes": [
+          548,
+          549
+        ],
+        "startSeconds": 1682.08,
+        "endSeconds": 1713.86,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 654,
+        "endIndex": 662,
+        "cueIndexes": [
+          657,
+          658
+        ],
+        "startSeconds": 2032.52,
+        "endSeconds": 2058.279,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 751,
+        "endIndex": 759,
+        "cueIndexes": [
+          754,
+          755
+        ],
+        "startSeconds": 2330.95,
+        "endSeconds": 2359.71,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 811,
+        "endIndex": 821,
+        "cueIndexes": [
+          814,
+          815,
+          816,
+          817
+        ],
+        "startSeconds": 2520.27,
+        "endSeconds": 2546.669,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 832,
+        "endIndex": 840,
+        "cueIndexes": [
+          835,
+          836
+        ],
+        "startSeconds": 2583.56,
+        "endSeconds": 2612.509,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 859,
+        "endIndex": 867,
+        "cueIndexes": [
+          862,
+          863
+        ],
+        "startSeconds": 2679.3,
+        "endSeconds": 2709.839,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 869,
+        "endIndex": 877,
+        "cueIndexes": [
+          872,
+          873
+        ],
+        "startSeconds": 2712.58,
+        "endSeconds": 2736.469,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 925,
+        "endIndex": 933,
+        "cueIndexes": [
+          928,
+          929
+        ],
+        "startSeconds": 2875.04,
+        "endSeconds": 2901.43,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 14,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred_or_no_explicit_public_declarations",
+    "recoveryStatus": "classified"
+  },
+  "5c0037ec-85c4-42fa-9c41-b4e7016e1882": {
+    "source": "Big Bets On Campus",
+    "date": "2026-10-19",
+    "title": "CFB Week 7 Betting Recap",
+    "transcriptId": "0204b61ffdc70ed0ac4c0a1d",
+    "transcriptVersion": "2026-12-17T23:33:24.615608+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T23:36:01.360675+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 69,
+        "endIndex": 77,
+        "cueIndexes": [
+          72,
+          73
+        ],
+        "startSeconds": 227.6,
+        "endSeconds": 260.339,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 156,
+        "endIndex": 164,
+        "cueIndexes": [
+          159,
+          160
+        ],
+        "startSeconds": 503.69,
+        "endSeconds": 528.53,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 203,
+        "endIndex": 212,
+        "cueIndexes": [
+          206,
+          207,
+          208
+        ],
+        "startSeconds": 628.34,
+        "endSeconds": 665.26,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 271,
+        "endIndex": 279,
+        "cueIndexes": [
+          274,
+          275
+        ],
+        "startSeconds": 843.01,
+        "endSeconds": 869.68,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 357,
+        "endIndex": 366,
+        "cueIndexes": [
+          360,
+          361,
+          362
+        ],
+        "startSeconds": 1112.64,
+        "endSeconds": 1144.03,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 512,
+        "endIndex": 520,
+        "cueIndexes": [
+          515,
+          516
+        ],
+        "startSeconds": 1576.54,
+        "endSeconds": 1608.629,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 658,
+        "endIndex": 666,
+        "cueIndexes": [
+          661,
+          662
+        ],
+        "startSeconds": 2042.83,
+        "endSeconds": 2068.71,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 704,
+        "endIndex": 712,
+        "cueIndexes": [
+          707,
+          708
+        ],
+        "startSeconds": 2176.92,
+        "endSeconds": 2197.12,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 765,
+        "endIndex": 779,
+        "cueIndexes": [
+          768,
+          769,
+          774,
+          775
+        ],
+        "startSeconds": 2349.25,
+        "endSeconds": 2390.76,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 826,
+        "endIndex": 834,
+        "cueIndexes": [
+          829,
+          830
+        ],
+        "startSeconds": 2513.05,
+        "endSeconds": 2542.859,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 940,
+        "endIndex": 948,
+        "cueIndexes": [
+          943,
+          944
+        ],
+        "startSeconds": 2804.63,
+        "endSeconds": 2829.39,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 999,
+        "endIndex": 1007,
+        "cueIndexes": [
+          1002,
+          1003
+        ],
+        "startSeconds": 2959.59,
+        "endSeconds": 2980.569,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1012,
+        "endIndex": 1020,
+        "cueIndexes": [
+          1015,
+          1016
+        ],
+        "startSeconds": 2992.28,
+        "endSeconds": 3014.77,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1131,
+        "endIndex": 1139,
+        "cueIndexes": [
+          1134,
+          1135
+        ],
+        "startSeconds": 3312.58,
+        "endSeconds": 3342.52,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 14,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
   }
 }

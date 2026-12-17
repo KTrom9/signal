@@ -6001,7 +6001,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": false,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {}
     },
     "4965f7f438f9d3a8ea500d91": {
@@ -18337,7 +18337,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18382,7 +18382,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18427,7 +18427,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18746,12 +18746,35 @@
       "metadataOnly": true,
       "publisherOnly": true,
       "state": "metadata_only"
+    },
+    "5f40c2a765125f7b7fa36feb": {
+      "transcriptLinks": [],
+      "id": "5f40c2a765125f7b7fa36feb",
+      "title": "NFL Week 15 Preview: Bears-Bills, Bengals-Panthers and More",
+      "publishedAt": "2026-12-17T21:50:53+00:00",
+      "date": "2026-12-17",
+      "source": "Sharp Football Analysis / Sharp Angles",
+      "sourceUrl": "https://www.sharpfootballanalysis.com/?utm_source=link-bio",
+      "audioUrl": "https://mgln.ai/e/256/bluewire.simplecastaudio.com/8aa6b619-2c64-4c97-9de1-3645f8a12744/episodes/66b629ad-d54b-47e8-8393-4ec20cbd7aae/audio/128/default.mp3?aid=rss_feed&awCollectionId=8aa6b619-2c64-4c97-9de1-3645f8a12744&awEpisodeId=66b629ad-d54b-47e8-8393-4ec20cbd7aae&feed=UiNmc8XS",
+      "guid": "e527c58d-9fdd-4a2f-b06d-04ceef0ca837",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Warren Sharp"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": true,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "audio_unavailable"
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -18765,7 +18788,7 @@
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
@@ -18779,7 +18802,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -18793,7 +18816,7 @@
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -18807,7 +18830,7 @@
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -18822,7 +18845,7 @@
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -18836,7 +18859,7 @@
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -18851,7 +18874,7 @@
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -18866,7 +18889,7 @@
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
@@ -18880,22 +18903,22 @@
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
-      "discovered": 0,
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
+      "discovered": 25,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
       "priorFailures": [],
       "validators": {
         "https://feeds.simplecast.com/UiNmc8XS": {
-          "etag": "\"2bf1e6152a67c65d91512e449dfc5f54\"",
-          "lastModified": "Mon, 14 Dec 2026 21:39:25 GMT"
+          "etag": "\"5871e6a3ee1a8f885f732f371116a1aa\"",
+          "lastModified": "Thu, 17 Dec 2026 21:51:18 GMT"
         }
       },
-      "unchanged": true
+      "unchanged": false
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -18909,7 +18932,7 @@
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "checkedAt": "2026-12-17T23:33:22.000192+00:00",
       "discovered": 0,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
