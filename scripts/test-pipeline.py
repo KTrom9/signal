@@ -346,6 +346,15 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(self.q.reconcile(old,ep))
   self.assertEqual(old["episodeGuid"],"g")
   self.assertFalse(self.q.reconcile(old,dict(ep,guid="other")))
+ def test_reconcile_verified_legacy_mirror_only_when_unique(self):
+  ep={"source":"The Daily Juice","date":"2026-12-16","guid":"g","title":"Top 3 Bets for Wednesday NHL Predictions","sourceUrl":"https://publisher.test/top-3-bets-for-wednesday-nhl-predictions"}
+  old={"id":"legacy","source":ep["source"],"date":ep["date"],"sourceUrl":"https://aggregator.test/top-3-bets-for-wednesday-nhl-predictions-1"}
+  d={"history":[old]}
+  q={"g":{"candidateVersion":self.q.RECOVERY_VERSION,"evaluationComplete":True,"source":ep["source"],"date":ep["date"],"candidateDispositions":[{"disposition":"already_published","selectionIds":["legacy"]}]}}
+  self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep),(None,dict(ep,guid="another"))],q),0)
+  self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep)],q),1)
+  self.assertEqual(old["episodeGuid"],"g")
+  self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep)],q),0)
  def test_large_backlog_and_checkpoint(self):
   import tempfile,json
   from unittest.mock import patch

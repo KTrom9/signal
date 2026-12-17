@@ -336,6 +336,39 @@ def reconcile(old,ep,call=None):
  old["episodeGuid"]=ep["guid"]
  return True
 
+def url_slug(url):
+ path=urllib.parse.unquote(urllib.parse.urlsplit(url or "").path).rstrip("/")
+ parts=path.split("/")
+ if parts and re.fullmatch(r"id\d+",parts[-1]):parts.pop()
+ slug=parts[-1] if parts else ""
+ slug=re.sub(r"-\d+$","",slug)
+ return norm(re.sub(r"\bamp\b","",slug,flags=re.I))
+
+def reconcile_reviewed(data,episodes,queue):
+ # A matched published ID is necessary but not sufficient: additionally require
+ # one unique episode with the same source, publication day and long episode slug.
+ # The title match supports Apple episode URLs when the publisher uses a feed URL.
+ by_id={p["id"]:p for p in data.get("history",[])+data.get("pendingPicks",[]) if p.get("id")}
+ possible={}
+ for _,ep in episodes:
+  if not ep.get("guid") or not ep.get("date"):continue
+  for slug in {url_slug(ep.get("sourceUrl")),norm(ep.get("title","").replace("&",""))}:
+   if len(slug)>=20:possible.setdefault((ep.get("source"),ep["date"],slug),set()).add(ep["guid"])
+ count=0
+ for guid,review in queue.items():
+  if review.get("candidateVersion")!=RECOVERY_VERSION or not review.get("evaluationComplete"):continue
+  for c in review.get("candidateDispositions",[]):
+   if c.get("disposition")!="already_published" or len(c.get("selectionIds",[]))!=1:continue
+   old=by_id.get(c["selectionIds"][0])
+   if not old or old.get("episodeGuid") or old.get("source")!=review.get("source") or old.get("date")!=review.get("date"):continue
+   slug=url_slug(old.get("sourceUrl"))
+   if possible.get((old["source"],old["date"],slug))!={guid}:continue
+   old["episodeGuid"]=guid
+   review.setdefault("reconciledIds",[]).append(old["id"])
+   count+=1
+  review["linkedSelectionCount"]=linked_count(data,guid)
+ return count
+
 def linked_count(data,guid):
  return len({p["id"] for p in data.get("history",[])+data.get("pendingPicks",[]) if p.get("episodeGuid")==guid and p.get("id")})
 
@@ -982,11 +1015,12 @@ def main(root,transcript_root,queue_path):
    reason="source_deferred" if item["deferredPublication"] else "unresolved_evidence" if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("scheduleErrors") else "coverage_or_context_review_pending"
    retry_review(item,prior,now,reason)
   else:item["recoveryStatus"]="classified"
- if changed:write_snapshot(root,data)
+ reconciled=reconcile_reviewed(data,episodes,queue)
+ if changed or reconciled:write_snapshot(root,data)
  queue_write(queue_path,queue)
  ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
  remaining=sum(1 for _,ep in episodes if registered_episode(ep) and completed(ep) and ep.get("guid") and ep.get("date") and review_window(ep["date"],now) and needs_review(queue.get(ep["guid"],{}),ep.get("transcribedAt"),ids,now))
- print("RECOVERY",json.dumps({"status":"partial" if remaining else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"evaluated":evaluated,"newVerified":new_count,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
+ print("RECOVERY",json.dumps({"status":"partial" if remaining else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
 
