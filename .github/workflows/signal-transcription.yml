@@ -10,11 +10,6 @@ on:
     - cron: '11 0,14,20 * * *'   # low-frequency daytime/evening retries
     - cron: '17 12 * * *'        # daily grading, recent episodes only
   workflow_dispatch:
-    inputs:
-      historical_recovery:
-        description: Run bounded historical review (explicit maintenance only)
-        type: boolean
-        default: false
   push:
     branches: [main, qa/supabase-live-integration, qa/processing-recovery, qa/social-retrieval]
     paths:
@@ -68,7 +63,7 @@ jobs:
           node --test scripts/test-market-intelligence.mjs scripts/test-database-read.mjs scripts/test-source-preferences.mjs scripts/test-personalized-views.mjs scripts/test-handicapper-profiles.mjs scripts/test-account.mjs
           node scripts/check-release.mjs
       - name: Replay recent archived episodes against live schedules and read-only database baseline
-        if: github.ref == 'refs/heads/qa/processing-recovery'
+        if: ${{ github.ref == 'refs/heads/qa/processing-recovery' }}
         env:
           SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
           SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -104,7 +99,7 @@ jobs:
           print('Dry-run only; no database write, private transcript push or production deployment.')
           PY_QA
       - name: Verify Signal secret with private read and empty atomic write
-        if: github.ref == 'refs/heads/qa/supabase-live-integration'
+        if: ${{ github.ref == 'refs/heads/qa/supabase-live-integration' }}
         env:
           SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
           SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -115,7 +110,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 28
     env:
-      SIGNAL_FRESH_ONLY: ${{ github.event_name != 'workflow_dispatch' || inputs.historical_recovery != true }}
+      SIGNAL_FRESH_ONLY: 'true'
       SIGNAL_ALTERNATE_FEEDS: ${{ vars.SIGNAL_ALTERNATE_FEEDS }}
       SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
       SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -159,16 +154,16 @@ jobs:
         id: fresh
         run: python /tmp/signal-pipeline/podcast-health.py due
       - name: Batch retrieve recent publisher transcripts
-        if: steps.fresh.outputs.due == 'true'
+        if: ${{ steps.fresh.outputs.due == 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --fresh-only --max-publisher-items 8
       - name: Prioritize completed transcripts before CPU work
         id: ready
-        if: steps.fresh.outputs.due == 'true'
+        if: ${{ steps.fresh.outputs.due == 'true' }}
         run: python /tmp/signal-pipeline/podcast-health.py due
       - name: Retrieve publisher transcript or continue one recent episode on CPU
         timeout-minutes: 12
-        if: steps.fresh.outputs.due == 'true' && steps.ready.outputs.review_due != 'true'
+        if: ${{ steps.fresh.outputs.due == 'true' && steps.ready.outputs.review_due != 'true' }}
         continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
@@ -176,7 +171,7 @@ jobs:
             python /tmp/signal-pipeline/transcribe-podcasts.py
           fi
       - name: Extract explicit declarations immediately and queue full review
-        if: success() && (steps.fresh.outputs.due == 'true' || env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
+        if: ${{ success() && (steps.fresh.outputs.due == 'true' || github.event.schedule == '17 12 * * *') }}
         run: |
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
@@ -184,19 +179,19 @@ jobs:
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
         timeout-minutes: 3
-        if: success() && (env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
+        if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
       - name: Flag missing episode and game-date coverage
-        if: success() && (env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
+        if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
       - name: Persist normalized intelligence without a deployment
-        if: success() && (steps.fresh.outputs.due == 'true' || env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
+        if: ${{ success() && (steps.fresh.outputs.due == 'true' || github.event.schedule == '17 12 * * *') }}
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
 
       - name: Preserve private queue, scores and transcripts
-        if: success()
+        if: ${{ success() }}
         run: |
           if test "$(git branch --show-current)" = signal-transcripts && test -d .signal-private; then
             git add .signal-private vercel.json
@@ -206,12 +201,12 @@ jobs:
             fi
           fi
       - name: Publish current podcast coverage status
-        if: always() && !cancelled()
+        if: ${{ always() && !cancelled() }}
         env:
           SIGNAL_RUN_FAILED: ${{ failure() }}
         run: python /tmp/signal-pipeline/podcast-health.py publish
       - name: Audit transcript retention eligibility without deletion
-        if: success() && (env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
+        if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
         run: python /tmp/signal-pipeline/transcript-retention.py
 
 
