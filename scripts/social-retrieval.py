@@ -948,6 +948,39 @@ def source_attempt(source, inventory, queue, health, explicit_url=None, force_pe
         return {"source": source_id, "status": "unavailable", "reason": failure["reason"], "retryAfter": failure["retryAfter"]}
 
 
+def registered_source_attempt(source, inventory, queue, health, retry_pending=False):
+    """Recover known public post URLs independently of profile discovery."""
+    if source["platform"] != "X":
+        return source_attempt(source, inventory, queue, health)
+    source_id = source["id"]
+    # Discovery and post retrieval have distinct failure/backoff state.
+    discovery = None if retry_pending else source_attempt(source, inventory, queue, health)
+    discovery_health = dict(health.get(source_id, {}))
+    pending_urls = []
+    config = source.get("config") or {}
+    for url in config.get("seed_post_urls", []):
+        try:
+            canonical, handle, status_id = canonical_x_status(url)
+            if handle.lower() == source["handle"].lower() and not inventory.get("episodes", {}).get("x-status:" + status_id, {}).get("complete"):
+                pending_urls.append(canonical)
+        except (TypeError, ValueError):
+            continue
+    for row in list(inventory.get("episodes", {}).values()):
+        if row.get("sourceId") == source_id and not row.get("complete") and row.get("sourceUrl"):
+            pending_urls.append(row["sourceUrl"])
+    recovered = []
+    for url in list(dict.fromkeys(pending_urls))[:MAX_POSTS_PER_SOURCE]:
+        recovered.append(source_attempt(source, inventory, queue, health, url, force_pending=retry_pending))
+    # A successful known link must not present blocked profile discovery as healthy.
+    if discovery_health.get("status") == "unavailable":
+        post_health = health.get(source_id, {})
+        health[source_id] = discovery_health
+        if post_health.get("lastSuccessfulRetrievalAt"):
+            health[source_id]["lastSuccessfulRetrievalAt"] = post_health["lastSuccessfulRetrievalAt"]
+    return {"source": source_id, "status": (discovery or {}).get("status", "retry_pending"),
+            "discovery": discovery, "knownPosts": recovered}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--discover", action="store_true")
@@ -984,8 +1017,8 @@ def main():
         sources = read_database_sources()
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(
-                lambda source: source_attempt(
-                    source, inventory, queue, health, force_pending=args.retry_pending
+                lambda source: registered_source_attempt(
+                    source, inventory, queue, health, retry_pending=args.retry_pending
                 ),
                 sources[:MAX_SOURCES],
             ))

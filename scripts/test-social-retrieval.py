@@ -23,6 +23,27 @@ class SocialRetrievalTests(unittest.TestCase):
             "config": {"personality": "Lucy Burdge"},
         }
 
+    def test_known_post_recovery_does_not_depend_on_profile_discovery(self):
+        url = "https://x.com/LucilleBurdge/status/2133233218803351898"
+        self.source["config"]["seed_post_urls"] = [url]
+        health = {}
+        calls = []
+        def attempt(source, inventory, queue, health, explicit_url=None, force_pending=False):
+            calls.append((explicit_url, force_pending))
+            if explicit_url is None:
+                health[source["id"]] = {"status": "unavailable", "lastFailure": "HTTP 403"}
+                return {"status": "unavailable"}
+            health[source["id"]] = {"status": "ok", "lastSuccessfulRetrievalAt": "2026-12-16"}
+            return {"status": "ok"}
+        with patch.object(social, "source_attempt", side_effect=attempt):
+            result = social.registered_source_attempt(self.source, {"episodes": {}}, {}, health)
+            self.assertEqual(calls, [(None, False), (url, False)])
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(health[self.source["id"]]["lastFailure"], "HTTP 403")
+            calls.clear()
+            social.registered_source_attempt(self.source, {"episodes": {}}, {}, health, retry_pending=True)
+            self.assertEqual(calls, [(url, True)])
+
     def test_canonical_public_status_and_rejects_untrusted_urls(self):
         self.assertEqual(
             social.canonical_x_status(

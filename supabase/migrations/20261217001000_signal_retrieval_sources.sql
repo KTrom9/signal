@@ -39,7 +39,7 @@ insert into public.signal_retrieval_sources
 values
   ('person:lucy-burdge', 'Lucy Burdge', 'X', 'LucilleBurdge',
    'https://x.com/LucilleBurdge', true,
-   '{"personality":"Lucy Burdge","content_scope":"public posts"}'::jsonb)
+   '{"personality":"Lucy Burdge","content_scope":"public posts","seed_post_urls":["https://x.com/LucilleBurdge/status/2133233218803351898"]}'::jsonb)
 on conflict (id) do update set
   display_name = excluded.display_name,
   platform = excluded.platform,
