@@ -15,7 +15,7 @@
     "Kickoff with Boomer and Valenti": {
       "episodes": 32,
       "transcribed": 8,
-      "review_flags": 27
+      "review_flags": 25
     },
     "Lucy Burdge": {
       "episodes": 1,
@@ -107,14 +107,12 @@
       "date": "2026-12-13",
       "title": "FINAL NFL WEEK 14 Bets: Rams-49ers, Broncos-Jets and more",
       "expected_announced_count": 5,
-      "linked_selection_count": 2,
-      "unlinked_matching_source_records": 3,
+      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 1,
       "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
+      "review_retry_reason": null,
       "review_leads": 10,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "announced_count_requires_reconciliation",
         "legacy_records_require_episode_linkage"
       ]
@@ -185,14 +183,13 @@
       "date": "2026-12-11",
       "title": "NFL Week 14 Picks: Chiefs-Bengals, 49ers-Rams, Bears-Dolphins & More",
       "expected_announced_count": null,
-      "linked_selection_count": 0,
+      "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 9,
       "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
+        "full_context_review_pending"
       ]
     },
     {
@@ -592,11 +589,9 @@
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -621,14 +616,12 @@
       "date": "2026-11-22",
       "title": "FINAL NFL WEEK 11 Bets: Jaguars-Giants, Vikings-49ers and more",
       "expected_announced_count": 5,
-      "linked_selection_count": 3,
-      "unlinked_matching_source_records": 3,
+      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 2,
       "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
+      "review_retry_reason": null,
       "review_leads": 11,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "announced_count_requires_reconciliation",
         "legacy_records_require_episode_linkage"
       ]
@@ -813,11 +806,9 @@
       "linked_selection_count": 4,
       "unlinked_matching_source_records": 1,
       "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
+      "review_retry_reason": null,
       "review_leads": 10,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "announced_count_requires_reconciliation",
         "legacy_records_require_episode_linkage"
       ]
@@ -846,11 +837,9 @@
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": "source_deferred",
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "source_deferred_additional_selections"
       ]
     },
@@ -882,22 +871,6 @@
       "review_leads": 0,
       "flags": [
         "transcript_missing_or_partial"
-      ]
-    },
-    {
-      "episode_id": "62642c58059f7b9c3724b9f3",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-13",
-      "title": "NFL Week 10 Picks: Lions-Patriots, Bills-Jets, Packers-Vikings & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 4,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
-      "review_leads": 16,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence"
       ]
     },
     {
@@ -1033,16 +1006,13 @@
       "date": "2026-11-08",
       "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Game Predictions",
       "expected_announced_count": 3,
-      "linked_selection_count": 0,
+      "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
+      "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
+        "announced_count_requires_reconciliation"
       ]
     },
     {
@@ -1243,22 +1213,6 @@
       ]
     },
     {
-      "episode_id": "67a11662d506ec0e4034908a",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-30",
-      "title": "Picks and Preview for Week 8",
-      "expected_announced_count": null,
-      "linked_selection_count": 4,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": "unresolved_evidence",
-      "review_leads": 15,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence"
-      ]
-    },
-    {
       "episode_id": "803a4bad21a26a8d15df60a4",
       "source": "Kickoff with Boomer and Valenti",
       "date": "2026-10-30",
@@ -1406,14 +1360,12 @@
       "date": "2026-10-24",
       "title": "Top 4 Bets for Saturday | UCLA Football, South Carolina & World Series Predictions",
       "expected_announced_count": 4,
-      "linked_selection_count": 2,
+      "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": "source_deferred",
+      "review_retry_reason": null,
       "review_leads": 10,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
         "source_deferred_additional_selections"
       ]
     },
