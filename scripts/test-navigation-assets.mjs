@@ -17,13 +17,35 @@ test('touch tray accepts deliberate edge-open and left-close gestures, not verti
 });
 test('drawer switches modal state, locks scrolling, restores focus and closes via Escape',()=>{
  class Item{
-  constructor(){this.listeners={};this.attrs={};this.focused=0;this.dataset={}}
+  constructor(){this.listeners={};this.attrs={};this.focused=0;this.dataset={};this.style={setProperty:(k,v)=>{this.style[k]=v},removeProperty:k=>{delete this.style[k]}}}
   addEventListener(k,v){this.listeners[k]=v}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}focus(){this.focused++}
  }
  const button=new Item(),close=new Item(),item=new Item(),dialog=new Item(),doc=new Item();item.dataset.go='today';dialog.open=false;dialog.querySelector=()=>close;dialog.querySelectorAll=()=>[item];dialog.showModal=()=>{dialog.open=true};dialog.close=()=>{dialog.open=false};doc.body={style:{overflow:''}};doc.querySelector=()=>({dataset:{tab:'today'}});doc.defaultView={innerWidth:390,matchMedia:()=>({matches:true})};
  const tray=globalThis.SignalMenuTray.mount({dialog,button,doc});
  button.listeners.click();assert.equal(tray.isOpen(),true);assert.equal(dialog.open,true);assert.equal(button.attrs['aria-expanded'],'true');assert.equal(item.attrs['aria-current'],'page');assert.equal(doc.body.style.overflow,'hidden');
  let prevented=false;dialog.listeners.cancel({preventDefault(){prevented=true}});assert.ok(prevented);assert.equal(dialog.open,false);assert.equal(button.attrs['aria-expanded'],'false');assert.equal(doc.body.style.overflow,'');assert.ok(button.focused);
+});
+test('drawer previews a finger-tracked swipe, cancels incomplete drags and closes with an inward swipe',()=>{
+ class Item{
+  constructor(){this.listeners={};this.attrs={};this.dataset={};this.style={setProperty:(k,v)=>{this.style[k]=v},removeProperty:k=>{delete this.style[k]}}}
+  addEventListener(k,v){this.listeners[k]=v}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}focus(){}closest(){return null}
+ }
+ const button=new Item(),close=new Item(),dialog=new Item(),doc=new Item(),win=new Item();
+ dialog.open=false;dialog.offsetWidth=300;dialog.querySelector=()=>close;dialog.querySelectorAll=()=>[];dialog.showModal=()=>{dialog.open=true};dialog.close=()=>{dialog.open=false};
+ doc.body={style:{overflow:'auto'}};doc.querySelector=()=>null;win.innerWidth=390;doc.defaultView=win;
+ const tray=globalThis.SignalMenuTray.mount({dialog,button,doc});
+ const touch=(x,y=100)=>({clientX:x,clientY:y,identifier:1});
+ const start=(x,y)=>doc.listeners.touchstart({touches:[touch(x,y)],target:doc});
+ const move=(x,y)=>{let prevented=false;doc.listeners.touchmove({touches:[touch(x,y)],cancelable:true,preventDefault(){prevented=true}});return prevented};
+ const end=(x,y)=>doc.listeners.touchend({changedTouches:[touch(x,y)],cancelable:true,preventDefault(){}});
+ start(12);assert.ok(move(35));assert.equal(dialog.open,true);assert.equal(tray.isOpen(),false);assert.equal(dialog.style['--signal-menu-offset'],'-277px');assert.ok(Number(dialog.style['--signal-menu-shade'])>0);
+ end(35);assert.equal(dialog.open,false);assert.equal(doc.body.style.overflow,'auto');
+ start(12);assert.ok(move(102));assert.equal(dialog.style['--signal-menu-offset'],'-210px');end(102);assert.equal(tray.isOpen(),true);assert.equal(button.attrs['aria-expanded'],'true');assert.equal(dialog.style['--signal-menu-offset'],undefined);
+ start(200);assert.ok(move(170));assert.equal(dialog.style['--signal-menu-offset'],'-30px');doc.listeners.touchcancel();assert.equal(tray.isOpen(),true);
+ start(200);assert.ok(move(100));end(100);assert.equal(dialog.open,false);assert.equal(doc.body.style.overflow,'auto');
+ start(12);assert.equal(move(15,150),false);assert.equal(dialog.open,false);
+ button.listeners.click();win.listeners.popstate();assert.equal(tray.isOpen(),false);
+ const css=readFileSync(new URL('../lib/signal-reference.css',import.meta.url),'utf8');assert.match(css,/width:min\(300px,88vw\)/);assert.match(css,/data-dragging/);
 });
 test('team asset registry uses reusable league-scoped records and rejects unsafe or ambiguous data',()=>{
  const ui=globalThis.SignalUIIcons,rows=ui.getBundledTeamAssets(),n=rows.length;

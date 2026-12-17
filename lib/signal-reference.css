@@ -688,9 +688,9 @@ main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
 @media(forced-colors:active){.signal-chart-halo{display:none}.signal-chart-line,.signal-chart-selection{filter:none}.signal-chart-range[type="range"]{appearance:auto;-webkit-appearance:auto}}
 
 /* Signal navigation: full-height modal edge tray, not a header popover. */
-.signal-menu-tray{position:fixed;inset:0 auto 0 0;margin:0;width:min(330px,86vw);max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(18px + env(safe-area-inset-top,0px)) 15px calc(20px + env(safe-area-inset-bottom,0px));border:0;border-right:1px solid #4b4535;background:linear-gradient(150deg,#181d25,#0c1016 68%);color:#f5f3eb;box-shadow:12px 0 45px #0009}
+.signal-menu-tray{position:fixed;inset:0 auto 0 0;margin:0;width:min(300px,88vw);max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(18px + env(safe-area-inset-top,0px)) 15px calc(20px + env(safe-area-inset-bottom,0px));border:0;border-right:1px solid #4b4535;background:linear-gradient(150deg,#181d25,#0c1016 68%);color:#f5f3eb;box-shadow:12px 0 45px #0009}
 .signal-menu-tray[open]{animation:signalMenuSlide .23s cubic-bezier(.2,.75,.28,1) both}
-.signal-menu-tray::backdrop{background:#0009;backdrop-filter:blur(2px)}
+.signal-menu-tray::backdrop{background:rgb(0 0 0 / .75);backdrop-filter:blur(2px)}
 @keyframes signalMenuSlide{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 .signal-menu-head,.signal-menu-head>div{display:flex;align-items:center;gap:10px}
 .signal-menu-head{justify-content:space-between;padding:0 4px 17px;border-bottom:1px solid #353b45}
@@ -711,6 +711,10 @@ main .foot{padding:20px 0 12px;color:var(--ref-sub);font-size:11px}
  @media(prefers-reduced-motion:reduce){.signal-menu-tray{transition:none}}
 }
 
+/* A dragged tray follows the finger; release settles to the nearest committed state. */
+.signal-menu-tray[open][data-settled]{animation:none}
+.signal-menu-tray[open][data-dragging]{animation:none!important;transition:none!important;transform:translate3d(var(--signal-menu-offset,-100%),0,0)!important}
+.signal-menu-tray[data-dragging]::backdrop{background:rgb(0 0 0 / var(--signal-menu-shade,0));backdrop-filter:none}
 /* Signal 2.0: restrained native-app surface system; reserve gold for focus and navigation. */
 :root{--ref-bg:#0b0e12;--ref-card:#12161c;--ref-line:#303741;--ref-sub:#b9c0ca;--ref-gold:#e8c66a;--ref-win:#3cdaa0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
