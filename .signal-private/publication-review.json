@@ -613,8 +613,11 @@
       }
     ],
     "existingMatches": 2,
-    "linkedSelectionCount": 1,
-    "recoveryStatus": "classified"
+    "linkedSelectionCount": 2,
+    "recoveryStatus": "classified",
+    "reconciledIds": [
+      "DJ-1213-NO"
+    ]
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
     "source": "The Daily Juice",
@@ -1333,10 +1336,16 @@
       }
     ],
     "existingMatches": 4,
-    "linkedSelectionCount": 0,
+    "linkedSelectionCount": 4,
     "reviewAttempts": 1,
     "retryReason": "unresolved_evidence",
-    "recoveryStatus": "classified"
+    "recoveryStatus": "classified",
+    "reconciledIds": [
+      "10-SEA",
+      "10-IND",
+      "10-DAL",
+      "10-PIT"
+    ]
   },
   "1285c0c1-b7b9-4022-a3d4-b5200014bef0": {
     "source": "Sharp or Square",
@@ -2650,10 +2659,14 @@
       }
     ],
     "existingMatches": 3,
-    "linkedSelectionCount": 0,
+    "linkedSelectionCount": 2,
     "reviewAttempts": 1,
     "retryReason": "unresolved_evidence",
-    "recoveryStatus": "classified"
+    "recoveryStatus": "classified",
+    "reconciledIds": [
+      "14-NYJ",
+      "14-BUF"
+    ]
   },
   "7656e844-d6b7-4288-9145-b506006d9066": {
     "source": "The Daily Juice",
@@ -4841,10 +4854,14 @@
       }
     ],
     "existingMatches": 2,
-    "linkedSelectionCount": 0,
+    "linkedSelectionCount": 2,
     "reviewAttempts": 1,
     "retryReason": "coverage_or_context_review_pending",
-    "recoveryStatus": "classified"
+    "recoveryStatus": "classified",
+    "reconciledIds": [
+      "DJ-1207-SEA",
+      "DJ-1207-DALSEA-U"
+    ]
   },
   "a25b3054-90f0-4488-b320-b503008b7dbd": {
     "source": "The Daily Juice",
@@ -10270,10 +10287,14 @@
       }
     ],
     "existingMatches": 3,
-    "linkedSelectionCount": 1,
+    "linkedSelectionCount": 3,
     "reviewAttempts": 1,
     "retryReason": "unresolved_evidence",
-    "recoveryStatus": "classified"
+    "recoveryStatus": "classified",
+    "reconciledIds": [
+      "11-TEN",
+      "11-PIT"
+    ]
   },
   "91a139f2-f97f-4ce0-9a40-b51800610c63": {
     "source": "The Daily Juice",

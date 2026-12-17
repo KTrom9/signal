@@ -107,8 +107,8 @@
       "date": "2026-12-13",
       "title": "FINAL NFL WEEK 14 Bets: Rams-49ers, Broncos-Jets and more",
       "expected_announced_count": 5,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 5,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 3,
       "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 10,
@@ -116,7 +116,6 @@
         "full_context_review_pending",
         "unresolved_evidence",
         "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records",
         "legacy_records_require_episode_linkage"
       ]
     },
@@ -126,14 +125,13 @@
       "date": "2026-12-13",
       "title": "Top 3 Bets for Sunday | NFL Week 14 Best Bets & Football Betting Predictions",
       "expected_announced_count": 3,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 1,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
       "review_retry_after": null,
       "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
-        "announced_count_requires_reconciliation",
-        "legacy_records_require_episode_linkage"
+        "announced_count_requires_reconciliation"
       ]
     },
     {
@@ -267,15 +265,13 @@
       "date": "2026-12-07",
       "title": "Seahawks vs Cowboys Betting Picks | Monday Night Football Predictions | Daily Juice",
       "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 2,
+      "linked_selection_count": 2,
+      "unlinked_matching_source_records": 0,
       "review_retry_after": null,
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 5,
       "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records",
-        "legacy_records_require_episode_linkage"
+        "full_context_review_pending"
       ]
     },
     {
@@ -625,8 +621,8 @@
       "date": "2026-11-22",
       "title": "FINAL NFL WEEK 11 Bets: Jaguars-Giants, Vikings-49ers and more",
       "expected_announced_count": 5,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 5,
+      "linked_selection_count": 3,
+      "unlinked_matching_source_records": 3,
       "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 11,
@@ -814,8 +810,8 @@
       "date": "2026-11-15",
       "title": "FINAL NFL WEEK 10 Bets: Chiefs-Falcons, 49ers-Cowboys and more",
       "expected_announced_count": 5,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 5,
+      "linked_selection_count": 4,
+      "unlinked_matching_source_records": 1,
       "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 10,
@@ -823,7 +819,6 @@
         "full_context_review_pending",
         "unresolved_evidence",
         "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records",
         "legacy_records_require_episode_linkage"
       ]
     },
