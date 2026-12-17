@@ -82,6 +82,18 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(d["episodeArchive"],[prior])
   self.assertFalse(self.q.merge(d,ep,[c],now))
 
+ def test_registered_source_uses_generic_extractor_and_duplicate_guard(self):
+  now=self.q.iso("2026-12-17T00:00:00Z")
+  ep={"source":"Lucy Burdge","sourcePlatform":"X","registeredSource":True,"personality":"Lucy Burdge","date":"2026-12-16","guid":"x-status:2133233218803351898","publishedAt":"2026-12-16T16:10:07Z","title":"Wednesday Bets","sourceUrl":"https://x.com/LucilleBurdge/status/2133233218803351898"}
+  declaration={"id":"stable-pick","source":"Lucy Burdge","date":ep["date"],"episodeGuid":ep["guid"],"sport":"NFL","market":"spreads","team":"Bills","opponent":"Jets","line":-2.5,"handicapper":"Lucy Burdge"}
+  data={"episodes":[],"history":[],"pendingPicks":[]}
+  self.assertTrue(self.q.registered_episode(ep))
+  self.assertTrue(self.q.merge(data,ep,[declaration,declaration],now))
+  self.assertEqual(len(data["pendingPicks"]),1)
+  self.assertEqual(data["pendingPicks"][0]["handicapper"],"Lucy Burdge")
+  self.assertFalse(self.q.merge(data,ep,[declaration],now))
+  self.assertFalse(self.q.registered_episode(dict(ep,registeredSource=False)))
+
  def test_60_day_cutoff_and_retention(self):
   now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
   old={"source":"The Daily Juice","date":"2026-10-16","publishedAt":"2026-10-16T06:00:00+00:00"}

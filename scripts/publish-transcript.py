@@ -6,6 +6,14 @@ ET=ZoneInfo("America/Detroit")
 UTC=dt.timezone.utc
 LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketball/nba","NCAAB":"basketball/mens-college-basketball","NHL":"hockey/nhl","MLB":"baseball/mlb"}
 SOURCES={"The Daily Juice","Sharp or Square","Kickoff with Boomer and Valenti"}
+REGISTERED_PLATFORMS={"X","YouTube","Reddit","Discord","Podcast","Website"}
+def registered_episode(ep):
+ return ep.get("source") in SOURCES or (
+  ep.get("registeredSource") is True
+  and ep.get("sourcePlatform") in REGISTERED_PLATFORMS
+  and isinstance(ep.get("source"),str)
+  and bool(ep["source"].strip())
+ )
 def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 def completed(ep):
@@ -570,7 +578,7 @@ def equivalent(a,b):
  return ka[:3]==kb[:3] and ka[3:]==kb[3:]
 def merge(data,episode,calls,now):
  source=episode["source"];day=episode["date"];guid=episode["guid"]
- if source not in SOURCES or not review_window(day,now):return False
+ if not registered_episode(episode) or not review_window(day,now):return False
  # Do not replace or modify an already reviewed episode (including manually verified records).
  previous=next((e for e in data.get("episodes",[]) if e.get("source")==source),None)
  historical=bool(previous and previous.get("date","")>=day)
@@ -624,7 +632,7 @@ def main(root,transcript_root,queue_path):
  for path,ep in sorted(episodes,key=rank):
   if evaluated>=16 or time.monotonic()>deadline:break
   guid=ep.get("guid")
-  if not guid or ep.get("source") not in SOURCES or not completed(ep) or not ep.get("date"):continue
+  if not guid or not registered_episode(ep) or not completed(ep) or not ep.get("date"):continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
   active=review_window(ep["date"],now)
@@ -809,7 +817,7 @@ def main(root,transcript_root,queue_path):
       if full:
        for field in ("displayName","shortDisplayName","name","abbreviation","location"):
         if t.get(field):aliases[norm(t[field])]=full
-   call={"id":"AUTO-"+key,"selection":selection,"source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":market,"team":team,"opponent":opp,"line":line,"direction":direction,"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":c["reportedUnits"],"quotedBookmaker":None,"handicapper":None,"type":"Reported podcast selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"supportingQuotation":" ".join(c["quotation"].split()[:20]),"scheduleUrl":url,"eventId":event,"transcriptId":path.stem,"transcriptVersion":version,"evidenceStatus":"Explicit transcript declaration; independent schedule match","provenance":str(ep.get("model") or "Transcript")+"; no inferred price, stake, speaker or reasoning"}
+   call={"id":"AUTO-"+key,"selection":selection,"source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":market,"team":team,"opponent":opp,"line":line,"direction":direction,"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":c["reportedUnits"],"quotedBookmaker":None,"handicapper":ep.get("personality"),"type":"Reported podcast selection" if ep.get("sourcePlatform")=="Podcast" or ep.get("source") in SOURCES else "Reported public selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"supportingQuotation":" ".join(c["quotation"].split()[:20]),"scheduleUrl":url,"eventId":event,"transcriptId":path.stem,"transcriptVersion":version,"evidenceStatus":"Explicit transcript declaration; independent schedule match","provenance":str(ep.get("model") or "Transcript")+"; no inferred price, stake, speaker or reasoning"}
    if c.get("conversationalEvidence"):
     call["provenance"]+="; explicit conversational recommendation, not proof of a wager"
    if c.get("contestCardEvidence"):

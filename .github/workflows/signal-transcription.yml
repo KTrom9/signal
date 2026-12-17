@@ -12,9 +12,13 @@ on:
     - cron: '17 2,4 * * 1'     # Sharp: Sunday 9:17, 11:17 PM (Monday UTC)
   workflow_dispatch:
   push:
-    branches: [main, qa/supabase-live-integration, qa/processing-recovery]
+    branches: [main, qa/supabase-live-integration, qa/processing-recovery, qa/social-retrieval]
     paths:
       - 'scripts/transcribe-podcasts.py'
+      - 'scripts/social-retrieval.py'
+      - 'scripts/test-social-retrieval.py'
+      - 'scripts/social-retrieval.py'
+      - 'scripts/test-social-retrieval.py'
       - '.github/workflows/signal-transcription.yml'
       - 'scripts/score-candidates.py'
       - 'scripts/test-pipeline.py'
@@ -27,6 +31,9 @@ on:
       - 'scripts/test-transcript-retention.py'
       - 'api/account.js'
       - 'scripts/test-account.mjs'
+      - 'lib/source-preferences.js'
+      - 'scripts/test-source-preferences.mjs'
+      - 'supabase/migrations/20261217001000_signal_retrieval_sources.sql'
 permissions:
   contents: write
 concurrency:
@@ -34,7 +41,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   database-validation:
-    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && (github.ref == 'refs/heads/qa/supabase-live-integration' || github.ref == 'refs/heads/qa/processing-recovery') }}
+    if: ${{ vars.SIGNAL_FREE_RUNNER_APPROVED == 'true' && (github.ref == 'refs/heads/qa/supabase-live-integration' || github.ref == 'refs/heads/qa/processing-recovery' || github.ref == 'refs/heads/qa/social-retrieval') }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -44,6 +51,7 @@ jobs:
       - name: Run existing pipeline and database regression tests
         run: |
           python scripts/test-pipeline.py
+          python scripts/test-social-retrieval.py
           python scripts/test-coverage-review.py
           python scripts/test-signal-db.py
           python scripts/test-transcript-retention.py
@@ -117,7 +125,7 @@ jobs:
             git switch -c signal-transcripts
           fi
           mkdir -p /tmp/signal-pipeline
-          for f in transcribe-podcasts.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          for f in transcribe-podcasts.py social-retrieval.py test-social-retrieval.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -136,6 +144,26 @@ jobs:
       - name: Inventory all three feeds and select next audio chunk
         if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
+      - name: Retrieve registered public sources into the private review queue
+        if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
+        continue-on-error: true
+        run: python /tmp/signal-pipeline/social-retrieval.py --discover
+      - name: Transcribe retrieved public videos only when local tools are needed
+        if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
+        continue-on-error: true
+        run: |
+          if python -c 'import faster_whisper, imageio_ffmpeg' 2>/dev/null; then exit 0; fi
+          if ! python - <<'PY_VIDEO'
+          import json
+          from pathlib import Path
+          path=Path('.signal-private/inventory.json')
+          if not path.exists(): raise SystemExit(1)
+          episodes=json.loads(path.read_text()).get('episodes',{})
+          raise SystemExit(0 if any(e.get('videoDetected') and not e.get('complete') for e in episodes.values()) else 1)
+          PY_VIDEO
+          then exit 0; fi
+          python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
+          python /tmp/signal-pipeline/social-retrieval.py --retry-pending
       - name: Batch retrieve up to 50 publisher transcripts
         if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
         run: |
