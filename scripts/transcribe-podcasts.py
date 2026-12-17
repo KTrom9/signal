@@ -127,11 +127,12 @@ def discover(now=None):
    state["sources"][source]={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows),"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors}
   except Exception as err:
    state["sources"][source]={"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220]}
- for row in state["episodes"].values():
+ podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
+ for row in podcast_rows:
   if complete(row): row["state"]="transcribed"
   elif not row["eligible"]: row["state"]="audio_unavailable"
   elif row.get("state")!="failed": row["state"]="partial" if (ROOT/(row["id"]+".json")).exists() else "queued"
- ready=[r for r in state["episodes"].values() if r.get("eligible") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
+ ready=[r for r in podcast_rows if r.get("eligible") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
  selected=choose_next(ready,state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
  if selected:
   state["lastAttempt"][selected["source"]]=now.isoformat()
