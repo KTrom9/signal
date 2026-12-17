@@ -113,7 +113,10 @@ def choose_next(ready,state,now,partial):
  eligible=[r for r in ready if in_window(r,now)]
  return min(eligible,key=rank) if eligible else None
 
-def discover(now=None):
+def fresh_row(row,now):
+ return (now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()<=row.get("date","")<=now.astimezone(ET_ZONE).date().isoformat()
+
+def discover(now=None,fresh_only=False):
  now=now or dt.datetime.now(UTC)
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
  alternates=feed_alternates()
@@ -133,7 +136,7 @@ def discover(now=None):
   elif not row["eligible"]: row["state"]="audio_unavailable"
   elif row.get("state")!="failed": row["state"]="partial" if (ROOT/(row["id"]+".json")).exists() else "queued"
  ready=[r for r in podcast_rows if r.get("eligible") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
- selected=choose_next(ready,state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
+ selected=choose_next([r for r in ready if not fresh_only or fresh_row(r,now)],state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
  if selected:
   state["lastAttempt"][selected["source"]]=now.isoformat()
   selected["lastAttempt"]=now.isoformat()
@@ -181,9 +184,9 @@ def save_publisher(row,published):
  save(path,{**row,"transcribedAt":nowiso(),"model":"publisher transcript","transcriptSource":url,"status":"machine_transcript_unreviewed","complete":True,"nextOffset":int(segments[-1]["end"]),"segments":segments})
  print("Saved published transcript",row["id"],"segments",len(segments),flush=True)
 
-def batch_publisher(state,now,fetch=publisher_transcript,max_items=50):
+def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only=False):
  cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
- rows=[r for r in state["episodes"].values() if in_window(r,now) and r.get("transcriptLinks") and not complete(r) and (not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat())]
+ rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and r.get("transcriptLinks") and not complete(r) and (not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat())]
  fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
  rows.sort(key=lambda r:(0 if r["date"]>=fresh else 1 if r["date"]>=cutoff else 2,r.get("priority",0),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
  deadline=time.monotonic()+180
@@ -197,7 +200,7 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50):
      save_publisher(row,result);row["state"]="transcribed";row.pop("publisherRetryAfter",None);row.pop("publisherError",None);row.pop("retryAfter",None);count+=1
     else:
      row["publisherError"]="No accessible timestamped publisher transcript; audio fallback remains eligible"
-     row["publisherRetryAfter"]=(now+dt.timedelta(hours=6)).isoformat()
+     row["publisherRetryAfter"]=(now+dt.timedelta(minutes=30 if fresh_row(row,now) else 360)).isoformat()
    save(STATE,state)
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
  return count
@@ -213,7 +216,7 @@ def transcribe(row):
  import subprocess,imageio_ffmpeg,numpy as np
  offset=int(old.get("nextOffset",0))
  if offset<0 or offset>7200: raise ValueError("Episode exceeds bounded 120-minute transcription window")
- deadline=time.monotonic()+17*60
+ deadline=time.monotonic()+8*60
  text=list(old.get("segments",[]))
  with tempfile.TemporaryDirectory() as tmp:
   audio=pathlib.Path(tmp)/"episode.audio"
@@ -244,19 +247,19 @@ def transcribe(row):
  return False
 
 def main():
- p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--batch-publisher",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");p.add_argument("--max-publisher-items",type=int,default=50);args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("--discover",action="store_true");p.add_argument("--batch-publisher",action="store_true");p.add_argument("--candidate",default="/tmp/signal-candidate.json");p.add_argument("--max-publisher-items",type=int,default=50);p.add_argument("--fresh-only",action="store_true");args=p.parse_args()
  candidate=pathlib.Path(args.candidate)
  if args.discover:
-  row=discover()
+  row=discover(fresh_only=args.fresh_only)
   if row: save(candidate,row);print("Pending",row["source"],row["title"],flush=True)
   else: candidate.unlink(missing_ok=True);print("No eligible audio queued",flush=True)
   return
  if args.batch_publisher:
   state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
   now=dt.datetime.now(UTC)
-  batch_publisher(state,now,max_items=max(1,min(50,args.max_publisher_items)))
+  batch_publisher(state,now,max_items=max(1,min(50,args.max_publisher_items)),fresh_only=args.fresh_only)
   ready=[r for r in state["episodes"].values() if r.get("audioUrl","").startswith("https://") and not complete(r) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
-  row=choose_next(ready,state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
+  row=choose_next([r for r in ready if not args.fresh_only or fresh_row(r,now)],state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
   if row:save(candidate,row)
   else:candidate.unlink(missing_ok=True)
   return
@@ -275,4 +278,5 @@ def main():
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
 

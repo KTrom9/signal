@@ -12,3 +12,10 @@
 .source-person.source-person-compact{gap:8px;padding:12px 14px}.source-compact-body{border-top:1px solid #544326;border-bottom:1px solid #302a20;display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;padding:8px 0;gap:9px}.source-compact-record{border-right:1px solid #393025;padding-right:7px}.source-compact-record small,.source-compact-record b,.source-compact-trend small,.source-compact-trend b{display:block}.source-compact-record b,.source-compact-trend b{font-size:21px;line-height:1.2;color:#fff}.source-compact-record small,.source-compact-trend small{font-size:10px;color:#b5b5b5}.source-compact-trend{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}.source-compact-trend>div{flex:none}.source-compact-trend .source-spark{width:52%;max-width:135px;height:44px}.source-trend-record{font-size:11px;color:#ddd}.source-no-trend{font-size:11px;color:#aaa}.source-person-compact .source-actions .profile-open,.source-person-compact .source-evidence{padding:3px 0;min-height:32px;display:flex;align-items:center}.source-person-compact .source-actions{flex-wrap:wrap}.source-person-compact .source-person-title small{margin-top:2px}.source-person-compact .source-person-title .gold{font-size:10px}@media(max-width:340px){.source-person.source-person-compact{padding:10px}.source-compact-body{grid-template-columns:33% minmax(0,1fr);gap:5px}.source-compact-record b,.source-compact-trend b{font-size:18px}}
 
 .profile-periods{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+
+.signal-podcast-health{display:grid;gap:4px;padding:12px;border:1px solid #80622d;background:#241d10;border-radius:10px;color:#f3d18b;font-size:13px;line-height:1.4;margin:8px 0}
+.signal-podcast-health small{color:inherit;opacity:.85}
+.signal-podcast-health[data-health="published"]{border-color:#286846;background:#10251b;color:#7ce5ac}
+.signal-podcast-health[data-health="awaiting_release"]{border-color:#494949;background:#191919;color:#bdbdbd}
+.source-health-compact{padding:7px 10px;margin:4px 0;font-size:12px}

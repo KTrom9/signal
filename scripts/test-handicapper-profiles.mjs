@@ -7,3 +7,10 @@ const original=JSON.stringify(data),all=P.collect(data),own=all.filter(x=>x.id==
 const trendMetric=rows=>({w:rows.filter(x=>x.result==="Win").length,l:rows.filter(x=>x.result==="Loss").length,p:rows.filter(x=>x.result==="Push").length});const trendRows=[{date:"2026-12-02",result:"Win"},{date:"2026-12-05",result:"Loss"},{date:"2026-12-15",result:"Loss"},{date:"2026-12-01",result:"Win"},{date:"2026-12-16",result:"Win"},{date:"2026-12-06",result:"Pending"}];const spark=globalThis.SignalProfiles.trend14(trendRows,trendMetric,"2026-12-15");assert.equal(spark.values.length,15);assert.equal(spark.net,-1);assert.equal(spark.n,3);assert.equal(spark.direction,"down");assert.equal(globalThis.SignalProfiles.trend14([],trendMetric,"2026-12-15").n,0);console.log("14-day trend checks passed");
 
 const cardPerson={kind:"person",feed:"Show"};const fallback=globalThis.SignalProfiles.cardTrend(cardPerson,[],trendRows,trendMetric,"2026-12-15");assert.equal(fallback.scope,"show");assert.equal(fallback.trend.net,-1);assert.equal(globalThis.SignalProfiles.cardTrend(cardPerson,trendRows,trendRows,trendMetric,"2026-12-15").scope,"individual");assert.equal(globalThis.SignalProfiles.cardTrend(cardPerson,[],[],trendMetric,"2026-12-15").scope,"none");console.log("Labeled fallback trend checks passed");
+
+const healthDay="2026-12-16",healthTime="2026-12-16T12:00:00Z",healthPerson={name:"Matt Perrault",feed:"The Daily Juice"};
+const healthRow={source:"The Daily Juice",coverage_date:healthDay,checked_at:healthTime,status:"partial",message:"Announced selections not fully verified.",selection_count:1};
+assert.equal(P.podcastStatus(healthPerson,{podcastHealth:[healthRow]},healthDay,Date.parse(healthTime)).count,1);
+assert.equal(P.podcastStatus(healthPerson,{podcastHealth:[healthRow]},healthDay,Date.parse(healthTime)).status,"partial");
+assert.equal(P.podcastStatus(healthPerson,{podcastHealth:[healthRow]},"2026-12-17",Date.parse(healthTime)).count,null);
+assert.equal(P.podcastStatus({name:"Lucy Burdge"},{},healthDay),null);

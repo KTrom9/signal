@@ -337,6 +337,10 @@ class PipelineTests(unittest.TestCase):
   terminal=dict(item,reviewAttempts=3)
   item.pop("retryAfter")
   self.q.retry_review(item,terminal,now,"still_pending")
+  self.assertEqual(item["recoveryStatus"],"temporarily_blocked")
+  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
+  item["date"]="2026-12-01";item.pop("retryAfter")
+  self.q.retry_review(item,terminal,now,"historical_limit")
   self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
   self.assertNotIn("retryAfter",item)
  def test_reconcile_only_exact_source_date_url(self):
@@ -413,5 +417,6 @@ class PipelineTests(unittest.TestCase):
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
 
 if __name__=="__main__":unittest.main()
+
 
 

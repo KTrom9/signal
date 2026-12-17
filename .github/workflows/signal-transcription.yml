@@ -1,20 +1,29 @@
 name: Signal private podcast transcription
 on:
   schedule:
-    # UTC cron; below comments show December Eastern Standard Time.
-    - cron: '17 12 * * *'    # bounded daily recovery; no CPU transcription
-    - cron: '37 6,8 * * *'     # Daily Juice: 1:37, 3:37 AM ET
-    - cron: '17 18 * * 2,4'    # Sharp: Tuesday/Thursday 1:17 PM
-    - cron: '47 19 * * 2,4'    # Sharp: Tuesday/Thursday 2:47 PM
-    - cron: '17 15 * * 5'      # Boomer/Valenti: Friday 10:17 AM
-    - cron: '47 18 * * 5'      # Boomer/Valenti: Friday 1:47 PM
-    - cron: '17 17,18 * * 0'   # Sharp: Sunday 12:17, 1:17 PM
-    - cron: '17 2,4 * * 1'     # Sharp: Sunday 9:17, 11:17 PM (Monday UTC)
+    # 30-minute release-window polling; UTC ranges include Eastern DST shifts.
+    - cron: '7,37 5-10 * * *'    # Daily Juice early morning
+    - cron: '17,47 17-20 * * 2,4' # Sharp Tuesday/Thursday
+    - cron: '17,47 14-18 * * 5'   # Boomer/Valenti Friday
+    - cron: '17,47 16-20 * * 0'   # Sharp Sunday midday
+    - cron: '17,47 1-4 * * 1'     # Sharp Sunday evening
+    - cron: '11 0,14,20 * * *'   # low-frequency daytime/evening retries
+    - cron: '17 12 * * *'        # daily grading, recent episodes only
   workflow_dispatch:
+    inputs:
+      historical_recovery:
+        description: Run bounded historical review (explicit maintenance only)
+        type: boolean
+        default: false
   push:
     branches: [main, qa/supabase-live-integration, qa/processing-recovery, qa/social-retrieval]
     paths:
       - 'scripts/transcribe-podcasts.py'
+      - 'scripts/podcast-health.py'
+      - 'scripts/test-podcast-health.py'
+      - 'lib/handicapper-profiles.js'
+      - 'lib/profile-ui.js'
+      - 'lib/sources-ui.js'
       - 'scripts/social-retrieval.py'
       - 'scripts/test-social-retrieval.py'
       - 'api/intelligence.js'
@@ -51,6 +60,7 @@ jobs:
       - name: Run existing pipeline and database regression tests
         run: |
           python scripts/test-pipeline.py
+          python scripts/test-podcast-health.py
           python scripts/test-social-retrieval.py
           python scripts/test-coverage-review.py
           python scripts/test-signal-db.py
@@ -105,6 +115,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 28
     env:
+      SIGNAL_FRESH_ONLY: ${{ github.event_name != 'workflow_dispatch' || inputs.historical_recovery != true }}
       SIGNAL_ALTERNATE_FEEDS: ${{ vars.SIGNAL_ALTERNATE_FEEDS }}
       SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
       SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -125,7 +136,7 @@ jobs:
             git switch -c signal-transcripts
           fi
           mkdir -p /tmp/signal-pipeline
-          for f in transcribe-podcasts.py social-retrieval.py test-social-retrieval.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
+          for f in transcribe-podcasts.py social-retrieval.py test-social-retrieval.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py podcast-health.py test-podcast-health.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
@@ -136,49 +147,36 @@ jobs:
       - name: Test score matching and pipeline safeguards
         run: |
           python /tmp/signal-pipeline/test-pipeline.py
+          python /tmp/signal-pipeline/test-podcast-health.py
           python /tmp/signal-pipeline/test-coverage-review.py
           python /tmp/signal-pipeline/test-signal-db.py
           python /tmp/signal-pipeline/test-transcript-retention.py
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
-      - name: Check archived recovery backlog before retrieval
-        id: recovery
-        run: |
-          python - <<'PY_RECOVERY'
-          import datetime as dt, importlib.util, json, os
-          from pathlib import Path
-          spec=importlib.util.spec_from_file_location("publisher","/tmp/signal-pipeline/publish-transcript.py")
-          p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
-          q=Path(".signal-private/publication-review.json")
-          queue=json.loads(q.read_text()) if q.exists() else {}
-          now=dt.datetime.now(p.UTC)
-          remaining=0
-          for f in Path(".signal-private/transcripts").glob("*.json"):
-              ep=p.normalize_episode(json.loads(f.read_text()))
-              if not p.registered_episode(ep) or not p.completed(ep) or not ep.get("date") or not p.review_window(ep["date"],now):continue
-              prior=queue.get(ep.get("guid"),{})
-              if p.needs_review(prior,ep.get("transcribedAt"),set(prior.get("autoVerifiedIds",[])),now):remaining+=1
-          print("Archived eligible episodes before retrieval:",remaining)
-          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pending="+str(remaining>0).lower()+"\n")
-          PY_RECOVERY
-      - name: Inventory all three feeds and select next audio chunk
-        if: github.event_name == 'schedule' && github.event.schedule != '17 12 * * *' && steps.recovery.outputs.pending == 'false'
-        run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
-      - name: Batch retrieve bounded publisher transcripts
-        if: github.event_name == 'schedule' && github.event.schedule != '17 12 * * *' && steps.recovery.outputs.pending == 'false'
-        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
-      - name: Retrieve publisher transcript or continue one episode on CPU
+      - name: Discover today's podcast episodes regardless of backlog
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover --fresh-only
+      - name: Check whether fresh work is due
+        id: fresh
+        run: python /tmp/signal-pipeline/podcast-health.py due
+      - name: Batch retrieve recent publisher transcripts
+        if: steps.fresh.outputs.due == 'true'
+        continue-on-error: true
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --fresh-only --max-publisher-items 8
+      - name: Prioritize completed transcripts before CPU work
+        id: ready
+        if: steps.fresh.outputs.due == 'true'
+        run: python /tmp/signal-pipeline/podcast-health.py due
+      - name: Retrieve publisher transcript or continue one recent episode on CPU
         timeout-minutes: 12
-        if: github.event_name == 'schedule' && github.event.schedule != '17 12 * * *' && steps.recovery.outputs.pending == 'false'
+        if: steps.fresh.outputs.due == 'true' && steps.ready.outputs.review_due != 'true'
         continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
             python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
-            python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_version())'
             python /tmp/signal-pipeline/transcribe-podcasts.py
           fi
       - name: Extract explicit declarations immediately and queue full review
-        if: success()
+        if: success() && (steps.fresh.outputs.due == 'true' || env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
         run: |
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
@@ -186,15 +184,15 @@ jobs:
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
         timeout-minutes: 3
-        if: success()
+        if: success() && (env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
         continue-on-error: true
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
       - name: Flag missing episode and game-date coverage
-        if: success()
+        if: success() && (env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
         continue-on-error: true
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
       - name: Persist normalized intelligence without a deployment
-        if: success()
+        if: success() && (steps.fresh.outputs.due == 'true' || env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
 
       - name: Preserve private queue, scores and transcripts
@@ -207,8 +205,14 @@ jobs:
               git push origin HEAD:refs/heads/signal-transcripts
             fi
           fi
+      - name: Publish current podcast coverage status
+        if: always() && !cancelled()
+        env:
+          SIGNAL_RUN_FAILED: ${{ failure() }}
+        run: python /tmp/signal-pipeline/podcast-health.py publish
       - name: Audit transcript retention eligibility without deletion
-        if: success()
+        if: success() && (env.SIGNAL_FRESH_ONLY == 'false' || github.event.schedule == '17 12 * * *')
         run: python /tmp/signal-pipeline/transcript-retention.py
+
 
 

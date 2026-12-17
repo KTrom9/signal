@@ -402,8 +402,8 @@ def retry_review(item,prior,now,reason):
  attempts=(int(prior.get("reviewAttempts",0)) if prior.get("candidateVersion")==RECOVERY_VERSION and prior.get("transcriptVersion")==item.get("transcriptVersion") else 0)+1
  item.update(reviewAttempts=attempts,lastReviewAttempt=now.isoformat(),retryReason=reason)
  fresh=item.get("date","")>=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
- minutes=min(360 if fresh else 1440,30*2**min(attempts-1,6))
- if retryable(item) and attempts<MAX_RETRIES:
+ minutes=30 if fresh else min(1440,30*2**min(attempts-1,6))
+ if retryable(item) and (fresh or attempts<MAX_RETRIES):
   item["retryAfter"]=(now+dt.timedelta(minutes=minutes)).isoformat()
   item["recoveryStatus"]="temporarily_blocked"
  elif retryable(item):
@@ -788,6 +788,9 @@ def main(root,transcript_root,queue_path):
  deadline=time.monotonic()+min(600,max(30,int(os.environ.get("SIGNAL_RECOVERY_SECONDS","480"))))
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
+ if os.environ.get("SIGNAL_FRESH_ONLY")=="true":
+  floor=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
+  episodes=[(path,ep) for path,ep in episodes if ep.get("date","")>=floor and ep.get("source") in SOURCES]
  today=now.astimezone(ET).date().isoformat()
  recent=(now.astimezone(ET).date()-dt.timedelta(days=2)).isoformat()
  def rank(pair):
@@ -1082,5 +1085,6 @@ def main(root,transcript_root,queue_path):
  print("RECOVERY",json.dumps({"status":"partial" if remaining else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 

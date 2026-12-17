@@ -47,14 +47,16 @@ export default async function handler(req,res){
  if(!url||!key)return res.status(503).json({error:'Database unavailable'});
  try{
   const opts={url,key};
-  const [picks,sources,episodes,registered]=await Promise.all([
+  const [picks,sources,episodes,registered,podcastHealth]=await Promise.all([
    readPages('signal_published_picks',{select:'*',order:'date.desc.nullslast,id.asc'},opts),
    readPages('sources',{select:'id,name,sport,url,status,note,enabled',order:'name.asc'},opts),
    readPages('episodes',{select:'id,guid,source_id,title,episode_date,published_at,url',published:'eq.true',order:'episode_date.desc.nullslast,id.asc'},opts),
-   readPages('signal_retrieval_sources',{select:'id,display_name,platform,handle,profile_url,enabled',enabled:'eq.true',order:'display_name.asc'},opts)
+   readPages('signal_retrieval_sources',{select:'id,display_name,platform,handle,profile_url,enabled',enabled:'eq.true',order:'display_name.asc'},opts),
+   readPages('signal_podcast_health',{select:'source,coverage_date,checked_at,feed_checked_at,status,message,episode_count,selection_count',order:'source.asc'},opts).catch(()=>[])
   ]);
   if(!picks.length||!sources.length)throw Error('Unexpected empty database');
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
-  return res.status(200).json(buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes));
+  return res.status(200).json({...buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes),podcastHealth});
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}
 }
+
