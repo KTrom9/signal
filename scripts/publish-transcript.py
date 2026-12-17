@@ -307,6 +307,8 @@ def declarations(episode):
  if episode.get("source") in SOURCES:
   found.extend(conversational_declarations(episode,rows))
   found.extend(named_pick_declarations(episode,rows))
+ if episode.get("registeredSource") is True and episode.get("sourcePlatform")=="Podcast":
+  found.extend(registered_podcast_declarations(episode,rows))
  found.extend(announced_list_declarations(episode))
  return found
 # A named official pick can be phrased as "A and B over X for our pick of the day".
@@ -328,6 +330,30 @@ def named_pick_declarations(episode,rows):
    # Only use an unambiguous league explicitly stated in nearby speech.
    leagues=title_sports(context)
    if len(leagues)==1:c["explicitSport"]=next(iter(leagues))
+   out.append(c)
+ return out
+
+# New shows use natural spoken wager declarations, not just the legacy
+# Daily Juice closing-card syntax. Keep exact original line and quotation.
+# Do not turn generic opinions, projections, conditional bets or recaps into picks.
+REGISTERED_WAGER=re.compile(r"^(?:(?:well|so|but|and|again|regardless|look|okay|now)[, ]+)*(?:i (?:bet|played|took|laid)|i(?:'m| am) (?:on|going to (?:take|play|lay|bet))|i(?:'ll| will) (?:take|play|lay|bet)|(?:my|our) (?:main|official|best) (?:play|bet|pick) is)\s+(?:the\s+)?",re.I)
+def registered_podcast_declarations(episode,rows):
+ title=episode.get("title","")
+ if re.search(r"\b(?:recap|reactions?|midseason awards)\b",title,re.I):return []
+ if not re.search(r"\b(?:bets?|picks?|betting|predictions?|preview)\b",title,re.I):return []
+ out=[]
+ for i,(stamp,original) in enumerate(rows):
+  raw=original.strip().replace("’","'")
+  cue=REGISTERED_WAGER.match(raw)
+  suffix=re.fullmatch(r"(.+?)\s+is what I(?:'m| am) taking[.!]?",raw,re.I)
+  if not (cue or suffix) or BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
+  if i>0 and RECAP_FRAME.search(rows[i-1][1]):continue
+  if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+  body=raw[cue.end():] if cue else suffix[1]
+  body=re.sub(r"\b(?:catching|getting)\s+(?=\d|[a-z])","plus ",body,flags=re.I)
+  # Reuse the existing explicit market parser, with no synthetic price or line.
+  for c in declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+body}]}):
+   c.update(quotation=original[:240],context=" ".join(x[1] for x in rows[max(0,i-4):i+2])[:1500],registeredWagerEvidence=True)
    out.append(c)
  return out
 
@@ -353,7 +379,8 @@ def queue_write(path,queue):
 def retryable(item):
  return bool(item.get("scheduleErrors"))
 
-def needs_review(prior,version,existing_ids,now):
+def needs_review(prior,version,existing_ids,now,registered_podcast=False):
+ if registered_podcast and prior.get("registeredPodcastRevision")!=2:return True
  if prior.get("candidateVersion")!=RECOVERY_VERSION or prior.get("transcriptVersion")!=version:return True
  if not prior.get("evaluationComplete") or not set(prior.get("autoVerifiedIds",[]))<=existing_ids:return True
  if prior.get("unresolvedCandidates") and prior.get("contextRevision")!=CONTEXT_REVISION:return True
@@ -650,11 +677,12 @@ def team_aliases(team):
  if full=="indianapoliscolts":names.add("indy")
  if full=="newyorkgiants":names.add("newyorkfootballgiants")
  if full=="pittsburghpanthers":names.update(("pitt","pit"))
+ if full=="kennesawstateowls":names.add("kennesaw")
  if full=="illinoisfightingillini":names.add("illini")
  if full in ("northcarolinastatewolfpack","ncstatewolfpack"):names.update(("ncstate","northcarolinastate","wolfpack"))
  return names
 def title_sports(title):
- patterns={"NFL":r"\bNFL\b|(?:Monday|Thursday|Sunday) Night Football","NCAAF":r"\b(?:NCAAF|CFB|college football|NCAA football|Army vs Navy)\b","NBA":r"\bNBA\b","NCAAB":r"\b(?:NCAAB|college basketball|NCAA basketball)\b","NHL":r"\bNHL\b","MLB":r"\bMLB\b|World Series"}
+ patterns={"NFL":r"\bNFL\b|(?:Monday|Thursday|Sunday) Night Football","NCAAF":r"\b(?:NCAAF|CFB|college football|NCAA football|Bowl Season Betting Preview|Army vs Navy)\b","NBA":r"\bNBA\b","NCAAB":r"\b(?:NCAAB|college basketball|NCAA basketball)\b","NHL":r"\bNHL\b","MLB":r"\bMLB\b|World Series"}
  return {sport for sport,pat in patterns.items() if re.search(pat,title,re.I)}
 def alias_in_text(team,text,minimum=4):
  # Match complete words, never a substring of another team or arbitrary token.
@@ -857,7 +885,7 @@ def main(root,transcript_root,queue_path):
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
   expected=announced_count(ep.get("title",""))
   previous_count=linked_count(data,guid)
-  if not needs_review(prior,version,existing_ids,now):
+  if not needs_review(prior,version,existing_ids,now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"):
    prior["activeBackfill"]=True
    continue
   repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
@@ -870,6 +898,7 @@ def main(root,transcript_root,queue_path):
   item["candidateVersion"]=RECOVERY_VERSION
   item["contextRevision"]=CONTEXT_REVISION
   item["attributionRevision"]=1
+  if ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast":item["registeredPodcastRevision"]=2
   item["autoVerifiedIds"]=[i for i in prior.get("autoVerifiedIds",[]) if i in existing_ids]
   item["reconciledIds"]=[i for i in prior.get("reconciledIds",[]) if i in existing_ids]
   item["expectedAnnouncedCount"]=expected
@@ -1000,6 +1029,8 @@ def main(root,transcript_root,queue_path):
    if not candidate_constraint:opts["matchupWindows"]=[]
    if c.get("announcedListEvidence"):
     opts.update(sameDay=True,requirePair=False,allowFuzzy=False)
+   if c.get("registeredWagerEvidence"):
+    opts.update(requirePair=True,allowFuzzy=False)
    if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
    if c.get("contestCardEvidence"):
@@ -1066,9 +1097,13 @@ def main(root,transcript_root,queue_path):
     call["type"]="Podcast matchup prediction"
    if ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast":
     speaker=verified_podcast_speaker(ep,c["seconds"])
-    if not speaker:
-     item.setdefault("unresolvedCandidates",[]).append(dict(c,candidateIndex=idx,reason="speaker_attribution_unverified"));continue
-    call["handicapper"]=speaker;call["provenance"]+="; named publisher speaker verified"
+    if speaker:
+     call["handicapper"]=speaker;call["provenance"]+="; named publisher speaker verified"
+    else:
+     # The original episode and explicit event/market are verified. Publish at
+     # show level, without claiming any named host made the selection.
+     call["handicapper"]=None
+     call["provenance"]+="; podcast-level selection, speaker not independently identified"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))
@@ -1130,10 +1165,11 @@ def main(root,transcript_root,queue_path):
  if changed or reconciled:write_snapshot(root,data)
  queue_write(queue_path,queue)
  ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
- remaining=sum(1 for _,ep in episodes if registered_episode(ep) and completed(ep) and ep.get("guid") and ep.get("date") and review_window(ep["date"],now) and needs_review(queue.get(ep["guid"],{}),ep.get("transcribedAt"),ids,now))
+ remaining=sum(1 for _,ep in episodes if registered_episode(ep) and completed(ep) and ep.get("guid") and ep.get("date") and review_window(ep["date"],now) and needs_review(queue.get(ep["guid"],{}),ep.get("transcribedAt"),ids,now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"))
  print("RECOVERY",json.dumps({"status":"partial" if remaining else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 
 

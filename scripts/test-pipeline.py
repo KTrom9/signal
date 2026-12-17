@@ -427,6 +427,28 @@ class RegisteredPodcastTests(unittest.TestCase):
    self.assertFalse(p.relevant_metadata("Interview about investing",""))
   finally:
    p.FEEDS.clear();p.FEEDS.update(old);p.REGISTERED.clear();p.REGISTERED.update(prior)
+ def test_registered_show_replays_and_publishes_without_inventing_speaker(self):
+  import tempfile,json
+  from unittest.mock import patch
+  q=module("publisher_registered_replay","publish-transcript.py")
+  now=q.iso("2026-12-16T18:00:00Z")
+  class Clock(q.dt.datetime):
+   @classmethod
+   def now(cls,tz=None):return now
+  ep={"source":"Test Podcast","registeredSource":True,"sourcePlatform":"Podcast","registeredHosts":["Test Host"],"title":"College football betting preview","date":"2026-12-16","guid":"new-show","publishedAt":"2026-12-16T06:00:00Z","transcribedAt":"2026-12-16T07:00:00Z","sourceUrl":"https://example.invalid/episode","model":"publisher transcript","complete":True,"segments":[{"start":1,"end":5,"text":"Texas State faces Western Michigan."},{"start":6,"end":9,"text":"I bet Texas State minus 8."},{"start":15,"end":18,"text":"I might play Western Michigan plus 13 if the quarterback sits."}]}
+  event={"id":"event","date":"2026-12-19T19:00:00Z","competitions":[{"status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Texas State Bobcats","location":"Texas State","name":"Bobcats"}},{"team":{"displayName":"Western Michigan Broncos","location":"Western Michigan","name":"Broncos"}}]}]}
+  self.assertEqual(len(q.declarations(ep)),1)
+  self.assertEqual(q.declarations(dict(ep,title="Game recap")),[])
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);t=root/"transcripts";t.mkdir();(t/"episode.json").write_text(json.dumps(ep))
+   data={"history":[],"pendingPicks":[],"episodes":[]};(root/"data.json").write_text(json.dumps(data));(root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   queue=root/"queue.json";queue.write_text(json.dumps({"new-show":{"candidateVersion":q.RECOVERY_VERSION,"transcriptVersion":ep["transcribedAt"],"evaluationComplete":True}}))
+   with patch.object(q.dt,"datetime",Clock),patch.object(q,"schedule",lambda sport,day:([event],"https://example.invalid/schedule")):
+    q.main(root,t,queue)
+    calls=json.loads((root/"data.json").read_text())["pendingPicks"]
+    self.assertEqual(len(calls),1);self.assertIsNone(calls[0]["handicapper"]);self.assertEqual(calls[0]["line"],-8)
+    q.main(root,t,queue)
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
  def test_attribution_requires_named_publisher_speaker(self):
   q=module("publisher_registered","publish-transcript.py")
   ep={"model":"publisher transcript","registeredHosts":["Test Host"],"segments":[{"start":0,"end":20,"speaker":"Test Host"}]}
@@ -444,6 +466,7 @@ class RegisteredPodcastTests(unittest.TestCase):
   self.assertEqual(q.verified_podcast_speaker(ep,200),"Test Host")
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),200))
 if __name__=="__main__":unittest.main()
+
 
 
 

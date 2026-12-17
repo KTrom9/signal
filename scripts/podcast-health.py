@@ -10,13 +10,13 @@ def module(name,file):
 p=module("podcast","transcribe-podcasts.py")
 reviewer=module("reviewer","publish-transcript.py")
 db=module("db","signal-db.py")
-def review_due(inventory,queue,now,root=BASE/"transcripts"):
+def review_due(inventory,queue,now,root=BASE/"transcripts",fresh_only=True):
  for ep in inventory.get("episodes",{}).values():
-  if ep.get("source") not in p.FEEDS or not p.fresh_row(ep,now):continue
+  if ep.get("source") not in p.FEEDS or not (p.fresh_row(ep,now) if fresh_only else p.in_window(ep,now)):continue
   raw=p.load(root/(ep["id"]+".json"),{})
   if not reviewer.completed(raw):continue
   prior=queue.get(ep.get("guid"),{})
-  if reviewer.needs_review(prior,raw.get("transcribedAt"),set(prior.get("autoVerifiedIds",[])),now):return True
+  if reviewer.needs_review(prior,raw.get("transcribedAt"),set(prior.get("autoVerifiedIds",[])),now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"):return True
  return False
 def due(inventory,queue,now,root=BASE/"transcripts"):
  return pathlib.Path("/tmp/signal-candidate.json").exists() or review_due(inventory,queue,now,root)
@@ -71,7 +71,7 @@ def main():
  inv=p.load(BASE/"inventory.json",{"episodes":{},"sources":{}})
  queue=p.load(BASE/"publication-review.json",{})
  if sys.argv[1]=="due":
-  with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("due="+str(due(inv,queue,now)).lower()+"\nreview_due="+str(review_due(inv,queue,now)).lower()+"\n")
+  with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("due="+str(due(inv,queue,now)).lower()+"\nreview_due="+str(review_due(inv,queue,now)).lower()+"\narchived_review_due="+str(review_due(inv,queue,now,fresh_only=False)).lower()+"\n")
  elif sys.argv[1]=="publish":
   day=now.astimezone(ET).date().isoformat()
   picks=db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid","date":"eq."+day,"limit":1000})
@@ -85,3 +85,4 @@ def main():
     db.get_json("signal_retrieval_sources",{"display_name":"eq."+row["source"],"platform":"eq.Podcast"},patch,method="PATCH")
   print("Updated today's podcast coverage for all monitored feeds.")
 if __name__=="__main__":main()
+

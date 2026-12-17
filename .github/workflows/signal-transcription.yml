@@ -160,7 +160,7 @@ jobs:
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --fresh-only --max-publisher-items 8
       - name: Recover bounded historical publisher batch only when current work is clear
-        if: ${{ steps.fresh.outputs.due != 'true' }}
+        if: ${{ steps.fresh.outputs.due != 'true' && steps.fresh.outputs.archived_review_due != 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
       - name: Prioritize completed transcripts before CPU work
@@ -215,6 +215,7 @@ jobs:
       - name: Audit transcript retention eligibility without deletion
         if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
         run: python /tmp/signal-pipeline/transcript-retention.py
+
 
 
 
