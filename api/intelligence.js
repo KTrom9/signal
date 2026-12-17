@@ -31,19 +31,30 @@ export function buildIntelligence(picks,sources,episodes){
  const dates=picks.map(p=>p.updatedAt).filter(d=>Number.isFinite(Date.parse(d))).sort();
  return {asOf:dates.at(-1)||new Date(0).toISOString(),dataSource:'supabase',history,pendingPicks,sources,episodes:current,episodeArchive};
 }
+export function mergeRegisteredSources(sources,registered){
+ const names=new Set(sources.map(s=>s.name.toLowerCase()));
+ const additions=[];
+ for(const source of registered){
+  if(typeof source.name!=='string')continue;
+  const key=source.name.toLowerCase();if(names.has(key))continue;names.add(key);
+  additions.push({id:source.id,name:source.name,sport:'Multi-sport',url:source.profile_url,status:'Registered public source',note:'',enabled:source.enabled,platform:source.platform,handle:source.handle,kind:source.id.startsWith('person:')?'person':'source'});
+ }
+ return [...sources,...additions];
+}
 export default async function handler(req,res){
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  const url=process.env.SIGNAL_SUPABASE_URL,key=process.env.SIGNAL_SUPABASE_PUBLISHABLE_KEY;
  if(!url||!key)return res.status(503).json({error:'Database unavailable'});
  try{
   const opts={url,key};
-  const [picks,sources,episodes]=await Promise.all([
+  const [picks,sources,episodes,registered]=await Promise.all([
    readPages('signal_published_picks',{select:'*',order:'date.desc.nullslast,id.asc'},opts),
    readPages('sources',{select:'id,name,sport,url,status,note,enabled',order:'name.asc'},opts),
-   readPages('episodes',{select:'id,guid,source_id,title,episode_date,published_at,url',published:'eq.true',order:'episode_date.desc.nullslast,id.asc'},opts)
+   readPages('episodes',{select:'id,guid,source_id,title,episode_date,published_at,url',published:'eq.true',order:'episode_date.desc.nullslast,id.asc'},opts),
+   readPages('signal_retrieval_sources',{select:'id,display_name,platform,handle,profile_url,enabled',enabled:'eq.true',order:'display_name.asc'},opts)
   ]);
   if(!picks.length||!sources.length)throw Error('Unexpected empty database');
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
-  return res.status(200).json(buildIntelligence(picks,sources,episodes));
+  return res.status(200).json(buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes));
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}
 }

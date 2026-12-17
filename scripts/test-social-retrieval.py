@@ -108,6 +108,17 @@ class SocialRetrievalTests(unittest.TestCase):
             social.registered_source({**self.source, "handle": "other_handle"})
         self.assertIs(social.registered_source(self.source), self.source)
 
+    def test_explicit_profile_access_denial_does_not_trigger_browser_fallback(self):
+        error = social.urllib.error.HTTPError(
+            "https://x.com/LucilleBurdge", 403, "Forbidden", {}, None
+        )
+        with patch.object(social, "safe_https_get", side_effect=error), patch.object(
+            social, "browser_discover_x_profile"
+        ) as browser:
+            with self.assertRaisesRegex(RuntimeError, "HTTP 403.*browser fallback not attempted"):
+                social.discover_x_profile(self.source)
+        browser.assert_not_called()
+
     def test_retry_uses_bounded_exponential_backoff(self):
         now = dt.datetime(2026, 12, 17, tzinfo=dt.timezone.utc)
         queue = {}

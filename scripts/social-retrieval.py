@@ -600,6 +600,11 @@ def discover_x_profile(source):
         raw, _, _ = safe_https_get(url, {"x.com"}, limit=MAX_PAGE_BYTES)
         text = raw.decode("utf-8", "replace")
     except Exception as lightweight_error:
+        if isinstance(lightweight_error, urllib.error.HTTPError) and 400 <= lightweight_error.code < 500:
+            raise RuntimeError(
+                f"public X profile request rejected (HTTP {lightweight_error.code}); "
+                "browser fallback not attempted"
+            ) from None
         try:
             return browser_discover_x_profile(source)
         except Exception as browser_error:

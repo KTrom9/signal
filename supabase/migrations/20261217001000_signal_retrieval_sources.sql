@@ -27,6 +27,12 @@ create unique index if not exists signal_retrieval_sources_platform_handle
 alter table public.signal_retrieval_sources enable row level security;
 revoke all on public.signal_retrieval_sources from public, anon, authenticated;
 grant select, insert, update on public.signal_retrieval_sources to service_role;
+grant select (id, display_name, platform, handle, profile_url, enabled)
+  on public.signal_retrieval_sources to anon, authenticated;
+drop policy if exists signal_retrieval_sources_public_enabled on public.signal_retrieval_sources;
+create policy signal_retrieval_sources_public_enabled
+  on public.signal_retrieval_sources for select to anon, authenticated
+  using (enabled);
 
 insert into public.signal_retrieval_sources
   (id, display_name, platform, handle, profile_url, enabled, config)
