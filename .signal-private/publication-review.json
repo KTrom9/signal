@@ -28537,5 +28537,53 @@
     ],
     "linkedSelectionCount": 1,
     "recoveryStatus": "classified"
+  },
+  "r2DNcxwbKQ9P4CwIQ4JYcbGYmcyvMQa6": {
+    "source": "You Better You Bet",
+    "date": "2026-12-17",
+    "title": "Best Bets For TNF",
+    "transcriptId": "0d89c160af7a1e7a167dbed3",
+    "transcriptVersion": "2026-12-17T18:59:32.616298+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T18:59:34.636350+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 41,
+        "endIndex": 51,
+        "cueIndexes": [
+          44,
+          45,
+          46,
+          47
+        ],
+        "startSeconds": 134.88,
+        "endSeconds": 182.94,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 1,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
   }
 }
