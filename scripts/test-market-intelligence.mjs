@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {normalizeSharp,sharpRequest,matchQuotes,activePicks,allowedSlot,slotPath,visibleQuotes,priorSlotTimes,privateComparisons,readActivePublishedPicks,visibleObservations} from '../lib/market-intelligence.js';
+import {normalizeSharp,sharpRequest,matchQuotes,activePicks,allowedSlot,slotPath,visibleQuotes,priorSlotTimes,privateComparisons,readActivePublishedPicks,visibleObservations,readLatestSnapshot,snapshotAvailability} from '../lib/market-intelligence.js';
 const now=Date.parse('2026-12-15T19:00:00Z');
 const row={sportsbook:'draftkings',league:'nfl',event_id:'e1',home_team:'BUF Bills',away_team:'CHI Bears',home:{name:'Buffalo Bills'},away:{name:'Chicago Bears'},market_type:'point_spread',selection:'BUF Bills',selection_type:'home',line:-3,odds_american:-110,is_live:false,is_main_line:true,event_start_time:'2026-12-15T22:00:00Z',timestamp:'2026-12-15T18:59:00Z'};
 const pick={id:'p',sport:'NFL',market:'spreads',team:'Buffalo Bills',opponent:'Chicago Bears',line:-2.5,startTime:row.event_start_time,status:'pending'};
@@ -7,10 +7,10 @@ test('documented rows, canonical side and price',()=>{const [q]=normalizeSharp([
 test('reject live, suspended, alternate, stale and unsupported market',()=>{for(const x of [{is_live:true},{is_active:false},{is_main_line:false},{is_alternate_line:true},{timestamp:'2026-12-15T16:00:00Z'},{event_start_time:'2026-12-14T00:00:00Z'},{odds_american:null},{sportsbook:'pinnacle'},{market_type:'unknown'}])assert.equal(normalizeSharp([{...row,...x}],now).length,0)});
 test('both books, cursor, and no key in URL',()=>{const u=sharpRequest('NBA,NFL','draftkings,fanduel',200,'next');assert.equal(u.searchParams.get('league'),'nba,nfl');assert.equal(u.searchParams.get('cursor'),'next');assert.equal(u.searchParams.get('is_main_line'),'true');assert.throws(()=>sharpRequest('NBA','pinnacle'));assert.equal(u.searchParams.has('api_key'),false)});
 test('no cross-event, cross-market, wrong direction, or conflicting main quote',()=>{const [q]=normalizeSharp([row],now);for(const p of [{...pick,sport:'NBA'},{...pick,opponent:'Detroit Lions'},{...pick,startTime:'2026-12-16T22:00:00Z'},{...pick,market:'totals'}])assert.equal(matchQuotes([p],[q]).length,0);assert.equal(matchQuotes([pick],[q,{...q,price:-105}]).length,0)});
-test('slot budget and deterministic private archive',()=>{const day=Date.parse('2026-12-15T00:00:00Z');assert.equal(Array.from({length:48},(_,i)=>day+i*1800000).filter(allowedSlot).length,24);assert.equal(slotPath(day),slotPath(day+60000));assert.notEqual(slotPath(day),slotPath(day+1800000))});
+test('slot budget and deterministic private archive',()=>{const day=Date.parse('2026-12-15T00:00:00Z');assert.equal(Array.from({length:48},(_,i)=>day+i*1800000).filter(allowedSlot).length,24);assert.equal(slotPath(day),slotPath(day+60000));assert.equal(slotPath(day),slotPath(day+1800000));assert.notEqual(slotPath(day),slotPath(day+3600000));assert(Array.from({length:24},(_,i)=>day+i*3600000+900000).every(allowedSlot))});
 test('current display excludes started, stale and non-Sharp quotes',()=>{const quotes=matchQuotes([pick],normalizeSharp([row],now));assert.equal(visibleQuotes({status:'available',fetchedAt:new Date(now).toISOString(),quotes},now).length,1);assert.equal(visibleQuotes({status:'available',fetchedAt:new Date(now-7200000).toISOString(),quotes},now).length,0);assert.equal(activePicks({pendingPicks:[pick],history:[{id:'p'}]},now).length,0)});
 
-test('prior lookups bounded and honor allowed slots',()=>{const at=Date.parse('2026-12-15T17:05Z'),slots=priorSlotTimes(at);assert.equal(slots.length,3);assert(slots.every(x=>x<at&&allowedSlot(x)));assert.equal(new Date(slots[0]).getUTCHours(),11)});
+test('prior lookups bounded and honor allowed slots',()=>{const at=Date.parse('2026-12-15T17:05Z'),slots=priorSlotTimes(at);assert.equal(slots.length,3);assert(slots.every(x=>x<at&&allowedSlot(x)));assert.equal(new Date(slots[0]).getUTCHours(),16)});
 test('private linked history, signed point movement and missing original price',()=>{
  const oldAt=now-1800000,oldQ={...row,timestamp:new Date(oldAt-1000).toISOString(),line:-2.5};
  const old={status:'available',provider:'SharpAPI',fetchedAt:new Date(oldAt).toISOString(),quotes:matchQuotes([pick],normalizeSharp([oldQ],oldAt))};
@@ -48,4 +48,23 @@ test('public history contains only real, matched pregame observations, no privat
  const publicHistory=visibleObservations(snap,now);assert.equal(publicHistory.length,1);assert.deepEqual(publicHistory[0].points.map(x=>x.line),[-2.5,-3]);assert.equal(publicHistory[0].eventId,'e1');assert.equal(publicHistory[0].clv,undefined);assert.equal(publicHistory[0].originalPodcast,undefined);
  assert.deepEqual(visibleObservations({...snap,privateComparisons:[{...snap.privateComparisons[0],eventId:'another-event'}]},now),[]);
  assert.deepEqual(visibleObservations(snap,now+7200000),[]);
+});
+
+test('exact league-scoped verified aliases, no cross-event guesses',()=>{
+ const [q]=normalizeSharp([{...row,home:null,away:null}],now);
+ assert.equal(matchQuotes([pick],[q]).length,1);
+ assert.equal(matchQuotes([{...pick,team:'BUF',opponent:'Bears'}],[q]).length,1);
+ assert.equal(matchQuotes([{...pick,team:'Chicago',opponent:'Buffalo'}],[q]).length,0);
+ assert.equal(matchQuotes([pick],[q,{...q,eventId:'e2',bookmaker:'fanduel'}]).length,0);
+});
+test('last successful snapshot survives failed storage read and reservation',async()=>{
+ const old=now-3*3600000,snapshot={status:'available',provider:'SharpAPI',fetchedAt:new Date(old).toISOString(),quotes:[]};
+ const paths=[];
+ const read=async path=>{paths.push(path);if(path===slotPath(now))throw Error('temporary');if(path===slotPath(old))return snapshot;return {status:'reserved'}};
+ assert.deepEqual(await readLatestSnapshot(read,now),snapshot);
+ assert.equal(paths.length,4);
+ assert.equal(snapshotAvailability(snapshot,now),'stale');
+ assert.equal(snapshotAvailability(null,now),'unavailable');
+ assert.equal(snapshotAvailability({...snapshot,fetchedAt:new Date(now).toISOString()},now),'fresh');
+ assert.equal(visibleQuotes(snapshot,now).length,0);
 });

@@ -616,7 +616,7 @@ function market(pick=null,books=null){
  const rows=matched.filter(x=>f==='All markets'||x.market===f);
  $('splits').innerHTML=rows.length?rows.map(x=>'<div class="signal-split-row"><small>'+e(x.game)+' · '+e(x.market)+' · '+e(x.start)+'</small><div class="row"><b>'+e(x.selection)+'</b><b>'+e(Number.isFinite(x.price)?line(x.price):null)+'</b></div><div class="signal-split-label"><span>Handle</span><b>'+x.handle+'%</b></div><div class="signal-proportion" role="img" aria-label="Handle '+x.handle+' percent"><i style="width:'+x.handle+'%;background:#39D98A"></i></div><div class="signal-split-label"><span>Tickets</span><b>'+x.tickets+'%</b></div><div class="signal-proportion" role="img" aria-label="Tickets '+x.tickets+' percent"><i style="width:'+x.tickets+'%;background:#D4AF37"></i></div><small>Handle − tickets: '+e(plus(x.handle-x.tickets))+' pp</small></div>').join(''):'<p class="signal-market-empty">'+(matched.length?'No verified splits in this market.':'Archived and unmatched split snapshots are not shown.')+'</p>';}
 function live(){const threshold=+$('threshold').value;const rows=d.live.filter(x=>x.verified===true&&x.sourceUrl&&x.oddsSource==='Pinnacle'&&Number.isFinite(x.probability)&&Number.isFinite(x.price)&&x.price!==0&&x.probability>=0&&x.probability<=1&&x.startTime&&Date.parse(x.startTime)>Date.now()&&x.oddsTime&&Date.now()-Date.parse(x.oddsTime)>=0&&Date.now()-Date.parse(x.oddsTime)<3600000&&(!$('avoid').checked||(Number.isFinite(x.publicTickets)&&x.publicTickets<threshold))&&(!$('dogs').checked||!(x.market==='Spread'&&x.line>0))).map(x=>({...x,ev:x.probability*(x.price>0?1+x.price/100:1+100/Math.abs(x.price))-1})).filter(x=>x.ev>0).sort((a,b)=>b.ev-a.ev);$('signalQualifiedCount').textContent=rows.length?rows.length+" verified":"No qualifying plays";$('live').innerHTML=rows.length?rows.map(x=>`<div class="source"><div class="row"><b>${e(x.selection)}</b><span class="gold">${plus(x.ev*100)}% estimated EV</span></div><p>${e(x.reason)}</p><small>Pinnacle ${line(x.price)} · ${e(x.oddsTime)}</small> · <a href="${e(x.sourceUrl)}">Evidence ↗</a></div>`).join(''):'<p class="signal-market-empty">No qualifying plays right now.</p>'}
-let quotes=[];let marketObservations=[];let pinStamp=null;
+let quotes=[];let marketObservations=[];let pinStamp=null;let marketAvailability="unavailable";
 function validCurrentQuote(q){return q&&q.provider==='SharpAPI'&&['draftkings','fanduel'].includes(q.bookmaker)&&Number.isFinite(q.price)&&Math.abs(q.price)>=100&&Date.parse(q.start)>Date.now()&&Date.now()-Date.parse(q.updated)>=0&&Date.now()-Date.parse(q.updated)<3600000}
 function currentBookQuotes(c){
  return ['draftkings','fanduel'].map(book=>quotes.find(q=>q.pickId===c.id&&q.bookmaker===book&&validCurrentQuote(q))).filter(Boolean);
@@ -712,12 +712,34 @@ function boardMarket(c){
  return /moneyline|money line|h2h/.test(m)?"moneyline":/total/.test(m)?"total":/spread|puck line|run line/.test(m)?"spread":"other";
 }
 function boardMarketLabel(c){return boardMarket(c)==="moneyline"?"Moneyline":boardMarket(c)==="total"?"Total":boardMarket(c)==="spread"?"Spread":c.market||"Other market"}
-function boardPrice(q){return q?(q.line==null?"":line(q.line)+" · ")+line(q.price):"No fresh quote"}
+function boardPrice(q){return q?(q.line==null?"":line(q.line)+" · ")+line(q.price):marketAvailability==="stale"?"Stale · no current quote":"No fresh quote"}
+function marketEventGroups(entries){
+ const groups=new Map();
+ const team=(sport,name)=>globalThis.SignalUIIcons?.team(sport,name)?.id||String(name||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ for(const entry of entries){
+  const c=entry.c,at=Date.parse(c.startTime),a=team(c.sport,c.team),b=team(c.sport,c.opponent);
+  const event=c.sport&&a&&b&&a!==b&&Number.isFinite(at)?JSON.stringify([c.sport,...[a,b].sort(),at]):"unknown:"+c.id;
+  if(!groups.has(event))groups.set(event,[]);
+  groups.get(event).push(entry);
+ }
+ return [...groups.values()];
+}
 function renderPriceBoard(entries,selected){
- const rows=entries;
- $("signalBoardRows").innerHTML=rows.length?rows.map(({c})=>{
-  const quotes=currentBookQuotes(c),original=reportedOdds(c),date=c.startTime&&Number.isFinite(Date.parse(c.startTime))?new Date(c.startTime).toLocaleString("en-US",{timeZone:"America/Detroit",weekday:"short",hour:"numeric",minute:"2-digit"})+" ET":"Start time unavailable";
-  return '<button class="signal-board-row" type="button" data-board-pick="'+e(c.id)+'" aria-pressed="'+(selected===c.id)+'"><strong>'+e(c.selection)+'</strong><small>'+e([c.source,boardMarketLabel(c),date].join(" · "))+'</small><small>Reported odds: '+e(original||"Not announced")+'</small><div class="signal-board-prices">'+["draftkings","fanduel"].map(book=>'<span>'+e(book==="draftkings"?"DraftKings":"FanDuel")+'<b>'+e(boardPrice(quotes.find(q=>q.bookmaker===book)))+'</b></span>').join("")+'</div></button>';
+ const groups=marketEventGroups(entries);
+ $("signalBoardRows").innerHTML=groups.length?groups.map(group=>{
+  const selections=new Map();
+  for(const entry of group){
+   const c=entry.c,side=boardMarket(c)==="total"?String(c.direction||""):globalThis.SignalUIIcons?.team(c.sport,c.team)?.id||String(c.team||"").toLowerCase();
+   const key=JSON.stringify([boardMarket(c),side,c.line??null,boardMarket(c)==="other"?c.selection:null]);
+   if(!selections.has(key))selections.set(key,[]);
+   selections.get(key).push(entry);
+  }
+  return '<div class="signal-event-group" style="border:1px solid #353d49;border-radius:12px;margin-bottom:8px;padding:4px"><small>'+e([group[0].c.team,group[0].c.opponent].filter(Boolean).join(" vs "))+'</small>'+[...selections.values()].map(items=>{
+   const {c}=items.find(x=>x.c.id===selected)||items.find(x=>currentBookQuotes(x.c).length)||items[0];
+   const sources=[...new Set(items.map(x=>[x.c.source,x.c.handicapper].filter(Boolean).join(" · ")))].join("; ");
+  const quotes=currentBookQuotes(c),original=items.length===1?reportedOdds(c):items.map(({c:p})=>p.source+(p.handicapper?" / "+p.handicapper:"")+": "+(reportedOdds(p)||"Not announced")).join("; "),date=c.startTime&&Number.isFinite(Date.parse(c.startTime))?new Date(c.startTime).toLocaleString("en-US",{timeZone:"America/Detroit",weekday:"short",hour:"numeric",minute:"2-digit"})+" ET":"Start time unavailable";
+  return '<button class="signal-board-row" type="button" data-board-pick="'+e(c.id)+'" aria-pressed="'+(selected===c.id)+'"><strong>'+e(c.selection)+'</strong><small>'+e([sources,boardMarketLabel(c),date].join(" · "))+'</small><small>Reported odds: '+e(original||"Not announced")+'</small><div class="signal-board-prices">'+["draftkings","fanduel"].map(book=>'<span>'+e(book==="draftkings"?"DraftKings":"FanDuel")+'<b>'+e(boardPrice(quotes.find(q=>q.bookmaker===book)))+'</b></span>').join("")+'</div></button>';
+  }).join("")+"</div>";
  }).join(""):'<p class="signal-market-empty">No verified active selections in this market.</p>';
 }
 let lineBook="",marketSegment="all";
@@ -730,8 +752,8 @@ function referenceMarket(){
  const entries=allEntries.filter(x=>marketSegment==="all"||trackedMarket(x.c)===marketSegment).sort((a,b)=>currentBookQuotes(b.c).length-currentBookQuotes(a.c).length);
  const signature=entries.map(x=>x.c.id+"|"+x.c.selection).join("\n");
  if(root.dataset.signature!==signature){root.dataset.signature=signature;root.innerHTML=entries.map(({c})=>'<option value="'+e(c.id)+'">'+e(c.selection)+' · '+e(c.sport||c.source)+'</option>').join("");if(entries.some(x=>x.c.id===old))root.value=old}
- const entry=entries.find(x=>x.c.id===root.value),c=entry?.c,rows=c?currentBookQuotes(c):[],covered=entries.filter(({c})=>currentBookQuotes(c).length);
- $("marketOverview").innerHTML=signalKeyMetrics([["Tracked picks",String(entries.length)],["With fresh odds",String(covered.length)],["Current prices",String(covered.reduce((n,{c})=>n+currentBookQuotes(c).length,0))]]);
+ const entry=entries.find(x=>x.c.id===root.value),c=entry?.c,rows=c?currentBookQuotes(c):[],covered=marketEventGroups(entries).filter(group=>group.some(({c})=>currentBookQuotes(c).length)),uniqueQuotes=new Set(entries.flatMap(({c})=>currentBookQuotes(c)).map(q=>JSON.stringify([q.eventId,q.bookmaker,q.market,q.team,q.line,q.price])));
+ $("marketOverview").innerHTML=signalKeyMetrics([["Tracked events",String(marketEventGroups(entries).length)],["With fresh odds",String(covered.length)],["Current prices",String(uniqueQuotes.size)]]);
  renderPriceBoard(entries,root.value);
  $("referenceMarketMatchup").hidden=!c;
  if(c){const time=Number.isFinite(Date.parse(c.startTime||""))?new Date(c.startTime).toLocaleString("en-US",{timeZone:"America/Detroit",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET":c.gameDate||"";
@@ -762,11 +784,11 @@ async function refreshOdds(){
   if(location.protocol==='file:')throw Error('Market snapshots are available on the hosted site.');
   const r=await fetch('/api/odds'),o=await r.json();
   if(!r.ok||!Array.isArray(o.quotes))throw Error('Market snapshot unavailable');
-  quotes=o.quotes.filter(validCurrentQuote);marketObservations=Array.isArray(o.observations)?o.observations:[];pinStamp=o.fetchedAt;
-  if(!pinStamp)status(o.status==='paused'?'Odds collection paused':'Odds pending');
-  else status(quotes.length+' prices · '+new Date(pinStamp).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET · Delayed'+(o.partial?' · Partial coverage':''));
+  quotes=o.quotes.filter(validCurrentQuote);marketObservations=Array.isArray(o.observations)?o.observations:[];pinStamp=o.fetchedAt;marketAvailability=o.status==="fresh"&&o.quotes.length&&!quotes.length?"stale":o.status;
+  if(!pinStamp)status(o.collectionEnabled===false?'Collection paused · unavailable':'Data unavailable');
+  else status((marketAvailability==='stale'?'Stale · last successful snapshot':marketAvailability==='fresh'?'Fresh snapshot · '+quotes.length+' current prices':'Data unavailable')+' · '+new Date(pinStamp).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET · Delayed'+(o.partial?' · Partial coverage':''));
   showQuotes();
- }catch(err){quotes=[];marketObservations=[];status('Odds temporarily unavailable');showQuotes()}
+ }catch(err){quotes=[];marketObservations=[];marketAvailability=pinStamp?'stale':'unavailable';status(pinStamp?'Refresh failed · last snapshot '+new Date(pinStamp).toLocaleString('en-US',{timeZone:'America/Detroit'})+' ET':'Data unavailable');showQuotes()}
  finally{btn.disabled=false;$('marketrefresh').disabled=false}
 }
 $('refreshodds').onclick=refreshOdds;$('marketrefresh').onclick=refreshOdds;

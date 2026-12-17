@@ -12,3 +12,10 @@
 
 # 60-day reconciliation scope
 - Active rolling window is 60 Eastern calendar days (October 17–December 15, 2026 at rollout). Preserve all older inventory, transcripts and results. All retrieval paths enforce the window, including saved candidates. New releases first; original 30-day backlog next; dedicated weekly picks prioritized within each tier. Broad conversational cue windows are private review leads, not automatic publication. Review 5–10 complete episodes per research cycle where evidence and verification permit; consolidate historical results and retain unresolved calls. No schedule increase, odds changes or paid services.
+
+# Hourly reliability repair
+- A single hourly UTC Vercel Schedule dispatches within the existing 15-minute Hobby jitter window. One reservation per hour and at most 24 attempts/day; existing free account, authentication, and rate reserve gates remain. The existing private archive namespace is retained (hourly slots reuse the original even-numbered paths).
+- Provider page envelopes and cursor chains fail closed on malformed data, repeated cursors, incomplete pagination, or budget exhaustion. No failure overwrites an earlier available snapshot. Diagnostic counts record provider rows, validated rows, matched quotes, eligible selections and pages.
+- The read API looks back six hourly slots, beyond the previous two half-hour slots. It reports fresh/stale/unavailable and last successful timestamp; stale quotes are not represented as current prices. Older private snapshots remain stored without modification. Browser refresh never invokes the provider.
+- Matching reuses the existing league-specific canonical team identities and aliases; raw exact-name fallback and timestamp tolerance remain conservative, and ambiguous event IDs are rejected. Market grouping preserves the original published IDs and all source attribution while consolidating duplicate display rows; no Supabase schema/data mutation.
+- These changes require a verified first scheduled collection to certify live credentials and provider coverage.

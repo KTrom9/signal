@@ -135,6 +135,7 @@ jobs:
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
           mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts /tmp/signal-market/api
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
+          git show "${GITHUB_SHA}:lib/ui-icons.js" > /tmp/signal-market/lib/ui-icons.js
           git show "${GITHUB_SHA}:api/intelligence.js" > /tmp/signal-market/api/intelligence.js
           git show "${GITHUB_SHA}:scripts/test-market-intelligence.mjs" > /tmp/signal-market/scripts/test-market-intelligence.mjs
           git show "${GITHUB_SHA}:package.json" > /tmp/signal-market/package.json

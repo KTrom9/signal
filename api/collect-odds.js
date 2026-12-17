@@ -1,4 +1,5 @@
 import {put,get} from '@vercel/blob';
+import {collectProvider} from '../lib/provider-collection.js';
 import {timingSafeEqual} from 'node:crypto';
 import {readActivePublishedPicks,allowedSlot,slotPath,normalizeSharp,sharpRequest,matchQuotes,priorSlotTimes,privateComparisons} from '../lib/market-intelligence.js';
 const opts={access:'private',addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60};
@@ -19,35 +20,24 @@ export default async function handler(req,res){
  let picks;
  try{picks=await readActivePublishedPicks({url:process.env.SIGNAL_SUPABASE_URL,key:process.env.SIGNAL_SUPABASE_PUBLISHABLE_KEY},now)}
  catch{return res.status(503).json({status:'unavailable',reason:'Published selections unavailable; no provider calls made'})}
- if(!picks.length)return res.status(200).json({status:'skipped',reason:'No eligible published pending selections'});
+ if(!picks.length){console.info('Signal market collection skipped: no eligible published selections');return res.status(200).json({status:'skipped',reason:'No eligible published pending selections'});}
  const path=slotPath(now);
  let reservation;
  try{reservation=await put(path,JSON.stringify({status:'reserved',startedAt:new Date(now).toISOString()}),{...opts,allowOverwrite:false});if(!reservation.etag)throw Error('conditional write unsupported');}
  catch{return res.status(409).json({status:'skipped',reason:'Slot already attempted or storage unavailable'});}
  try{
-  const key=process.env.SHARP_API_KEY,account=await request('https://api.sharpapi.io/api/v1/account',key),info=account.body.data;
-  if(info?.tier!=='free'||!info.features?.includes('odds')||!Number.isFinite(info.rate_limit?.requests_per_minute)||info.rate_limit.requests_per_minute<10)throw Error('free_plan_not_verified');
-  if(account.remaining!==null&&Number(account.remaining)<=2)throw Error('rate_limit_reserve');
-  const leagues=[...new Set(picks.map(p=>p.sport))].join(',');
-  let cursor=null,rows=[],partial=false;
-  for(let page=0;page<8;page++){
-   const {body,remaining}=await request(sharpRequest(leagues,'draftkings,fanduel',200,cursor),key);
-   if(!Array.isArray(body.data)||typeof body.pagination?.has_more!=='boolean')throw Error('unexpected_provider_schema');
-   rows.push(...body.data);
-   partial=body.pagination.has_more;
-   if(!partial)break;
-   const next=body.pagination.next_cursor;
-   if(!next||next===cursor||remaining!==null&&Number(remaining)<=2)break;
-   cursor=next;
-  }
-  const finished=Date.now(),quotes=matchQuotes(picks,normalizeSharp(rows,finished));
-  const snapshot={status:'available',provider:'SharpAPI',fetchedAt:new Date(finished).toISOString(),delaySeconds:60,partial,quotes};
+  const key=process.env.SHARP_API_KEY,leagues=[...new Set(picks.map(p=>p.sport))].join(',');
+  const {rows,pages}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:cursor=>sharpRequest(leagues,'draftkings,fanduel',200,cursor)});
+  const partial=false;
+  const finished=Date.now(),normalized=normalizeSharp(rows,finished),quotes=matchQuotes(picks,normalized);
+  if(rows.length&&!normalized.length)throw Error('no_valid_provider_rows');
+  const snapshot={status:'available',provider:'SharpAPI',fetchedAt:new Date(finished).toISOString(),delaySeconds:60,partial,diagnostics:{pages,providerRows:rows.length,validatedRows:normalized.length,matchedQuotes:quotes.length,eligiblePicks:picks.length},quotes};
   const previous=await Promise.all(priorSlotTimes(now).map(async at=>{
    try{const r=await get(slotPath(at),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;}catch{return null;}
   }));
   snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
-  console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(quotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
   await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:true,ifMatch:reservation.etag});
-  return res.status(200).json({status:'saved',count:quotes.length,fetchedAt:snapshot.fetchedAt,partial,provider:'SharpAPI',tier:'free'});
- }catch(err){console.warn('Signal SharpAPI collection blocked:',String(err.message).slice(0,100));return res.status(503).json({status:'unavailable',reason:'Free-tier validation, provider response or storage failed'});}
+  console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(quotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
+  return res.status(200).json({status:'saved',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial,provider:'SharpAPI',tier:'free'});
+ }catch(err){console.warn('Signal SharpAPI collection blocked',JSON.stringify({slot:path,reason:String(err.message).slice(0,100)}));return res.status(503).json({status:'unavailable',reason:'Free-tier validation, provider response or storage failed'});}
 }
