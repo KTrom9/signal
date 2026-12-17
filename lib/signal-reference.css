@@ -755,3 +755,28 @@ main .hero h1{font-size:clamp(27px,6.8vw,35px);font-weight:800;letter-spacing:-.
 .bottom-nav button.active:after{height:2px;background:#e8c66a}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #e8c66a;outline-offset:2px}
 @media(max-width:400px){#today .reference-source b{font-size:14px}#today .reference-card-actions{gap:1px}.signal-verified-label{font-size:8px;padding:3px 5px}#today .reference-pick .reference-head{gap:7px;padding-right:32px}#today .reference-pick .reference-body{padding:11px}#today .reference-selection h3{font-size:20px}}
+
+/* Native show-level list: a single overview per podcast, with individual controls on expansion. */
+#sources .signal-show-group{display:block;min-width:0}
+#sources .signal-show-summary{display:block;list-style:none;padding:13px 12px 10px;cursor:pointer;min-width:0}
+#sources .signal-show-summary::-webkit-details-marker{display:none}
+#sources .signal-show-head{display:flex;align-items:center;gap:11px;min-width:0}
+#sources .signal-show-avatars{display:flex;flex:none;align-items:center;isolation:isolate;padding-right:1px}
+#sources .signal-show-avatars .source-avatar{width:40px;height:40px;margin-left:-12px;border:2px solid #e8c66a;background:#171c24}
+#sources .signal-show-avatars .source-avatar:first-child{margin-left:0}
+#sources .signal-show-title{flex:1;min-width:0}
+#sources .signal-show-title strong,#sources .signal-show-title small{display:block;overflow-wrap:anywhere}
+#sources .signal-show-title strong{font-size:16px;font-weight:750;line-height:1.2}
+#sources .signal-show-title small{font-size:11px;color:var(--ref-sub);line-height:1.4;margin-top:2px}
+#sources .signal-show-title .signal-show-follow{color:var(--ref-gold);font-weight:650}
+#sources .signal-show-head>.signal-chevron{color:var(--ref-sub);font-size:23px;transition:transform .15s ease}
+#sources .signal-show-group[open] .signal-show-head>.signal-chevron{transform:rotate(90deg)}
+#sources .signal-show-metrics{padding:10px 0 6px;border-top:1px solid #303741;margin-top:10px}
+#sources .signal-show-metrics strong{font-size:20px}
+#sources .signal-show-people{border-top:1px solid #303741}
+#sources .signal-show-people>.source-person-compact{border:0!important;border-radius:0!important}
+#sources .signal-show-people>.source-person-compact+.source-person-compact{border-top:1px solid #303741!important}
+#sources .signal-show-summary .source-health-compact{margin-top:6px}
+@media(max-width:360px){#sources .signal-show-avatars .source-avatar{width:34px;height:34px}#sources .signal-show-head{gap:8px}#sources .signal-show-title strong{font-size:15px}}
+
+#today .signal-agreement{display:inline-flex;align-items:center;border:1px solid #3b4651;border-radius:6px;padding:4px 8px;color:#c5d0db;background:#17212a;font-size:11px;font-weight:650;margin:0 0 5px}

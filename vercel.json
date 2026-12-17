@@ -17,7 +17,8 @@
     "deploymentEnabled": {
       "signal-transcripts": false,
       "qa/supabase-live-integration": false,
-      "qa/personalized-sources": false
+      "qa/personalized-sources": false,
+      "qa/processing-recovery": false
     }
   },
   "functions": {

@@ -82,6 +82,34 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(d["episodeArchive"],[prior])
   self.assertFalse(self.q.merge(d,ep,[c],now))
 
+ def test_registered_source_uses_generic_extractor_and_duplicate_guard(self):
+  now=self.q.iso("2026-12-17T00:00:00Z")
+  ep={"source":"Lucy Burdge","sourcePlatform":"X","registeredSource":True,"personality":"Lucy Burdge","date":"2026-12-16","guid":"x-status:2133233218803351898","publishedAt":"2026-12-16T16:10:07Z","title":"Wednesday Bets","sourceUrl":"https://x.com/LucilleBurdge/status/2133233218803351898"}
+  declaration={"id":"stable-pick","source":"Lucy Burdge","date":ep["date"],"episodeGuid":ep["guid"],"sport":"NFL","market":"spreads","team":"Bills","opponent":"Jets","line":-2.5,"handicapper":"Lucy Burdge"}
+  data={"episodes":[],"history":[],"pendingPicks":[]}
+  self.assertTrue(self.q.registered_episode(ep))
+  self.assertTrue(self.q.merge(data,ep,[declaration,declaration],now))
+  self.assertEqual(len(data["pendingPicks"]),1)
+  self.assertEqual(data["pendingPicks"][0]["handicapper"],"Lucy Burdge")
+  self.assertFalse(self.q.merge(data,ep,[declaration],now))
+  self.assertFalse(self.q.registered_episode(dict(ep,registeredSource=False)))
+
+ def test_registered_explicit_sports_list_extracts_only_announced_lines(self):
+  ep={"source":"Lucy Burdge","sourcePlatform":"X","registeredSource":True,"date":"2026-12-16","guid":"x-status:2133233218803351898","publishedAt":"2026-12-16T16:10:07Z","title":"Wednesday Bets","complete":True,"segments":[
+   {"start":9.63,"text":"So time is of the essence because I'm melting here. I'm melting three NBA bets for today"},
+   {"start":15.03,"text":"And they are all from draft Kings as I'm partnered with"},
+   {"start":18.43,"text":"draft Kings the grizzlies"},
+   {"start":20.99,"text":"plus two and a half the pelicans plus six and a half and the pistons the Detroit Pistons minus five and"},
+   {"start":27.41,"text":"And half stay dry out there guys"},
+  ]}
+  rows=self.q.announced_list_declarations(ep)
+  self.assertEqual([(x["alias"].lower(),x["market"],x["line"],x["explicitSport"]) for x in rows],[
+   ("grizzlies","spreads",2.5,"NBA"),
+   ("pelicans","spreads",6.5,"NBA"),
+   ("detroit pistons","spreads",-5.5,"NBA"),
+  ])
+  self.assertTrue(all(x["announcedListEvidence"] for x in rows))
+
  def test_60_day_cutoff_and_retention(self):
   now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
   old={"source":"The Daily Juice","date":"2026-10-16","publishedAt":"2026-10-16T06:00:00+00:00"}
@@ -281,4 +309,131 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(g.next_scoreboard_day("2026-11-25"),"2026-11-26")
   self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
   self.assertIsNone(g.settle(dict(self.pick,gameDate="2026-12-16"),[self.event]))
+
+ def test_discovery_uses_alternate_when_primary_empty(self):
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  def fetch(source,url,now):
+   return [] if url.endswith("primary") else [{"id":"episode"}]
+  rows,url,errors=p.discover_feed("The Daily Juice","https://example.invalid/primary",now,{"The Daily Juice":["https://example.invalid/alternate"]},fetch)
+  self.assertEqual(rows,[{"id":"episode"}]);self.assertTrue(url.endswith("alternate"));self.assertEqual(len(errors),1)
+ def test_named_pick_and_deferred_recommendations(self):
+  ep={"source":"The Daily Juice","title":"Top 3 Bets for Today","complete":True,"segments":[
+   {"start":1,"text":"Today's NHL matchup is the Sharks and Golden Knights."},
+   {"start":3,"text":"Vegas and San Jose over six and a half here for our pick of the day."},
+   {"start":10,"text":"Three other bets will be posted on the Discord channel."}]}
+  c=self.q.declarations(ep)
+  self.assertEqual([(x["alias"],x["opponentAlias"],x["line"],x["market"]) for x in c],[("Vegas","San Jose",6.5,"totals")])
+  self.assertTrue(self.q.deferred_publication(ep))
+  for phrase in ("Vegas and San Jose over six and a half if the goalie starts for our pick of the day.","Vegas and San Jose over six and a half might be for our pick of the day."):
+   self.assertEqual(self.q.declarations(dict(ep,segments=[{"start":1,"text":phrase}])),[])
+ def test_recovery_terminal_and_bounded_retry(self):
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  item={"date":"2026-12-16","candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v"}
+  self.q.retry_review(item,{},now,"no_explicit_declarations")
+  self.assertNotIn("retryAfter",item)
+  item["scheduleErrors"]=[{"error":"offline"}]
+  self.q.retry_review(item,{},now,"schedule_unavailable")
+  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
+  terminal=dict(item,reviewAttempts=3)
+  item.pop("retryAfter")
+  self.q.retry_review(item,terminal,now,"still_pending")
+  self.assertEqual(item["recoveryStatus"],"temporarily_blocked")
+  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
+  item["date"]="2026-12-01";item.pop("retryAfter")
+  self.q.retry_review(item,terminal,now,"historical_limit")
+  self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
+  self.assertNotIn("retryAfter",item)
+ def test_reconcile_only_exact_source_date_url(self):
+  ep={"source":"The Daily Juice","date":"2026-12-16","guid":"g","sourceUrl":"https://example.invalid/episode"}
+  old={"source":ep["source"],"date":ep["date"],"sourceUrl":ep["sourceUrl"]}
+  self.assertFalse(self.q.reconcile(dict(old,sourceUrl="https://example.invalid/other"),ep))
+  self.assertTrue(self.q.reconcile(old,ep))
+  self.assertEqual(old["episodeGuid"],"g")
+  self.assertFalse(self.q.reconcile(old,dict(ep,guid="other")))
+ def test_reconcile_verified_legacy_mirror_only_when_unique(self):
+  ep={"source":"The Daily Juice","date":"2026-12-16","guid":"g","title":"Top 3 Bets for Wednesday NHL Predictions","sourceUrl":"https://publisher.test/top-3-bets-for-wednesday-nhl-predictions"}
+  old={"id":"legacy","source":ep["source"],"date":ep["date"],"sourceUrl":"https://aggregator.test/top-3-bets-for-wednesday-nhl-predictions-1"}
+  d={"history":[old]}
+  q={"g":{"candidateVersion":self.q.RECOVERY_VERSION,"evaluationComplete":True,"source":ep["source"],"date":ep["date"],"candidateDispositions":[{"disposition":"already_published","selectionIds":["legacy"]}]}}
+  self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep),(None,dict(ep,guid="another"))],q),0)
+  self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep)],q),1)
+  self.assertEqual(old["episodeGuid"],"g")
+  self.assertEqual(self.q.reconcile_reviewed(d,[(None,ep)],q),0)
+ def test_context_pair_and_opponent_after_line(self):
+  team={"displayName":"Denver Broncos","name":"Broncos"}
+  opponent={"displayName":"Carolina Panthers","name":"Panthers"}
+  c={"quotation":"I'm going against the professional money and take the Broncos laying 2.5 against the Panthers."}
+  self.assertTrue(self.q.opponent_compatible(c,opponent))
+  self.assertFalse(self.q.opponent_compatible(c,{"displayName":"Miami Dolphins","name":"Dolphins"}))
+  self.assertTrue(self.q.contextual_pair({"matchupWindows":["The Broncos face the Panthers."]},team,opponent))
+  self.assertFalse(self.q.contextual_pair({"matchupWindows":["Broncos discussion","Panthers discussion"]},team,opponent))
+ def test_large_backlog_and_checkpoint(self):
+  import tempfile,json
+  from unittest.mock import patch
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  class Clock(self.q.dt.datetime):
+   @classmethod
+   def now(cls,tz=None):return now
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);t=root/"transcripts";t.mkdir()
+   data={"history":[],"pendingPicks":[],"episodes":[]}
+   (root/"data.json").write_text(json.dumps(data))
+   (root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   for i in range(20):
+    ep={"source":"The Daily Juice","title":"Podcast","date":"2026-12-16","guid":str(i),"publishedAt":"2026-12-16T06:00:00Z","transcribedAt":"v","sourceUrl":"https://example.invalid/episode/"+str(i),"complete":True,"segments":[{"start":1,"text":"Welcome to the show."}]}
+    (t/(str(i)+".json")).write_text(json.dumps(ep))
+   q=root/"queue.json"
+   with patch.object(self.q.dt,"datetime",Clock):
+    self.q.main(root,t,q)
+    self.assertEqual(len(json.loads(q.read_text())),20)
+    with patch.object(self.q,"declarations",side_effect=AssertionError("completed review repeated")):
+     self.q.main(root,t,q)
+ def test_episode_review_retries_and_publishes_verified_subset(self):
+  import tempfile,json
+  from unittest.mock import patch
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  ep={"source":"The Daily Juice","title":"Top 3 Bets for Wednesday","date":"2026-12-16","guid":"g","publishedAt":"2026-12-16T06:00:00Z","transcribedAt":"2026-12-16T07:00:00Z","sourceUrl":"https://example.invalid/episode","complete":True,"segments":[
+   {"start":1,"text":"In the NHL, Sharks face Golden Knights."},
+   {"start":3,"text":"Vegas and San Jose over six and a half here for our pick of the day."},
+   {"start":10,"text":"Three other bets will be posted on the Discord channel."}]}
+  event={"id":"e","date":"2026-12-17T02:00:00Z","competitions":[{"status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Vegas Golden Knights","location":"Vegas","name":"Golden Knights"}},{"team":{"displayName":"San Jose Sharks","location":"San Jose","name":"Sharks"}}]}]}
+  def schedule(sport,day):
+   if sport!="NHL":raise RuntimeError("unrelated league outage")
+   return ([event],"https://example.invalid/scoreboard")
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);t=root/"transcripts";t.mkdir();(t/"episode.json").write_text(json.dumps(ep))
+   data={"history":[],"pendingPicks":[],"episodes":[]};(root/"data.json").write_text(json.dumps(data))
+   (root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   q=root/"queue.json";q.write_text(json.dumps({"g":{"state":"full_review_required","candidateVersion":9,"evaluationComplete":True,"transcriptVersion":ep["transcribedAt"]}}))
+   class Clock(self.q.dt.datetime):
+    @classmethod
+    def now(cls,tz=None):return now
+   with patch.object(self.q.dt,"datetime",Clock),patch.object(self.q,"schedule",schedule):
+    self.q.main(root,t,q)
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+    row=json.loads(q.read_text())["g"]
+    self.assertEqual(row["linkedSelectionCount"],1);self.assertTrue(row["deferredPublication"]);self.assertNotIn("retryAfter",row)
+    self.q.main(root,t,q)
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+
+class RegisteredPodcastTests(unittest.TestCase):
+ def test_registered_feed_config_and_metadata(self):
+  old=dict(p.FEEDS);prior=dict(p.REGISTERED)
+  try:
+   p.configure_registered([{"display_name":"Test Show","feed_url":"https://example.invalid/feed","config":{"personalities":["Test Host"]}},{"display_name":"Bad","feed_url":"http://example.invalid"}])
+   self.assertIn("Test Show",p.FEEDS);self.assertNotIn("Bad",p.FEEDS)
+   self.assertTrue(p.relevant_metadata("NFL Best Bets",""))
+   self.assertFalse(p.relevant_metadata("Casino slots","sports betting discussion"))
+   self.assertFalse(p.relevant_metadata("Interview about investing",""))
+  finally:
+   p.FEEDS.clear();p.FEEDS.update(old);p.REGISTERED.clear();p.REGISTERED.update(prior)
+ def test_attribution_requires_named_publisher_speaker(self):
+  q=module("publisher_registered","publish-transcript.py")
+  ep={"model":"publisher transcript","registeredHosts":["Test Host"],"segments":[{"start":0,"end":20,"speaker":"Test Host"}]}
+  self.assertEqual(q.verified_podcast_speaker(ep,10),"Test Host")
+  self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),10))
+  self.assertIsNone(q.verified_podcast_speaker(dict(ep,segments=[{"start":0,"end":20,"speaker":"Speaker 1"}]),10))
 if __name__=="__main__":unittest.main()
+
+
+

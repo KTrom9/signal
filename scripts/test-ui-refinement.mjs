@@ -58,6 +58,13 @@ test("Source cards retain an attributed miniature trend, expand evidence on dema
   assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
   root.querySelectorAll=selector=>selector.includes("details.signal-source-detail")?[{dataset:{sourceDetail:person.id}}]:[];
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);assert.match(root.innerHTML,/data-source-detail="person:test" open>/);
+  globalThis.SignalSourcePreferences.cards=()=>[person,{...person,id:"person:second",name:"Second Host",mark:"SH"}];
+  globalThis.SignalProfiles.podcastStatus=()=>({status:"retrieval_failed",message:"Daily episode retrieval needs attention"});
+  ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
+  assert.match(root.innerHTML,/data-show-group="Show"/);assert.match(root.innerHTML,/Tester · Second Host/);
+  assert.match(root.innerHTML,/Daily episode retrieval needs attention/);assert.match(root.innerHTML,/No show results yet/);
+  assert.match(root.innerHTML,/data-follow-id="person:test"/);assert.match(root.innerHTML,/data-follow-id="person:second"/);
+
  }finally{Object.assign(globalThis,original)}
 });
 
@@ -85,4 +92,10 @@ test('all performance line variants use a non-scaling luminous stroke without ch
  assert.match(css,/\.signal-chart-range::-webkit-slider-runnable-track\{height:4px/);
  assert.match(css,/\.signal-chart-range::-moz-range-track\{height:4px/);
  assert.match(source,/signal-chart-tone-gold" d="M'\+x1[\s\S]{0,200}stroke-dasharray="5 5"/);
+});
+
+test('source agreement counts distinct verified, pending pregame sources for identical selection only',()=>{
+ const source=readFileSync(new URL('../index.html',import.meta.url),'utf8'),code=source.slice(source.indexOf('function verifiedSourceAgreement('),source.indexOf('function pickCard('));
+ const original=globalThis.SignalProfiles,now=Date.parse('2026-12-17T12:00Z'),row={source:'Show A',startTime:'2026-12-20T00:00Z'},entry={row,key:'exact',quality:'verified',settled:false};
+ try{globalThis.SignalProfiles={collect:()=>[entry,entry,{...entry,row:{...row,source:'Show B'}},{...entry,quality:'provisional',row:{...row,source:'Show C'}},{...entry,settled:true,row:{...row,source:'Show D'}},{...entry,key:'other',row:{...row,source:'Show E'}},{...entry,row:{...row,source:'Show F',startTime:'2026-12-16T00:00Z'}}]};const agree=new Function(code+';return verifiedSourceAgreement;')()({},now);assert.deepEqual([...agree.get('exact')],['Show A','Show B']);assert.equal(agree.get('other').size,1)}finally{globalThis.SignalProfiles=original}
 });
