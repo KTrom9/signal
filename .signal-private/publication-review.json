@@ -23174,16 +23174,21 @@
     "title": "2026 Bowl Season Betting Preview | Part 2",
     "transcriptId": "023a56acc375be4c01e88b2f",
     "transcriptVersion": "2026-12-17T11:37:42.227269+00:00",
-    "state": "full_review_required",
-    "autoPrepared": 0,
-    "reviewedAt": null,
+    "state": "announced_card_reviewed",
+    "autoPrepared": 2,
+    "reviewedAt": "2026-12-17T12:45:55.077273+00:00",
     "candidateVersion": 11,
     "contextRevision": 1,
-    "autoVerifiedIds": [],
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-d1a1ca4e704ab86fe863",
+      "AUTO-e7640ab311a7afbb91a2"
+    ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:37:44.881785+00:00",
+    "lastReviewAttempt": "2026-12-17T12:45:55.077273+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -23399,8 +23404,11 @@
         "startSeconds": 3754.05,
         "endSeconds": 3784.85,
         "status": "candidate_only_context_review_required",
-        "disposition": "unresolved_no_supported_explicit_declaration",
-        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+        "disposition": "parsed_declaration_window",
+        "candidateIndexes": [
+          1
+        ],
+        "reason": "See candidate-specific verification dispositions; one window may include analysis or repeated calls."
       },
       {
         "startIndex": 1433,
@@ -23433,35 +23441,28 @@
         "seconds": 4282,
         "quotation": "Give me Iowa money line.",
         "context": "Bear Bachmeier is going to be a real problem, so BYU. Calvary's? Jesus, take the wheel. Give me Iowa money line. Kirk Ferentz finally gets it done in a huge spot. The big bad SEC turns out to just be another Iowa in disguise."
-      }
-    ],
-    "explicitCandidates": 1,
-    "scheduleCoverage": {
-      "NFL": 20,
-      "NCAAF": 17,
-      "NBA": 62,
-      "NCAAB": 347,
-      "NHL": 50,
-      "MLB": 0
-    },
-    "evaluationComplete": true,
-    "unresolvedCandidates": [
+      },
       {
-        "alias": "Iowa",
+        "alias": "Texas State",
         "opponentAlias": null,
-        "market": "moneyline",
+        "market": "spreads",
         "direction": null,
-        "line": null,
+        "line": -8.0,
         "quotedPrice": null,
         "reportedUnits": null,
-        "seconds": 4282,
-        "quotation": "Give me Iowa money line.",
-        "context": "Bear Bachmeier is going to be a real problem, so BYU. Calvary's? Jesus, take the wheel. Give me Iowa money line. Kirk Ferentz finally gets it done in a huge spot. The big bad SEC turns out to just be another Iowa in disguise.",
-        "candidateIndex": 0,
-        "reason": "no_unique_context_supported_event"
+        "seconds": 3763,
+        "quotation": "I bet Texas State minus 8.",
+        "context": "Western Michigan can't throw it. And Texas State, assuming Brad Jackson plays, should move the ball at will on them. Now. This number is getting rich. I bet Texas State minus 8. I would like this still at this current price, 13.5, if I knew Jackson was playing and I knew there wasn't any other opt-outs.",
+        "registeredWagerEvidence": true
       }
     ],
-    "linkedSelectionCount": 0,
+    "explicitCandidates": 2,
+    "scheduleCoverage": {
+      "NCAAF": 17
+    },
+    "evaluationComplete": true,
+    "unresolvedCandidates": [],
+    "duplicateCandidateCount": 0,
     "candidateDispositions": [
       {
         "alias": "Iowa",
@@ -23475,12 +23476,31 @@
         "quotation": "Give me Iowa money line.",
         "context": "Bear Bachmeier is going to be a real problem, so BYU. Calvary's? Jesus, take the wheel. Give me Iowa money line. Kirk Ferentz finally gets it done in a huge spot. The big bad SEC turns out to just be another Iowa in disguise.",
         "candidateIndex": 0,
-        "disposition": "unresolved",
-        "reason": "no_unique_context_supported_event"
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-d1a1ca4e704ab86fe863"
+        ]
+      },
+      {
+        "alias": "Texas State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -8.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 3763,
+        "quotation": "I bet Texas State minus 8.",
+        "context": "Western Michigan can't throw it. And Texas State, assuming Brad Jackson plays, should move the ball at will on them. Now. This number is getting rich. I bet Texas State minus 8. I would like this still at this current price, 13.5, if I knew Jackson was playing and I knew there wasn't any other opt-outs.",
+        "registeredWagerEvidence": true,
+        "candidateIndex": 1,
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-e7640ab311a7afbb91a2"
+        ]
       }
     ],
-    "reviewAttempts": 1,
-    "retryReason": "unresolved_evidence",
+    "linkedSelectionCount": 2,
     "recoveryStatus": "classified"
   },
   "91349d4f-c334-4578-861a-b520005b4788": {
@@ -25672,11 +25692,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:07:59.411100+00:00",
+    "lastReviewAttempt": "2026-12-17T12:45:55.077273+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -25720,7 +25741,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
