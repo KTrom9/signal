@@ -8,13 +8,14 @@ BASE=pathlib.Path(".signal-private")
 BASELINE=pathlib.Path("/tmp/signal-db-baseline.json")
 URL=os.environ.get("SIGNAL_SUPABASE_URL","").rstrip("/")
 KEY=os.environ.get("SIGNAL_SUPABASE_SERVICE_ROLE_KEY","")
-def get_json(path,params=None,payload=None):
+def get_json(path,params=None,payload=None,method=None):
  if not URL.startswith("https://") or not KEY: raise RuntimeError("Signal database credentials missing")
  target=URL+"/rest/v1/"+path
  if params:target+="?"+urllib.parse.urlencode(params)
  headers={"apikey":KEY,"Accept":"application/json","Content-Type":"application/json"}
  if KEY.startswith("eyJ"):headers["Authorization"]="Bearer "+KEY
- req=urllib.request.Request(target,headers=headers,data=None if payload is None else json.dumps(payload).encode())
+ if method=="PATCH":headers["Prefer"]="return=representation"
+ req=urllib.request.Request(target,headers=headers,data=None if payload is None else json.dumps(payload).encode(),method=method)
  try:
   with urllib.request.urlopen(req,timeout=45) as res:return json.load(res)
  except urllib.error.HTTPError as exc:raise RuntimeError("Signal database HTTP "+str(exc.code)+" ("+path.split("/")[0]+")") from None
@@ -79,6 +80,18 @@ def delta(data,baseline):
    items.append(value["record"])
  return items
 
+def link_delta(data,baseline,inventory,queue):
+ episode_ids={ep.get("guid"):eid for eid,ep in inventory.get("episodes",{}).items() if ep.get("guid")}
+ links=[]
+ for pid,value in history_state(data).items():
+  p=value["record"];before=baseline["baseline"].get(pid,{}).get("record",{})
+  guid=p.get("episodeGuid")
+  if not guid or before.get("episodeGuid") or pid not in baseline["db"]:continue
+  if guid not in episode_ids or pid not in queue.get(guid,{}).get("reconciledIds",[]):continue
+  if before.get("source")!=p.get("source") or before.get("date")!=p.get("date"):continue
+  links.append((pid,episode_ids[guid],p["source"],p["date"]))
+ return links
+
 def financial(result,price,stake):
  if result not in ("win","loss","push"):return None,None
  simulated=100/110 if result=="win" else -1 if result=="loss" else 0
@@ -112,7 +125,7 @@ def pick_payload(p,revision,now,episode_ids):
 def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_leads=None):
  known_leads=known_leads or {}
  batch={"episodes":[],"processing":[],"candidates":[],"cues":[],"picks":[]}
- items=delta(data,baseline);published={p.get("episodeGuid") for p in items if p.get("episodeGuid")}
+ items=delta(data,baseline);published={p.get("episodeGuid") for p in data.get("history",[])+data.get("pendingPicks",[]) if p.get("episodeGuid")}
  episode_ids={}
  for eid,ep in inventory.get("episodes",{}).items():
   guid=ep.get("guid")
@@ -154,9 +167,16 @@ def persist(root):
  batch=build_batch(data,baseline,inventory,queue,revision,dt.datetime.now(dt.timezone.utc).isoformat(),known,known_leads)
  receipt=get_json("rpc/signal_ingest_batch",payload={"batch":batch})
  if not isinstance(receipt,dict) or "inserted" not in receipt or "settled" not in receipt:raise RuntimeError("Invalid database receipt")
+ reconciled=0
+ for pid,eid,source,day in link_delta(data,baseline,inventory,queue):
+  result=get_json("selections",{"id":"eq."+pid,"episode_id":"is.null","source_id":"eq."+source,"selection_date":"eq."+day},{"episode_id":eid},method="PATCH")
+  if not isinstance(result,list):raise RuntimeError("Invalid episode linkage receipt")
+  reconciled+=len(result)
+ receipt["reconciled"]=reconciled
  print("Signal database ingestion:",json.dumps(receipt),"episodes indexed:",len(batch["episodes"]),"private candidate references:",len(batch["candidates"]))
 
 if __name__=="__main__":
  action,root=sys.argv[1:]
  {"hydrate":hydrate,"persist":persist}[action](root)
+
 

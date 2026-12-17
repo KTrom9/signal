@@ -326,14 +326,47 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(self.q.deferred_publication(ep))
   for phrase in ("Vegas and San Jose over six and a half if the goalie starts for our pick of the day.","Vegas and San Jose over six and a half might be for our pick of the day."):
    self.assertEqual(self.q.declarations(dict(ep,segments=[{"start":1,"text":phrase}])),[])
- def test_recovery_zero_candidates_becomes_due(self):
+ def test_recovery_terminal_and_bounded_retry(self):
   now=self.q.iso("2026-12-16T18:00:00Z")
-  item={"date":"2026-12-16"}
+  item={"date":"2026-12-16","candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v"}
   self.q.retry_review(item,{},now,"no_explicit_declarations")
-  self.assertEqual(item["reviewAttempts"],1)
+  self.assertNotIn("retryAfter",item)
+  item["scheduleErrors"]=[{"error":"offline"}]
+  self.q.retry_review(item,{},now,"schedule_unavailable")
   self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
-  self.q.retry_review(item,dict(item,reviewAttempts=99),now,"still_pending")
-  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(hours=6))
+  terminal=dict(item,reviewAttempts=3)
+  item.pop("retryAfter")
+  self.q.retry_review(item,terminal,now,"still_pending")
+  self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
+  self.assertNotIn("retryAfter",item)
+ def test_reconcile_only_exact_source_date_url(self):
+  ep={"source":"The Daily Juice","date":"2026-12-16","guid":"g","sourceUrl":"https://example.invalid/episode"}
+  old={"source":ep["source"],"date":ep["date"],"sourceUrl":ep["sourceUrl"]}
+  self.assertFalse(self.q.reconcile(dict(old,sourceUrl="https://example.invalid/other"),ep))
+  self.assertTrue(self.q.reconcile(old,ep))
+  self.assertEqual(old["episodeGuid"],"g")
+  self.assertFalse(self.q.reconcile(old,dict(ep,guid="other")))
+ def test_large_backlog_and_checkpoint(self):
+  import tempfile,json
+  from unittest.mock import patch
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  class Clock(self.q.dt.datetime):
+   @classmethod
+   def now(cls,tz=None):return now
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);t=root/"transcripts";t.mkdir()
+   data={"history":[],"pendingPicks":[],"episodes":[]}
+   (root/"data.json").write_text(json.dumps(data))
+   (root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   for i in range(20):
+    ep={"source":"The Daily Juice","title":"Podcast","date":"2026-12-16","guid":str(i),"publishedAt":"2026-12-16T06:00:00Z","transcribedAt":"v","sourceUrl":"https://example.invalid/episode/"+str(i),"complete":True,"segments":[{"start":1,"text":"Welcome to the show."}]}
+    (t/(str(i)+".json")).write_text(json.dumps(ep))
+   q=root/"queue.json"
+   with patch.object(self.q.dt,"datetime",Clock):
+    self.q.main(root,t,q)
+    self.assertEqual(len(json.loads(q.read_text())),20)
+    with patch.object(self.q,"declarations",side_effect=AssertionError("completed review repeated")):
+     self.q.main(root,t,q)
  def test_episode_review_retries_and_publishes_verified_subset(self):
   import tempfile,json
   from unittest.mock import patch
@@ -358,9 +391,10 @@ class PipelineTests(unittest.TestCase):
     self.q.main(root,t,q)
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
     row=json.loads(q.read_text())["g"]
-    self.assertEqual(row["linkedSelectionCount"],1);self.assertTrue(row["deferredPublication"]);self.assertIn("retryAfter",row)
+    self.assertEqual(row["linkedSelectionCount"],1);self.assertTrue(row["deferredPublication"]);self.assertNotIn("retryAfter",row)
     self.q.main(root,t,q)
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
 
 if __name__=="__main__":unittest.main()
+
 

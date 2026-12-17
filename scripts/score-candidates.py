@@ -1,5 +1,5 @@
 """Settle verified final scores against original lines. No odds provider requests."""
-import datetime as dt, json, pathlib, re, sys, urllib.request, urllib.parse
+import datetime as dt, json, pathlib, re, sys, time, urllib.request, urllib.parse
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path(".signal-private")
 LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketball/nba","NCAAB":"basketball/mens-college-basketball","NHL":"hockey/nhl","MLB":"baseball/mlb"}
@@ -82,9 +82,10 @@ def main(path):
  old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
  active_ids={p.get("id") for p in d.get("history",[])+pending}
  result={k:v for k,v in old.get("candidates",{}).items() if k in active_ids}
- errors=[];cache={}
+ errors=[];cache={};deadline=time.monotonic()+120
  today=dt.datetime.now(ET).date().isoformat()
  for p in pending:
+  if time.monotonic()+15>deadline:break
   if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
   key=(p["sport"],p["gameDate"])
   if key not in cache:
@@ -103,6 +104,7 @@ def main(path):
   if not candidate:
    next_key=(key[0],next_scoreboard_day(key[1]))
    if next_key not in cache:
+    if time.monotonic()+15>deadline:continue
     try:
      req=urllib.request.Request(scoreboard_url(*next_key),headers={"User-Agent":"SignalResearch/1.0"})
      with urllib.request.urlopen(req,timeout=15) as res:
@@ -135,3 +137,4 @@ def main(path):
   publisher.write_snapshot(pathlib.Path(path).parent,d)
  print("Score candidates",len(result),"newly settled",len(fresh),"errors",len(errors),flush=True)
 if __name__=="__main__":main(sys.argv[1])
+

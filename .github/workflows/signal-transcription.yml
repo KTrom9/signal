@@ -141,39 +141,35 @@ jobs:
           python /tmp/signal-pipeline/test-transcript-retention.py
       - name: Test market adapter without provider requests
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
-      - name: Inventory all three feeds and select next audio chunk
-        if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
-        run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
-      - name: Retrieve registered public sources into the private review queue
-        if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
-        continue-on-error: true
-        run: python /tmp/signal-pipeline/social-retrieval.py --discover
-      - name: Transcribe retrieved public videos only when local tools are needed
-        if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
-        continue-on-error: true
+      - name: Check archived recovery backlog before retrieval
+        id: recovery
         run: |
-          if python -c 'import faster_whisper, imageio_ffmpeg' 2>/dev/null; then exit 0; fi
-          if ! python - <<'PY_VIDEO'
-          import json
+          python - <<'PY_RECOVERY'
+          import datetime as dt, importlib.util, json, os
           from pathlib import Path
-          path=Path('.signal-private/inventory.json')
-          if not path.exists(): raise SystemExit(1)
-          episodes=json.loads(path.read_text()).get('episodes',{})
-          raise SystemExit(0 if any(e.get('videoDetected') and not e.get('complete') for e in episodes.values()) else 1)
-          PY_VIDEO
-          then exit 0; fi
-          python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
-          python /tmp/signal-pipeline/social-retrieval.py --retry-pending
-      - name: Batch retrieve up to 50 publisher transcripts
-        if: github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode')
-        run: |
-          if test "${{ github.event.schedule }}" = "17 12 * * *"; then
-            python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
-          else
-            python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher
-          fi
+          spec=importlib.util.spec_from_file_location("publisher","/tmp/signal-pipeline/publish-transcript.py")
+          p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
+          q=Path(".signal-private/publication-review.json")
+          queue=json.loads(q.read_text()) if q.exists() else {}
+          now=dt.datetime.now(p.UTC)
+          remaining=0
+          for f in Path(".signal-private/transcripts").glob("*.json"):
+              ep=p.normalize_episode(json.loads(f.read_text()))
+              if not p.registered_episode(ep) or not p.completed(ep) or not ep.get("date") or not p.review_window(ep["date"],now):continue
+              prior=queue.get(ep.get("guid"),{})
+              if p.needs_review(prior,ep.get("transcribedAt"),set(prior.get("autoVerifiedIds",[])),now):remaining+=1
+          print("Archived eligible episodes before retrieval:",remaining)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("pending="+str(remaining>0).lower()+"\n")
+          PY_RECOVERY
+      - name: Inventory all three feeds and select next audio chunk
+        if: github.event_name == 'schedule' && github.event.schedule != '17 12 * * *' && steps.recovery.outputs.pending == 'false'
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover
+      - name: Batch retrieve bounded publisher transcripts
+        if: github.event_name == 'schedule' && github.event.schedule != '17 12 * * *' && steps.recovery.outputs.pending == 'false'
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
       - name: Retrieve publisher transcript or continue one episode on CPU
-        if: github.event.schedule != '17 12 * * *' && (github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Signal release coverage safeguards and recover next episode'))
+        timeout-minutes: 12
+        if: github.event_name == 'schedule' && github.event.schedule != '17 12 * * *' && steps.recovery.outputs.pending == 'false'
         continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
@@ -189,6 +185,7 @@ jobs:
           if test -n "$SIGNAL_SUPABASE_SERVICE_ROLE_KEY"; then python /tmp/signal-pipeline/signal-db.py hydrate /tmp/signal-publish; fi
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
+        timeout-minutes: 3
         if: success()
         continue-on-error: true
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
@@ -196,8 +193,12 @@ jobs:
         if: success()
         continue-on-error: true
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
+      - name: Persist normalized intelligence without a deployment
+        if: success()
+        run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
+
       - name: Preserve private queue, scores and transcripts
-        if: always()
+        if: success()
         run: |
           if test "$(git branch --show-current)" = signal-transcripts && test -d .signal-private; then
             git add .signal-private vercel.json
@@ -206,11 +207,8 @@ jobs:
               git push origin HEAD:refs/heads/signal-transcripts
             fi
           fi
-      - name: Persist normalized intelligence without a deployment
-        if: success()
-        run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
-
       - name: Audit transcript retention eligibility without deletion
         if: success()
         run: python /tmp/signal-pipeline/transcript-retention.py
+
 

@@ -17,6 +17,13 @@ class DatabaseBridgeTests(unittest.TestCase):
   b={"db":{"a":"win","b":"pending"},"baseline":{"a":{},"b":{}}}
   d={"history":[{"id":"a","result":"Loss"},{"id":"b","result":"Win"}],"pendingPicks":[{"id":"c"}]}
   self.assertEqual([p["id"] for p in db.delta(d,b)],["b","c"])
+ def test_link_delta_only_explicit_reconciliation(self):
+  old={"id":"p","source":"Daily","date":"2026-12-16"}
+  b={"db":{"p":"win"},"baseline":{"p":{"record":old,"result":"win"}}}
+  d={"history":[dict(old,episodeGuid="g",result="Win")]}
+  inv={"episodes":{"e":{"guid":"g"}}}
+  self.assertEqual(db.link_delta(d,b,inv,{}),[])
+  self.assertEqual(db.link_delta(d,b,inv,{"g":{"reconciledIds":["p"]}}),[("p","e","Daily","2026-12-16")])
  def test_metadata_normalized(self):
   d={"history":[],"pendingPicks":[]}
   b={"db":{},"baseline":{}}
@@ -28,3 +35,4 @@ class DatabaseBridgeTests(unittest.TestCase):
   self.assertEqual(len(batch["cues"]),2)
   self.assertTrue(batch["processing"][0]["private_ref"].startswith("signal-transcripts:"))
 if __name__=="__main__":unittest.main()
+

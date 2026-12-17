@@ -48,8 +48,8 @@ def report(inventory,queue,data,today):
    if not review.get("evaluationComplete"):flags.append("extraction_incomplete")
    if review.get("state") not in ("full_review_complete","announced_card_reviewed"):flags.append("full_context_review_pending")
    if any(review.get(k) for k in ("unresolved","unresolvedCandidates","conflictingCandidates","scheduleErrors","blocker")):flags.append("unresolved_evidence")
-   if expected is not None and actual<expected:flags.append("announced_count_requires_reconciliation")
-   if re.search(r"\b(?:bets?|picks?|predictions)\b",title,re.I) and not re.search(r"\breactions?\b",title,re.I) and actual==0:flags.append("selection_episode_without_linked_records")
+   if expected is not None and actual<expected and not review.get("deferredPublication"):flags.append("announced_count_requires_reconciliation")
+   if re.search(r"\b(?:bets?|picks?|predictions)\b",title,re.I) and not re.search(r"\breactions?\b",title,re.I) and actual==0 and not review.get("deferredPublication"):flags.append("selection_episode_without_linked_records")
   if legacy_ids:flags.append("legacy_records_require_episode_linkage")
   if review.get("deferredPublication"):flags.append("source_deferred_additional_selections")
   if flags:
@@ -73,4 +73,5 @@ def main():
  (private/"coverage-review.json").write_text(json.dumps(out,indent=2)+"\n")
  print("Signal coverage audit:",json.dumps({"sources":out["sources"],"ungraded_dates":len(out["game_dates_without_graded_records"]),"flagged_episodes":len(out["review_queue"])}),flush=True)
 if __name__=="__main__":main()
+
 
