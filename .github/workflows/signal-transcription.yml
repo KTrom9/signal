@@ -157,13 +157,16 @@ jobs:
         if: ${{ steps.fresh.outputs.due == 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --fresh-only --max-publisher-items 8
+      - name: Recover bounded historical publisher batch only when current work is clear
+        if: ${{ steps.fresh.outputs.due != 'true' }}
+        continue-on-error: true
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
       - name: Prioritize completed transcripts before CPU work
         id: ready
-        if: ${{ steps.fresh.outputs.due == 'true' }}
         run: python /tmp/signal-pipeline/podcast-health.py due
       - name: Retrieve publisher transcript or continue one recent episode on CPU
         timeout-minutes: 12
-        if: ${{ steps.fresh.outputs.due == 'true' && steps.ready.outputs.review_due != 'true' }}
+        if: ${{ steps.ready.outputs.due == 'true' && steps.ready.outputs.review_due != 'true' }}
         continue-on-error: true
         run: |
           if test -f /tmp/signal-candidate.json; then
@@ -171,7 +174,9 @@ jobs:
             python /tmp/signal-pipeline/transcribe-podcasts.py
           fi
       - name: Extract explicit declarations immediately and queue full review
-        if: ${{ success() && (steps.fresh.outputs.due == 'true' || github.event.schedule == '17 12 * * *') }}
+        if: ${{ success() }}
+        env:
+          SIGNAL_FRESH_ONLY: ${{ steps.fresh.outputs.due == 'true' && 'true' || 'false' }}
         run: |
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
@@ -179,7 +184,7 @@ jobs:
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
         timeout-minutes: 3
-        if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
+        if: ${{ success() && (steps.fresh.outputs.due != 'true' || github.event.schedule == '17 12 * * *') }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
       - name: Flag missing episode and game-date coverage
@@ -187,7 +192,7 @@ jobs:
         continue-on-error: true
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
       - name: Persist normalized intelligence without a deployment
-        if: ${{ success() && (steps.fresh.outputs.due == 'true' || github.event.schedule == '17 12 * * *') }}
+        if: ${{ success() }}
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
 
       - name: Preserve private queue, scores and transcripts

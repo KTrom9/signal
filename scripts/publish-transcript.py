@@ -14,6 +14,13 @@ def registered_episode(ep):
   and isinstance(ep.get("source"),str)
   and bool(ep["source"].strip())
  )
+def verified_podcast_speaker(ep,seconds):
+ # An owner-configured host list is not proof of who spoke. Accept only an explicitly
+ # named publisher transcript speaker and never infer from a single-host show.
+ if ep.get("model")!="publisher transcript":return None
+ hosts={str(name).strip().casefold():name for name in ep.get("registeredHosts",[]) if isinstance(name,str)}
+ matches={hosts[str(s.get("speaker","")).strip().casefold()] for s in ep.get("segments",[]) if s.get("start",0)<=seconds<=s.get("end",0) and str(s.get("speaker","")).strip().casefold() in hosts}
+ return next(iter(matches)) if len(matches)==1 else None
 def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 def completed(ep):
@@ -790,7 +797,7 @@ def main(root,transcript_root,queue_path):
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
  if os.environ.get("SIGNAL_FRESH_ONLY")=="true":
   floor=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
-  episodes=[(path,ep) for path,ep in episodes if ep.get("date","")>=floor and ep.get("source") in SOURCES]
+  episodes=[(path,ep) for path,ep in episodes if ep.get("date","")>=floor and registered_episode(ep)]
  today=now.astimezone(ET).date().isoformat()
  recent=(now.astimezone(ET).date()-dt.timedelta(days=2)).isoformat()
  def rank(pair):
@@ -1020,6 +1027,11 @@ def main(root,transcript_root,queue_path):
    if c.get("boomerPredictionEvidence"):
     call["provenance"]+="; matchup-header spread and explicit spoken prediction; speaker and wager unverified"
     call["type"]="Podcast matchup prediction"
+   if ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast":
+    speaker=verified_podcast_speaker(ep,c["seconds"])
+    if not speaker:
+     item.setdefault("unresolvedCandidates",[]).append(dict(c,candidateIndex=idx,reason="speaker_attribution_unverified"));continue
+    call["handicapper"]=speaker;call["provenance"]+="; named publisher speaker verified"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))

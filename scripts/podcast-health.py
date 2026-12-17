@@ -21,6 +21,9 @@ def review_due(inventory,queue,now,root=BASE/"transcripts"):
 def due(inventory,queue,now,root=BASE/"transcripts"):
  return pathlib.Path("/tmp/signal-candidate.json").exists() or review_due(inventory,queue,now,root)
 def expected_by(source,local):
+ if source in p.REGISTERED:
+  cfg=p.REGISTERED[source];days=cfg.get("expected_days",[]);hour=cfg.get("expected_by_hour_et")
+  return bool(days and local.weekday() in days and isinstance(hour,int) and local.hour>=hour)
  if source=="The Daily Juice":return local.hour>=6
  if source=="Sharp or Square":return local.weekday() in (1,3,6) and local.hour>=16
  return local.weekday()==4 and local.hour>=14
@@ -36,7 +39,9 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    q=queue.get(ep.get("guid"),{});raw=p.load(root/(ep["id"]+".json"),{})
    linked=len({r["id"] for r in picks if r.get("episodeGuid")==ep.get("guid")})
    expected=q.get("expectedAnnouncedCount") or reviewer.announced_count(ep.get("title",""))
-   if not reviewer.completed(raw):issue="transcript unavailable" if ep.get("state") in ("failed","audio_unavailable") else "transcript pending"
+   if ep.get("state")=="metadata_only":issue="metadata-only source; extraction not enabled"
+   elif ep.get("state")=="metadata_filtered":issue="metadata screened; no relevant selection content confirmed"
+   elif not reviewer.completed(raw):issue="transcript unavailable" if ep.get("state") in ("failed","audio_unavailable") else "transcript pending"
    elif q.get("deferredPublication"):issue="additional selections deferred by source"
    elif expected is not None and linked<expected:issue="announced selections not fully verified"
    elif q.get("scheduleErrors") or q.get("unresolvedCandidates") or q.get("conflictingCandidates") or q.get("unresolved") or not q.get("evaluationComplete") or q.get("state") not in ("announced_card_reviewed","full_review_complete"):issue="review or verification pending"
@@ -52,9 +57,16 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    status="partial" if count else "pending"
    message="; ".join(dict.fromkeys(issues)).capitalize()+"."
   else:status="published";message="Today's detected episodes have verified selections."
+  if source in p.REGISTERED:
+   historical=[ep for ep in inventory.get("episodes",{}).values() if ep.get("source")==source and ep.get("date","")<day and p.in_window(ep,now)]
+   if historical:
+    metadata=len([ep for ep in historical if ep.get("state") in ("metadata_only","metadata_filtered")])
+    transcribed=len([ep for ep in historical if reviewer.completed(p.load(root/(ep["id"]+".json"),{}))])
+    message+=f" Historical inventory: {len(historical)} indexed, {transcribed} complete transcripts, {metadata} metadata-only or screened; publication verification separate."
   out.append({"source":source,"coverage_date":day,"checked_at":now.isoformat(),"feed_checked_at":feed.get("checkedAt"),"status":status,"message":message,"episode_count":len(episodes),"selection_count":count})
  return out
 def main():
+ p.configure_registered()
  now=dt.datetime.now(UTC)
  inv=p.load(BASE/"inventory.json",{"episodes":{},"sources":{}})
  queue=p.load(BASE/"publication-review.json",{})
@@ -66,5 +78,10 @@ def main():
   for row in health(inv,queue,picks,now,os.environ.get("SIGNAL_RUN_FAILED")=="true"):
    result=db.get_json("signal_podcast_health",{"source":"eq."+row["source"]},row,method="PATCH")
    if not isinstance(result,list) or len(result)!=1:raise RuntimeError("Podcast coverage update failed")
+   if row["source"] in p.REGISTERED:
+    feed=inv.get("sources",{}).get(row["source"],{})
+    patch={"updated_at":now.isoformat(),"last_failure":None if feed.get("status")=="ok" else feed.get("error","Feed not checked")}
+    if feed.get("status")=="ok":patch["last_successful_retrieval_at"]=feed.get("checkedAt")
+    db.get_json("signal_retrieval_sources",{"display_name":"eq."+row["source"],"platform":"eq.Podcast"},patch,method="PATCH")
   print("Updated today's podcast coverage for all monitored feeds.")
 if __name__=="__main__":main()

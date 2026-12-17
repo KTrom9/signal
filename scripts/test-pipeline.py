@@ -416,6 +416,23 @@ class PipelineTests(unittest.TestCase):
     self.q.main(root,t,q)
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
 
+class RegisteredPodcastTests(unittest.TestCase):
+ def test_registered_feed_config_and_metadata(self):
+  old=dict(p.FEEDS);prior=dict(p.REGISTERED)
+  try:
+   p.configure_registered([{"display_name":"Test Show","feed_url":"https://example.invalid/feed","config":{"personalities":["Test Host"]}},{"display_name":"Bad","feed_url":"http://example.invalid"}])
+   self.assertIn("Test Show",p.FEEDS);self.assertNotIn("Bad",p.FEEDS)
+   self.assertTrue(p.relevant_metadata("NFL Best Bets",""))
+   self.assertFalse(p.relevant_metadata("Casino slots","sports betting discussion"))
+   self.assertFalse(p.relevant_metadata("Interview about investing",""))
+  finally:
+   p.FEEDS.clear();p.FEEDS.update(old);p.REGISTERED.clear();p.REGISTERED.update(prior)
+ def test_attribution_requires_named_publisher_speaker(self):
+  q=module("publisher_registered","publish-transcript.py")
+  ep={"model":"publisher transcript","registeredHosts":["Test Host"],"segments":[{"start":0,"end":20,"speaker":"Test Host"}]}
+  self.assertEqual(q.verified_podcast_speaker(ep,10),"Test Host")
+  self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),10))
+  self.assertIsNone(q.verified_podcast_speaker(dict(ep,segments=[{"start":0,"end":20,"speaker":"Speaker 1"}]),10))
 if __name__=="__main__":unittest.main()
 
 
