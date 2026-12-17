@@ -877,7 +877,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "conversationalRevision": 1,
     "contestCardRevision": 1,
     "activeBackfill": true,
@@ -1088,21 +1092,6 @@
     "evaluationComplete": true,
     "unresolvedCandidates": [
       {
-        "alias": "Indy",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": -2.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1792,
-        "quotation": "We are on Indy, minus 2.5",
-        "context": ", again, reminder, we put these in on Thursday. So anyone is welcome to do that. We did it so we can get something to leverage when it gets to Sunday. We are on Seattle, minus 3.5. We are on Indy, minus 2.5. We are on Atlanta. Plus three and a half. We are on the Cowboys, plus four and a half. And we are on Pittsburgh, plus three and a half. ",
-        "cardEvidence": true,
-        "contestCardEvidence": true,
-        "reason": "no_unique_context_supported_event"
-      },
-      {
         "alias": "Lions",
         "opponentAlias": null,
         "market": "spreads",
@@ -1117,8 +1106,11 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "existingMatches": 3,
-    "retryAfter": "2026-12-17T03:39:12.797878+00:00"
+    "existingMatches": 4,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "unresolved_evidence",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "1285c0c1-b7b9-4022-a3d4-b5200014bef0": {
     "source": "Sharp or Square",
@@ -1378,9 +1370,16 @@
     "transcriptId": "2936795f544ca9546511608c",
     "transcriptVersion": "2026-12-15T20:58:28.926915+00:00",
     "state": "full_review_required",
-    "autoPrepared": 2,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-2f450c0f03b04ce326f9",
+      "AUTO-691ab1ac4e86dec42d3d"
+    ],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "conversationalRevision": 1,
     "weekendCardRevision": 1,
     "activeBackfill": true,
@@ -1523,12 +1522,27 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "duplicateCandidateCount": 1,
-    "autoVerifiedIds": [
-      "AUTO-2f450c0f03b04ce326f9",
-      "AUTO-691ab1ac4e86dec42d3d"
-    ]
+    "existingMatches": 2,
+    "unresolvedCandidates": [
+      {
+        "alias": "JMU",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -4.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 502,
+        "quotation": "I like JMU minus four and a half here.",
+        "context": "I'm going to lay it. I think if Texas, if LSU wins, I don't think LSU is going to have to worry too much about what's going on here. I think LSU gets a big W, and I think they potentially blow out Texas and have some payback on their minds for what happened. I like JMU minus four and a half here. Sorry, LSU rather. Four and a half here at home against Texas.",
+        "conversationalEvidence": true,
+        "reason": "no_unique_context_supported_event"
+      }
+    ],
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "fFJOXZSbiKF2i6FV4YLQegb7yZcfHw3a": {
     "source": "Kickoff with Boomer and Valenti",
@@ -2194,7 +2208,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2252,6 +2270,7 @@
       }
     ],
     "reviewLeadCount": 4,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Devils",
@@ -2282,7 +2301,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": -2,
+        "line": -2.0,
         "quotedPrice": null,
         "reportedUnits": null,
         "seconds": 624,
@@ -2306,16 +2325,20 @@
     ],
     "explicitCandidates": 4,
     "scheduleCoverage": {
-      "NFL": 0,
-      "NCAAF": 2,
-      "NBA": 12,
-      "NCAAB": 71,
-      "NHL": 3,
+      "NFL": 1,
+      "NCAAF": 3,
+      "NBA": 16,
+      "NCAAB": 107,
+      "NHL": 15,
       "MLB": 0
     },
     "evaluationComplete": true,
+    "existingMatches": 4,
     "unresolvedCandidates": [],
-    "existingMatches": 4
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "d53b5c65-9816-4c36-9b8f-b5160076b820": {
     "source": "The Daily Juice",
@@ -3208,7 +3231,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3251,9 +3278,14 @@
       }
     ],
     "reviewLeadCount": 3,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "c37c6313-9c7d-42bf-937b-b51e005c2ad1": {
     "source": "The Daily Juice",
@@ -3402,7 +3434,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3598,9 +3634,14 @@
       }
     ],
     "reviewLeadCount": 16,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "fc1c8de9-dda1-4c30-84b2-b5050136ce5f": {
     "source": "Sharp or Square",
@@ -3611,7 +3652,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3633,7 +3678,7 @@
           327,
           328
         ],
-        "startSeconds": 964,
+        "startSeconds": 964.0,
         "endSeconds": 988.77,
         "status": "candidate_only_context_review_required"
       },
@@ -3814,6 +3859,7 @@
       }
     ],
     "reviewLeadCount": 17,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Tennessee",
@@ -3842,11 +3888,15 @@
     ],
     "explicitCandidates": 2,
     "scheduleCoverage": {
-      "NFL": 13
+      "NFL": 14
     },
     "evaluationComplete": true,
+    "existingMatches": 2,
     "unresolvedCandidates": [],
-    "existingMatches": 2
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "e5ad7d06-8f92-4b43-9f85-b505006c208f": {
     "source": "The Daily Juice",
@@ -3857,7 +3907,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3955,9 +4009,14 @@
       }
     ],
     "reviewLeadCount": 8,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "9a73c222-bba6-44b6-b0f0-b519007209a7": {
     "source": "The Daily Juice",
@@ -4106,7 +4165,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4209,6 +4272,7 @@
       }
     ],
     "reviewLeadCount": 8,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Seahawks",
@@ -4237,16 +4301,19 @@
     ],
     "explicitCandidates": 2,
     "scheduleCoverage": {
-      "NFL": 12,
+      "NFL": 13,
       "NCAAF": 1,
-      "NBA": 9,
-      "NCAAB": 44,
-      "NHL": 5,
+      "NBA": 17,
+      "NCAAB": 77,
+      "NHL": 7,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 2
+    "existingMatches": 2,
+    "linkedSelectionCount": 2,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "c256e078-3626-45ec-bf33-b5150120714d": {
     "source": "Sharp or Square",
@@ -5007,9 +5074,15 @@
     "transcriptId": "8c2e17f4d155c17bbebe8985",
     "transcriptVersion": "2026-12-15T20:58:28.927873+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-4ecdd2781682cc8748a2"
+    ],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5239,6 +5312,7 @@
       }
     ],
     "reviewLeadCount": 19,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "lines",
@@ -5258,10 +5332,11 @@
       "NFL": 15
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "autoVerifiedIds": [
-      "AUTO-4ecdd2781682cc8748a2"
-    ]
+    "existingMatches": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "7b94718e-bc1d-4d53-a686-b5040058c19f": {
     "source": "The Daily Juice",
@@ -5272,7 +5347,13 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "DJ-20261116-NFL-los-angeles-chargers"
+    ],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5343,36 +5424,11 @@
           204
         ],
         "startSeconds": 638.34,
-        "endSeconds": 663,
+        "endSeconds": 663.0,
         "status": "candidate_only_context_review_required"
       }
     ],
     "reviewLeadCount": 6,
-    "declarations": [
-      {
-        "alias": "Chargers",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 5,
-        "quotedPrice": -110,
-        "reportedUnits": null,
-        "seconds": 299,
-        "quotation": "Give me the Chargers plus five at minus 110.",
-        "context": "Like, it's just been wild to watch how bad this team is, both offensively and defensively, dropping to 0-8. But now here's an opportunity on Monday Night Football with extra rest, a chance to go up against a backup quarterback in Kobe Brissett. I'm going to take the points. Give me the Chargers plus five at minus 110. Now, there are a couple of NBA games that I want to take a look at, but let's start with what the Boston Celtics have done. They're 11-2."
-      }
-    ],
-    "explicitCandidates": 1,
-    "scheduleCoverage": {
-      "NFL": 1,
-      "NCAAF": 0,
-      "NBA": 8,
-      "NCAAB": 33,
-      "NHL": 2,
-      "MLB": 0
-    },
-    "evaluationComplete": true,
-    "unresolvedCandidates": [],
     "reviewResolutions": [
       {
         "transcriptVersion": "2026-12-15T20:58:28.757417+00:00",
@@ -5389,9 +5445,35 @@
         "scheduleUrl": "https://www.nflschedule.org/games/401873065/los-angeles-chargers-at-baltimore-ravens"
       }
     ],
-    "autoVerifiedIds": [
-      "DJ-20261116-NFL-los-angeles-chargers"
-    ]
+    "declarations": [
+      {
+        "alias": "Chargers",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 5.0,
+        "quotedPrice": -110,
+        "reportedUnits": null,
+        "seconds": 299,
+        "quotation": "Give me the Chargers plus five at minus 110.",
+        "context": "Like, it's just been wild to watch how bad this team is, both offensively and defensively, dropping to 0-8. But now here's an opportunity on Monday Night Football with extra rest, a chance to go up against a backup quarterback in Kobe Brissett. I'm going to take the points. Give me the Chargers plus five at minus 110. Now, there are a couple of NBA games that I want to take a look at, but let's start with what the Boston Celtics have done. They're 11-2."
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NFL": 1,
+      "NCAAF": 3,
+      "NBA": 13,
+      "NCAAB": 101,
+      "NHL": 13,
+      "MLB": 0
+    },
+    "evaluationComplete": true,
+    "existingMatches": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 1,
+    "retryReason": "coverage_or_context_review_pending",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "2e6400c4-e004-49ae-a49a-b520006a8db8": {
     "source": "The Daily Juice",
@@ -5730,7 +5812,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5877,7 +5963,7 @@
           1025
         ],
         "startSeconds": 3056.04,
-        "endSeconds": 3090,
+        "endSeconds": 3090.0,
         "status": "candidate_only_context_review_required"
       },
       {
@@ -5966,9 +6052,14 @@
       }
     ],
     "reviewLeadCount": 20,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "46ec919c-adbe-4935-a835-b501007178af": {
     "source": "The Daily Juice",
@@ -5976,10 +6067,16 @@
     "title": "Top 3 Bets for Friday | CFB Predictions, NHL Picks & Sports Betting Analysis",
     "transcriptId": "9da6ce4f87a3fcd0536136a7",
     "transcriptVersion": "2026-12-15T20:58:28.927351+00:00",
-    "state": "full_review_required",
-    "autoPrepared": 1,
-    "reviewedAt": null,
-    "candidateVersion": 9,
+    "state": "announced_card_reviewed",
+    "autoPrepared": 0,
+    "reviewedAt": "2026-12-17T02:05:13.002309+00:00",
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-5a60bde8e0f8a1fbba6b"
+    ],
+    "expectedAnnouncedCount": 3,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6034,6 +6131,7 @@
       }
     ],
     "reviewLeadCount": 4,
+    "reviewResolutions": [],
     "declarations": [
       {
         "alias": "Houston",
@@ -6066,7 +6164,7 @@
         "opponentAlias": null,
         "market": "spreads",
         "direction": null,
-        "line": 10,
+        "line": 10.0,
         "quotedPrice": null,
         "reportedUnits": 1.1,
         "seconds": 661,
@@ -6078,18 +6176,15 @@
     "explicitCandidates": 3,
     "scheduleCoverage": {
       "NFL": 0,
-      "NCAAF": 3,
-      "NBA": 9,
-      "NCAAB": 61,
-      "NHL": 2,
+      "NCAAF": 58,
+      "NBA": 14,
+      "NCAAB": 132,
+      "NHL": 16,
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "existingMatches": 2,
-    "autoVerifiedIds": [
-      "AUTO-5a60bde8e0f8a1fbba6b"
-    ]
+    "existingMatches": 3,
+    "linkedSelectionCount": 3
   },
   "48aca890-8fae-498c-aba6-b50700728e5e": {
     "source": "The Daily Juice",
@@ -6100,7 +6195,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": 4,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6161,9 +6260,14 @@
       }
     ],
     "reviewLeadCount": 5,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "85e88860-f3c2-4b1e-97d8-b51c012009d0": {
     "source": "Sharp or Square",
@@ -8012,7 +8116,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8111,9 +8219,14 @@
       }
     ],
     "reviewLeadCount": 7,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "f059d2b9-ade6-4c1f-a2d8-b510007be9e0": {
     "source": "The Daily Juice",
@@ -13302,7 +13415,11 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -13515,9 +13632,14 @@
       }
     ],
     "reviewLeadCount": 17,
+    "reviewResolutions": [],
     "declarations": [],
     "explicitCandidates": 0,
-    "evaluationComplete": true
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred_or_no_explicit_public_declarations",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "bcdc6bc0-e1e3-481d-836a-b4e9012a5c36": {
     "source": "Sharp or Square",
@@ -16473,9 +16595,15 @@
     "transcriptId": "62642c58059f7b9c3724b9f3",
     "transcriptVersion": "2026-12-16T02:55:13.431526+00:00",
     "state": "full_review_required",
-    "autoPrepared": 1,
+    "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 9,
+    "candidateVersion": 10,
+    "autoVerifiedIds": [
+      "AUTO-39186d6d3b5e3cd39a89"
+    ],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T02:05:13.002309+00:00",
     "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
@@ -16748,11 +16876,11 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "existingMatches": 2,
-    "retryAfter": "2026-12-17T03:48:01.850804+00:00",
-    "autoVerifiedIds": [
-      "AUTO-39186d6d3b5e3cd39a89"
-    ]
+    "existingMatches": 3,
+    "linkedSelectionCount": 4,
+    "reviewAttempts": 1,
+    "retryReason": "unresolved_evidence",
+    "retryAfter": "2026-12-17T02:35:13.002309+00:00"
   },
   "c3T7wk4DRcgVpJSwfWir7NiC6Vkxx1Wn": {
     "source": "Kickoff with Boomer and Valenti",
