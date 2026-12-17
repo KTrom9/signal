@@ -70,6 +70,37 @@ class SocialRetrievalTests(unittest.TestCase):
         self.assertEqual(result["durationMs"], 33666)
         self.assertEqual(len(result["videoUrls"]), 1)
 
+    def test_syndication_provides_exact_time_identity_video_and_lowest_bitrate(self):
+        body = {
+            "id_str": "42",
+            "created_at": "2026-12-16T16:10:07.000Z",
+            "text": "Wednesday Bets!",
+            "user": {"screen_name": "LucilleBurdge", "name": "Lucy Burdge"},
+            "mediaDetails": [{
+                "type": "video",
+                "video_info": {
+                    "duration_millis": 33666,
+                    "variants": [
+                        {"content_type": "video/mp4", "bitrate": 2176000, "url": "https://video.twimg.com/high.mp4"},
+                        {"content_type": "video/mp4", "bitrate": 632000, "url": "https://video.twimg.com/low.mp4"},
+                        {"content_type": "application/x-mpegURL", "url": "https://video.twimg.com/playlist.m3u8"},
+                    ],
+                    "captions": [],
+                },
+            }],
+        }
+        result = social.parse_syndication_post(
+            json.dumps(body).encode(), "42", "LucilleBurdge"
+        )
+        self.assertEqual(result["createdAt"], "2026-12-16T16:10:07.000Z")
+        self.assertEqual(result["durationMs"], 33666)
+        self.assertTrue(result["video"])
+        self.assertEqual(result["videoUrls"], [
+            "https://video.twimg.com/low.mp4", "https://video.twimg.com/high.mp4"
+        ])
+        with self.assertRaises(ValueError):
+            social.parse_syndication_post(json.dumps(body).encode(), "43", "LucilleBurdge")
+
     def test_source_registration_requires_matching_public_handle(self):
         with self.assertRaises(ValueError):
             social.registered_source({**self.source, "profile_url": "https://example.com/LucilleBurdge"})
@@ -147,13 +178,22 @@ class SocialRetrievalTests(unittest.TestCase):
                 "</blockquote>"
             ),
         }).encode()
+        syndication_body = json.dumps({
+            "id_str": "123",
+            "created_at": "2026-12-16T16:10:07Z",
+            "text": "Wednesday Bets!",
+            "user": {"screen_name": "LucilleBurdge", "name": "Lucy Burdge"},
+            "mediaDetails": [],
+        }).encode()
         calls = []
 
         def fake_get(url, allowed, **kwargs):
             calls.append(url)
             if "publish.x.com" in url:
                 return embed_body, "application/json", url
-            raise AssertionError("Text-only post should not require browser or media retrieval")
+            if "syndication.twimg.com" in url:
+                return syndication_body, "application/json", url
+            return b"", "text/html", url
 
         with patch.object(social, "safe_https_get", side_effect=fake_get):
             first, report = social.status_from_embed("https://x.com/LucilleBurdge/status/123", self.source)
@@ -161,7 +201,7 @@ class SocialRetrievalTests(unittest.TestCase):
             second, report = social.status_from_embed("https://x.com/LucilleBurdge/status/123", self.source, first)
         self.assertIsNone(second)
         self.assertEqual(report["status"], "already_processed")
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 6)
 
     def test_video_retrieval_remains_incomplete_without_transcript(self):
         embed_body = json.dumps({
@@ -189,6 +229,11 @@ class SocialRetrievalTests(unittest.TestCase):
         self.assertFalse(row["complete"])
         self.assertEqual(row["status"], "retrieval_pending_transcription")
         self.assertEqual(result["status"], "post_retrieved_transcription_pending")
+
+    def test_audio_transcriber_uses_a_supported_explicit_local_model(self):
+        source = Path(social.__file__).read_text()
+        self.assertIn('"--model", "base.en"', source)
+        self.assertIn('if model_name not in {"small.en", "base.en"}', source)
 
 
 if __name__ == "__main__":

@@ -94,6 +94,22 @@ class PipelineTests(unittest.TestCase):
   self.assertFalse(self.q.merge(data,ep,[declaration],now))
   self.assertFalse(self.q.registered_episode(dict(ep,registeredSource=False)))
 
+ def test_registered_explicit_sports_list_extracts_only_announced_lines(self):
+  ep={"source":"Lucy Burdge","sourcePlatform":"X","registeredSource":True,"date":"2026-12-16","guid":"x-status:2133233218803351898","publishedAt":"2026-12-16T16:10:07Z","title":"Wednesday Bets","complete":True,"segments":[
+   {"start":9.63,"text":"So time is of the essence because I'm melting here. I'm melting three NBA bets for today"},
+   {"start":15.03,"text":"And they are all from draft Kings as I'm partnered with"},
+   {"start":18.43,"text":"draft Kings the grizzlies"},
+   {"start":20.99,"text":"plus two and a half the pelicans plus six and a half and the pistons the Detroit Pistons minus five and"},
+   {"start":27.41,"text":"And half stay dry out there guys"},
+  ]}
+  rows=self.q.announced_list_declarations(ep)
+  self.assertEqual([(x["alias"].lower(),x["market"],x["line"],x["explicitSport"]) for x in rows],[
+   ("grizzlies","spreads",2.5,"NBA"),
+   ("pelicans","spreads",6.5,"NBA"),
+   ("detroit pistons","spreads",-5.5,"NBA"),
+  ])
+  self.assertTrue(all(x["announcedListEvidence"] for x in rows))
+
  def test_60_day_cutoff_and_retention(self):
   now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
   old={"source":"The Daily Juice","date":"2026-10-16","publishedAt":"2026-10-16T06:00:00+00:00"}

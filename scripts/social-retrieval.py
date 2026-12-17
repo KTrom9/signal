@@ -221,6 +221,53 @@ def parse_public_x_page(payload):
     }
 
 
+def parse_syndication_post(payload, expected_id, expected_handle):
+    try:
+        post = json.loads(payload)
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise ValueError("Public X syndication response was not valid JSON") from exc
+    if not isinstance(post, dict) or str(post.get("id_str")) != str(expected_id):
+        raise ValueError("Public X syndication response did not match the requested post")
+    user = post.get("user") if isinstance(post.get("user"), dict) else {}
+    handle = user.get("screen_name")
+    if not isinstance(handle, str) or handle.lower() != expected_handle.lower():
+        raise ValueError("Public X syndication author did not match the registered source")
+    media_rows = post.get("mediaDetails")
+    media_rows = media_rows if isinstance(media_rows, list) else []
+    videos = [row for row in media_rows if isinstance(row, dict) and row.get("type") == "video"]
+    video_urls = []
+    captions = []
+    duration_ms = None
+    for video in videos:
+        info = video.get("video_info") if isinstance(video.get("video_info"), dict) else {}
+        duration_ms = info.get("duration_millis", duration_ms)
+        variants = info.get("variants") if isinstance(info.get("variants"), list) else []
+        mp4 = [
+            item for item in variants
+            if isinstance(item, dict)
+            and item.get("content_type") == "video/mp4"
+            and isinstance(item.get("url"), str)
+        ]
+        mp4.sort(key=lambda item: int(item.get("bitrate", 0)))
+        for item in mp4:
+            if item["url"] not in video_urls:
+                video_urls.append(item["url"])
+        tracks = info.get("captions") if isinstance(info.get("captions"), list) else []
+        for track in tracks:
+            if isinstance(track, dict) and isinstance(track.get("url"), str):
+                captions.append(track["url"])
+    return {
+        "text": post.get("text") if isinstance(post.get("text"), str) else "",
+        "author": user.get("name") if isinstance(user.get("name"), str) else None,
+        "authorUrl": "https://x.com/" + handle,
+        "createdAt": post.get("created_at") if isinstance(post.get("created_at"), str) else None,
+        "video": bool(videos),
+        "durationMs": duration_ms,
+        "videoUrls": video_urls,
+        "captionUrls": captions,
+    }
+
+
 def parse_vtt(raw):
     content = raw.decode("utf-8-sig", "replace")
     cues = []
@@ -280,7 +327,10 @@ def transcribe_video(url):
         if not audio.stat().st_size:
             raise ValueError("Accessible video contains no audio stream")
         child = subprocess.run(
-            [sys.executable, str(pathlib.Path(__file__).resolve()), "--transcribe-audio", str(audio)],
+            [
+                sys.executable, str(pathlib.Path(__file__).resolve()),
+                "--transcribe-audio", str(audio), "--model", "base.en",
+            ],
             check=True,
             capture_output=True,
             text=True,
@@ -291,14 +341,16 @@ def transcribe_video(url):
         return json.loads(child.stdout)
 
 
-def transcribe_audio_file(path):
+def transcribe_audio_file(path, model_name):
     import numpy as np
     from faster_whisper import WhisperModel
 
     samples = np.fromfile(path, dtype="<f4")
     if not samples.size:
         raise ValueError("Accessible video contains no audio stream")
-    model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=2)
+    if model_name not in {"small.en", "base.en"}:
+        raise ValueError("Unsupported local transcription model")
+    model = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=1)
     output, _ = model.transcribe(
         samples,
         language="en",
@@ -355,37 +407,61 @@ def status_from_embed(url, source, prior=None, force_pending=False):
     if not embedded["text"] and not embedded["video"]:
         raise ValueError("Public X embed contained no post text or media")
 
+    syndication = {}
+    try:
+        syndication_url = "https://cdn.syndication.twimg.com/tweet-result?" + urllib.parse.urlencode(
+            {"id": status_id, "lang": "en", "token": "0"}
+        )
+        raw_post, _, _ = safe_https_get(
+            syndication_url, {"cdn.syndication.twimg.com"}, limit=512 * 1024
+        )
+        syndication = parse_syndication_post(raw_post, status_id, source["handle"])
+    except (OSError, ValueError, TimeoutError):
+        syndication = {}
+
     page_data = {}
     try:
-        page_raw, _, _ = safe_https_get(
-            canonical, {"x.com"}, limit=MAX_PAGE_BYTES
-        )
+        page_raw, _, _ = safe_https_get(canonical, {"x.com"}, limit=MAX_PAGE_BYTES)
         page_data = parse_public_x_page(page_raw)
-    except Exception:
-        if embedded["video"]:
+    except (OSError, ValueError, TimeoutError):
+        if embedded["video"] and not syndication.get("videoUrls"):
             page_raw, _, _ = safe_https_get(
                 canonical + "/video/1", {"x.com"}, limit=MAX_PAGE_BYTES
             )
             page_data = parse_public_x_page(page_raw)
-    video_detected = bool(embedded["video"] or page_data.get("videoUrls") or page_data.get("durationMs"))
-    if video_detected and not page_data.get("text"):
-        page_data["text"] = embedded["text"]
-    created = parse_timestamp(page_data.get("createdAt") or embedded.get("createdAt"))
+    text = syndication.get("text") or embedded["text"]
+    video_urls = syndication.get("videoUrls") or page_data.get("videoUrls") or []
+    caption_urls = syndication.get("captionUrls") or page_data.get("captionUrls") or []
+    video_detected = bool(
+        embedded["video"] or syndication.get("video") or video_urls or page_data.get("durationMs")
+    )
+    if not page_data.get("text"):
+        page_data["text"] = text
+    page_data["videoUrls"] = video_urls
+    page_data["captionUrls"] = caption_urls
+    page_data["durationMs"] = syndication.get("durationMs") or page_data.get("durationMs")
+    created = parse_timestamp(
+        syndication.get("createdAt") or page_data.get("createdAt") or embedded.get("createdAt")
+    )
     content_hash = hashlib.sha256(
-        (embedded["text"] + "\n" + "\n".join(page_data.get("videoUrls", []))).encode()
+        (text + "\n" + "\n".join(video_urls)).encode()
     ).hexdigest()
     status_key = "x-status:" + status_id
     known = prior or {}
-    if known.get("contentHash") == content_hash and not force_pending:
+    if (
+        known.get("contentHash") == content_hash
+        and known.get("complete") is True
+        and not force_pending
+    ):
         return None, {"status": "already_processed", "statusId": status_id}
 
-    segments = [{"start": 0, "end": 0, "text": embedded["text"]}] if embedded["text"] else []
+    segments = [{"start": 0, "end": 0, "text": text}] if text else []
     transcript_status = "machine_transcript_unreviewed"
     complete = not video_detected
     transcript_error = None
     transcript_origin = "public X post text"
     captions = []
-    for caption_url in page_data.get("captionUrls", []):
+    for caption_url in caption_urls:
         try:
             raw_caption, _, _ = safe_https_get(
                 caption_url, {"video.twimg.com", "x.com"}, limit=2 * 1024 * 1024
@@ -408,7 +484,7 @@ def status_from_embed(url, source, prior=None, force_pending=False):
                 audio = transcribe_video(page_data["videoUrls"][0])
                 segments.extend(audio)
                 complete = True
-                transcript_origin = "local faster-whisper small.en"
+                transcript_origin = "local faster-whisper base.en int8"
             except Exception as exc:
                 transcript_error = type(exc).__name__ + ": " + str(exc)[:180]
     elif video_detected:
@@ -433,8 +509,8 @@ def status_from_embed(url, source, prior=None, force_pending=False):
         "sourceUrl": canonical,
         "publishedAt": created.isoformat(),
         "date": created.astimezone(ET_ZONE).date().isoformat(),
-        "title": embedded["text"][:160] or f"X post {status_id}",
-        "text": embedded["text"],
+        "title": text[:160] or f"X post {status_id}",
+        "text": text,
         "videoDetected": video_detected,
         "videoDurationMs": page_data.get("durationMs"),
         "videoUrl": (page_data.get("videoUrls") or [None])[0],
@@ -872,13 +948,14 @@ def main():
     parser.add_argument("--discover", action="store_true")
     parser.add_argument("--retry-pending", action="store_true")
     parser.add_argument("--transcribe-audio")
+    parser.add_argument("--model", default="small.en")
     parser.add_argument("--url")
     parser.add_argument("--source-name")
     parser.add_argument("--handle")
     parser.add_argument("--profile-url")
     args = parser.parse_args()
     if args.transcribe_audio:
-        transcribe_audio_file(args.transcribe_audio)
+        transcribe_audio_file(args.transcribe_audio, args.model)
         return
     if not args.discover and not args.retry_pending and not args.url:
         parser.error("Use --discover, --retry-pending, or provide a public status URL with --url")
@@ -893,7 +970,7 @@ def main():
             "id": name, "display_name": name, "platform": "X",
             "handle": args.handle or handle,
             "profile_url": args.profile_url or f"https://x.com/{args.handle or handle}",
-            "config": {},
+            "config": {"personality": name},
         })
         if handle.lower() != source["handle"].lower():
             raise ValueError("Post handle differs from the configured source")
