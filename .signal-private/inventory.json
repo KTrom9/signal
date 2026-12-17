@@ -18454,104 +18454,324 @@
       "publisherOnly": true,
       "state": "metadata_filtered",
       "registeredSpeakerAliases": {}
+    },
+    "16fefa0e467ea3948a65315a": {
+      "transcriptLinks": [],
+      "id": "16fefa0e467ea3948a65315a",
+      "title": "Danny Kanell Joins The Show!",
+      "publishedAt": "2026-12-17T15:56:04+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9223939_2026-12-17-150439&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9223939/9223939_2026-12-17-150439.128.mp3?rssID=5320",
+      "guid": "X9tMBrbxzd4CmxJzzhVHWfimEmwz2T8Q",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": true,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "audio_unavailable"
+    },
+    "d65a0319a1e300eb7f18ca81": {
+      "transcriptLinks": [],
+      "id": "d65a0319a1e300eb7f18ca81",
+      "title": "Rob Pizzola Joins The Show!",
+      "publishedAt": "2026-12-17T15:39:21+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9223806_2026-12-17-152106&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9223806/9223806_2026-12-17-152106.128.mp3?rssID=5320",
+      "guid": "T763Knwx2cP3KcaZYCnJ1FfqTsgaHqRp",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": true,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "audio_unavailable"
+    },
+    "93ea6b444925c3ef2bdf137c": {
+      "transcriptLinks": [],
+      "id": "93ea6b444925c3ef2bdf137c",
+      "title": "Aaron Gordon Traded To Clippers",
+      "publishedAt": "2026-12-17T15:12:03+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9223607_2026-12-17-150307&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9223607/9223607_2026-12-17-150307.128.mp3?rssID=5320",
+      "guid": "uhEeg0DBg1oR2gMuqaXmIWWYEgqFdrID",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": false,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "metadata_filtered"
+    },
+    "2ae0ab8c76b478f1e02ff096": {
+      "transcriptLinks": [],
+      "id": "2ae0ab8c76b478f1e02ff096",
+      "title": "TNF Preview: How Will The 49ers Finish Down The Stretch?",
+      "publishedAt": "2026-12-17T14:56:55+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9223482_2026-12-17-145522&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9223482/9223482_2026-12-17-145522.128.mp3?rssID=5320",
+      "guid": "i8VbQnXjOX0Cs7lZdFSnXxZP2o4oZteC",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": false,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "metadata_filtered"
+    },
+    "0fc63e156973c2e7b5fedda1": {
+      "transcriptLinks": [],
+      "id": "0fc63e156973c2e7b5fedda1",
+      "title": "TNF Preview: Will The Chargers Keep It Close?",
+      "publishedAt": "2026-12-17T14:47:45+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9223394_2026-12-17-144534&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9223394/9223394_2026-12-17-144534.128.mp3?rssID=5320",
+      "guid": "BP9mfLSE6qTQQes7ctU83lzKA2RutQt4",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": false,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "metadata_filtered"
+    },
+    "8658ce3ae6c12a638ca4f52d": {
+      "transcriptLinks": [],
+      "id": "8658ce3ae6c12a638ca4f52d",
+      "title": "College Football Playoff Storylines",
+      "publishedAt": "2026-12-17T14:30:48+00:00",
+      "date": "2026-12-17",
+      "source": "You Better You Bet",
+      "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9223274_2026-12-17-144814&playerDisplay-logoType=Audacy",
+      "audioUrl": "https://serve.castfire.com/audio/9223274/9223274_2026-12-17-144814.128.mp3?rssID=5320",
+      "guid": "eH7gqOagQ8kLIscW4b1wsmHYiGFaYYH4",
+      "eligible": false,
+      "priority": 0,
+      "registeredSource": true,
+      "sourcePlatform": "Podcast",
+      "registeredHosts": [
+        "Nick Kostos",
+        "Femi Abebefe"
+      ],
+      "registeredSpeakerAliases": {},
+      "metadataRelevant": true,
+      "metadataOnly": false,
+      "publisherOnly": true,
+      "state": "audio_unavailable"
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 58,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/cddd4ab4-85f4-4769-9ca3-b2d70144b8ef/podcast.rss": {
+          "etag": "W/\"5ee6a155a90ce6a514212a3c44f0111b7aa35f5b\""
+        }
+      },
+      "unchanged": false
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 32,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://omny.fm/shows/sharp-or-square/playlists/podcast.rss": {
+          "etag": "W/\"1eeba390d3d146d0dc92f0ce8ad72f2c8550d2db\""
+        }
+      },
+      "unchanged": false
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 32,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti": {
+          "etag": "W/\"e67a6-8lhT5vcFRrBNu1/KM6ZGJJY5Fyg\""
+        }
+      },
+      "unchanged": false
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
-      "discovered": 410,
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
+      "discovered": 416,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://rss.amperwave.net/v2/feed/audacy/0c00ec031c6665734b6cbf5cb3619324": {
+          "etag": "W/\"f72dd-ku7S60GMKjqRomO+jqgNeYzxNJ0\""
+        }
+      },
+      "unchanged": false
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 18,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://feeds.simplecast.com/yHrCf9a8": {
+          "etag": "\"1ea53b30236f7b9d046775cc283a8d1c\"",
+          "lastModified": "Thu, 17 Dec 2026 00:52:15 GMT"
+        }
+      },
+      "unchanged": false
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 25,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/f976ef47-3c13-49dc-bb19-b4c100fc71b8/68381fd1-b072-4d63-9a06-b4c100fc75eb/podcast.rss": {
+          "etag": "W/\"3351812cf46578f3601207cd1b58820668b0a952\""
+        }
+      },
+      "unchanged": false
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 3,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://feeds.buzzsprout.com/2164878.rss": {
+          "etag": "\"82d4eb39f6f94155bece8b4f190bb355\"",
+          "lastModified": "Tue, 15 Dec 2026 03:55:30 GMT"
+        }
+      },
+      "unchanged": false
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 1,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://feeds.buzzsprout.com/1267901.rss": {
+          "etag": "\"bd04bff21d9a5014bf9a3cc09470de43\"",
+          "lastModified": "Tue, 15 Dec 2026 03:23:40 GMT"
+        }
+      },
+      "unchanged": false
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 1,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://rss.beehiiv.com/podcasts/019fd2ec-304e-7edb-81a3-3aadb83ce806.xml": {
+          "lastModified": "Mon, 02 Nov 2026 03:52:43 GMT"
+        }
+      },
+      "unchanged": false
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 24,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://feeds.simplecast.com/UiNmc8XS": {
+          "etag": "\"2bf1e6152a67c65d91512e449dfc5f54\"",
+          "lastModified": "Mon, 14 Dec 2026 21:39:25 GMT"
+        }
+      },
+      "unchanged": false
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 27,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/61403825-97cd-4547-b4f2-b3ec011d3f83/b96a4573-5dc1-4181-add2-b3ec011d3f8a/podcast.rss": {
+          "etag": "W/\"c28025124822f1e930617a92d743900b65180e81\""
+        }
+      },
+      "unchanged": false
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-17T12:45:50.837184+00:00",
+      "checkedAt": "2026-12-17T16:27:42.784845+00:00",
       "discovered": 1,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
-      "priorFailures": []
+      "priorFailures": [],
+      "validators": {
+        "https://anchor.fm/s/1128b14c/podcast/rss": {
+          "etag": "W/\"1930f-zvU/twa8L+xR5KnU/na0kZdk3Bo\""
+        }
+      },
+      "unchanged": false
     }
   },
   "lastAttempt": {

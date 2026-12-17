@@ -23514,11 +23514,13 @@
     "reviewedAt": null,
     "candidateVersion": 11,
     "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:45:47.317253+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -23739,7 +23741,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -23750,15 +23752,19 @@
     "transcriptId": "2e428c10c38de5e55c4711be",
     "transcriptVersion": "2026-12-17T11:39:06.223669+00:00",
     "state": "full_review_required",
-    "autoPrepared": 0,
+    "autoPrepared": 1,
     "reviewedAt": null,
     "candidateVersion": 11,
     "contextRevision": 1,
-    "autoVerifiedIds": [],
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-d11248e6d841b9611a62"
+    ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:45:47.317253+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -23854,8 +23860,11 @@
         "startSeconds": 1664.47,
         "endSeconds": 1698.64,
         "status": "candidate_only_context_review_required",
-        "disposition": "unresolved_no_supported_explicit_declaration",
-        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+        "disposition": "parsed_declaration_window",
+        "candidateIndexes": [
+          1
+        ],
+        "reason": "See candidate-specific verification dispositions; one window may include analysis or repeated calls."
       },
       {
         "startIndex": 562,
@@ -24056,6 +24065,7 @@
         "status": "candidate_only_context_review_required",
         "disposition": "parsed_declaration_window",
         "candidateIndexes": [
+          2,
           0
         ],
         "reason": "See candidate-specific verification dispositions; one window may include analysis or repeated calls."
@@ -24075,16 +24085,37 @@
         "seconds": 4902,
         "quotation": "I'll take South on the money line against Fresno State.",
         "context": "And that's what Dexter Williams is. And it's a benefit to Kennesaw that they get to go and face their old quarterback, which they know everything about him. Duck. I'll take South on the money line against Fresno State. The Fresno personnel is just not as talented as the coaching, and the coaching puts them in good situations. But I like the resurgence of South Alabama's offense with Davenport back in the folded quarterback."
+      },
+      {
+        "alias": "Kennesaw",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1677,
+        "quotation": "Regardless, I played Kennesaw plus seven.",
+        "context": "One of their starting corners, Luke Evans, he didn't play in the finale, but Tyler Hallam, plenty of experience, not much of a drop off there. They do have a number of defensive players who I think could play at higher levels. Grimes, Cooper, Lawson, Christopher. So there are some potential, there is some out that risk with Kennesaw State on the defensive side of the ball. Regardless, I played Kennesaw plus seven. Trey Lamb, look, Trey Lamb said, I wouldn't have, I would have played Tulsa if up to like 10.",
+        "registeredWagerEvidence": true
+      },
+      {
+        "alias": "South",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 4902,
+        "quotation": "I'll take South on the money line against Fresno State.",
+        "context": "Trey Lamb saying I need to re-engineer the offense means I have a really sucky quarterback and I don't really know what to do with him. And that's what Dexter Williams is. And it's a benefit to Kennesaw that they get to go and face their old quarterback, which they know everything about him. Duck. I'll take South on the money line against Fresno State. The Fresno personnel is just not as talented as the coaching, and the coaching puts them in good situations.",
+        "registeredWagerEvidence": true
       }
     ],
-    "explicitCandidates": 1,
+    "explicitCandidates": 3,
     "scheduleCoverage": {
-      "NFL": 16,
-      "NCAAF": 7,
-      "NBA": 69,
-      "NCAAB": 347,
-      "NHL": 68,
-      "MLB": 0
+      "NCAAF": 7
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [
@@ -24103,8 +24134,42 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "linkedSelectionCount": 0,
+    "duplicateCandidateCount": 1,
     "candidateDispositions": [
+      {
+        "alias": "South",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 4902,
+        "quotation": "I'll take South on the money line against Fresno State.",
+        "context": "Trey Lamb saying I need to re-engineer the offense means I have a really sucky quarterback and I don't really know what to do with him. And that's what Dexter Williams is. And it's a benefit to Kennesaw that they get to go and face their old quarterback, which they know everything about him. Duck. I'll take South on the money line against Fresno State. The Fresno personnel is just not as talented as the coaching, and the coaching puts them in good situations.",
+        "registeredWagerEvidence": true,
+        "candidateIndex": 2,
+        "disposition": "unresolved_duplicate_declaration",
+        "reason": "repeated ambiguous declaration"
+      },
+      {
+        "alias": "Kennesaw",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": 7.0,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1677,
+        "quotation": "Regardless, I played Kennesaw plus seven.",
+        "context": "One of their starting corners, Luke Evans, he didn't play in the finale, but Tyler Hallam, plenty of experience, not much of a drop off there. They do have a number of defensive players who I think could play at higher levels. Grimes, Cooper, Lawson, Christopher. So there are some potential, there is some out that risk with Kennesaw State on the defensive side of the ball. Regardless, I played Kennesaw plus seven. Trey Lamb, look, Trey Lamb said, I wouldn't have, I would have played Tulsa if up to like 10.",
+        "registeredWagerEvidence": true,
+        "candidateIndex": 1,
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-d11248e6d841b9611a62"
+        ]
+      },
       {
         "alias": "South",
         "opponentAlias": null,
@@ -24121,7 +24186,8 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "reviewAttempts": 1,
+    "linkedSelectionCount": 1,
+    "reviewAttempts": 2,
     "retryReason": "unresolved_evidence",
     "recoveryStatus": "classified"
   },
@@ -24136,11 +24202,13 @@
     "reviewedAt": null,
     "candidateVersion": 11,
     "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:45:47.317253+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -24322,7 +24390,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -24332,16 +24400,20 @@
     "title": "College Football Betting Preview | Conference Championship Weekend",
     "transcriptId": "bdd33beac72f221f15dfa91b",
     "transcriptVersion": "2026-12-17T11:39:06.228378+00:00",
-    "state": "full_review_required",
-    "autoPrepared": 0,
-    "reviewedAt": null,
+    "state": "announced_card_reviewed",
+    "autoPrepared": 1,
+    "reviewedAt": "2026-12-17T16:27:47.440841+00:00",
     "candidateVersion": 11,
     "contextRevision": 1,
-    "autoVerifiedIds": [],
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-945ed1648503a5a94dad"
+    ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:45:47.317253+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -24668,13 +24740,49 @@
     ],
     "reviewLeadCount": 24,
     "reviewResolutions": [],
-    "declarations": [],
-    "explicitCandidates": 0,
+    "declarations": [
+      {
+        "alias": "Boise State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -16.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1461,
+        "quotation": "I played Boise State minus 16 and a half.",
+        "context": "So, I\u2013 look, this line, this is not a bet that I love. I don't love this game by any stretch of the imagination. Boise State is a 17-point favorite. These are 17 and a halves out there, 17s. I played Boise State minus 16 and a half. And partly because I make it over 17.",
+        "registeredWagerEvidence": true
+      }
+    ],
+    "explicitCandidates": 1,
+    "scheduleCoverage": {
+      "NCAAF": 10
+    },
     "evaluationComplete": true,
-    "linkedSelectionCount": 0,
-    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
-    "retryReason": "no_explicit_declarations",
+    "unresolvedCandidates": [],
+    "duplicateCandidateCount": 0,
+    "candidateDispositions": [
+      {
+        "alias": "Boise State",
+        "opponentAlias": null,
+        "market": "spreads",
+        "direction": null,
+        "line": -16.5,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1461,
+        "quotation": "I played Boise State minus 16 and a half.",
+        "context": "So, I\u2013 look, this line, this is not a bet that I love. I don't love this game by any stretch of the imagination. Boise State is a 17-point favorite. These are 17 and a halves out there, 17s. I played Boise State minus 16 and a half. And partly because I make it over 17.",
+        "registeredWagerEvidence": true,
+        "candidateIndex": 0,
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-945ed1648503a5a94dad"
+        ]
+      }
+    ],
+    "linkedSelectionCount": 1,
     "recoveryStatus": "classified"
   },
   "a49f2b46-8049-4051-8047-b513018457fe": {
@@ -24683,17 +24791,20 @@
     "title": "BBOC 6th Gear | Conference Championship Weekend",
     "transcriptId": "13322415d824b1328bad4d8b",
     "transcriptVersion": "2026-12-17T11:39:06.408144+00:00",
-    "state": "full_review_required",
-    "autoPrepared": 0,
-    "reviewedAt": null,
+    "state": "announced_card_reviewed",
+    "autoPrepared": 1,
+    "reviewedAt": "2026-12-17T16:27:47.440841+00:00",
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
-    "autoVerifiedIds": [],
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-eea521d183c6bf273a30"
+    ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -24794,23 +24905,8 @@
       "MLB": 0
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Buffalo",
-        "opponentAlias": null,
-        "market": "spreads",
-        "direction": null,
-        "line": 7.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1727,
-        "quotation": "So I will take Buffalo at plus seven and a half.",
-        "context": "They averaged 3.8 yards per carry, but 87 yards came on one rush. So if the Bulls can run the ball, And if they can get a little bit of effectiveness out of the pass game, I like Buffalo's chances to win this game. And I certainly like them catching seven and a half. So I will take Buffalo at plus seven and a half. All right. We mentioned earlier one of the conference matchups.",
-        "candidateIndex": 0,
-        "reason": "speaker_attribution_unverified"
-      }
-    ],
-    "linkedSelectionCount": 0,
+    "unresolvedCandidates": [],
+    "duplicateCandidateCount": 0,
     "candidateDispositions": [
       {
         "alias": "Buffalo",
@@ -24824,12 +24920,13 @@
         "quotation": "So I will take Buffalo at plus seven and a half.",
         "context": "They averaged 3.8 yards per carry, but 87 yards came on one rush. So if the Bulls can run the ball, And if they can get a little bit of effectiveness out of the pass game, I like Buffalo's chances to win this game. And I certainly like them catching seven and a half. So I will take Buffalo at plus seven and a half. All right. We mentioned earlier one of the conference matchups.",
         "candidateIndex": 0,
-        "disposition": "unresolved",
-        "reason": "speaker_attribution_unverified"
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-eea521d183c6bf273a30"
+        ]
       }
     ],
-    "reviewAttempts": 2,
-    "retryReason": "unresolved_evidence",
+    "linkedSelectionCount": 1,
     "recoveryStatus": "classified"
   },
   "a2cea619-dc2a-4ba1-850f-b511013cf967": {
@@ -24843,11 +24940,13 @@
     "reviewedAt": null,
     "candidateVersion": 11,
     "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:45:47.317253+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -25004,7 +25103,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -25019,11 +25118,13 @@
     "reviewedAt": null,
     "candidateVersion": 11,
     "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:45:47.317253+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -25326,7 +25427,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -25336,19 +25437,21 @@
     "title": "BBOC 6th Gear | CFB Week 13",
     "transcriptId": "bb7932c682c57535fe6c7473",
     "transcriptVersion": "2026-12-17T11:39:06.428919+00:00",
-    "state": "full_review_required",
+    "state": "announced_card_reviewed",
     "autoPrepared": 1,
-    "reviewedAt": null,
+    "reviewedAt": "2026-12-17T16:27:47.440841+00:00",
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [
+      "AUTO-b73ee1d6f630bf4c99f4",
       "AUTO-c9be14e04205b95232cb"
     ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -25624,23 +25727,8 @@
       "NCAAF": 69
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Colorado State",
-        "opponentAlias": null,
-        "market": "team total",
-        "direction": "over",
-        "line": 27.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1914,
-        "quotation": "Give me Colorado State team total over 27.5.",
-        "context": "This Colorado State game against Boise State, this is a situation where everybody in the country is talking about how bad CSU's defense is, but this is the full meme where call the ambulance. But not for me. It's the Boise State pass defense that's going to be the biggest issue here. Give me Colorado State team total over 27.5. They went up to Boise and dropped 38 points on the Broncos. Now they get to host in Fort Collins.",
-        "candidateIndex": 0,
-        "reason": "speaker_attribution_unverified"
-      }
-    ],
-    "duplicateCandidateCount": 0,
+    "unresolvedCandidates": [],
+    "existingMatches": 1,
     "candidateDispositions": [
       {
         "alias": "Hawaii's",
@@ -25654,7 +25742,7 @@
         "quotation": "I'm taking Hawaii's team total under 26.5.",
         "context": "Boise will win this one. They'll probably score 55 points, but they'll give up at least 31 to this Colorado State offense. Mike's taking Colorado State team total over 27.5. I'm taking Hawaii's team total under 26.5. Those are our best bets, G6 best bets presented by DraftKings. Do not forget to sign up for the DraftKings Sports app and use the promo code BBOC.",
         "candidateIndex": 1,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-c9be14e04205b95232cb"
         ]
@@ -25671,13 +25759,14 @@
         "quotation": "Give me Colorado State team total over 27.5.",
         "context": "This Colorado State game against Boise State, this is a situation where everybody in the country is talking about how bad CSU's defense is, but this is the full meme where call the ambulance. But not for me. It's the Boise State pass defense that's going to be the biggest issue here. Give me Colorado State team total over 27.5. They went up to Boise and dropped 38 points on the Broncos. Now they get to host in Fort Collins.",
         "candidateIndex": 0,
-        "disposition": "unresolved",
-        "reason": "speaker_attribution_unverified"
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-b73ee1d6f630bf4c99f4"
+        ]
       }
     ],
-    "linkedSelectionCount": 1,
-    "reviewAttempts": 2,
-    "retryReason": "unresolved_evidence",
+    "duplicateCandidateCount": 0,
+    "linkedSelectionCount": 2,
     "recoveryStatus": "classified"
   },
   "oIhYvfvlwarNYjk6mPdpdHsHf9J1VKlW": {
@@ -25757,11 +25846,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -25813,7 +25903,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -25829,11 +25919,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -26084,7 +26175,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -26100,11 +26191,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -26313,7 +26405,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -26329,11 +26421,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -26725,7 +26818,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -26735,17 +26828,20 @@
     "title": "BBOC 6th Gear | CFB Week 12",
     "transcriptId": "a315fa83468bf9fcea221a89",
     "transcriptVersion": "2026-12-17T12:27:46.584034+00:00",
-    "state": "full_review_required",
-    "autoPrepared": 0,
-    "reviewedAt": null,
+    "state": "announced_card_reviewed",
+    "autoPrepared": 1,
+    "reviewedAt": "2026-12-17T16:27:47.440841+00:00",
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
-    "autoVerifiedIds": [],
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-9d23893cfc39e628e5ef"
+    ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -26969,23 +27065,8 @@
       "NCAAF": 70
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "Hawaii's",
-        "opponentAlias": null,
-        "market": "team total",
-        "direction": "under",
-        "line": 17.5,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 2051,
-        "quotation": "So I'll take Hawaii's team total under 17.5.",
-        "context": "Butt cold, tough travel spot. Really, the pass rush and the coverage units for Nevada are going to make it really tough for Hawaii to really get a lot of momentum offensively. I think the Bows are drawing dead, and I think that you'll see a real inspired performance from Nevada in their home finale here. So I'll take Hawaii's team total under 17.5. I'm going to. Lay the points with the UConn Huskies, 13.5 against Old Dominion.",
-        "candidateIndex": 0,
-        "reason": "speaker_attribution_unverified"
-      }
-    ],
-    "linkedSelectionCount": 0,
+    "unresolvedCandidates": [],
+    "duplicateCandidateCount": 0,
     "candidateDispositions": [
       {
         "alias": "Hawaii's",
@@ -26999,12 +27080,13 @@
         "quotation": "So I'll take Hawaii's team total under 17.5.",
         "context": "Butt cold, tough travel spot. Really, the pass rush and the coverage units for Nevada are going to make it really tough for Hawaii to really get a lot of momentum offensively. I think the Bows are drawing dead, and I think that you'll see a real inspired performance from Nevada in their home finale here. So I'll take Hawaii's team total under 17.5. I'm going to. Lay the points with the UConn Huskies, 13.5 against Old Dominion.",
         "candidateIndex": 0,
-        "disposition": "unresolved",
-        "reason": "speaker_attribution_unverified"
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-9d23893cfc39e628e5ef"
+        ]
       }
     ],
-    "reviewAttempts": 1,
-    "retryReason": "unresolved_evidence",
+    "linkedSelectionCount": 1,
     "recoveryStatus": "classified"
   },
   "06fe7bb0-9217-447f-8d0f-b5030148be25": {
@@ -27019,11 +27101,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -27169,7 +27252,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -27185,11 +27268,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -27590,7 +27674,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -27600,17 +27684,20 @@
     "title": "BBOC 6th Gear | CFB Week 11",
     "transcriptId": "e2eba0c9582210e9789d92e5",
     "transcriptVersion": "2026-12-17T12:27:46.690395+00:00",
-    "state": "full_review_required",
-    "autoPrepared": 0,
-    "reviewedAt": null,
+    "state": "announced_card_reviewed",
+    "autoPrepared": 1,
+    "reviewedAt": "2026-12-17T16:27:47.440841+00:00",
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
-    "autoVerifiedIds": [],
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [
+      "AUTO-7f9eaa7a5372590ff0e7"
+    ],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": true,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -27800,22 +27887,7 @@
       "NCAAF": 70
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [
-      {
-        "alias": "UAB",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1953,
-        "quotation": "I'm taking UAB on the money line.",
-        "context": "Plus 665. Plus 665, baby. So let's get back to the window this week. I'm taking UAB on the money line. When you look at Temple, the Owls just have nothing left. Three straight gut-wrenching losses against Charlotte, ECU, and Navy.",
-        "candidateIndex": 0,
-        "reason": "speaker_attribution_unverified"
-      }
-    ],
+    "unresolvedCandidates": [],
     "rejectedCandidates": [
       {
         "alias": "UAB plus 106",
@@ -27832,8 +27904,25 @@
         "reason": "malformed_team_or_market"
       }
     ],
-    "linkedSelectionCount": 0,
+    "duplicateCandidateCount": 0,
     "candidateDispositions": [
+      {
+        "alias": "UAB",
+        "opponentAlias": null,
+        "market": "moneyline",
+        "direction": null,
+        "line": null,
+        "quotedPrice": null,
+        "reportedUnits": null,
+        "seconds": 1953,
+        "quotation": "I'm taking UAB on the money line.",
+        "context": "Plus 665. Plus 665, baby. So let's get back to the window this week. I'm taking UAB on the money line. When you look at Temple, the Owls just have nothing left. Three straight gut-wrenching losses against Charlotte, ECU, and Navy.",
+        "candidateIndex": 0,
+        "disposition": "verified",
+        "selectionIds": [
+          "AUTO-7f9eaa7a5372590ff0e7"
+        ]
+      },
       {
         "alias": "UAB plus 106",
         "opponentAlias": null,
@@ -27848,25 +27937,9 @@
         "candidateIndex": 1,
         "disposition": "conditional_or_withdrawn",
         "reason": "malformed_team_or_market"
-      },
-      {
-        "alias": "UAB",
-        "opponentAlias": null,
-        "market": "moneyline",
-        "direction": null,
-        "line": null,
-        "quotedPrice": null,
-        "reportedUnits": null,
-        "seconds": 1953,
-        "quotation": "I'm taking UAB on the money line.",
-        "context": "Plus 665. Plus 665, baby. So let's get back to the window this week. I'm taking UAB on the money line. When you look at Temple, the Owls just have nothing left. Three straight gut-wrenching losses against Charlotte, ECU, and Navy.",
-        "candidateIndex": 0,
-        "disposition": "unresolved",
-        "reason": "speaker_attribution_unverified"
       }
     ],
-    "reviewAttempts": 1,
-    "retryReason": "source_deferred",
+    "linkedSelectionCount": 1,
     "recoveryStatus": "classified"
   },
   "256315a1-1bc0-4907-b37f-b4fd0046521e": {
@@ -27881,11 +27954,12 @@
     "candidateVersion": 11,
     "contextRevision": 1,
     "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:30:18.956262+00:00",
+    "lastReviewAttempt": "2026-12-17T16:27:47.440841+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -28120,7 +28194,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   }
