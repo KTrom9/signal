@@ -133,8 +133,9 @@ jobs:
           mkdir -p /tmp/signal-pipeline
           for f in transcribe-podcasts.py social-retrieval.py test-social-retrieval.py score-candidates.py test-pipeline.py publish-transcript.py signal-db.py test-signal-db.py transcript-retention.py test-transcript-retention.py coverage-review.py test-coverage-review.py podcast-health.py test-podcast-health.py; do git show "${GITHUB_SHA}:scripts/$f" > /tmp/signal-pipeline/$f; done
           git show "${GITHUB_SHA}:data.json" > /tmp/signal-pipeline/data.json
-          mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts
+          mkdir -p /tmp/signal-market/lib /tmp/signal-market/scripts /tmp/signal-market/api
           git show "${GITHUB_SHA}:lib/market-intelligence.js" > /tmp/signal-market/lib/market-intelligence.js
+          git show "${GITHUB_SHA}:api/intelligence.js" > /tmp/signal-market/api/intelligence.js
           git show "${GITHUB_SHA}:scripts/test-market-intelligence.mjs" > /tmp/signal-market/scripts/test-market-intelligence.mjs
           git show "${GITHUB_SHA}:package.json" > /tmp/signal-market/package.json
           # Retain the current deploy exclusion in this private branch.
