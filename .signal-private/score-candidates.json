@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T17:58:03.566893+00:00",
+  "checkedAt": "2026-12-17T21:17:25.681414+00:00",
   "candidates": {
     "AUTO-d8a39d749889bd3e53bf": {
       "id": "AUTO-d8a39d749889bd3e53bf",
@@ -1128,6 +1128,16 @@
       "result": "Win",
       "eventId": "401862829",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401862829/uab-temple",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-d2f26ef2ab19749811fe": {
+      "id": "AUTO-d2f26ef2ab19749811fe",
+      "gameDate": "2026-10-31",
+      "score": 26.0,
+      "opponentScore": 34.0,
+      "result": "Loss",
+      "eventId": "401858505",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858505/northwestern-oregon",
       "status": "independent_score_candidate"
     }
   },

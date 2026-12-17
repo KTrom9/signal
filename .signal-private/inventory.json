@@ -5809,7 +5809,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": false,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {}
     },
     "23fb596586421558d96f8dc1": {
@@ -16661,7 +16661,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {}
     },
     "ae1f5e04c945819c3fa0d0d3": {
@@ -18022,7 +18022,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18067,7 +18067,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18112,7 +18112,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18157,7 +18157,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18202,7 +18202,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18247,7 +18247,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18292,7 +18292,7 @@
       "metadataRelevant": true,
       "metadataOnly": false,
       "publisherOnly": true,
-      "state": "queued",
+      "state": "transcribed",
       "registeredSpeakerAliases": {
         "Duck": "Josh Nunn"
       }
@@ -18751,7 +18751,7 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -18765,7 +18765,7 @@
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
@@ -18779,7 +18779,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -18793,7 +18793,7 @@
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -18807,7 +18807,7 @@
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -18822,8 +18822,8 @@
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
-      "discovered": 26,
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
+      "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -18832,11 +18832,11 @@
           "etag": "W/\"613fb07d347b1f1cba28ebb2c2a231cd32a8ceab\""
         }
       },
-      "unchanged": false
+      "unchanged": true
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -18851,7 +18851,7 @@
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -18866,7 +18866,7 @@
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
@@ -18880,7 +18880,7 @@
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -18895,7 +18895,7 @@
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -18909,7 +18909,7 @@
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-17T18:57:12.097726+00:00",
+      "checkedAt": "2026-12-17T21:13:41.177899+00:00",
       "discovered": 0,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
