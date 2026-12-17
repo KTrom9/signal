@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildIntelligence,readPages} from '../api/intelligence.js';
+import {buildIntelligence,mergeRegisteredSources,readPages} from '../api/intelligence.js';
 test('Database result preserves stable IDs, settlement and pending status',()=>{
  const x=buildIntelligence([{id:'one',source:'Example',result:'win',updatedAt:'2026-01-01T00:00:00Z',quotedPriceRange:'[-110,-105]'},{id:'two',source:'Example',result:'pending'}],[{id:'Example',name:'Example'}],[]);
  assert.equal(x.history[0].id,'one');assert.equal(x.history[0].result,'Win');assert.deepEqual(x.history[0].quotedPriceRange,[-110,-105]);assert.equal(x.pendingPicks[0].status,'pending');assert.equal(x.pendingPicks[0].result,undefined);
@@ -10,3 +10,8 @@ test('Read pagination and nonprivileged key',async()=>{
  assert.deepEqual(rows.map(x=>x.id),['1','2','3']);assert.equal(calls[1][0],'2');assert.equal(calls[0][1].Authorization,undefined);
 });
 test('Read failure is not an empty successful snapshot',async()=>{await assert.rejects(readPages('sources',{}, {url:'https://example.supabase.co',key:'sb_publishable_test',fetcher:async()=>({ok:false})}));});
+test('Registered sources are merged without replacing existing source identities',()=>{
+ const existing=[{id:'The Daily Juice',name:'The Daily Juice',sport:'Multi-sport'}];
+ const merged=mergeRegisteredSources(existing,[{id:'person:lucy-burdge',name:'Lucy Burdge',platform:'X',handle:'LucilleBurdge',profile_url:'https://x.com/LucilleBurdge',enabled:true},{id:'other',name:'Lucy Burdge',platform:'X',enabled:true},{id:'other-feed',name:'The Daily Juice',platform:'Podcast',enabled:true}]);
+ assert.equal(merged.length,2);assert.equal(merged[0].id,'The Daily Juice');assert.deepEqual(merged[1],{id:'person:lucy-burdge',name:'Lucy Burdge',sport:'Multi-sport',url:'https://x.com/LucilleBurdge',status:'Registered public source',note:'',enabled:true,platform:'X',handle:'LucilleBurdge',kind:'person'});
+});

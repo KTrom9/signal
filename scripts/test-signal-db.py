@@ -9,6 +9,10 @@ class DatabaseBridgeTests(unittest.TestCase):
  def test_financial_reported(self):
   self.assertEqual(db.financial("win",150,2),(3,100/110))
   self.assertEqual(db.financial("loss",-110,2),(-2,-1))
+ def test_pick_payload_preserves_explicit_person_attribution(self):
+  pick={"id":"x-1","source":"Lucy Burdge","handicapper":"Lucy Burdge","sport":"NBA","eventId":"123","team":"Memphis Grizzlies","opponent":"Miami Heat"}
+  payload=db.pick_payload(pick,"revision","2026-12-17T00:00:00Z",{})
+  self.assertEqual(payload["selection"]["handicapper_id"],"Lucy Burdge")
  def test_delta_preserves_final(self):
   b={"db":{"a":"win","b":"pending"},"baseline":{"a":{},"b":{}}}
   d={"history":[{"id":"a","result":"Loss"},{"id":"b","result":"Win"}],"pendingPicks":[{"id":"c"}]}

@@ -94,7 +94,7 @@ def pick_payload(p,revision,now,episode_ids):
  actual,sim=financial(result,price,stake)
  guid=p.get("episodeGuid");episode_id=episode_ids.get(guid)
  event_id=f"{p['sport']}:{p['eventId']}" if p.get("eventId") and p.get("sport") else None
- s={"id":p["id"],"source_id":p["source"],"handicapper_id":None,"episode_id":episode_id,"event_id":event_id,
+ s={"id":p["id"],"source_id":p["source"],"handicapper_id":p.get("handicapper"),"episode_id":episode_id,"event_id":event_id,
  "sport":p.get("sport"),"market":p.get("market"),"selection":p.get("selection"),"team":p.get("team"),"opponent":p.get("opponent"),
  "direction":p.get("direction"),"player":p.get("player"),"selection_date":p.get("date"),"game_date":p.get("gameDate"),"start_time":p.get("startTime"),
  "quoted_line":p.get("line"),"quoted_odds":price,"reported_units":stake,"bookmaker":p.get("quotedBookmaker"),"episode_timestamp":p.get("timestamp"),

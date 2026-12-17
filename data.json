@@ -433,7 +433,7 @@
       "market": "Total",
       "team": "SEA",
       "opponent": "DAL",
-      "selection": "Cowboys–Seahawks Under 51.5",
+      "selection": "Cowboys\u2013Seahawks Under 51.5",
       "line": 51.5,
       "direction": "under",
       "score": 36,
@@ -501,9 +501,9 @@
       "date": "2026-12-10",
       "sport": "NFL",
       "market": "Total",
-      "team": "MIN–NE",
+      "team": "MIN\u2013NE",
       "opponent": "",
-      "selection": "Vikings–Patriots Under 40",
+      "selection": "Vikings\u2013Patriots Under 40",
       "line": 40,
       "direction": "under",
       "score": 10,
@@ -720,7 +720,7 @@
       "market": "Total",
       "team": "MTL",
       "opponent": "EDM",
-      "selection": "Canadiens–Oilers Over 6",
+      "selection": "Canadiens\u2013Oilers Over 6",
       "line": 6,
       "direction": "over",
       "score": 4,
@@ -729,7 +729,7 @@
       "sourceUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros-1/episodes/monday-night-football-picks-amp-nba-best-bets-nfl-week-14-betting-predictions-1",
       "recapUrl": "https://podscan.fm/podcasts/the-daily-juice-bettingpros/episodes/top-3-bets-for-tuesday-ncaa-basketball-best-bets-amp-nhl-picks-today",
       "scoreUrl": "https://www.wbal.com/scoreboard-roundup-12-14-26",
-      "reason": "Bonus NHL selection; host included the loss in his next-day 3–1 recap.",
+      "reason": "Bonus NHL selection; host included the loss in his next-day 3\u20131 recap.",
       "isBonus": true,
       "gameDate": "2026-12-14",
       "week": 14,
@@ -1139,7 +1139,7 @@
       "market": "Total",
       "team": "Los Angeles Kings",
       "opponent": "San Jose Sharks",
-      "selection": "Kings–Sharks Over 6",
+      "selection": "Kings\u2013Sharks Over 6",
       "line": 6,
       "direction": "over",
       "score": 6,
@@ -1196,7 +1196,7 @@
     {
       "id": "DJ-1210-RS-RUSH",
       "sport": "NFL",
-      "market": "Player prop — rushing yards",
+      "market": "Player prop \u2014 rushing yards",
       "team": "New England Patriots",
       "opponent": "Minnesota Vikings",
       "player": "Rhamondre Stevenson",
@@ -3150,7 +3150,7 @@
   "splits": [
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 · 8:15 PM ET",
+      "start": "Dec 17 \u00b7 8:15 PM ET",
       "market": "Moneyline",
       "selection": "SF 49ers",
       "price": -670,
@@ -3159,7 +3159,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 · 8:15 PM ET",
+      "start": "Dec 17 \u00b7 8:15 PM ET",
       "market": "Moneyline",
       "selection": "LA Chargers",
       "price": 487,
@@ -3168,7 +3168,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 · 8:15 PM ET",
+      "start": "Dec 17 \u00b7 8:15 PM ET",
       "market": "Spread",
       "selection": "SF 49ers -11.5",
       "price": -107,
@@ -3177,7 +3177,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 · 8:15 PM ET",
+      "start": "Dec 17 \u00b7 8:15 PM ET",
       "market": "Spread",
       "selection": "LA Chargers +11.5",
       "price": -112,
@@ -3186,7 +3186,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 · 8:15 PM ET",
+      "start": "Dec 17 \u00b7 8:15 PM ET",
       "market": "Total",
       "selection": "Over 49.5",
       "price": -116,
@@ -3195,7 +3195,7 @@
     },
     {
       "game": "SF 49ers @ LA Chargers",
-      "start": "Dec 17 · 8:15 PM ET",
+      "start": "Dec 17 \u00b7 8:15 PM ET",
       "market": "Total",
       "selection": "Under 49.5",
       "price": -103,
@@ -3215,7 +3215,7 @@
       "name": "The Daily Juice",
       "sport": "Multi-sport",
       "url": "https://www.bettingpros.com/the-daily-juice-podcast/",
-      "status": "9 graded selections · 3 current callouts",
+      "status": "9 graded selections \u00b7 3 current callouts",
       "note": "Partial archive; source excerpts and host recap, not all 30 daily cards. Missing bets including teaser legs are not graded."
     },
     {
@@ -3224,6 +3224,15 @@
       "url": "https://podcasts.apple.com/us/podcast/kickoff-with-boomer-and-valenti/id1643228107",
       "status": "13 provisional graded podcast selections",
       "note": "Dedicated Week 14 machine transcript reviewed; exact sides and official results recorded. Unique side/line per episode, not individual wager record; no inferred stake or price."
+    },
+    {
+      "id": "person:lucy-burdge",
+      "name": "Lucy Burdge",
+      "sport": "Multi-sport",
+      "url": "https://x.com/LucilleBurdge",
+      "platform": "X",
+      "status": "Registered public source",
+      "note": "Public posts only; selections remain unverified until explicit extraction and independent matchup verification."
     }
   ],
   "episodes": [
@@ -3288,14 +3297,14 @@
     },
     {
       "source": "Sharp or Square",
-      "host": "Chad Millman · Simon Hunter",
+      "host": "Chad Millman \u00b7 Simon Hunter",
       "date": "2026-12-15",
       "publishedAt": "2026-12-15T18:12:05Z",
       "guid": "0dbebeb2-e63e-4682-acb5-b52101254827",
       "title": "NFL Week 15 betting preview: 49ers-Chargers, Bears-Bills and more",
       "summary": "Publisher transcript reviewed. Two named selections and one explicitly reported wager recorded; tentative discussion is excluded. Original prices and units were not stated for these records.",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-15-betting-preview-49ers-chargers-bears-bills-and-more",
-      "status": "Publisher transcript reviewed · 3 verified selection records",
+      "status": "Publisher transcript reviewed \u00b7 3 verified selection records",
       "calls": [
         {
           "team": "Buffalo Bills",
@@ -3327,7 +3336,7 @@
           "opponent": "Detroit Lions",
           "line": -3.5,
           "handicapper": "Simon Hunter",
-          "type": "Simon Says — official pick",
+          "type": "Simon Says \u2014 official pick",
           "timestamp": "15:02",
           "gameDate": "2026-12-20",
           "startTime": "2026-12-21T01:20:00Z",
@@ -3352,7 +3361,7 @@
           "opponent": "Cleveland Browns",
           "line": -2.5,
           "handicapper": "Chad Millman",
-          "type": "Chad's Choice — reported wager",
+          "type": "Chad's Choice \u2014 reported wager",
           "timestamp": "23:28",
           "gameDate": "2026-12-20",
           "startTime": "2026-12-20T18:00:00Z",
@@ -3376,12 +3385,12 @@
     },
     {
       "source": "Kickoff with Boomer and Valenti",
-      "host": "Boomer Esiason · Mike Valenti",
+      "host": "Boomer Esiason \u00b7 Mike Valenti",
       "date": "2026-12-11",
       "title": "NFL Week 14 Picks",
       "summary": "Distinct explicit ATS selections recovered from the dedicated picks segment. Individual speaker attribution, exact stakes and sportsbook prices remain unverified; ambiguous and conditional calls excluded.",
       "url": "https://podcasts.apple.com/us/podcast/nfl-week-14-picks-chiefs-bengals-49ers-rams-bears-dolphins/id1643228107?i=1000806977154",
-      "status": "Machine transcript reviewed · historical results added",
+      "status": "Machine transcript reviewed \u00b7 historical results added",
       "calls": [
         {
           "selection": "HOU -3.5",
@@ -3617,7 +3626,7 @@
       "Sharp or Square original audio validation",
       "Boomer and Valenti remaining episodes, ambiguous calls and individual speaker attribution"
     ],
-    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5–10 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
+    "notes": "60-day rolling reconciliation, latest releases and original 30-day backlog first. Review 5\u201310 completed episodes per cycle where feasible; prioritize dedicated weekly picks, conversational evidence cues and official score verification. Existing records and older transcripts retained. Candidate leads are not verified selections.",
     "coverageStatus": "partial",
     "inventoryStatus": "60-day active window: 124 episodes discovered, 54 complete transcripts; older archive retained",
     "targetStart": "2026-10-17",
@@ -3632,7 +3641,7 @@
         "date": "2026-12-12",
         "title": "NFL Week 14 picks & matchup angles",
         "url": "https://podcastrex.com/shows/the-sports-junkies/kickoff-with-boomer-esiason-and-mike-valenti-for-week-14-in-the-nfl",
-        "status": "Episode found · picks pending"
+        "status": "Episode found \u00b7 picks pending"
       }
     },
     "Sharp or Square": {
@@ -3744,7 +3753,7 @@
       "opponent": "Detroit Lions",
       "line": -3.5,
       "handicapper": "Simon Hunter",
-      "type": "Simon Says — official pick",
+      "type": "Simon Says \u2014 official pick",
       "timestamp": "15:02",
       "gameDate": "2026-12-20",
       "startTime": "2026-12-21T01:20:00Z",
@@ -3771,7 +3780,7 @@
       "opponent": "Cleveland Browns",
       "line": -2.5,
       "handicapper": "Chad Millman",
-      "type": "Chad's Choice — reported wager",
+      "type": "Chad's Choice \u2014 reported wager",
       "timestamp": "23:28",
       "gameDate": "2026-12-20",
       "startTime": "2026-12-20T18:00:00Z",
@@ -3797,7 +3806,7 @@
   "episodeArchive": [
     {
       "source": "Sharp or Square",
-      "host": "Chad Millman · Simon Hunter",
+      "host": "Chad Millman \u00b7 Simon Hunter",
       "date": "2026-12-14",
       "title": "Week 14 reactions & early Week 15 lines",
       "summary": "Week 14 recap and opening-line discussion. The third-party summary reports one early wager and three additional discussion items; full audio not checked.",
@@ -3849,7 +3858,7 @@
       "publishedAt": "2026-12-12T05:47:15+00:00",
       "title": "Top 4 Bets for Saturday | Army vs Navy Football Picks, UFC Predictions & College Basketball",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-saturday-army-vs-navy-football-picks-ufc-predictions-college-basketball",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -3927,7 +3936,7 @@
       "publishedAt": "2026-12-03T06:29:35+00:00",
       "title": "Thursday Best Bets | LA Rams Betting Preview, NFL Props & College Basketball",
       "url": "https://omny.fm/shows/the-daily-juice/thursday-best-bets-la-rams-betting-preview-nfl-props-college-basketball",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -3972,7 +3981,7 @@
       "publishedAt": "2026-12-01T06:58:38+00:00",
       "title": "Top 3 Bets for Tuesday | NBA Player Props, NHL Picks & College Basketball Prediction",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-tuesday-nba-player-props-nhl-picks-college-basketball-prediction",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4017,7 +4026,7 @@
       "publishedAt": "2026-12-13T06:13:37+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 14 Best Bets & Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-14-best-bets-football-betting-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4062,7 +4071,7 @@
       "publishedAt": "2026-12-08T19:25:26+00:00",
       "title": "NFL WEEK 14 BETTING PREVIEW: Vikings-Patriots, Titans-Lions and more",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-14-betting-preview-vikings-patriots-titans-lions-and-more",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4107,7 +4116,7 @@
       "publishedAt": "2026-12-06T06:03:56+00:00",
       "title": "Top 4 Bets for Sunday | NFL Week 13 Best Bets & Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-13-best-bets-football-betting-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4185,7 +4194,7 @@
       "publishedAt": "2026-12-03T18:02:00+00:00",
       "title": "SHARP NFL Week 13 Bets: Bengals-Browns, Lions-Falcons and more",
       "url": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-13-bets-bengals-browns-lions-falcons-and-more",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4230,7 +4239,7 @@
       "publishedAt": "2026-11-29T06:46:20+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-12-best-bets-football-betting-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4308,7 +4317,7 @@
       "publishedAt": "2026-11-22T08:19:27+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 12 Best Bets & Football Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-12-best-bets-football-betting-analysis",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4353,7 +4362,7 @@
       "publishedAt": "2026-11-18T06:42:24+00:00",
       "title": "NBA, NHL & College Football Best Bets for Wednesday | Daily Juice Picks",
       "url": "https://omny.fm/shows/the-daily-juice/nba-nhl-college-football-best-bets-for-wednesday-daily-juice-picks",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4431,7 +4440,7 @@
       "publishedAt": "2026-11-17T18:57:35+00:00",
       "title": "NFL WEEK 11 BETTING PREVIEW: Colts-Texans, Dolphins-Bills and more",
       "url": "https://omny.fm/shows/sharp-or-square/nfl-week-11-betting-preview-colts-texans-bucs-lions-and-more",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4476,7 +4485,7 @@
       "publishedAt": "2026-11-15T08:30:09+00:00",
       "title": "Top 4 Bets for Sunday | NFL Week 10 Picks & Football Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-sunday-nfl-week-10-picks-football-betting-analysis",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4554,7 +4563,7 @@
       "publishedAt": "2026-11-02T05:46:01+00:00",
       "title": "Top 3 Bets for Monday | NFL, NBA & NHL Picks",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-monday-nfl-nba-nhl-picks",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4632,7 +4641,7 @@
       "publishedAt": "2026-11-01T05:38:49+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 9 Best Bets & Football Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-9-best-bets-football-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4677,7 +4686,7 @@
       "publishedAt": "2026-10-29T05:41:51+00:00",
       "title": "Top 4 Bets for Thursday | NFL Thursday Night Football & NBA Picks",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-thursday-nfl-thursday-night-football-nba-picks",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4722,7 +4731,7 @@
       "publishedAt": "2026-10-25T04:50:29+00:00",
       "title": "Sunday Football Betting Picks | 3 NFL Best Bets from The Daily Juice",
       "url": "https://omny.fm/shows/the-daily-juice/sunday-football-betting-picks-3-nfl-best-bets-from-the-daily-juice",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4800,7 +4809,7 @@
       "publishedAt": "2026-10-23T05:13:51+00:00",
       "title": "Top 3 Bets for Friday | NBA Player Props & College Football Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-friday-nba-player-props-college-football-betting-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4845,7 +4854,7 @@
       "publishedAt": "2026-10-22T17:07:04+00:00",
       "title": "SHARP NFL Week 7 Bets: 49ers-Falcons, Bucs-Panthers and more",
       "url": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-7-bets-49ers-falcons-bucs-panthers-and-more",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4890,7 +4899,7 @@
       "publishedAt": "2026-10-21T05:19:08+00:00",
       "title": "Top 3 Bets for Wednesday | NHL Predictions, NBA Picks & Daily Juice Best Bets",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-wednesday-nhl-predictions-nba-picks-daily-juice-best-bets",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -4935,7 +4944,7 @@
       "publishedAt": "2026-12-05T07:30:35+00:00",
       "title": "College Football Championship Saturday | Best Bets, Picks & Predictions | Daily Juice",
       "url": "https://omny.fm/shows/the-daily-juice/college-football-championship-saturday-best-bets-picks-predictions-daily-juice",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5046,7 +5055,7 @@
       "publishedAt": "2026-12-04T07:17:09+00:00",
       "title": "Top 3 Bets for Friday | College Football Conference Championship Best Bets",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-friday-college-football-conference-championship-best-bets",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5091,7 +5100,7 @@
       "publishedAt": "2026-11-30T05:54:19+00:00",
       "title": "Top 4 Bets for Monday | Monday Night Football Picks, NFL Player Props & Week 12 Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-monday-monday-night-football-picks-nfl-player-props-week-12-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5169,7 +5178,7 @@
       "publishedAt": "2026-11-23T07:27:45+00:00",
       "title": "Top 4 Bets for Monday | NFL Monday Night Football & CBB Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-monday-nfl-monday-night-football-cbb-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5214,7 +5223,7 @@
       "publishedAt": "2026-11-13T06:54:48+00:00",
       "title": "Top 3 Bets for Friday | CFB Predictions, NHL Picks & Sports Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-friday-cfb-predictions-nhl-picks-sports-betting-analysis",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5325,7 +5334,7 @@
       "publishedAt": "2026-11-06T05:59:32+00:00",
       "title": "Friday College Football Best Bets | 3 Picks to Start the Weekend Strong",
       "url": "https://omny.fm/shows/the-daily-juice/friday-college-football-best-bets-3-picks-to-start-the-weekend-strong",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5370,7 +5379,7 @@
       "publishedAt": "2026-11-04T06:46:22+00:00",
       "title": "College Football & NBA Picks for Wednesday | Daily Juice Best Bets",
       "url": "https://omny.fm/shows/the-daily-juice/college-football-nba-picks-for-wednesday-daily-juice-best-bets",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5448,7 +5457,7 @@
       "publishedAt": "2026-11-03T06:17:25+00:00",
       "title": "Top 3 Bets for Tuesday | College Football & NHL Picks",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-tuesday-college-football-nhl-picks",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5493,7 +5502,7 @@
       "publishedAt": "2026-10-31T07:01:52+00:00",
       "title": "Top 4 Bets for Saturday | Halloween College Football Picks & Game Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-saturday-halloween-college-football-picks-game-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5571,7 +5580,7 @@
       "publishedAt": "2026-10-28T05:01:13+00:00",
       "title": "Daily Juice Wednesday Best Bets | NBA & NHL Picks, Predictions & Betting Analysis",
       "url": "https://omny.fm/shows/the-daily-juice/daily-juice-wednesday-best-bets-nba-nhl-picks-predictions-betting-analysis",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5682,7 +5691,7 @@
       "publishedAt": "2026-10-18T04:58:13+00:00",
       "title": "Top 3 Bets for Sunday | NFL Week 6 Picks & Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-sunday-nfl-week-6-picks-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5727,7 +5736,7 @@
       "publishedAt": "2026-11-25T04:42:48+00:00",
       "title": "Top 4 Bets for Wednesday | Thanksgiving NFL Picks & Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-4-bets-for-wednesday-thanksgiving-nfl-picks-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5809,7 +5818,7 @@
       "publishedAt": "2026-11-12T18:23:37+00:00",
       "title": "SHARP NFL Week 10 Bets: Vikings-Packers, 49ers-Cowboys and more",
       "url": "https://omny.fm/shows/sharp-or-square/sharp-nfl-week-10-bets-49ers-cowboys-and-more",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, schedule-matched selections. Additional or ambiguous selections remain under review.",
       "calls": [
         {
@@ -5854,7 +5863,7 @@
       "publishedAt": "2026-11-16T05:24:54+00:00",
       "title": "Top 3 Bets for Monday | NFL Monday Night Football & NBA Betting Predictions",
       "url": "https://omny.fm/shows/the-daily-juice/top-3-bets-for-monday-nfl-monday-night-football-nba-betting-predictions",
-      "status": "Explicit declarations published · full episode review pending",
+      "status": "Explicit declarations published \u00b7 full episode review pending",
       "summary": "Explicit, independently verified selections; full episode review pending.",
       "calls": [
         {
