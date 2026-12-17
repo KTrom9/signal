@@ -5178,12 +5178,44 @@
         }
       ],
       "retrievalError": null
+    },
+    "1a2c9740160dd38176f76309": {
+      "transcriptLinks": [
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ba051c59-d03c-405f-a9b2-b523007558d0/transcript?format=SubRip&t=1797491695",
+          "type": "application/srt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ba051c59-d03c-405f-a9b2-b523007558d0/transcript?format=WebVTT&t=1797491695",
+          "type": "text/vtt"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ba051c59-d03c-405f-a9b2-b523007558d0/transcript?format=TextWithTimestamps&t=1797491695",
+          "type": "text/plain"
+        },
+        {
+          "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/ba051c59-d03c-405f-a9b2-b523007558d0/transcript?format=JSON",
+          "type": "application/json"
+        }
+      ],
+      "id": "1a2c9740160dd38176f76309",
+      "title": "Chargers vs 49ers Predictions | Thursday Night Football Picks & NFL Player Props",
+      "publishedAt": "2026-12-17T07:18:57+00:00",
+      "date": "2026-12-17",
+      "source": "The Daily Juice",
+      "sourceUrl": "https://omny.fm/shows/the-daily-juice/chargers-vs-49ers-predictions-thursday-night-football-picks-nfl-player-props",
+      "audioUrl": "https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/ba051c59-d03c-405f-a9b2-b523007558d0/audio.mp3?utm_source=Podcast&in_playlist=cddd4ab4-85f4-4769-9ca3-b2d70144b8ef",
+      "guid": "ba051c59-d03c-405f-a9b2-b523007558d0",
+      "eligible": true,
+      "priority": 0,
+      "state": "transcribed",
+      "lastAttempt": "2026-12-17T11:33:40.144299+00:00"
     }
   },
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-17T03:04:19.394709+00:00",
+      "checkedAt": "2026-12-17T11:33:40.144299+00:00",
       "discovered": 58,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -5191,15 +5223,15 @@
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-17T03:04:19.394709+00:00",
-      "discovered": 34,
+      "checkedAt": "2026-12-17T11:33:40.144299+00:00",
+      "discovered": 32,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
       "priorFailures": []
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-17T03:04:19.394709+00:00",
+      "checkedAt": "2026-12-17T11:33:40.144299+00:00",
       "discovered": 32,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
@@ -5208,7 +5240,7 @@
   },
   "lastAttempt": {
     "Sharp or Square": "2026-12-15T20:15:16.098746+00:00",
-    "The Daily Juice": "2026-12-16T17:32:36.021445+00:00",
+    "The Daily Juice": "2026-12-17T11:33:40.144299+00:00",
     "Kickoff with Boomer and Valenti": "2026-12-17T01:20:50.972381+00:00"
   }
 }

@@ -23050,5 +23050,122 @@
     ],
     "linkedSelectionCount": 2,
     "recoveryStatus": "classified"
+  },
+  "ba051c59-d03c-405f-a9b2-b523007558d0": {
+    "source": "The Daily Juice",
+    "date": "2026-12-17",
+    "title": "Chargers vs 49ers Predictions | Thursday Night Football Picks & NFL Player Props",
+    "transcriptId": "1a2c9740160dd38176f76309",
+    "transcriptVersion": "2026-12-17T11:33:41.641123+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "candidateVersion": 11,
+    "contextRevision": 1,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-17T11:33:45.060512+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 7,
+        "endIndex": 15,
+        "cueIndexes": [
+          10,
+          11
+        ],
+        "startSeconds": 39.47,
+        "endSeconds": 72.92,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 134,
+        "endIndex": 150,
+        "cueIndexes": [
+          137,
+          138,
+          139,
+          143,
+          144,
+          145,
+          146
+        ],
+        "startSeconds": 494.25,
+        "endSeconds": 547.3,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 151,
+        "endIndex": 159,
+        "cueIndexes": [
+          154,
+          155
+        ],
+        "startSeconds": 547.36,
+        "endSeconds": 576.58,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 194,
+        "endIndex": 202,
+        "cueIndexes": [
+          197,
+          198
+        ],
+        "startSeconds": 694.58,
+        "endSeconds": 728.88,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 215,
+        "endIndex": 224,
+        "cueIndexes": [
+          218,
+          219,
+          220
+        ],
+        "startSeconds": 773.37,
+        "endSeconds": 803.52,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 226,
+        "endIndex": 241,
+        "cueIndexes": [
+          229,
+          230,
+          236,
+          237
+        ],
+        "startSeconds": 806.3,
+        "endSeconds": 866.0,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 6,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
   }
 }
