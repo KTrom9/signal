@@ -5,17 +5,17 @@
     "The Daily Juice": {
       "episodes": 58,
       "transcribed": 58,
-      "review_flags": 54
+      "review_flags": 44
     },
     "Sharp or Square": {
       "episodes": 34,
       "transcribed": 34,
-      "review_flags": 34
+      "review_flags": 28
     },
     "Kickoff with Boomer and Valenti": {
       "episodes": 32,
       "transcribed": 8,
-      "review_flags": 32
+      "review_flags": 27
     },
     "Lucy Burdge": {
       "episodes": 1,
@@ -49,8 +49,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:58:41.188534+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 1,
       "flags": [
         "transcript_missing_or_partial"
@@ -64,12 +64,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:25:09.020084+00:00",
-      "review_retry_reason": "source_deferred",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
         "source_deferred_additional_selections"
       ]
     },
@@ -81,24 +79,9 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:25:09.020084+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 22,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "94fb6e0b328801f3bea210d1",
-      "source": "The Daily Juice",
-      "date": "2026-12-14",
-      "title": ". Monday Night Football Picks & NBA Best Bets | NFL Week 14 Betting Predictions",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:25:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 6,
       "flags": [
         "full_context_review_pending"
       ]
@@ -111,7 +94,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 9,
       "flags": [
@@ -126,7 +109,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 10,
       "flags": [
@@ -145,11 +128,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 1,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation",
         "legacy_records_require_episode_linkage"
       ]
@@ -162,11 +144,10 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -208,7 +189,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 9,
       "flags": [
@@ -239,12 +220,10 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "source_deferred_or_no_explicit_public_declarations",
       "review_leads": 20,
       "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records",
         "source_deferred_additional_selections"
       ]
     },
@@ -256,7 +235,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 1,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 4,
       "flags": [
@@ -267,21 +246,6 @@
       ]
     },
     {
-      "episode_id": "a92f5128428268b5922b0b33",
-      "source": "Sharp or Square",
-      "date": "2026-12-08",
-      "title": "NFL WEEK 14 BETTING PREVIEW: Vikings-Patriots, Titans-Lions and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 24,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
       "episode_id": "d21775db0ad4de6e6747f6bd",
       "source": "The Daily Juice",
       "date": "2026-12-08",
@@ -289,13 +253,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 1,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "source_deferred_or_no_explicit_public_declarations",
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records",
         "legacy_records_require_episode_linkage",
         "source_deferred_additional_selections"
       ]
@@ -308,7 +269,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 2,
-      "review_retry_after": "2026-12-16T23:57:46.066330+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 5,
       "flags": [
@@ -325,7 +286,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
@@ -340,7 +301,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 12,
       "flags": [
@@ -358,30 +319,12 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 1,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "source_deferred",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 5,
       "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence",
-        "announced_count_requires_reconciliation",
         "legacy_records_require_episode_linkage",
         "source_deferred_additional_selections"
-      ]
-    },
-    {
-      "episode_id": "b9cfd25a374c08cf0656abe1",
-      "source": "The Daily Juice",
-      "date": "2026-12-05",
-      "title": "College Football Championship Saturday | Best Bets, Picks & Predictions | Daily Juice",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -415,22 +358,6 @@
       ]
     },
     {
-      "episode_id": "2a033b1ddaa09a02d431fe09",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-12-04",
-      "title": "NFL Week 13 Picks: Bears-Jaguars, 49ers-Giants, Seahawks-Cowboys & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "unresolved_evidence",
-      "review_leads": 15,
-      "flags": [
-        "full_context_review_pending",
-        "unresolved_evidence"
-      ]
-    },
-    {
       "episode_id": "b5d6e82ebf75fc7781be27d8",
       "source": "Kickoff with Boomer and Valenti",
       "date": "2026-12-04",
@@ -453,57 +380,11 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "7199ec5cd5c5834f28148b1b",
-      "source": "Sharp or Square",
-      "date": "2026-12-03",
-      "title": "SHARP NFL Week 13 Bets: Bengals-Browns, Lions-Falcons and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 11,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "ed47b9cfff2103a4b2914ae4",
-      "source": "The Daily Juice",
-      "date": "2026-12-03",
-      "title": "Thursday Best Bets | LA Rams Betting Preview, NFL Props & College Basketball",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "28e46e83dc90844c22385f0e",
-      "source": "The Daily Juice",
-      "date": "2026-12-02",
-      "title": "College Basketball & NHL Picks for Wednesday | Daily Juice Best Bets",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -514,7 +395,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 19,
       "flags": [
@@ -529,11 +410,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -545,11 +425,10 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T01:55:09.020084+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -561,7 +440,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
@@ -576,7 +455,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 11,
       "flags": [
@@ -594,12 +473,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "source_deferred",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 8,
       "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
         "source_deferred_additional_selections"
       ]
     },
@@ -611,12 +488,10 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "source_deferred",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
-        "announced_count_requires_reconciliation",
         "source_deferred_additional_selections"
       ]
     },
@@ -651,21 +526,6 @@
       ]
     },
     {
-      "episode_id": "d36fb5c29796e1529bf87228",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-27",
-      "title": "NFL Week 12 Picks: Giants-Colts, Texans-Ravens, Patriots-Chargers & More",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 12,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
       "episode_id": "5707563cd4f3a41ef2a1711d",
       "source": "Kickoff with Boomer and Valenti",
       "date": "2026-11-27",
@@ -688,7 +548,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 23,
       "flags": [
@@ -703,11 +563,10 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -719,7 +578,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 4,
       "flags": [
@@ -736,7 +595,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 6,
       "flags": [
@@ -753,7 +612,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
@@ -768,7 +627,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 11,
       "flags": [
@@ -786,11 +645,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 7,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -802,11 +660,10 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -841,21 +698,6 @@
       ]
     },
     {
-      "episode_id": "7f25c4163076c210d1300e7d",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-20",
-      "title": "NFL Week 11 Picks: Heavy Favorites, Double-Digit Spreads & Potential Upsets",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 14,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
       "episode_id": "1b3b62302803f401960d7041",
       "source": "Kickoff with Boomer and Valenti",
       "date": "2026-11-20",
@@ -878,7 +720,7 @@
       "expected_announced_count": 2,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:28:41.188534+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 2,
       "flags": [
@@ -895,7 +737,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 20,
       "flags": [
@@ -911,43 +753,13 @@
       "expected_announced_count": 4,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 5,
       "flags": [
         "full_context_review_pending",
         "announced_count_requires_reconciliation",
         "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "368b35f605e9705e5282840d",
-      "source": "The Daily Juice",
-      "date": "2026-11-18",
-      "title": "NBA, NHL & College Football Best Bets for Wednesday | Daily Juice Picks",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "616b8495c737dd01c9cadc69",
-      "source": "Sharp or Square",
-      "date": "2026-11-17",
-      "title": "NFL WEEK 11 BETTING PREVIEW: Colts-Texans, Dolphins-Bills and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 17,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -958,7 +770,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 8,
       "flags": [
@@ -974,11 +786,10 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 6,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -990,7 +801,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
@@ -1005,7 +816,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 10,
       "flags": [
@@ -1024,11 +835,10 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
+      "review_retry_after": null,
+      "review_retry_reason": null,
       "review_leads": 8,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1040,13 +850,12 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "source_deferred",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
         "unresolved_evidence",
-        "announced_count_requires_reconciliation",
         "source_deferred_additional_selections"
       ]
     },
@@ -1088,7 +897,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 4,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 16,
       "flags": [
@@ -1112,21 +921,6 @@
       ]
     },
     {
-      "episode_id": "8c2e17f4d155c17bbebe8985",
-      "source": "Sharp or Square",
-      "date": "2026-11-12",
-      "title": "SHARP NFL Week 10 Bets: Vikings-Packers, 49ers-Cowboys and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
-      "review_retry_reason": "coverage_or_context_review_pending",
-      "review_leads": 19,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
       "episode_id": "51ccc512af761d4046b8298e",
       "source": "The Daily Juice",
       "date": "2026-11-12",
@@ -1134,7 +928,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 3,
       "flags": [
@@ -1151,7 +945,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 7,
       "flags": [
@@ -1167,11 +961,10 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:35:13.002309+00:00",
+      "review_retry_after": null,
       "review_retry_reason": "source_deferred_or_no_explicit_public_declarations",
       "review_leads": 17,
       "flags": [
-        "full_context_review_pending",
         "source_deferred_additional_selections"
       ]
     },
@@ -1184,7 +977,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
@@ -1201,7 +994,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 8,
       "flags": [
         "full_context_review_pending",
@@ -1218,7 +1011,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 15,
       "flags": [
         "full_context_review_pending"
@@ -1236,7 +1029,6 @@
       "review_retry_reason": null,
       "review_leads": 15,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1248,29 +1040,14 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T03:08:39.206609+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": null,
+      "review_retry_reason": "unresolved_evidence",
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
         "unresolved_evidence",
         "announced_count_requires_reconciliation",
         "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "fd92373b796da11e4b3beeae",
-      "source": "The Daily Juice",
-      "date": "2026-11-07",
-      "title": "Top 4 Bets for Saturday | College Football Best Bets & Week 11 Predictions",
-      "expected_announced_count": 4,
-      "linked_selection_count": 4,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -1304,21 +1081,6 @@
       ]
     },
     {
-      "episode_id": "8500a389357b9a5ff9fe019b",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-11-06",
-      "title": "Week 9 Picks and Preview",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 13,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
       "episode_id": "a1392fdde40174b8ae54283a",
       "source": "Kickoff with Boomer and Valenti",
       "date": "2026-11-06",
@@ -1334,21 +1096,6 @@
       ]
     },
     {
-      "episode_id": "7d8364e866641477e8617515",
-      "source": "The Daily Juice",
-      "date": "2026-11-06",
-      "title": "Friday College Football Best Bets | 3 Picks to Start the Weekend Strong",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
       "episode_id": "451c91cc31c33981344db284",
       "source": "Sharp or Square",
       "date": "2026-11-05",
@@ -1357,7 +1104,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
         "full_context_review_pending",
@@ -1373,26 +1120,11 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
         "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "8d5b338cceb1641b932e0396",
-      "source": "The Daily Juice",
-      "date": "2026-11-04",
-      "title": "College Football & NBA Picks for Wednesday | Daily Juice Best Bets",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 4,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -1404,7 +1136,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 23,
       "flags": [
         "full_context_review_pending"
@@ -1422,7 +1154,6 @@
       "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1438,7 +1169,6 @@
       "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1451,23 +1181,8 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
-      "flags": [
-        "full_context_review_pending"
-      ]
-    },
-    {
-      "episode_id": "c5e0581ca57ab3c1aa776425",
-      "source": "Sharp or Square",
-      "date": "2026-11-01",
-      "title": "FINAL NFL WEEK 8 Bets: Raiders-Jets, Cardinals-Cowboys and more",
-      "expected_announced_count": 5,
-      "linked_selection_count": 5,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 14,
       "flags": [
         "full_context_review_pending"
       ]
@@ -1484,7 +1199,6 @@
       "review_retry_reason": null,
       "review_leads": 5,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1500,7 +1214,6 @@
       "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1542,8 +1255,8 @@
       "expected_announced_count": null,
       "linked_selection_count": 4,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T17:36:46.451242+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": null,
+      "review_retry_reason": "unresolved_evidence",
       "review_leads": 15,
       "flags": [
         "full_context_review_pending",
@@ -1574,7 +1287,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 5,
       "flags": [
         "full_context_review_pending",
@@ -1591,7 +1304,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 27,
       "flags": [
         "full_context_review_pending",
@@ -1610,23 +1323,7 @@
       "review_retry_reason": null,
       "review_leads": 8,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "fdbf7008d54bf8d1911d20f9",
-      "source": "The Daily Juice",
-      "date": "2026-10-28",
-      "title": "Daily Juice Wednesday Best Bets | NBA & NHL Picks, Predictions & Betting Analysis",
-      "expected_announced_count": null,
-      "linked_selection_count": 3,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 5,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -1638,7 +1335,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 20,
       "flags": [
         "full_context_review_pending"
@@ -1653,11 +1350,10 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "source_deferred_or_no_explicit_public_declarations",
       "review_leads": 7,
       "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
+        "source_deferred_additional_selections"
       ]
     },
     {
@@ -1669,7 +1365,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 9,
       "flags": [
         "full_context_review_pending",
@@ -1686,7 +1382,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 18,
       "flags": [
         "full_context_review_pending"
@@ -1701,27 +1397,12 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
         "full_context_review_pending",
         "announced_count_requires_reconciliation",
         "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "4ef5732f03ff593fc73c8c10",
-      "source": "The Daily Juice",
-      "date": "2026-10-25",
-      "title": "Sunday Football Betting Picks | 3 NFL Best Bets from The Daily Juice",
-      "expected_announced_count": null,
-      "linked_selection_count": 2,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -1732,13 +1413,13 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-17T02:44:56.536373+00:00",
-      "review_retry_reason": null,
+      "review_retry_after": null,
+      "review_retry_reason": "source_deferred",
       "review_leads": 10,
       "flags": [
         "full_context_review_pending",
         "unresolved_evidence",
-        "announced_count_requires_reconciliation"
+        "source_deferred_additional_selections"
       ]
     },
     {
@@ -1750,7 +1431,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 15,
       "flags": [
         "full_context_review_pending",
@@ -1788,23 +1469,6 @@
       ]
     },
     {
-      "episode_id": "de7a421b0e356b06df5f8eb8",
-      "source": "Kickoff with Boomer and Valenti",
-      "date": "2026-10-23",
-      "title": "Picks and Preview for Week 7",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 0,
-      "flags": [
-        "extraction_incomplete",
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
       "episode_id": "a7e7f22af42c35ab15f2cec5",
       "source": "Kickoff with Boomer and Valenti",
       "date": "2026-10-23",
@@ -1831,23 +1495,7 @@
       "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
-      ]
-    },
-    {
-      "episode_id": "3ce58b5edc5f72987839d7c7",
-      "source": "Sharp or Square",
-      "date": "2026-10-22",
-      "title": "SHARP NFL Week 7 Bets: 49ers-Falcons, Bucs-Panthers and more",
-      "expected_announced_count": null,
-      "linked_selection_count": 1,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 21,
-      "flags": [
-        "full_context_review_pending"
       ]
     },
     {
@@ -1862,7 +1510,6 @@
       "review_retry_reason": null,
       "review_leads": 4,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     },
@@ -1875,7 +1522,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 26,
       "flags": [
         "full_context_review_pending"
@@ -1890,7 +1537,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 6,
       "flags": [
         "full_context_review_pending",
@@ -1907,7 +1554,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
@@ -1924,7 +1571,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 15,
       "flags": [
         "full_context_review_pending"
@@ -1939,7 +1586,7 @@
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
       "review_retry_after": null,
-      "review_retry_reason": null,
+      "review_retry_reason": "no_explicit_declarations",
       "review_leads": 17,
       "flags": [
         "full_context_review_pending",
@@ -1959,7 +1606,6 @@
       "review_retry_reason": null,
       "review_leads": 5,
       "flags": [
-        "full_context_review_pending",
         "announced_count_requires_reconciliation"
       ]
     }
