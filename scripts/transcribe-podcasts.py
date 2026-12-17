@@ -54,6 +54,16 @@ def nowiso(): return dt.datetime.now(UTC).isoformat()
 def dedicated_picks_title(title):
  # Accept both publisher title orders, not season-long futures chatter.
  return bool(re.search(r"\b(?:NFL\s+)?Week\s+\d+\s+Picks\b|\bPicks\s+and\s+Preview\s+for\s+Week\s+\d+\b",title,re.I))
+def short_pick_audio(item,title):
+ # Only explicit picks segments, with a publisher-declared duration <=20 minutes.
+ if not re.search(r"\b(?:best bets?|picks?|predictions?|betting card|official plays?)\b",title,re.I):return False
+ raw=next((n.text or "" for n in item if n.tag.endswith("}duration")), "").strip()
+ try:
+  parts=raw.split(":")
+  duration=sum(int(v)*60**i for i,v in enumerate(reversed(parts)))
+  return 0<duration<=1200
+ except ValueError:return False
+
 def read_feed(source,url,now):
  root=ET.fromstring(read_url(url,12*1024*1024))
  rows=[]
@@ -83,9 +93,11 @@ def read_feed(source,url,now):
   if source in REGISTERED:
    cfg=REGISTERED[source]
    relevant=relevant_metadata(title,item.findtext("description") or "")
-   row.update(registeredSource=True,sourcePlatform="Podcast",registeredHosts=cfg.get("personalities",[]),metadataRelevant=relevant,metadataOnly=bool(cfg.get("metadata_only")))
-   row["publisherOnly"]=True # Unlabelled CPU captions cannot prove individual speakers.
-   row["eligible"]=bool(links) and relevant and not row["metadataOnly"]
+   row.update(registeredSource=True,sourcePlatform="Podcast",registeredHosts=cfg.get("personalities",[]),registeredSpeakerAliases=cfg.get("speaker_aliases",{}),metadataRelevant=relevant,metadataOnly=bool(cfg.get("metadata_only")))
+   # CPU is a bounded evidence-recovery fallback, not proof of individual attribution.
+   fallback=audio.startswith("https://") and short_pick_audio(item,title)
+   row["publisherOnly"]=not fallback
+   row["eligible"]=(bool(links) or fallback) and relevant and not row["metadataOnly"]
   rows.append(row)
  return rows
 def feed_alternates():
@@ -126,7 +138,7 @@ def choose_next(ready,state,now,partial):
   return (0 if r["date"]==now.astimezone(ET_ZONE).date().isoformat() else 1 if isfresh else 2,
           0 if isfresh else r.get("priority",0),
           0 if isfresh or r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 1,
-          0 if isfresh and r["source"]==preferred else 1,
+          0 if isfresh and r["source"]==preferred else 1 if not r.get("registeredSource") else 2,
           -dt.datetime.fromisoformat(r["publishedAt"]).timestamp() if isfresh else 0,
           r.get("priority",0),
           0 if partial(r) else 1,
@@ -177,6 +189,9 @@ def published_segments(raw):
  if isinstance(data,dict):
   out=[]
   for seg in data.get("segments",[]):
+   if not isinstance(seg,dict):continue
+   if isinstance(seg.get("startTime"),(int,float)) and isinstance(seg.get("endTime"),(int,float)) and isinstance(seg.get("body"),str):
+    out.append({"start":seg["startTime"],"end":seg["endTime"],"text":seg["body"],"speaker":seg.get("speaker")});continue
    words=seg.get("words",[])
    if words and all(isinstance(w,dict) and isinstance(w.get("start"),(int,float)) and isinstance(w.get("end"),(int,float)) and isinstance(w.get("text"),str) for w in words):
     out.append({"start":words[0]["start"],"end":words[-1]["end"],"text":" ".join(w["text"] for w in words),"speaker":seg.get("speaker")})
@@ -186,7 +201,9 @@ def published_segments(raw):
   return sum(float(v)*60**i for i,v in enumerate(reversed(parts)))
  out=[]
  for match in re.finditer(r"(?m)^((?:\d{1,2}:)?\d{2}:\d{2}[.,]\d{3})\s+-->\s+((?:\d{1,2}:)?\d{2}:\d{2}[.,]\d{3})[^\n]*\n([^\n]+(?:\n(?!\s*\n)[^\n]+)*)",raw.decode("utf-8-sig",errors="replace")):
-  out.append({"start":sec(match[1]),"end":sec(match[2]),"text":re.sub(r"<[^>]+>",""," ".join(match[3].splitlines())).strip()})
+  body=" ".join(match[3].splitlines())
+  voice=re.match(r"\s*<v\s+([^>]+)>",body)
+  out.append({"start":sec(match[1]),"end":sec(match[2]),"text":re.sub(r"<[^>]+>","",body).strip(),"speaker":voice.group(1).strip() if voice else None})
  return out
 
 def publisher_transcript(row):
@@ -224,7 +241,7 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
     if result:
      save_publisher(row,result);row["state"]="transcribed";row.pop("publisherRetryAfter",None);row.pop("publisherError",None);row.pop("retryAfter",None);count+=1
     else:
-     row["publisherError"]="No accessible timestamped publisher transcript; audio fallback remains eligible"
+     row["publisherError"]="No accessible timestamped publisher transcript"+("; short audio fallback eligible" if not row.get("publisherOnly") else "; no bounded audio fallback")
      row["publisherRetryAfter"]=(now+dt.timedelta(minutes=30 if fresh_row(row,now) else 360)).isoformat()
    save(STATE,state)
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
@@ -306,5 +323,6 @@ def main():
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
 
 

@@ -15,12 +15,40 @@ def registered_episode(ep):
   and bool(ep["source"].strip())
  )
 def verified_podcast_speaker(ep,seconds):
- # An owner-configured host list is not proof of who spoke. Accept only an explicitly
- # named publisher transcript speaker and never infer from a single-host show.
+ # Named publisher cues or a stable numbered publisher cue with an explicit,
+ # unambiguous full-name self-introduction. Never infer from the show roster.
  if ep.get("model")!="publisher transcript":return None
  hosts={str(name).strip().casefold():name for name in ep.get("registeredHosts",[]) if isinstance(name,str)}
- matches={hosts[str(s.get("speaker","")).strip().casefold()] for s in ep.get("segments",[]) if s.get("start",0)<=seconds<=s.get("end",0) and str(s.get("speaker","")).strip().casefold() in hosts}
- return next(iter(matches)) if len(matches)==1 else None
+ def label(seg):
+  m=re.match(r"^(Speaker\s+\d+):\s*",str(seg.get("text","")),re.I)
+  return str(seg.get("speaker") or (m.group(1) if m else "")).strip().casefold()
+ introductions={}
+ cues=ep.get("segments",[])
+ cue_labels={label(s) for s in cues if s.get("start",0)<=seconds<=s.get("end",0)}
+ if not cue_labels: # extraction timestamps are floored to an integer second
+  cue_labels={label(s) for s in cues if seconds<=s.get("start",0)<seconds+1}
+ names=dict(hosts)
+ for alias,full in (ep.get("registeredSpeakerAliases") or {}).items():
+  if isinstance(alias,str) and isinstance(full,str) and full.casefold() in hosts:names[alias.casefold()]=hosts[full.casefold()]
+ # Combine adjacent introduction cues without crossing speaker turns.
+ turns=[]
+ for seg in cues:
+  sp=label(seg)
+  if seg.get("start",0)>180:break
+  raw=re.sub(r"^Speaker\s+\d+:\s*","",str(seg.get("text","")),flags=re.I)
+  if turns and turns[-1][0]==sp:turns[-1]=(sp,turns[-1][1]+" "+raw)
+  else:turns.append((sp,raw))
+ for sp,raw in turns:
+  if not re.fullmatch(r"speaker\s+\d+",sp):continue
+  for name,full in names.items():
+   if re.search(r"\b(?:i am|i'm|my name is|this is)\s+(?:your host(?: tonight)?[, ]+)?"+re.escape(name)+r"(?=[,.!?]|$)",raw,re.I):
+    introductions.setdefault(sp,set()).add(full)
+ matches=set()
+ for sp in cue_labels:
+  if sp in hosts:matches.add(hosts[sp])
+  elif sp in names:matches.add(names[sp])
+  elif len(introductions.get(sp,set()))==1:matches.add(next(iter(introductions[sp])))
+ return next(iter(matches)) if len(matches)==1 and len(cue_labels)==1 else None
 def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 def completed(ep):
@@ -329,6 +357,7 @@ def needs_review(prior,version,existing_ids,now):
  if prior.get("candidateVersion")!=RECOVERY_VERSION or prior.get("transcriptVersion")!=version:return True
  if not prior.get("evaluationComplete") or not set(prior.get("autoVerifiedIds",[]))<=existing_ids:return True
  if prior.get("unresolvedCandidates") and prior.get("contextRevision")!=CONTEXT_REVISION:return True
+ if prior.get("attributionRevision")!=1 and any(c.get("reason")=="speaker_attribution_unverified" for c in prior.get("unresolvedCandidates",[])):return True
  due=prior.get("retryAfter")
  return bool(retryable(prior) and due and iso(due)<=now)
 
@@ -795,6 +824,13 @@ def main(root,transcript_root,queue_path):
  deadline=time.monotonic()+min(600,max(30,int(os.environ.get("SIGNAL_RECOVERY_SECONDS","480"))))
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
+ inventory_path=pathlib.Path(transcript_root).parent/"inventory.json"
+ inventory=json.loads(inventory_path.read_text(encoding="utf-8")).get("episodes",{}) if inventory_path.exists() else {}
+ for path,ep in episodes:
+  row=inventory.get(path.stem,{})
+  if ep.get("registeredSource") and row.get("source")==ep.get("source"):
+   for field in ("registeredHosts","registeredSpeakerAliases"):
+    if field in row:ep[field]=row[field]
  if os.environ.get("SIGNAL_FRESH_ONLY")=="true":
   floor=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
   episodes=[(path,ep) for path,ep in episodes if ep.get("date","")>=floor and registered_episode(ep)]
@@ -833,6 +869,7 @@ def main(root,transcript_root,queue_path):
   item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
   item["candidateVersion"]=RECOVERY_VERSION
   item["contextRevision"]=CONTEXT_REVISION
+  item["attributionRevision"]=1
   item["autoVerifiedIds"]=[i for i in prior.get("autoVerifiedIds",[]) if i in existing_ids]
   item["reconciledIds"]=[i for i in prior.get("reconciledIds",[]) if i in existing_ids]
   item["expectedAnnouncedCount"]=expected
@@ -1097,6 +1134,7 @@ def main(root,transcript_root,queue_path):
  print("RECOVERY",json.dumps({"status":"partial" if remaining else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 
 

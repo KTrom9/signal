@@ -433,7 +433,18 @@ class RegisteredPodcastTests(unittest.TestCase):
   self.assertEqual(q.verified_podcast_speaker(ep,10),"Test Host")
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),10))
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,segments=[{"start":0,"end":20,"speaker":"Speaker 1"}]),10))
+ def test_bounded_audio_and_labelled_publisher_intro(self):
+  import xml.etree.ElementTree as ET
+  p=module("bounded_podcast","transcribe-podcasts.py")
+  row=ET.fromstring('<item xmlns:i="urn:itunes"><i:duration>00:18:00</i:duration></item>')
+  self.assertTrue(p.short_pick_audio(row,"Friday Best Bets"))
+  self.assertFalse(p.short_pick_audio(row,"NFL Discussion"))
+  q=module("numbered_publisher","publish-transcript.py")
+  ep={"model":"publisher transcript","registeredHosts":["Test Host"],"registeredSpeakerAliases":{"T":"Test Host"},"segments":[{"start":40,"end":42,"text":"Speaker 2: I'm your"},{"start":42,"end":44,"text":"Speaker 2: host tonight, T, and welcome."},{"start":200.5,"end":202,"text":"Speaker 2: My pick."}]}
+  self.assertEqual(q.verified_podcast_speaker(ep,200),"Test Host")
+  self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),200))
 if __name__=="__main__":unittest.main()
+
 
 
 
