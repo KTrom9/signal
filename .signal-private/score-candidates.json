@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T23:36:03.727667+00:00",
+  "checkedAt": "2026-12-18T11:34:12.598530+00:00",
   "candidates": {
     "AUTO-d8a39d749889bd3e53bf": {
       "id": "AUTO-d8a39d749889bd3e53bf",
@@ -1148,6 +1148,36 @@
       "result": "Loss",
       "eventId": "401864526",
       "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401864526/hawaii-n-illinois",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-2d3514003485932ec319": {
+      "id": "AUTO-2d3514003485932ec319",
+      "gameDate": "2026-11-21",
+      "score": 10.0,
+      "opponentScore": 42.0,
+      "result": "Loss",
+      "eventId": "401858533",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858533/wisconsin-purdue",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-808e856c0c523648716d": {
+      "id": "AUTO-808e856c0c523648716d",
+      "gameDate": "2026-10-24",
+      "score": 13.0,
+      "opponentScore": 10.0,
+      "result": "Win",
+      "eventId": "401858497",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401858497/iowa-minnesota",
+      "status": "independent_score_candidate"
+    },
+    "AUTO-e9e300fabd68319bdb3c": {
+      "id": "AUTO-e9e300fabd68319bdb3c",
+      "gameDate": "2026-10-24",
+      "score": 49.0,
+      "opponentScore": 39.0,
+      "result": "Win",
+      "eventId": "401862810",
+      "scoreUrl": "https://www.espn.com/college-football/game/_/gameId/401862810/north-texas-navy",
       "status": "independent_score_candidate"
     }
   },
