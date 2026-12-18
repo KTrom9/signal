@@ -5,7 +5,7 @@
     "The Daily Juice": {
       "episodes": 58,
       "transcribed": 58,
-      "review_flags": 42
+      "review_flags": 38
     },
     "Sharp or Square": {
       "episodes": 33,
@@ -14,7 +14,7 @@
     },
     "Kickoff with Boomer and Valenti": {
       "episodes": 36,
-      "transcribed": 8,
+      "transcribed": 9,
       "review_flags": 28
     },
     "Lucy Burdge": {
@@ -74,16 +74,10 @@
     "2026-10-26",
     "2026-10-27",
     "2026-10-30",
-    "2026-11-05",
     "2026-11-09",
-    "2026-11-10",
-    "2026-11-11",
     "2026-11-12",
-    "2026-11-17",
     "2026-11-19",
-    "2026-11-20",
-    "2026-11-24",
-    "2026-12-17"
+    "2026-11-24"
   ],
   "review_queue": [
     {
@@ -94,11 +88,12 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": null,
-      "review_leads": 0,
+      "review_retry_after": "2026-12-18T18:47:12.974751+00:00",
+      "review_retry_reason": "no_dedicated_picks_episode",
+      "review_leads": 18,
       "flags": [
-        "transcript_missing_or_partial"
+        "full_context_review_pending",
+        "unresolved_evidence"
       ]
     },
     {
@@ -342,22 +337,6 @@
       ]
     },
     {
-      "episode_id": "1a2c9740160dd38176f76309",
-      "source": "The Daily Juice",
-      "date": "2026-12-17",
-      "title": "Chargers vs 49ers Predictions | Thursday Night Football Picks & NFL Player Props",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": "no_explicit_declarations",
-      "review_leads": 6,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
       "episode_id": "16fefa0e467ea3948a65315a",
       "source": "You Better You Bet",
       "date": "2026-12-17",
@@ -455,7 +434,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:40:19.684222+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 1,
       "flags": [
@@ -546,7 +525,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 2,
       "flags": [
@@ -697,7 +676,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 22,
       "flags": [
@@ -832,7 +811,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 15,
       "flags": [
@@ -863,7 +842,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 3,
       "flags": [
@@ -999,7 +978,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 9,
       "flags": [
@@ -1030,7 +1009,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
@@ -1046,7 +1025,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 5,
       "flags": [
@@ -1092,7 +1071,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -1258,7 +1237,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 22,
       "flags": [
@@ -1319,7 +1298,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 1,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 4,
       "flags": [
@@ -1337,7 +1316,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 2,
       "flags": [
@@ -1969,7 +1948,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 12,
       "flags": [
@@ -1984,7 +1963,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
@@ -1999,7 +1978,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 12,
       "flags": [
@@ -2123,7 +2102,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -2574,7 +2553,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 19,
       "flags": [
@@ -2589,7 +2568,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -2770,7 +2749,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 11,
       "flags": [
@@ -2800,7 +2779,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -2966,7 +2945,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
@@ -2981,7 +2960,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 5,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 11,
       "flags": [
@@ -3374,7 +3353,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 22,
       "flags": [
@@ -3584,7 +3563,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 23,
       "flags": [
@@ -3599,7 +3578,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
@@ -3615,7 +3594,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 4,
       "flags": [
@@ -3782,7 +3761,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 18,
       "flags": [
@@ -3797,7 +3776,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
       "flags": [
@@ -3827,7 +3806,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -3978,7 +3957,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
@@ -4009,7 +3988,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
@@ -4115,7 +4094,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
@@ -4204,15 +4183,14 @@
       "date": "2026-11-20",
       "title": "Top 2 Bets for Friday | College Football Picks & Predictions",
       "expected_announced_count": 2,
-      "linked_selection_count": 0,
+      "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
-      "review_retry_reason": "no_explicit_declarations",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 2,
       "flags": [
         "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
+        "announced_count_requires_reconciliation"
       ]
     },
     {
@@ -4373,7 +4351,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 20,
       "flags": [
@@ -4389,7 +4367,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 5,
       "flags": [
@@ -4714,22 +4692,6 @@
       ]
     },
     {
-      "episode_id": "638f8e751f18d382f31e004d",
-      "source": "The Daily Juice",
-      "date": "2026-11-17",
-      "title": "NHL Picks for Tuesday | 3 Best Bets & Hockey Betting Predictions",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": "no_explicit_declarations",
-      "review_leads": 8,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
       "episode_id": "0aa450d2410622666b8b2b5b",
       "source": "You Better You Bet",
       "date": "2026-11-17",
@@ -4887,7 +4849,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 10,
       "flags": [
@@ -4917,7 +4879,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 6,
       "flags": [
@@ -5083,7 +5045,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
@@ -5114,7 +5076,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 8,
       "flags": [
@@ -5460,7 +5422,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 28,
       "flags": [
@@ -5490,7 +5452,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 3,
       "flags": [
@@ -5680,22 +5642,6 @@
       ]
     },
     {
-      "episode_id": "dce0379e7d5ace6e29c1b66e",
-      "source": "The Daily Juice",
-      "date": "2026-11-11",
-      "title": "Wednesday's Best Bets | NBA Predictions, NHL Picks & Betting Analysis",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": "no_explicit_declarations",
-      "review_leads": 7,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
       "episode_id": "2a9d9e748cfc3b30c03b3e7c",
       "source": "You Better You Bet",
       "date": "2026-11-11",
@@ -5851,15 +5797,14 @@
       "date": "2026-11-10",
       "title": "Top 3 Bets for Tuesday | Celtics vs 76ers NBA Picks, Paul George Props & NHL Predictions",
       "expected_announced_count": 3,
-      "linked_selection_count": 0,
+      "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
-      "review_retry_reason": "no_explicit_declarations",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
+      "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
         "full_context_review_pending",
-        "announced_count_requires_reconciliation",
-        "selection_episode_without_linked_records"
+        "announced_count_requires_reconciliation"
       ]
     },
     {
@@ -6035,7 +5980,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 17,
       "flags": [
@@ -6080,7 +6025,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 8,
       "flags": [
@@ -6217,7 +6162,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 15,
       "flags": [
@@ -6247,7 +6192,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 7,
       "flags": [
@@ -6563,7 +6508,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 39,
       "flags": [
@@ -6609,25 +6554,9 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 14,
-      "flags": [
-        "full_context_review_pending",
-        "selection_episode_without_linked_records"
-      ]
-    },
-    {
-      "episode_id": "5eb39b55e1f6efe0b41d9f24",
-      "source": "The Daily Juice",
-      "date": "2026-11-05",
-      "title": "NFL & College Football Picks for Thursday | 4 Best Bets from Daily Juic",
-      "expected_announced_count": null,
-      "linked_selection_count": 0,
-      "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
-      "review_retry_reason": "no_explicit_declarations",
-      "review_leads": 6,
       "flags": [
         "full_context_review_pending",
         "selection_episode_without_linked_records"
@@ -6971,7 +6900,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 23,
       "flags": [
@@ -6986,7 +6915,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
@@ -7152,7 +7081,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 12,
       "flags": [
@@ -7182,7 +7111,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
@@ -7333,7 +7262,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
@@ -7348,7 +7277,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 5,
       "flags": [
@@ -7364,7 +7293,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 2,
       "flags": [
@@ -7469,7 +7398,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
@@ -7545,7 +7474,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 5,
       "flags": [
@@ -7697,7 +7626,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 22,
       "flags": [
@@ -7727,7 +7656,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 27,
       "flags": [
@@ -7743,7 +7672,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 2,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 8,
       "flags": [
@@ -8074,7 +8003,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 20,
       "flags": [
@@ -8284,7 +8213,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 10,
       "flags": [
@@ -8314,7 +8243,7 @@
       "expected_announced_count": 4,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 9,
       "flags": [
@@ -8466,7 +8395,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 18,
       "flags": [
@@ -8481,7 +8410,7 @@
       "expected_announced_count": 5,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 16,
       "flags": [
@@ -8603,7 +8532,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 15,
       "flags": [
@@ -8679,7 +8608,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
@@ -8830,7 +8759,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 3,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "unresolved_evidence",
       "review_leads": 27,
       "flags": [
@@ -9041,7 +8970,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 1,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "coverage_or_context_review_pending",
       "review_leads": 4,
       "flags": [
@@ -9162,7 +9091,7 @@
       "expected_announced_count": null,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": null,
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 26,
       "flags": [
@@ -9177,7 +9106,7 @@
       "expected_announced_count": 3,
       "linked_selection_count": 0,
       "unlinked_matching_source_records": 0,
-      "review_retry_after": "2026-12-18T18:50:27.335682+00:00",
+      "review_retry_after": "2026-12-18T18:53:44.984631+00:00",
       "review_retry_reason": "no_explicit_declarations",
       "review_leads": 6,
       "flags": [
@@ -9317,7 +9246,7 @@
   "source_discovery": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "newEpisodeCount": 0,
       "feedHost": "www.omnycontent.com",
@@ -9331,17 +9260,17 @@
       "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "www.omnycontent.com"
         }
       }
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
@@ -9355,19 +9284,19 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "omny.fm"
         }
       }
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
-      "discovered": 36,
-      "newEpisodeCount": 4,
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
+      "discovered": 0,
+      "newEpisodeCount": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
       "priorFailures": [],
@@ -9376,46 +9305,44 @@
           "etag": "W/\"e99d5-USZlFie+ltm0tkCT3We8CKXsLFE\""
         }
       },
-      "unchanged": false,
+      "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
-          "status": "completed",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
-          "episodeCount": 36,
-          "newEpisodeCount": 4
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
+          "status": "not_modified",
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
+          "feedHost": "rss.amperwave.net"
         }
       }
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
-      "discovered": 419,
-      "newEpisodeCount": 3,
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
+      "discovered": 0,
+      "newEpisodeCount": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
       "priorFailures": [],
       "validators": {
         "https://rss.amperwave.net/v2/feed/audacy/0c00ec031c6665734b6cbf5cb3619324": {
-          "etag": "W/\"f746c-Y5LKfkVmK4y+C9AY0YiQxGyTu30\""
+          "etag": "W/\"f746c-+p2mdcOAl9EHNqLoDwETKtohoIk\""
         }
       },
-      "unchanged": false,
+      "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
-          "status": "completed",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
-          "episodeCount": 419,
-          "newEpisodeCount": 3
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
+          "status": "not_modified",
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
+          "feedHost": "rss.amperwave.net"
         }
       }
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -9430,17 +9357,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "feeds.simplecast.com"
         }
       }
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -9454,17 +9381,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "www.omnycontent.com"
         }
       }
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -9479,17 +9406,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "feeds.buzzsprout.com"
         }
       }
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -9504,17 +9431,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "feeds.buzzsprout.com"
         }
       }
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
@@ -9528,17 +9455,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "rss.beehiiv.com"
         }
       }
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "newEpisodeCount": 0,
       "feedHost": "feeds.simplecast.com",
@@ -9553,17 +9480,17 @@
       "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "feeds.simplecast.com"
         }
       }
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -9577,17 +9504,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "www.omnycontent.com"
         }
       }
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:45:24.028558+00:00",
+      "checkedAt": "2026-12-18T18:18:47.199638+00:00",
       "discovered": 0,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
@@ -9601,10 +9528,10 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:45:24.028558+00:00",
+          "startedAt": "2026-12-18T18:18:47.199638+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:45:24.811381+00:00",
-          "durationMs": 782,
+          "completedAt": "2026-12-18T18:18:47.901890+00:00",
+          "durationMs": 702,
           "feedHost": "anchor.fm"
         }
       }
