@@ -32171,5 +32171,165 @@
     "reviewAttempts": 1,
     "retryReason": "source_deferred_or_no_explicit_public_declarations",
     "recoveryStatus": "classified"
+  },
+  "a5c98b2d-2eb0-44a7-a5a7-b524006f961c": {
+    "source": "The Daily Juice",
+    "date": "2026-12-18",
+    "title": "Friday's Top 3 Sports Betting Picks | College Football Playoff, NBA & NHL",
+    "transcriptId": "5661ecc9a1279d0cdb175152",
+    "transcriptVersion": "2026-12-18T11:06:27.511105+00:00",
+    "state": "full_review_required",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T11:06:29.438596+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T11:06:29.623846+00:00",
+        "durationMs": 21,
+        "candidateCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T11:06:29.438596+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T11:06:29.623809+00:00",
+        "durationMs": 28,
+        "candidateCount": 0
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T11:06:29.623809+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T11:06:29.623846+00:00",
+        "durationMs": 0,
+        "reason": "no_explicit_candidates"
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T11:06:29.438596+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T11:06:29.623846+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 0
+      }
+    },
+    "candidateVersion": 12,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": false,
+    "lastReviewAttempt": "2026-12-18T11:06:29.438596+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 46,
+        "endIndex": 59,
+        "cueIndexes": [
+          49,
+          50,
+          52,
+          53,
+          54,
+          55
+        ],
+        "startSeconds": 156.44,
+        "endSeconds": 205.82,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 133,
+        "endIndex": 141,
+        "cueIndexes": [
+          136,
+          137
+        ],
+        "startSeconds": 451.31,
+        "endSeconds": 479.84000000000003,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 161,
+        "endIndex": 169,
+        "cueIndexes": [
+          164,
+          165
+        ],
+        "startSeconds": 541.88,
+        "endSeconds": 572.83,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 188,
+        "endIndex": 196,
+        "cueIndexes": [
+          191,
+          192
+        ],
+        "startSeconds": 635.54,
+        "endSeconds": 662.61,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 207,
+        "endIndex": 216,
+        "cueIndexes": [
+          210,
+          211,
+          212
+        ],
+        "startSeconds": 696.21,
+        "endSeconds": 728.91,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 223,
+        "endIndex": 231,
+        "cueIndexes": [
+          226,
+          227
+        ],
+        "startSeconds": 743.429,
+        "endSeconds": 763.17,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 261,
+        "endIndex": 271,
+        "cueIndexes": [
+          264,
+          265,
+          266,
+          267
+        ],
+        "startSeconds": 863.11,
+        "endSeconds": 893.83,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 7,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
   }
 }

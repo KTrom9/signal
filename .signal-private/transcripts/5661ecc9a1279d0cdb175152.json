@@ -1,0 +1,1695 @@
+{
+  "transcriptLinks": [
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a5c98b2d-2eb0-44a7-a5a7-b524006f961c/transcript?format=SubRip&t=1797576885",
+      "type": "application/srt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a5c98b2d-2eb0-44a7-a5a7-b524006f961c/transcript?format=WebVTT&t=1797576885",
+      "type": "text/vtt"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a5c98b2d-2eb0-44a7-a5a7-b524006f961c/transcript?format=TextWithTimestamps&t=1797576885",
+      "type": "text/plain"
+    },
+    {
+      "url": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a5c98b2d-2eb0-44a7-a5a7-b524006f961c/transcript?format=JSON",
+      "type": "application/json"
+    }
+  ],
+  "id": "5661ecc9a1279d0cdb175152",
+  "title": "Friday's Top 3 Sports Betting Picks | College Football Playoff, NBA & NHL",
+  "publishedAt": "2026-12-18T06:57:19+00:00",
+  "date": "2026-12-18",
+  "source": "The Daily Juice",
+  "sourceUrl": "https://omny.fm/shows/the-daily-juice/fridays-top-3-sports-betting-picks-college-football-playoff-nba-nhl",
+  "audioUrl": "https://podtrac.com/pts/redirect.mp3/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/a5c98b2d-2eb0-44a7-a5a7-b524006f961c/audio.mp3?utm_source=Podcast&in_playlist=cddd4ab4-85f4-4769-9ca3-b2d70144b8ef",
+  "guid": "a5c98b2d-2eb0-44a7-a5a7-b524006f961c",
+  "eligible": true,
+  "priority": 0,
+  "firstDiscoveredAt": "2026-12-18T11:06:25.718738+00:00",
+  "discoveryLagSeconds": 14946,
+  "lastDiscoveredAt": "2026-12-18T11:06:25.718738+00:00",
+  "processingStages": {
+    "feed_discovery": {
+      "startedAt": "2026-12-18T11:06:25.718738+00:00",
+      "status": "indexed",
+      "completedAt": "2026-12-18T11:06:26.542333+00:00",
+      "durationMs": 823
+    },
+    "publisher_transcript": {
+      "startedAt": "2026-12-18T11:06:27.455268+00:00",
+      "status": "running",
+      "attempt": 1
+    }
+  },
+  "state": "attempting",
+  "lastAttempt": "2026-12-18T11:06:25.718738+00:00",
+  "publisherAttemptErrors": [],
+  "transcribedAt": "2026-12-18T11:06:27.511105+00:00",
+  "model": "publisher transcript",
+  "transcriptSource": "https://api.omny.fm/orgs/e73c998e-6e60-432f-8610-ae210140c5b1/clips/a5c98b2d-2eb0-44a7-a5a7-b524006f961c/transcript?format=SubRip&t=1797576885",
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 896,
+  "segments": [
+    {
+      "start": 15.65,
+      "end": 17.01,
+      "text": "Speaker 1: Good morning, guys. How are you?",
+      "speaker": null
+    },
+    {
+      "start": 17.05,
+      "end": 21.61,
+      "text": "Speaker 2: Welcome into a Friday morning episode of the Daily Juice podcast.",
+      "speaker": null
+    },
+    {
+      "start": 21.93,
+      "end": 22.77,
+      "text": "Speaker 1: My name is Matt Peralta.",
+      "speaker": null
+    },
+    {
+      "start": 22.79,
+      "end": 24.63,
+      "text": "Speaker 2: You guys can follow me across all of my socials",
+      "speaker": null
+    },
+    {
+      "start": 25.11,
+      "end": 28.77,
+      "text": "Speaker 2: at Sports Talk Matt. And boy, was last night a",
+      "speaker": null
+    },
+    {
+      "start": 28.91,
+      "end": 33.229,
+      "text": "Speaker 2: good night. Now, here's the thing about betting. And everybody",
+      "speaker": null
+    },
+    {
+      "start": 33.29,
+      "end": 35.09,
+      "text": "Speaker 2: needs to wrap their head around this.",
+      "speaker": null
+    },
+    {
+      "start": 36.03,
+      "end": 37.05,
+      "text": "Speaker 1: It all evens out.",
+      "speaker": null
+    },
+    {
+      "start": 37.909,
+      "end": 41.129,
+      "text": "Speaker 2: Eventually, it will all even out. So if you bet",
+      "speaker": null
+    },
+    {
+      "start": 41.63,
+      "end": 46.71,
+      "text": "Speaker 2: the 49ers, yes, that is a horrible beat. But you",
+      "speaker": null
+    },
+    {
+      "start": 46.729,
+      "end": 48.21,
+      "text": "Speaker 2: know what also is a horrible beat?",
+      "speaker": null
+    },
+    {
+      "start": 48.47,
+      "end": 50.37,
+      "text": "Speaker 1: The fact that the Devils were.",
+      "speaker": null
+    },
+    {
+      "start": 50.29,
+      "end": 55.72,
+      "text": "Speaker 2: Up 2-0 with 3.8 seconds to play, and they gave",
+      "speaker": null
+    },
+    {
+      "start": 55.8,
+      "end": 58.26,
+      "text": "Speaker 2: up the only goal that they were going to give",
+      "speaker": null
+    },
+    {
+      "start": 58.36,
+      "end": 60.6,
+      "text": "Speaker 2: up with an open net on the other end of",
+      "speaker": null
+    },
+    {
+      "start": 60.64,
+      "end": 63.69,
+      "text": "Speaker 2: the ice, extra skater, and they give up a goal,",
+      "speaker": null
+    },
+    {
+      "start": 63.73,
+      "end": 67.509,
+      "text": "Speaker 2: and it's 2-1, and the Devils win, but the Devils",
+      "speaker": null
+    },
+    {
+      "start": 67.55,
+      "end": 68.429,
+      "text": "Speaker 2: do not cover.",
+      "speaker": null
+    },
+    {
+      "start": 68.23,
+      "end": 70.529,
+      "text": "Speaker 1: On the puck line. That's betting. That's betting.",
+      "speaker": null
+    },
+    {
+      "start": 71.06,
+      "end": 73.639,
+      "text": "Speaker 2: On some nights, you're going to be on the right side.",
+      "speaker": null
+    },
+    {
+      "start": 73.66,
+      "end": 76.53999999999999,
+      "text": "Speaker 2: On other nights, you're not. And if you don't understand that,",
+      "speaker": null
+    },
+    {
+      "start": 76.58,
+      "end": 77.34,
+      "text": "Speaker 2: then I think.",
+      "speaker": null
+    },
+    {
+      "start": 77.14,
+      "end": 78.78,
+      "text": "Speaker 1: You need to probably be doing something else.",
+      "speaker": null
+    },
+    {
+      "start": 79.42,
+      "end": 82.97,
+      "text": "Speaker 2: Because the amount of bellyaching and bitching I'm watching and",
+      "speaker": null
+    },
+    {
+      "start": 83.03,
+      "end": 86.39,
+      "text": "Speaker 2: listening to and seeing on social media about people that",
+      "speaker": null
+    },
+    {
+      "start": 86.45,
+      "end": 91.59,
+      "text": "Speaker 2: were laying the 10, 10.5, 11 with the Niners, I",
+      "speaker": null
+    },
+    {
+      "start": 91.65,
+      "end": 94.11,
+      "text": "Speaker 2: talked about it on the podcast yesterday. I thought the",
+      "speaker": null
+    },
+    {
+      "start": 94.13,
+      "end": 96.53,
+      "text": "Speaker 2: back door was going to be open. Now, I didn't",
+      "speaker": null
+    },
+    {
+      "start": 96.55,
+      "end": 98.38,
+      "text": "Speaker 2: think it was going to be on a blocked field",
+      "speaker": null
+    },
+    {
+      "start": 98.39,
+      "end": 102.58,
+      "text": "Speaker 2: goal attempt, but There were a comedy of errors by",
+      "speaker": null
+    },
+    {
+      "start": 102.6,
+      "end": 105.96000000000001,
+      "text": "Speaker 2: the 49ers at the end of that game. One of",
+      "speaker": null
+    },
+    {
+      "start": 106.0,
+      "end": 108.33,
+      "text": "Speaker 2: their running backs going out of bounds on a first",
+      "speaker": null
+    },
+    {
+      "start": 108.39,
+      "end": 110.89,
+      "text": "Speaker 2: down run. Like, why are you going out of bounds?",
+      "speaker": null
+    },
+    {
+      "start": 111.33,
+      "end": 114.89,
+      "text": "Speaker 2: It saved the three timeouts for the Chargers. I mean,",
+      "speaker": null
+    },
+    {
+      "start": 114.91,
+      "end": 119.91,
+      "text": "Speaker 2: they were down 31-7 with 155 to play in the",
+      "speaker": null
+    },
+    {
+      "start": 120.03,
+      "end": 123.8,
+      "text": "Speaker 2: fourth quarter, and they covered. I mean, look, a million",
+      "speaker": null
+    },
+    {
+      "start": 123.86,
+      "end": 127.38,
+      "text": "Speaker 2: things have to go right. But that's why we watch.",
+      "speaker": null
+    },
+    {
+      "start": 127.4,
+      "end": 131.44,
+      "text": "Speaker 2: That's why we bet. The game is not over until",
+      "speaker": null
+    },
+    {
+      "start": 131.54,
+      "end": 135.18,
+      "text": "Speaker 2: it is over. And the under is not in until",
+      "speaker": null
+    },
+    {
+      "start": 135.22,
+      "end": 138.4,
+      "text": "Speaker 2: the game's over, okay? And if you bet the under",
+      "speaker": null
+    },
+    {
+      "start": 138.419,
+      "end": 140.74,
+      "text": "Speaker 2: in the game and you lost the under on that play.",
+      "speaker": null
+    },
+    {
+      "start": 141.28,
+      "end": 144.04,
+      "text": "Speaker 1: Look, it's a bad beat. It stinks.",
+      "speaker": null
+    },
+    {
+      "start": 144.419,
+      "end": 147.82,
+      "text": "Speaker 2: But that's why you don't bet more money than you",
+      "speaker": null
+    },
+    {
+      "start": 147.9,
+      "end": 151.76,
+      "text": "Speaker 2: have to lose. And it's why you understand the rollercoaster",
+      "speaker": null
+    },
+    {
+      "start": 151.82,
+      "end": 153.84,
+      "text": "Speaker 2: ride of all of this, right? If we're watching this",
+      "speaker": null
+    },
+    {
+      "start": 153.88,
+      "end": 156.43,
+      "text": "Speaker 2: thing every day and you're betting every day, you understand",
+      "speaker": null
+    },
+    {
+      "start": 156.44,
+      "end": 159.26,
+      "text": "Speaker 2: that certain nights, You get a bounce. Other nights, it",
+      "speaker": null
+    },
+    {
+      "start": 159.3,
+      "end": 162.9,
+      "text": "Speaker 2: goes against you. Other nights, you can't get a bet",
+      "speaker": null
+    },
+    {
+      "start": 162.96,
+      "end": 165.63,
+      "text": "Speaker 2: right to save your life because everything's going against you.",
+      "speaker": null
+    },
+    {
+      "start": 165.66899999999998,
+      "end": 169.16899999999998,
+      "text": "Speaker 2: In other weeks, you can't get anything wrong. You know,",
+      "speaker": null
+    },
+    {
+      "start": 169.21,
+      "end": 176.82999999999998,
+      "text": "Speaker 2: we've gone 3-1, 0-3, 4-0, 3-1 over four days. That's",
+      "speaker": null
+    },
+    {
+      "start": 176.85,
+      "end": 181.29,
+      "text": "Speaker 2: a good week, but it's only one week. I mean,",
+      "speaker": null
+    },
+    {
+      "start": 181.35,
+      "end": 184.28,
+      "text": "Speaker 2: it's just a one little quick snapshot, but I mean,",
+      "speaker": null
+    },
+    {
+      "start": 184.32,
+      "end": 187.87,
+      "text": "Speaker 2: I'll take it, right? I'll take 10 and five any",
+      "speaker": null
+    },
+    {
+      "start": 187.97,
+      "end": 189.97,
+      "text": "Speaker 2: darn day. You want to give me 10 and five",
+      "speaker": null
+    },
+    {
+      "start": 190.03,
+      "end": 195.45,
+      "text": "Speaker 2: over four days? Sure. But tomorrow or next week, we might.",
+      "speaker": null
+    },
+    {
+      "start": 195.35,
+      "end": 199.48,
+      "text": "Speaker 1: Go five and 10. That's the nature of this. It's",
+      "speaker": null
+    },
+    {
+      "start": 199.5,
+      "end": 200.28,
+      "text": "Speaker 1: why it's fun.",
+      "speaker": null
+    },
+    {
+      "start": 200.3,
+      "end": 203.48,
+      "text": "Speaker 2: It's why it's, you know, the highs would not be",
+      "speaker": null
+    },
+    {
+      "start": 203.56,
+      "end": 205.82,
+      "text": "Speaker 2: nearly as high without the lows.",
+      "speaker": null
+    },
+    {
+      "start": 206.04,
+      "end": 209.019,
+      "text": "Speaker 1: You have to lose to appreciate winning.",
+      "speaker": null
+    },
+    {
+      "start": 209.639,
+      "end": 212.29,
+      "text": "Speaker 2: I know people have a hard time understanding that, but",
+      "speaker": null
+    },
+    {
+      "start": 212.389,
+      "end": 216.55,
+      "text": "Speaker 2: that is the nature of this. You have to lose",
+      "speaker": null
+    },
+    {
+      "start": 216.65,
+      "end": 220.61,
+      "text": "Speaker 2: first before you learn how to win because winning and",
+      "speaker": null
+    },
+    {
+      "start": 220.71,
+      "end": 226.57,
+      "text": "Speaker 2: losing should not be an emotional rollercoaster every night for you. Right?",
+      "speaker": null
+    },
+    {
+      "start": 227.47,
+      "end": 229.12,
+      "text": "Speaker 1: Hey, it's, I was mad.",
+      "speaker": null
+    },
+    {
+      "start": 229.16,
+      "end": 231.12,
+      "text": "Speaker 2: I was like, Oh my gosh, we lost the devils.",
+      "speaker": null
+    },
+    {
+      "start": 231.68,
+      "end": 232.84,
+      "text": "Speaker 2: I thought it was going to be a two and",
+      "speaker": null
+    },
+    {
+      "start": 232.88,
+      "end": 236.0,
+      "text": "Speaker 2: two night. And then all of a sudden it evened",
+      "speaker": null
+    },
+    {
+      "start": 236.1,
+      "end": 238.34,
+      "text": "Speaker 2: up on the night on the same night, but it",
+      "speaker": null
+    },
+    {
+      "start": 238.36,
+      "end": 239.54,
+      "text": "Speaker 2: could have even up tomorrow.",
+      "speaker": null
+    },
+    {
+      "start": 239.57999999999998,
+      "end": 241.54,
+      "text": "Speaker 1: It could have even up at a different time.",
+      "speaker": null
+    },
+    {
+      "start": 241.78,
+      "end": 244.76,
+      "text": "Speaker 2: So like, If you got it wrong and you were",
+      "speaker": null
+    },
+    {
+      "start": 244.86,
+      "end": 248.34,
+      "text": "Speaker 2: on the 49ers, I promise you the gambling gods will",
+      "speaker": null
+    },
+    {
+      "start": 248.38,
+      "end": 250.89,
+      "text": "Speaker 2: give you one at some point in the very near future.",
+      "speaker": null
+    },
+    {
+      "start": 251.35,
+      "end": 253.69,
+      "text": "Speaker 1: Just the way this thing always goes. It's the way",
+      "speaker": null
+    },
+    {
+      "start": 253.75,
+      "end": 256.09,
+      "text": "Speaker 1: it works out. I got three bets.",
+      "speaker": null
+    },
+    {
+      "start": 255.93,
+      "end": 259.29,
+      "text": "Speaker 2: Going here for tonight, but before we do that, let's",
+      "speaker": null
+    },
+    {
+      "start": 259.45,
+      "end": 260.79,
+      "text": "Speaker 2: talk about the Game Day app.",
+      "speaker": null
+    },
+    {
+      "start": 261.089,
+      "end": 263.77,
+      "text": "Speaker 1: You can't watch every game, but Game Day can.",
+      "speaker": null
+    },
+    {
+      "start": 264.31,
+      "end": 267.92,
+      "text": "Speaker 2: You can sync your sportsbook to track every play, every bet,",
+      "speaker": null
+    },
+    {
+      "start": 268.24,
+      "end": 271.75,
+      "text": "Speaker 2: live every See exactly what you need, follow the players",
+      "speaker": null
+    },
+    {
+      "start": 271.77,
+      "end": 275.1,
+      "text": "Speaker 2: that matter to you, and catch highlights without ever leaving",
+      "speaker": null
+    },
+    {
+      "start": 275.13,
+      "end": 278.1,
+      "text": "Speaker 2: the app. And it's live for all the sports you love,",
+      "speaker": null
+    },
+    {
+      "start": 278.14,
+      "end": 280.8,
+      "text": "Speaker 2: from the NFL to college football and basketball.",
+      "speaker": null
+    },
+    {
+      "start": 280.82,
+      "end": 281.779,
+      "text": "Speaker 1: They've got you covered.",
+      "speaker": null
+    },
+    {
+      "start": 282.1,
+      "end": 286.719,
+      "text": "Speaker 2: Game Day is free, so download it today at bettingpros.com",
+      "speaker": null
+    },
+    {
+      "start": 286.98,
+      "end": 293.15999999999997,
+      "text": "Speaker 2: slash gameday. That's bettingpros.com slash gameday. All right, let's talk",
+      "speaker": null
+    },
+    {
+      "start": 293.18,
+      "end": 298.799,
+      "text": "Speaker 2: about Indiana and BYU. Indiana has been the most overvalued",
+      "speaker": null
+    },
+    {
+      "start": 298.88,
+      "end": 302.6,
+      "text": "Speaker 2: team in the country for most of the season by",
+      "speaker": null
+    },
+    {
+      "start": 302.64,
+      "end": 306.56,
+      "text": "Speaker 2: the market. For whatever reason, the books never really got",
+      "speaker": null
+    },
+    {
+      "start": 306.6,
+      "end": 311.58,
+      "text": "Speaker 2: it right with Indiana. They went three and 10 against",
+      "speaker": null
+    },
+    {
+      "start": 311.66,
+      "end": 315.589,
+      "text": "Speaker 2: the number this year. The market never really figured it",
+      "speaker": null
+    },
+    {
+      "start": 315.73,
+      "end": 319.21,
+      "text": "Speaker 2: out that they were being overvalued and the books were",
+      "speaker": null
+    },
+    {
+      "start": 319.25,
+      "end": 324.92,
+      "text": "Speaker 2: applying too much of, of last year. onto this year,",
+      "speaker": null
+    },
+    {
+      "start": 324.98,
+      "end": 328.279,
+      "text": "Speaker 2: like laying nine and a half at Nebraska and winning",
+      "speaker": null
+    },
+    {
+      "start": 328.32,
+      "end": 331.44,
+      "text": "Speaker 2: by three or laying seven and a half at Michigan",
+      "speaker": null
+    },
+    {
+      "start": 331.48,
+      "end": 334.44,
+      "text": "Speaker 2: and winning by seven or laying 20 and a half",
+      "speaker": null
+    },
+    {
+      "start": 334.54,
+      "end": 338.26,
+      "text": "Speaker 2: at home against Minnesota and winning by seven or laying",
+      "speaker": null
+    },
+    {
+      "start": 338.339,
+      "end": 340.68,
+      "text": "Speaker 2: nine and a half on the road at Washington and",
+      "speaker": null
+    },
+    {
+      "start": 340.8,
+      "end": 345.26,
+      "text": "Speaker 2: losing by three or laying 14 in the big 10",
+      "speaker": null
+    },
+    {
+      "start": 345.26,
+      "end": 351.15999999999997,
+      "text": "Speaker 2: championship game against UCLA and winning by 10. That's just",
+      "speaker": null
+    },
+    {
+      "start": 351.279,
+      "end": 354.73,
+      "text": "Speaker 2: how this has gone. For Josh Hoover and company, who",
+      "speaker": null
+    },
+    {
+      "start": 354.77,
+      "end": 357.57,
+      "text": "Speaker 2: hasn't turned the football over all that much, only two",
+      "speaker": null
+    },
+    {
+      "start": 357.61,
+      "end": 360.45,
+      "text": "Speaker 2: interceptions all year, but just not as good of a",
+      "speaker": null
+    },
+    {
+      "start": 360.49,
+      "end": 363.15,
+      "text": "Speaker 2: quarterback as Fernando Mendoza was.",
+      "speaker": null
+    },
+    {
+      "start": 363.51,
+      "end": 366.68,
+      "text": "Speaker 1: And the wideouts are weapons. They've got legit running backs.",
+      "speaker": null
+    },
+    {
+      "start": 366.72,
+      "end": 370.68,
+      "text": "Speaker 2: There is offensive firepower for Indiana, but they really have",
+      "speaker": null
+    },
+    {
+      "start": 371.04,
+      "end": 373.98,
+      "text": "Speaker 2: had to ride their defense this year as the offense",
+      "speaker": null
+    },
+    {
+      "start": 374.0,
+      "end": 375.12,
+      "text": "Speaker 2: has not been very good.",
+      "speaker": null
+    },
+    {
+      "start": 375.48,
+      "end": 377.12,
+      "text": "Speaker 1: BYU on the other.",
+      "speaker": null
+    },
+    {
+      "start": 376.94,
+      "end": 382.89,
+      "text": "Speaker 2: Side is 6-1. ATS at home this year. Very good",
+      "speaker": null
+    },
+    {
+      "start": 382.91,
+      "end": 388.13,
+      "text": "Speaker 2: at home. 8-4 overall, ATS. And this number has been",
+      "speaker": null
+    },
+    {
+      "start": 388.23,
+      "end": 392.53,
+      "text": "Speaker 2: ping-ponging all over the place. BYU opened up as a favorite.",
+      "speaker": null
+    },
+    {
+      "start": 392.73,
+      "end": 395.81,
+      "text": "Speaker 2: We saw some Indiana money pour in. It bounced back",
+      "speaker": null
+    },
+    {
+      "start": 395.85,
+      "end": 400.13,
+      "text": "Speaker 2: to youth to BYU being favored. Now Indiana is laying",
+      "speaker": null
+    },
+    {
+      "start": 400.45,
+      "end": 401.95,
+      "text": "Speaker 2: one or one and a half.",
+      "speaker": null
+    },
+    {
+      "start": 402.57,
+      "end": 405.04,
+      "text": "Speaker 1: I don't know what to do with this game from",
+      "speaker": null
+    },
+    {
+      "start": 405.1,
+      "end": 406.96,
+      "text": "Speaker 1: a side perspective. I got to be honest.",
+      "speaker": null
+    },
+    {
+      "start": 407.56,
+      "end": 411.59000000000003,
+      "text": "Speaker 2: You have two defensive-minded football teams that on paper are",
+      "speaker": null
+    },
+    {
+      "start": 411.69,
+      "end": 412.49,
+      "text": "Speaker 2: very similar.",
+      "speaker": null
+    },
+    {
+      "start": 412.99,
+      "end": 414.63,
+      "text": "Speaker 1: You have cold.",
+      "speaker": null
+    },
+    {
+      "start": 414.39,
+      "end": 416.15,
+      "text": "Speaker 2: Temperatures, which I don't think is going to be that",
+      "speaker": null
+    },
+    {
+      "start": 416.17,
+      "end": 418.19,
+      "text": "Speaker 2: big of a deal, but I think the football could",
+      "speaker": null
+    },
+    {
+      "start": 418.23,
+      "end": 422.289,
+      "text": "Speaker 2: be pretty slick. It could be a harder ball that",
+      "speaker": null
+    },
+    {
+      "start": 422.39,
+      "end": 428.49,
+      "text": "Speaker 2: is difficult to handle. And Bear versus Josh, Buckmeyer has",
+      "speaker": null
+    },
+    {
+      "start": 428.63,
+      "end": 433.15,
+      "text": "Speaker 2: been not great. He puts the ball in harm's way",
+      "speaker": null
+    },
+    {
+      "start": 433.19,
+      "end": 437.1,
+      "text": "Speaker 2: a lot. In this secondary for Indiana, is extremely opportunistic.",
+      "speaker": null
+    },
+    {
+      "start": 437.6,
+      "end": 440.05,
+      "text": "Speaker 2: If BYU can't run the football, they can't win. I",
+      "speaker": null
+    },
+    {
+      "start": 440.08,
+      "end": 441.5,
+      "text": "Speaker 2: think they're going to be able to run the football,",
+      "speaker": null
+    },
+    {
+      "start": 441.83,
+      "end": 443.97,
+      "text": "Speaker 2: and I do think BYU is going to win. If",
+      "speaker": null
+    },
+    {
+      "start": 444.03,
+      "end": 445.97,
+      "text": "Speaker 2: I'm picking, I'm picking a home team, but I'm not",
+      "speaker": null
+    },
+    {
+      "start": 446.15,
+      "end": 451.05,
+      "text": "Speaker 2: betting it because this is Kirk Cignetti. This is Indiana.",
+      "speaker": null
+    },
+    {
+      "start": 451.31,
+      "end": 454.07,
+      "text": "Speaker 2: This is exactly what they want. They want everyone to",
+      "speaker": null
+    },
+    {
+      "start": 454.15,
+      "end": 456.85,
+      "text": "Speaker 2: doubt them. They want everybody against them, and then they",
+      "speaker": null
+    },
+    {
+      "start": 456.90999999999997,
+      "end": 461.24,
+      "text": "Speaker 2: walk into Provo, Utah, and they beat BYU. So I'm",
+      "speaker": null
+    },
+    {
+      "start": 461.28,
+      "end": 464.12,
+      "text": "Speaker 2: not betting it, From a side, even though I do",
+      "speaker": null
+    },
+    {
+      "start": 464.15999999999997,
+      "end": 470.92,
+      "text": "Speaker 2: think BYU is going to win, I'm taking the under 43.5. Why? Well,",
+      "speaker": null
+    },
+    {
+      "start": 470.98,
+      "end": 473.22,
+      "text": "Speaker 2: both teams, I think, are going to play ball control.",
+      "speaker": null
+    },
+    {
+      "start": 473.24,
+      "end": 476.02,
+      "text": "Speaker 2: I think both teams want to run the football and",
+      "speaker": null
+    },
+    {
+      "start": 476.1,
+      "end": 477.64,
+      "text": "Speaker 2: play behind their defense.",
+      "speaker": null
+    },
+    {
+      "start": 478.12,
+      "end": 479.84000000000003,
+      "text": "Speaker 1: And this being the first of.",
+      "speaker": null
+    },
+    {
+      "start": 479.88,
+      "end": 482.85,
+      "text": "Speaker 2: All the games being played in the college football playoff,",
+      "speaker": null
+    },
+    {
+      "start": 483.31,
+      "end": 485.53,
+      "text": "Speaker 2: I think there is something to be said about nerves,",
+      "speaker": null
+    },
+    {
+      "start": 485.97,
+      "end": 489.93,
+      "text": "Speaker 2: about what the grass might feel like, what the field",
+      "speaker": null
+    },
+    {
+      "start": 489.97,
+      "end": 492.93,
+      "text": "Speaker 2: condition is going to be. And I think we don't",
+      "speaker": null
+    },
+    {
+      "start": 493.05,
+      "end": 498.17,
+      "text": "Speaker 2: see a high-scoring game here tonight. It opened 44.5, bet",
+      "speaker": null
+    },
+    {
+      "start": 498.19,
+      "end": 501.13,
+      "text": "Speaker 2: down to 43. I think throughout the day, it's going",
+      "speaker": null
+    },
+    {
+      "start": 501.15,
+      "end": 504.97,
+      "text": "Speaker 2: to keep on going down. Indiana was 3-2 to the",
+      "speaker": null
+    },
+    {
+      "start": 505.21,
+      "end": 508.75,
+      "text": "Speaker 2: over away from home this year. BYU was 4-3 to",
+      "speaker": null
+    },
+    {
+      "start": 508.79,
+      "end": 512.17,
+      "text": "Speaker 2: the under at home this year. They went 6-3 to",
+      "speaker": null
+    },
+    {
+      "start": 512.21,
+      "end": 513.35,
+      "text": "Speaker 2: the under in.",
+      "speaker": null
+    },
+    {
+      "start": 513.27,
+      "end": 514.15,
+      "text": "Speaker 1: The Big 12.",
+      "speaker": null
+    },
+    {
+      "start": 514.15,
+      "end": 516.9,
+      "text": "Speaker 2: And three of the last four games during the regular",
+      "speaker": null
+    },
+    {
+      "start": 517.0,
+      "end": 520.99,
+      "text": "Speaker 2: season for BYU went under. For Indiana, their last three",
+      "speaker": null
+    },
+    {
+      "start": 521.07,
+      "end": 525.98,
+      "text": "Speaker 2: games all went over. 44.5 with Washington went over. 53.5",
+      "speaker": null
+    },
+    {
+      "start": 525.98,
+      "end": 531.08,
+      "text": "Speaker 2: against Purdue went over. And 40.5 against UCLA even went over.",
+      "speaker": null
+    },
+    {
+      "start": 531.78,
+      "end": 534.78,
+      "text": "Speaker 2: But that UCLA game was a neutral and really it",
+      "speaker": null
+    },
+    {
+      "start": 534.82,
+      "end": 535.98,
+      "text": "Speaker 2: was a home game for.",
+      "speaker": null
+    },
+    {
+      "start": 535.9,
+      "end": 538.3,
+      "text": "Speaker 1: Indiana playing in Indianapolis.",
+      "speaker": null
+    },
+    {
+      "start": 538.34,
+      "end": 541.84,
+      "text": "Speaker 2: So to me, going on the road to Provo, I",
+      "speaker": null
+    },
+    {
+      "start": 541.88,
+      "end": 544.36,
+      "text": "Speaker 2: think this is going to be a really hostile environment,",
+      "speaker": null
+    },
+    {
+      "start": 544.82,
+      "end": 548.29,
+      "text": "Speaker 2: a rocking house, and that's going to cause Indiana... to",
+      "speaker": null
+    },
+    {
+      "start": 548.33,
+      "end": 551.01,
+      "text": "Speaker 2: want to be a bit more conservative. I think both",
+      "speaker": null
+    },
+    {
+      "start": 551.07,
+      "end": 554.77,
+      "text": "Speaker 2: teams will look to take on their defense and be defensive-oriented.",
+      "speaker": null
+    },
+    {
+      "start": 555.32,
+      "end": 556.14,
+      "text": "Speaker 1: I'm playing the under.",
+      "speaker": null
+    },
+    {
+      "start": 556.76,
+      "end": 561.48,
+      "text": "Speaker 2: I think Indiana loses, but I'm going under 43.5 at",
+      "speaker": null
+    },
+    {
+      "start": 561.54,
+      "end": 566.64,
+      "text": "Speaker 2: minus 110 for 1.1 units. To the NHL we go,",
+      "speaker": null
+    },
+    {
+      "start": 566.7,
+      "end": 569.56,
+      "text": "Speaker 2: and the Vegas Golden Knights are at home tonight against",
+      "speaker": null
+    },
+    {
+      "start": 569.6,
+      "end": 572.83,
+      "text": "Speaker 2: the New York Islanders. The Islanders are 8-2 to the",
+      "speaker": null
+    },
+    {
+      "start": 573.03,
+      "end": 576.429,
+      "text": "Speaker 2: under over their last 10 games. Vegas is 8-2 to",
+      "speaker": null
+    },
+    {
+      "start": 576.47,
+      "end": 580.27,
+      "text": "Speaker 2: the over. Over their last 10 games. But here's the thing.",
+      "speaker": null
+    },
+    {
+      "start": 580.77,
+      "end": 584.86,
+      "text": "Speaker 2: Vegas at home has been hot. They've been scoring. And",
+      "speaker": null
+    },
+    {
+      "start": 584.9,
+      "end": 588.5,
+      "text": "Speaker 2: their games have been going over. Vegas off a 4-3",
+      "speaker": null
+    },
+    {
+      "start": 588.54,
+      "end": 593.11,
+      "text": "Speaker 2: shutout loss to San Jose. Game went over. Against Toronto,",
+      "speaker": null
+    },
+    {
+      "start": 593.21,
+      "end": 597.09,
+      "text": "Speaker 2: it was 4-3. They lost it. It went over. Against Ottawa,",
+      "speaker": null
+    },
+    {
+      "start": 597.09,
+      "end": 599.4,
+      "text": "Speaker 2: it was five to two. They lost it.",
+      "speaker": null
+    },
+    {
+      "start": 599.49,
+      "end": 603.49,
+      "text": "Speaker 1: Game went over against Montreal, five to three. They won it.",
+      "speaker": null
+    },
+    {
+      "start": 603.89,
+      "end": 604.94,
+      "text": "Speaker 1: Game went over.",
+      "speaker": null
+    },
+    {
+      "start": 605.48,
+      "end": 609.5,
+      "text": "Speaker 2: Four consecutive games have gone over for the Vegas Golden Knights.",
+      "speaker": null
+    },
+    {
+      "start": 609.6,
+      "end": 612.88,
+      "text": "Speaker 2: On the flip side for the Islanders, five, three final",
+      "speaker": null
+    },
+    {
+      "start": 613.0,
+      "end": 615.76,
+      "text": "Speaker 2: on the road against Colorado in their last game. Game",
+      "speaker": null
+    },
+    {
+      "start": 615.8,
+      "end": 618.54,
+      "text": "Speaker 2: went over the two previous games on this road trip,",
+      "speaker": null
+    },
+    {
+      "start": 618.66,
+      "end": 623.04,
+      "text": "Speaker 2: Utah and Carolina. both in overtime, both 3-2 games, one",
+      "speaker": null
+    },
+    {
+      "start": 623.059,
+      "end": 628.1,
+      "text": "Speaker 2: 3-2 winner against Utah and a 3-2 loser against Carolina.",
+      "speaker": null
+    },
+    {
+      "start": 628.64,
+      "end": 631.0,
+      "text": "Speaker 2: I just think Vegas scores here, okay? And the total",
+      "speaker": null
+    },
+    {
+      "start": 631.04,
+      "end": 632.66,
+      "text": "Speaker 2: is six, so I think we get a pretty good",
+      "speaker": null
+    },
+    {
+      "start": 632.72,
+      "end": 635.5,
+      "text": "Speaker 2: push potential between these two teams. I mean, maybe it's",
+      "speaker": null
+    },
+    {
+      "start": 635.54,
+      "end": 637.48,
+      "text": "Speaker 2: a 3-2 game and an open net makes it go",
+      "speaker": null
+    },
+    {
+      "start": 637.5,
+      "end": 640.16,
+      "text": "Speaker 2: to 4-2, so we get a push on the six,",
+      "speaker": null
+    },
+    {
+      "start": 640.5,
+      "end": 643.04,
+      "text": "Speaker 2: or maybe it turns into a 4-2 game, open net,",
+      "speaker": null
+    },
+    {
+      "start": 643.08,
+      "end": 645.75,
+      "text": "Speaker 2: and we go to 5-2. I just think Vegas has",
+      "speaker": null
+    },
+    {
+      "start": 645.76,
+      "end": 651.09,
+      "text": "Speaker 2: been so prolific at home going over eight and two",
+      "speaker": null
+    },
+    {
+      "start": 651.89,
+      "end": 655.069,
+      "text": "Speaker 2: over their last 10 games to the over. And overall",
+      "speaker": null
+    },
+    {
+      "start": 655.11,
+      "end": 657.75,
+      "text": "Speaker 2: this year at home, Vegas is 14 and four to",
+      "speaker": null
+    },
+    {
+      "start": 657.79,
+      "end": 661.689,
+      "text": "Speaker 2: the over. That is number one in the NHL over",
+      "speaker": null
+    },
+    {
+      "start": 661.71,
+      "end": 662.61,
+      "text": "Speaker 2: the last 10.",
+      "speaker": null
+    },
+    {
+      "start": 662.53,
+      "end": 664.73,
+      "text": "Speaker 1: Games on the road.",
+      "speaker": null
+    },
+    {
+      "start": 664.75,
+      "end": 666.67,
+      "text": "Speaker 2: Well, I guess you say five games is easier over",
+      "speaker": null
+    },
+    {
+      "start": 666.69,
+      "end": 669.66,
+      "text": "Speaker 2: the last five games on the road for the New",
+      "speaker": null
+    },
+    {
+      "start": 669.7,
+      "end": 673.02,
+      "text": "Speaker 2: York Islanders. They've been a team that, you know, has",
+      "speaker": null
+    },
+    {
+      "start": 673.08,
+      "end": 676.679,
+      "text": "Speaker 2: been giving up goals and has been scoring on the over. So,",
+      "speaker": null
+    },
+    {
+      "start": 677.13,
+      "end": 678.53,
+      "text": "Speaker 2: They've been what?",
+      "speaker": null
+    },
+    {
+      "start": 679.91,
+      "end": 684.93,
+      "text": "Speaker 1: Where was that? I saw that before. They were 3-2, right? Sorry, sorry.",
+      "speaker": null
+    },
+    {
+      "start": 685.41,
+      "end": 687.829,
+      "text": "Speaker 1: They're 4-1 to the under on the road this year.",
+      "speaker": null
+    },
+    {
+      "start": 688.25,
+      "end": 691.45,
+      "text": "Speaker 1: But again, it's Vegas at home to the over.",
+      "speaker": null
+    },
+    {
+      "start": 692.61,
+      "end": 696.03,
+      "text": "Speaker 2: It is a 20-14 record to the under for the",
+      "speaker": null
+    },
+    {
+      "start": 696.21,
+      "end": 700.27,
+      "text": "Speaker 2: Islanders this year. But that's why it's 6 and not 6.5.",
+      "speaker": null
+    },
+    {
+      "start": 700.27,
+      "end": 703.91,
+      "text": "Speaker 2: I think Vegas scores. I think the Islanders score. Vegas",
+      "speaker": null
+    },
+    {
+      "start": 703.95,
+      "end": 705.36,
+      "text": "Speaker 2: gives up goals at home.",
+      "speaker": null
+    },
+    {
+      "start": 705.39,
+      "end": 708.23,
+      "text": "Speaker 1: They just lost at San Jose. I'm going over.",
+      "speaker": null
+    },
+    {
+      "start": 708.59,
+      "end": 711.83,
+      "text": "Speaker 2: Give me over six for Vegas and New York and",
+      "speaker": null
+    },
+    {
+      "start": 711.85,
+      "end": 717.189,
+      "text": "Speaker 2: the Islanders tonight here in Vegas. Over six at minus 115.",
+      "speaker": null
+    },
+    {
+      "start": 717.19,
+      "end": 720.25,
+      "text": "Speaker 2: And the third bet is just a rinse and repeat, okay?",
+      "speaker": null
+    },
+    {
+      "start": 720.89,
+      "end": 724.35,
+      "text": "Speaker 2: The Boston Celtics at home, first half, team total.",
+      "speaker": null
+    },
+    {
+      "start": 724.79,
+      "end": 725.01,
+      "text": "Speaker 1: Over.",
+      "speaker": null
+    },
+    {
+      "start": 725.27,
+      "end": 728.91,
+      "text": "Speaker 2: Like, just automatic over. They're playing Utah coming up here",
+      "speaker": null
+    },
+    {
+      "start": 729.03,
+      "end": 731.79,
+      "text": "Speaker 2: at home tonight. And I don't think we need to",
+      "speaker": null
+    },
+    {
+      "start": 731.83,
+      "end": 732.53,
+      "text": "Speaker 2: go too.",
+      "speaker": null
+    },
+    {
+      "start": 732.39,
+      "end": 734.37,
+      "text": "Speaker 1: Deep into it. I don't think we got to really",
+      "speaker": null
+    },
+    {
+      "start": 734.55,
+      "end": 736.11,
+      "text": "Speaker 1: overanalyze the game here.",
+      "speaker": null
+    },
+    {
+      "start": 736.7,
+      "end": 739.37,
+      "text": "Speaker 2: This is pretty easy for me when it comes to",
+      "speaker": null
+    },
+    {
+      "start": 739.4,
+      "end": 743.17,
+      "text": "Speaker 2: games for Boston being at home against teams that don't",
+      "speaker": null
+    },
+    {
+      "start": 743.429,
+      "end": 744.71,
+      "text": "Speaker 2: have a ton of talent.",
+      "speaker": null
+    },
+    {
+      "start": 745.23,
+      "end": 747.869,
+      "text": "Speaker 1: And look, Paul George might play. He might not. I",
+      "speaker": null
+    },
+    {
+      "start": 747.89,
+      "end": 748.39,
+      "text": "Speaker 1: don't care.",
+      "speaker": null
+    },
+    {
+      "start": 748.53,
+      "end": 751.67,
+      "text": "Speaker 2: To me, it doesn't matter. Boston with Baylor Shireman. You",
+      "speaker": null
+    },
+    {
+      "start": 751.69,
+      "end": 753.85,
+      "text": "Speaker 2: want to bet Baylor Shireman over one and a half",
+      "speaker": null
+    },
+    {
+      "start": 753.89,
+      "end": 755.13,
+      "text": "Speaker 2: made threes for tonight.",
+      "speaker": null
+    },
+    {
+      "start": 755.51,
+      "end": 757.53,
+      "text": "Speaker 1: He's been red hot. I think that's a good.",
+      "speaker": null
+    },
+    {
+      "start": 757.41,
+      "end": 760.39,
+      "text": "Speaker 2: Play to go ahead and jump in on that. I",
+      "speaker": null
+    },
+    {
+      "start": 760.429,
+      "end": 763.17,
+      "text": "Speaker 2: just think there are some opportunities here to jump in.",
+      "speaker": null
+    },
+    {
+      "start": 763.62,
+      "end": 766.359,
+      "text": "Speaker 2: with Boston for their first half team total that I",
+      "speaker": null
+    },
+    {
+      "start": 766.38,
+      "end": 769.1,
+      "text": "Speaker 2: would 100% look to get involved with.",
+      "speaker": null
+    },
+    {
+      "start": 769.16,
+      "end": 772.06,
+      "text": "Speaker 1: And I I'm excited to see how this.",
+      "speaker": null
+    },
+    {
+      "start": 771.98,
+      "end": 775.02,
+      "text": "Speaker 2: Whole thing plays out coming up for tonight for Boston,",
+      "speaker": null
+    },
+    {
+      "start": 775.059,
+      "end": 778.8,
+      "text": "Speaker 2: because it's a 13 and a half point number and",
+      "speaker": null
+    },
+    {
+      "start": 779.04,
+      "end": 782.0,
+      "text": "Speaker 2: Boston's nine and two at home. Utah is four and",
+      "speaker": null
+    },
+    {
+      "start": 782.07,
+      "end": 784.5,
+      "text": "Speaker 2: nine on the road. The total is two 22 and",
+      "speaker": null
+    },
+    {
+      "start": 784.52,
+      "end": 788.849,
+      "text": "Speaker 2: a half first game between Boston and Utah. But I mean,",
+      "speaker": null
+    },
+    {
+      "start": 788.89,
+      "end": 791.809,
+      "text": "Speaker 2: a 7-21 mark for the Utah Jazz. Just not a",
+      "speaker": null
+    },
+    {
+      "start": 791.83,
+      "end": 795.17,
+      "text": "Speaker 2: very good basketball team. Boston 19-8. They're into a really",
+      "speaker": null
+    },
+    {
+      "start": 795.23,
+      "end": 797.849,
+      "text": "Speaker 2: soft part of their schedule here. And they beat up",
+      "speaker": null
+    },
+    {
+      "start": 797.91,
+      "end": 806.66,
+      "text": "Speaker 2: on Washington 134-103 and 119-114. They beat Brooklyn 115-105. Boston's",
+      "speaker": null
+    },
+    {
+      "start": 806.679,
+      "end": 810.48,
+      "text": "Speaker 2: been scoring. They've been hitting threes. Let's go Celtics. First",
+      "speaker": null
+    },
+    {
+      "start": 810.52,
+      "end": 812.84,
+      "text": "Speaker 2: half team total going to the over.",
+      "speaker": null
+    },
+    {
+      "start": 813.26,
+      "end": 814.04,
+      "text": "Speaker 1: Let's go over.",
+      "speaker": null
+    },
+    {
+      "start": 814.04,
+      "end": 818.01,
+      "text": "Speaker 2: 58.5 for the Celtics against the Utah Jazz here tonight",
+      "speaker": null
+    },
+    {
+      "start": 818.13,
+      "end": 823.73,
+      "text": "Speaker 2: at minus 110. So a reminder that the Daily Juice",
+      "speaker": null
+    },
+    {
+      "start": 823.75,
+      "end": 829.02,
+      "text": "Speaker 2: podcast is being brought to you by our friends at Polymarket.",
+      "speaker": null
+    },
+    {
+      "start": 829.059,
+      "end": 832.34,
+      "text": "Speaker 2: Have you guys gone and checked out Polymarket yet? You",
+      "speaker": null
+    },
+    {
+      "start": 832.36,
+      "end": 835.36,
+      "text": "Speaker 2: don't have to wait until March. Our friends at Polymarket",
+      "speaker": null
+    },
+    {
+      "start": 835.7,
+      "end": 839.4,
+      "text": "Speaker 2: are starting bracket season early. Build your college football bracket",
+      "speaker": null
+    },
+    {
+      "start": 839.52,
+      "end": 841.4,
+      "text": "Speaker 2: in the app and share with your friends and your",
+      "speaker": null
+    },
+    {
+      "start": 841.44,
+      "end": 845.74,
+      "text": "Speaker 2: squads the Polymarket College Football Podcast. Bracket Builder lets you",
+      "speaker": null
+    },
+    {
+      "start": 845.78,
+      "end": 848.339,
+      "text": "Speaker 2: pick the outcome of each game and build a combo",
+      "speaker": null
+    },
+    {
+      "start": 848.36,
+      "end": 850.11,
+      "text": "Speaker 2: right there in the app. You don't have to worry",
+      "speaker": null
+    },
+    {
+      "start": 850.14,
+      "end": 853.53,
+      "text": "Speaker 2: about your bracket being busted after the first round because",
+      "speaker": null
+    },
+    {
+      "start": 853.57,
+      "end": 856.069,
+      "text": "Speaker 2: on Polymarket, you can keep making brackets throughout the playoffs,",
+      "speaker": null
+    },
+    {
+      "start": 856.35,
+      "end": 859.33,
+      "text": "Speaker 2: trading college football on your terms as the bracket unfolds.",
+      "speaker": null
+    },
+    {
+      "start": 859.71,
+      "end": 863.07,
+      "text": "Speaker 2: Polymarket is a federally regulated prediction market and the best",
+      "speaker": null
+    },
+    {
+      "start": 863.11,
+      "end": 865.83,
+      "text": "Speaker 2: way to trade on college football for the playoffs. Use",
+      "speaker": null
+    },
+    {
+      "start": 865.87,
+      "end": 868.41,
+      "text": "Speaker 2: the code FPPOD to get $ 25 free when you trade",
+      "speaker": null
+    },
+    {
+      "start": 868.45,
+      "end": 868.75,
+      "text": "Speaker 2: just $ 10.",
+      "speaker": null
+    },
+    {
+      "start": 868.67,
+      "end": 869.27,
+      "text": "Speaker 1: Trade now.",
+      "speaker": null
+    },
+    {
+      "start": 873.0,
+      "end": 876.82,
+      "text": "Speaker 2: Once again, what we're playing for here today, Boston Celtics",
+      "speaker": null
+    },
+    {
+      "start": 876.88,
+      "end": 880.82,
+      "text": "Speaker 2: first half team total over 58.5, Vegas and the Islanders",
+      "speaker": null
+    },
+    {
+      "start": 881.04,
+      "end": 885.99,
+      "text": "Speaker 2: over 6, and Indiana and BYU under 43.5 at minus",
+      "speaker": null
+    },
+    {
+      "start": 885.99,
+      "end": 888.53,
+      "text": "Speaker 2: 110 for the college football playoffs.",
+      "speaker": null
+    },
+    {
+      "start": 888.63,
+      "end": 889.45,
+      "text": "Speaker 1: My name is Matt Peralta.",
+      "speaker": null
+    },
+    {
+      "start": 889.47,
+      "end": 891.31,
+      "text": "Speaker 2: You guys can follow me across all of my socials",
+      "speaker": null
+    },
+    {
+      "start": 891.75,
+      "end": 893.83,
+      "text": "Speaker 2: at Sports Talk Matt every morning.",
+      "speaker": null
+    },
+    {
+      "start": 893.59,
+      "end": 896.63,
+      "text": "Speaker 1: Wherever you guys get your podcasts. It is the Daily Juice.",
+      "speaker": null
+    }
+  ]
+}
