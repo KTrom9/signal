@@ -562,35 +562,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:32.795129+00:00",
-        "durationMs": 961,
+        "completedAt": "2026-12-18T17:50:29.993059+00:00",
+        "durationMs": 2094,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:31.861520+00:00",
-        "durationMs": 40,
+        "completedAt": "2026-12-18T17:50:27.913739+00:00",
+        "durationMs": 26,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:32.793492+00:00",
-        "durationMs": 931,
+        "completedAt": "2026-12-18T17:50:29.992108+00:00",
+        "durationMs": 2078,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:32.795129+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:29.993059+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -604,7 +604,7 @@
     ],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -799,9 +799,9 @@
     ],
     "existingMatches": 2,
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "73d6b4ec-084b-4e3d-ab79-b509007219f3": {
@@ -815,35 +815,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:56.035250+00:00",
-        "durationMs": 943,
+        "completedAt": "2026-12-18T17:50:46.404751+00:00",
+        "durationMs": 1301,
         "candidateCount": 3,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:55.113315+00:00",
-        "durationMs": 30,
+        "completedAt": "2026-12-18T17:50:45.413890+00:00",
+        "durationMs": 319,
         "candidateCount": 3
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:56.034118+00:00",
-        "durationMs": 920,
+        "completedAt": "2026-12-18T17:50:46.403778+00:00",
+        "durationMs": 989,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:56.035250+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:46.404751+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -858,7 +858,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "weekendCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -1070,9 +1070,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "94ebfb66-5ef2-44c8-a246-b5180112d67e": {
@@ -2721,35 +2721,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:45.986674+00:00",
-        "durationMs": 913,
+        "completedAt": "2026-12-18T17:50:36.179059+00:00",
+        "durationMs": 722,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:45.089551+00:00",
-        "durationMs": 21,
+        "completedAt": "2026-12-18T17:50:35.468847+00:00",
+        "durationMs": 16,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:45.985543+00:00",
-        "durationMs": 895,
+        "completedAt": "2026-12-18T17:50:36.178118+00:00",
+        "durationMs": 709,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:45.986674+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:36.179059+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -2763,7 +2763,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -2944,9 +2944,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "7358ea47-ab55-4416-8358-b51f0112fca7": {
@@ -3624,35 +3624,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:42.063614+00:00",
-        "durationMs": 742,
+        "completedAt": "2026-12-18T17:50:33.581091+00:00",
+        "durationMs": 1947,
         "candidateCount": 1,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:41.339293+00:00",
-        "durationMs": 23,
+        "completedAt": "2026-12-18T17:50:31.647060+00:00",
+        "durationMs": 18,
         "candidateCount": 1
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:42.062398+00:00",
-        "durationMs": 723,
+        "completedAt": "2026-12-18T17:50:33.580109+00:00",
+        "durationMs": 1932,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:42.063614+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:33.581091+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
       }
@@ -3664,7 +3664,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -3806,9 +3806,9 @@
       }
     ],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "33fc8ab0-e527-416d-8b7d-b50b0018071c": {
@@ -4481,34 +4481,34 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:53.913539+00:00",
-        "durationMs": 1247,
+        "completedAt": "2026-12-18T17:50:44.279647+00:00",
+        "durationMs": 2458,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:52.687260+00:00",
-        "durationMs": 29,
+        "completedAt": "2026-12-18T17:50:41.837361+00:00",
+        "durationMs": 22,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:53.912486+00:00",
-        "durationMs": 1225,
+        "completedAt": "2026-12-18T17:50:44.278786+00:00",
+        "durationMs": 2441,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:53.913539+00:00",
+        "completedAt": "2026-12-18T17:50:44.279647+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
@@ -4521,7 +4521,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -4702,9 +4702,9 @@
     ],
     "unresolvedCandidates": [],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "388e5d12-c751-49b4-adce-b51c00706345": {
@@ -4718,30 +4718,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:34.974952+00:00",
-        "durationMs": 16,
+        "completedAt": "2026-12-18T17:50:31.394733+00:00",
+        "durationMs": 12,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:34.974920+00:00",
-        "durationMs": 20,
+        "completedAt": "2026-12-18T17:50:31.394688+00:00",
+        "durationMs": 16,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:34.974920+00:00",
+        "startedAt": "2026-12-18T17:50:31.394688+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:34.974952+00:00",
+        "completedAt": "2026-12-18T17:50:31.394733+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:34.974952+00:00",
+        "completedAt": "2026-12-18T17:50:31.394733+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -4753,7 +4753,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4832,9 +4832,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 2,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "0f3dbac4-1074-4abf-95ef-b500006ad57e": {
@@ -4848,30 +4848,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.247048+00:00",
-        "durationMs": 15,
+        "completedAt": "2026-12-18T17:50:49.553629+00:00",
+        "durationMs": 11,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.246995+00:00",
-        "durationMs": 20,
+        "completedAt": "2026-12-18T17:50:49.553593+00:00",
+        "durationMs": 15,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:51:03.246995+00:00",
+        "startedAt": "2026-12-18T17:50:49.553593+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:03.247048+00:00",
+        "completedAt": "2026-12-18T17:50:49.553629+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:03.247048+00:00",
+        "completedAt": "2026-12-18T17:50:49.553629+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -4883,7 +4883,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -4938,9 +4938,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "c37c6313-9c7d-42bf-937b-b51e005c2ad1": {
@@ -4954,35 +4954,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:33.945492+00:00",
-        "durationMs": 1128,
+        "completedAt": "2026-12-18T17:50:31.290029+00:00",
+        "durationMs": 1285,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:32.850866+00:00",
-        "durationMs": 45,
+        "completedAt": "2026-12-18T17:50:30.380169+00:00",
+        "durationMs": 381,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:33.944376+00:00",
-        "durationMs": 1093,
+        "completedAt": "2026-12-18T17:50:31.289090+00:00",
+        "durationMs": 908,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:33.945492+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:31.290029+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -4994,7 +4994,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -5169,9 +5169,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "5761d89c-7921-45eb-85d3-b50400194674": {
@@ -6233,35 +6233,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:01.058468+00:00",
-        "durationMs": 957,
+        "completedAt": "2026-12-18T17:50:49.510086+00:00",
+        "durationMs": 805,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:00.123125+00:00",
-        "durationMs": 29,
+        "completedAt": "2026-12-18T17:50:48.805685+00:00",
+        "durationMs": 107,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:01.057286+00:00",
-        "durationMs": 934,
+        "completedAt": "2026-12-18T17:50:49.509034+00:00",
+        "durationMs": 703,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:01.058468+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:49.510086+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -6273,7 +6273,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6473,9 +6473,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "c256e078-3626-45ec-bf33-b5150120714d": {
@@ -6773,35 +6773,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:55.075981+00:00",
-        "durationMs": 1148,
+        "completedAt": "2026-12-18T17:50:45.089144+00:00",
+        "durationMs": 798,
         "candidateCount": 1,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:53.946721+00:00",
-        "durationMs": 26,
+        "completedAt": "2026-12-18T17:50:44.304141+00:00",
+        "durationMs": 19,
         "candidateCount": 1
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:55.074836+00:00",
-        "durationMs": 1128,
+        "completedAt": "2026-12-18T17:50:45.088169+00:00",
+        "durationMs": 783,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:55.075981+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:45.089144+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
       }
@@ -6813,7 +6813,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -6966,9 +6966,9 @@
       }
     ],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "20caac96-c5b0-4c14-af73-b51d006b1259": {
@@ -7178,30 +7178,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:56.058639+00:00",
-        "durationMs": 13,
+        "completedAt": "2026-12-18T17:50:46.775757+00:00",
+        "durationMs": 363,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:56.058594+00:00",
-        "durationMs": 16,
+        "completedAt": "2026-12-18T17:50:46.775703+00:00",
+        "durationMs": 365,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:56.058594+00:00",
+        "startedAt": "2026-12-18T17:50:46.775703+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:56.058639+00:00",
+        "completedAt": "2026-12-18T17:50:46.775757+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:56.058639+00:00",
+        "completedAt": "2026-12-18T17:50:46.775757+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -7213,7 +7213,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 2,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7253,9 +7253,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "b5a9f437-8897-4ad4-920c-b50d004aaf7f": {
@@ -7269,35 +7269,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:52.612310+00:00",
-        "durationMs": 3795,
+        "completedAt": "2026-12-18T17:50:41.761818+00:00",
+        "durationMs": 5555,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:48.837179+00:00",
-        "durationMs": 28,
+        "completedAt": "2026-12-18T17:50:36.222881+00:00",
+        "durationMs": 21,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:52.611196+00:00",
-        "durationMs": 3773,
+        "completedAt": "2026-12-18T17:50:41.760843+00:00",
+        "durationMs": 5537,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:52.612310+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:41.761818+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -7312,7 +7312,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7534,9 +7534,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "75842df3-c409-4264-b750-b50c00751a9c": {
@@ -7550,30 +7550,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:52.644314+00:00",
-        "durationMs": 18,
+        "completedAt": "2026-12-18T17:50:41.801373+00:00",
+        "durationMs": 19,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:52.644258+00:00",
-        "durationMs": 25,
+        "completedAt": "2026-12-18T17:50:41.801323+00:00",
+        "durationMs": 27,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:52.644258+00:00",
+        "startedAt": "2026-12-18T17:50:41.801323+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:52.644314+00:00",
+        "completedAt": "2026-12-18T17:50:41.801373+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:52.644314+00:00",
+        "completedAt": "2026-12-18T17:50:41.801373+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -7585,7 +7585,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -7651,9 +7651,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "79e8431f-60e2-47bf-a432-b500012d34f9": {
@@ -8034,35 +8034,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:00.086538+00:00",
-        "durationMs": 1812,
+        "completedAt": "2026-12-18T17:50:48.692734+00:00",
+        "durationMs": 1634,
         "candidateCount": 1,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:58.288927+00:00",
-        "durationMs": 19,
+        "completedAt": "2026-12-18T17:50:47.071525+00:00",
+        "durationMs": 16,
         "candidateCount": 1
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:00.085367+00:00",
-        "durationMs": 1796,
+        "completedAt": "2026-12-18T17:50:48.691847+00:00",
+        "durationMs": 1620,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:00.086538+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:48.692734+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
       }
@@ -8076,7 +8076,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -8228,9 +8228,9 @@
       }
     ],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "2e6400c4-e004-49ae-a49a-b520006a8db8": {
@@ -9289,30 +9289,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:56.096820+00:00",
-        "durationMs": 18,
+        "completedAt": "2026-12-18T17:50:47.024592+00:00",
+        "durationMs": 13,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:56.096779+00:00",
-        "durationMs": 24,
+        "completedAt": "2026-12-18T17:50:47.024556+00:00",
+        "durationMs": 18,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:56.096779+00:00",
+        "startedAt": "2026-12-18T17:50:47.024556+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:56.096820+00:00",
+        "completedAt": "2026-12-18T17:50:47.024592+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:50:56.096820+00:00",
+        "completedAt": "2026-12-18T17:50:47.024592+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -9324,7 +9324,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -9401,9 +9401,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "85e88860-f3c2-4b1e-97d8-b51c012009d0": {
@@ -11117,35 +11117,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:45.061131+00:00",
-        "durationMs": 848,
+        "completedAt": "2026-12-18T17:50:35.447162+00:00",
+        "durationMs": 1816,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:44.232581+00:00",
-        "durationMs": 24,
+        "completedAt": "2026-12-18T17:50:33.762300+00:00",
+        "durationMs": 135,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:50:45.059970+00:00",
-        "durationMs": 827,
+        "completedAt": "2026-12-18T17:50:35.446112+00:00",
+        "durationMs": 1683,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:50:45.061131+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:35.447162+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -11159,7 +11159,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "repeatedCardRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -11331,9 +11331,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "af3d43a8-d65a-4f89-beda-b5130133b3a1": {
@@ -14226,30 +14226,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.358189+00:00",
-        "durationMs": 17,
+        "completedAt": "2026-12-18T17:50:49.790970+00:00",
+        "durationMs": 15,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.358134+00:00",
-        "durationMs": 23,
+        "completedAt": "2026-12-18T17:50:49.790927+00:00",
+        "durationMs": 19,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:51:03.358134+00:00",
+        "startedAt": "2026-12-18T17:50:49.790927+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:03.358189+00:00",
+        "completedAt": "2026-12-18T17:50:49.790970+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:03.358189+00:00",
+        "completedAt": "2026-12-18T17:50:49.790970+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -14261,7 +14261,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -14380,9 +14380,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "49e4e186-4eab-404a-9c56-b4eb012fa5a9": {
@@ -14900,35 +14900,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:13.997387+00:00",
-        "durationMs": 928,
+        "completedAt": "2026-12-18T17:50:55.709626+00:00",
+        "durationMs": 757,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:13.088834+00:00",
-        "durationMs": 26,
+        "completedAt": "2026-12-18T17:50:54.971785+00:00",
+        "durationMs": 24,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:13.996225+00:00",
-        "durationMs": 907,
+        "completedAt": "2026-12-18T17:50:55.708676+00:00",
+        "durationMs": 736,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:13.997387+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:55.709626+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -14940,7 +14940,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -15085,9 +15085,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "0ea628f0-df96-41ba-8532-b4eb01176d85": {
@@ -15996,34 +15996,34 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:21.078577+00:00",
-        "durationMs": 878,
+        "completedAt": "2026-12-18T17:51:00.000415+00:00",
+        "durationMs": 1456,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:20.215429+00:00",
-        "durationMs": 19,
+        "completedAt": "2026-12-18T17:50:58.554744+00:00",
+        "durationMs": 14,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:21.077558+00:00",
-        "durationMs": 862,
+        "completedAt": "2026-12-18T17:50:59.999559+00:00",
+        "durationMs": 1444,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:21.078577+00:00",
+        "completedAt": "2026-12-18T17:51:00.000415+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
@@ -16036,7 +16036,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -16185,9 +16185,9 @@
     ],
     "existingMatches": 2,
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "5fc18c61-762f-4a4c-bae8-b4fc006e2ef2": {
@@ -16201,35 +16201,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:05.512973+00:00",
-        "durationMs": 2129,
+        "completedAt": "2026-12-18T17:50:51.853586+00:00",
+        "durationMs": 1885,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.405102+00:00",
-        "durationMs": 30,
+        "completedAt": "2026-12-18T17:50:49.984570+00:00",
+        "durationMs": 23,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:05.511854+00:00",
-        "durationMs": 2106,
+        "completedAt": "2026-12-18T17:50:51.852598+00:00",
+        "durationMs": 1867,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:05.512973+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:51.853586+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -16244,7 +16244,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -16429,9 +16429,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "f7b07996-7f38-40ba-adbe-b4f90065dcd8": {
@@ -17211,30 +17211,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:14.022607+00:00",
-        "durationMs": 14,
+        "completedAt": "2026-12-18T17:50:55.730382+00:00",
+        "durationMs": 12,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:14.022553+00:00",
-        "durationMs": 18,
+        "completedAt": "2026-12-18T17:50:55.730348+00:00",
+        "durationMs": 15,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:51:14.022553+00:00",
+        "startedAt": "2026-12-18T17:50:55.730348+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:14.022607+00:00",
+        "completedAt": "2026-12-18T17:50:55.730382+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:14.022607+00:00",
+        "completedAt": "2026-12-18T17:50:55.730382+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -17246,7 +17246,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -17327,9 +17327,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "1b41a267-bef7-46e0-acc1-b4ef005581dd": {
@@ -17343,30 +17343,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:17.126152+00:00",
-        "durationMs": 15,
+        "completedAt": "2026-12-18T17:50:58.479653+00:00",
+        "durationMs": 131,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:17.126107+00:00",
-        "durationMs": 20,
+        "completedAt": "2026-12-18T17:50:58.479596+00:00",
+        "durationMs": 135,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:51:17.126107+00:00",
+        "startedAt": "2026-12-18T17:50:58.479596+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:17.126152+00:00",
+        "completedAt": "2026-12-18T17:50:58.479653+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:17.126152+00:00",
+        "completedAt": "2026-12-18T17:50:58.479653+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -17378,7 +17378,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -17524,9 +17524,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "53324245-02e0-4788-8430-b4e70051726b": {
@@ -18226,35 +18226,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:12.168126+00:00",
-        "durationMs": 1353,
+        "completedAt": "2026-12-18T17:50:54.263191+00:00",
+        "durationMs": 695,
         "candidateCount": 3,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:10.832885+00:00",
-        "durationMs": 24,
+        "completedAt": "2026-12-18T17:50:53.581262+00:00",
+        "durationMs": 17,
         "candidateCount": 3
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:12.166980+00:00",
-        "durationMs": 1333,
+        "completedAt": "2026-12-18T17:50:54.262180+00:00",
+        "durationMs": 680,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:12.168126+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:54.263191+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
       }
@@ -18266,7 +18266,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -18451,9 +18451,9 @@
       }
     ],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "26679cd0-bf4d-4660-9850-b4ee01019951": {
@@ -18758,30 +18758,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:22.981009+00:00",
-        "durationMs": 23,
+        "completedAt": "2026-12-18T17:51:01.842237+00:00",
+        "durationMs": 17,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:22.980960+00:00",
-        "durationMs": 32,
+        "completedAt": "2026-12-18T17:51:01.842196+00:00",
+        "durationMs": 24,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:51:22.980960+00:00",
+        "startedAt": "2026-12-18T17:51:01.842196+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:22.981009+00:00",
+        "completedAt": "2026-12-18T17:51:01.842237+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:22.981009+00:00",
+        "completedAt": "2026-12-18T17:51:01.842237+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -18793,7 +18793,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -18884,9 +18884,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "5c9af286-86d1-490c-8158-b4f70135ba30": {
@@ -19276,34 +19276,34 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:22.941525+00:00",
-        "durationMs": 1851,
+        "completedAt": "2026-12-18T17:51:01.812552+00:00",
+        "durationMs": 1803,
         "candidateCount": 2,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:21.106071+00:00",
-        "durationMs": 20,
+        "completedAt": "2026-12-18T17:51:00.130057+00:00",
+        "durationMs": 124,
         "candidateCount": 2
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:22.940456+00:00",
-        "durationMs": 1834,
+        "completedAt": "2026-12-18T17:51:01.811686+00:00",
+        "durationMs": 1681,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:22.941525+00:00",
+        "completedAt": "2026-12-18T17:51:01.812552+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
@@ -19316,7 +19316,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -19461,9 +19461,9 @@
     ],
     "unresolvedCandidates": [],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "e4a9f0a1-b705-4e89-9248-b4f6001871f9": {
@@ -21080,35 +21080,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:10.801621+00:00",
-        "durationMs": 882,
+        "completedAt": "2026-12-18T17:50:53.558161+00:00",
+        "durationMs": 1657,
         "candidateCount": 1,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:09.935398+00:00",
-        "durationMs": 21,
+        "completedAt": "2026-12-18T17:50:51.912591+00:00",
+        "durationMs": 15,
         "candidateCount": 1
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:10.800454+00:00",
-        "durationMs": 864,
+        "completedAt": "2026-12-18T17:50:53.557135+00:00",
+        "durationMs": 1644,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:10.801621+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:53.558161+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
       }
@@ -21120,7 +21120,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -21234,9 +21234,9 @@
       }
     ],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "o5quOW2G26qnfi83hKGo2ktO5rdUUGrB": {
@@ -21552,30 +21552,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.321039+00:00",
-        "durationMs": 17,
+        "completedAt": "2026-12-18T17:50:49.758533+00:00",
+        "durationMs": 14,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:03.320988+00:00",
-        "durationMs": 23,
+        "completedAt": "2026-12-18T17:50:49.758495+00:00",
+        "durationMs": 18,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:51:03.320988+00:00",
+        "startedAt": "2026-12-18T17:50:49.758495+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:03.321039+00:00",
+        "completedAt": "2026-12-18T17:50:49.758533+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T12:51:03.321039+00:00",
+        "completedAt": "2026-12-18T17:50:49.758533+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -21587,7 +21587,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -21693,9 +21693,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "33eafeba-e4cd-469a-8e5a-b4f5005ca7bc": {
@@ -21709,35 +21709,35 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:13.055106+00:00",
-        "durationMs": 873,
+        "completedAt": "2026-12-18T17:50:54.914729+00:00",
+        "durationMs": 641,
         "candidateCount": 1,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:12.199029+00:00",
-        "durationMs": 23,
+        "completedAt": "2026-12-18T17:50:54.286295+00:00",
+        "durationMs": 17,
         "candidateCount": 1
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:13.053918+00:00",
-        "durationMs": 854,
+        "completedAt": "2026-12-18T17:50:54.913704+00:00",
+        "durationMs": 627,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:13.055106+00:00",
-        "durationMs": 1,
+        "completedAt": "2026-12-18T17:50:54.914729+00:00",
+        "durationMs": 0,
         "verifiedSelectionCount": 1,
         "snapshotChanged": false
       }
@@ -21749,7 +21749,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -21870,9 +21870,9 @@
       }
     ],
     "linkedSelectionCount": 1,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "cc5447a8-914d-488b-8c59-b4f201188047": {
@@ -22609,34 +22609,34 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:16.281792+00:00",
-        "durationMs": 2235,
+        "completedAt": "2026-12-18T17:50:58.305199+00:00",
+        "durationMs": 2553,
         "candidateCount": 3,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:14.067302+00:00",
-        "durationMs": 29,
+        "completedAt": "2026-12-18T17:50:55.766433+00:00",
+        "durationMs": 21,
         "candidateCount": 3
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T12:51:16.280771+00:00",
-        "durationMs": 2213,
+        "completedAt": "2026-12-18T17:50:58.304322+00:00",
+        "durationMs": 2537,
         "verifiedSelectionCount": 0,
         "unresolvedCount": 0,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T12:50:27.581719+00:00",
+        "startedAt": "2026-12-18T17:50:27.335682+00:00",
         "status": "no_new_selection",
-        "completedAt": "2026-12-18T12:51:16.281792+00:00",
+        "completedAt": "2026-12-18T17:50:58.305199+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 2,
         "snapshotChanged": false
@@ -22651,7 +22651,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": 4,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T12:50:27.581719+00:00",
+    "lastReviewAttempt": "2026-12-18T17:50:27.335682+00:00",
     "conversationalRevision": 1,
     "activeBackfill": true,
     "priority": 0,
@@ -22899,9 +22899,9 @@
     ],
     "unresolvedCandidates": [],
     "linkedSelectionCount": 2,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "coverage_or_context_review_pending",
-    "retryAfter": "2026-12-18T13:20:27.581719+00:00",
+    "retryAfter": "2026-12-18T18:50:27.335682+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "8fd932c6-c138-4c8a-b3f0-b4ed0073743c": {
