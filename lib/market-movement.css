@@ -1,0 +1,75 @@
+.market-movement {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(212, 175, 55, .28);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(28, 33, 42, .94), rgba(17, 21, 28, .96));
+  color: #e8ebf0;
+}
+
+.market-movement > h4 {
+  margin: 0 0 .75rem;
+  color: #e8c66a;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.market-movement-series + .market-movement-series {
+  margin-top: .9rem;
+  padding-top: .85rem;
+  border-top: 1px solid rgba(200, 205, 213, .12);
+}
+
+.market-movement-title {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  color: #c8cdd5;
+  font-size: .76rem;
+}
+
+.market-movement-title b {
+  color: #f3f4f6;
+}
+
+.market-movement svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: .35rem;
+  overflow: visible;
+}
+
+.market-movement svg line {
+  stroke: #414955;
+  stroke-dasharray: 3 5;
+  stroke-width: 1;
+}
+
+.market-movement svg text {
+  fill: #aeb7c4;
+  font: 10px system-ui, sans-serif;
+}
+
+.market-movement svg path {
+  fill: none;
+  stroke: #e8c66a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.market-movement svg circle {
+  fill: #e8c66a;
+  stroke: #171b22;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.market-movement-series > small {
+  display: block;
+  color: #98a2b1;
+  font-size: .68rem;
+}
