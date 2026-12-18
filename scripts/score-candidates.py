@@ -38,19 +38,27 @@ def settle(p,events):
   score,opp=num(a["score"]),num(b["score"])
   market=str(p.get("market","")).lower()
   direction=str(p.get("direction","")).lower()
-  if "first" in market or "half" in market or "quarter" in market or "period" in market or "prop" in market or "regulation" in market:return None
+  if market!="first-half team total" and ("first" in market or "half" in market or "quarter" in market or "period" in market or "prop" in market or "regulation" in market):return None
   line=p.get("line")
   if market in ("spread","spreads","puck line","run line") and isinstance(line,(int,float)) and not isinstance(line,bool):margin=score+line-opp
   elif market in ("moneyline","h2h"):
    if score==opp:return None # unknown two-way versus three-way settlement rules
    margin=score-opp
+  elif market=="first-half team total" and p.get("sport") in ("NBA","NCAAB") and direction in ("over","under") and isinstance(line,(int,float)) and not isinstance(line,bool):
+   # NBA first half is two quarters; NCAA mens first half is one period.
+   count=2 if p["sport"]=="NBA" else 1
+   periods=a.get("linescores") or []
+   if len(periods)<count:return None
+   if any(x.get("period",i+1)!=i+1 for i,x in enumerate(periods[:count])):return None
+   observed=sum(num(x["value"]) for x in periods[:count])
+   margin=(observed-line)*(1 if direction=="over" else -1)
   elif market in ("total","totals","team total") and direction in ("over","under") and isinstance(line,(int,float)) and not isinstance(line,bool):
    observed=score if market=="team total" else score+opp
    margin=(observed-line)*(1 if direction=="over" else -1)
   else:return None
   result="Win" if margin>0 else "Loss" if margin<0 else "Push"
   candidate={"id":p["id"],"gameDate":p["gameDate"],"score":score,"opponentScore":opp,"result":result,"eventId":e.get("id"),"scoreUrl":next((l["href"] for l in e.get("links",[]) if "href" in l),"https://www.espn.com/"),"status":"independent_score_candidate"}
-  if market in ("total","totals","team total"):candidate["observed"]=observed
+  if market in ("total","totals","team total","first-half team total"):candidate["observed"]=observed
   return candidate
  except (KeyError,TypeError,ValueError):return None
 def apply_settlements(data,verified):
