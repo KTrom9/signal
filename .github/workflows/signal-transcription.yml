@@ -114,7 +114,7 @@ jobs:
     timeout-minutes: 28
     env:
       SIGNAL_FRESH_ONLY: 'true'
-      SIGNAL_ARCHIVE_RECOVERY: ${{ (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-history]'))) && 'true' || 'false' }}
+      SIGNAL_ARCHIVE_RECOVERY: ${{ (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[recover-history]') || contains(github.event.head_commit.modified, 'scripts/publish-transcript.py') || contains(github.event.head_commit.modified, '.github/workflows/signal-transcription.yml')))) && 'true' || 'false' }}
       SIGNAL_ALTERNATE_FEEDS: ${{ vars.SIGNAL_ALTERNATE_FEEDS }}
       SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
       SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
