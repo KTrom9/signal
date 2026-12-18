@@ -1,8 +1,10 @@
 name: Signal private podcast transcription
 on:
   schedule:
-    # Existing 30-minute release windows are retained until shared runner usage is verified.
-    - cron: '7,37 5-10 * * *'    # Daily Juice early morning
+    # Reallocate the same 12 Daily Juice starts: 15-minute polls during the observed release window.
+    - cron: '37 5 * * *'        # Early check
+    - cron: '7,22,37,52 6-7 * * *' # Daily Juice observed release window
+    - cron: '7 8-10 * * *'      # Later release checks
     - cron: '17,47 17-20 * * 2,4' # Sharp Tuesday/Thursday
     - cron: '17,47 14-18 * * 5'   # Boomer/Valenti Friday
     - cron: '17,47 16-20 * * 0'   # Sharp Sunday midday
@@ -112,6 +114,7 @@ jobs:
     timeout-minutes: 28
     env:
       SIGNAL_FRESH_ONLY: 'true'
+      SIGNAL_ARCHIVE_RECOVERY: ${{ (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-history]'))) && 'true' || 'false' }}
       SIGNAL_ALTERNATE_FEEDS: ${{ vars.SIGNAL_ALTERNATE_FEEDS }}
       SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
       SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -143,6 +146,7 @@ jobs:
           # Retain the current deploy exclusion in this private branch.
           git show "${GITHUB_SHA}:vercel.json" > vercel.json
       - name: Test score matching and pipeline safeguards
+        if: ${{ github.event_name != 'schedule' }}
         run: |
           python /tmp/signal-pipeline/test-pipeline.py
           python /tmp/signal-pipeline/test-podcast-health.py
@@ -150,6 +154,7 @@ jobs:
           python /tmp/signal-pipeline/test-signal-db.py
           python /tmp/signal-pipeline/test-transcript-retention.py
       - name: Test market adapter without provider requests
+        if: ${{ github.event_name != 'schedule' }}
         run: node --test /tmp/signal-market/scripts/test-market-intelligence.mjs
       - name: Discover today's podcast episodes regardless of backlog
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --discover --fresh-only
@@ -160,10 +165,6 @@ jobs:
         if: ${{ steps.fresh.outputs.due == 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --fresh-only --max-publisher-items 8
-      - name: Recover bounded historical publisher batch only in the daily recovery run
-        if: ${{ github.event.schedule == '17 12 * * *' && steps.fresh.outputs.due != 'true' && steps.fresh.outputs.archived_review_due != 'true' }}
-        continue-on-error: true
-        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
       - name: Prioritize completed transcripts before CPU work
         id: ready
         run: python /tmp/signal-pipeline/podcast-health.py due
@@ -176,26 +177,43 @@ jobs:
             python -m pip install --disable-pip-version-check faster-whisper==1.2.1 imageio-ffmpeg==0.6.0
             python /tmp/signal-pipeline/transcribe-podcasts.py
           fi
-      - name: Extract explicit declarations immediately and queue full review
-        if: ${{ success() }}
+      - name: Extract current selections before any archive work
+        if: ${{ success() && (steps.fresh.outputs.due == 'true' || steps.ready.outputs.due == 'true' || env.SIGNAL_ARCHIVE_RECOVERY == 'true') }}
         env:
-          SIGNAL_FRESH_ONLY: ${{ (steps.fresh.outputs.due == 'true' || (github.event_name == 'schedule' && github.event.schedule != '17 12 * * *') || github.event_name == 'push') && 'true' || 'false' }}
+          SIGNAL_FRESH_ONLY: 'true'
         run: |
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
-          if test -n "$SIGNAL_SUPABASE_SERVICE_ROLE_KEY"; then python /tmp/signal-pipeline/signal-db.py hydrate /tmp/signal-publish; fi
+          python /tmp/signal-pipeline/signal-db.py hydrate /tmp/signal-publish
+          python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
+      - name: Persist current selections before starting historical recovery
+        if: ${{ success() && (steps.fresh.outputs.due == 'true' || steps.ready.outputs.due == 'true' || env.SIGNAL_ARCHIVE_RECOVERY == 'true') }}
+        run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
+      - name: Recover bounded historical publisher batch when no archive review is due
+        if: ${{ success() && env.SIGNAL_ARCHIVE_RECOVERY == 'true' && steps.ready.outputs.archived_review_due != 'true' }}
+        env:
+          SIGNAL_FRESH_ONLY: 'false'
+        continue-on-error: true
+        run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
+      - name: Reprocess archived transcripts with updated extraction engine
+        if: ${{ success() && env.SIGNAL_ARCHIVE_RECOVERY == 'true' }}
+        env:
+          SIGNAL_FRESH_ONLY: 'false'
+          SIGNAL_RECOVERY_SECONDS: '480'
+        run: |
+          python /tmp/signal-pipeline/signal-db.py hydrate /tmp/signal-publish
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
         timeout-minutes: 3
-        if: ${{ success() && (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch') }}
+        if: ${{ success() && env.SIGNAL_ARCHIVE_RECOVERY == 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
       - name: Flag missing episode and game-date coverage
-        if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
+        if: ${{ success() && env.SIGNAL_ARCHIVE_RECOVERY == 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
-      - name: Persist normalized intelligence without a deployment
-        if: ${{ success() && (steps.fresh.outputs.due == 'true' || github.event.schedule == '17 12 * * *' || github.event_name != 'schedule') }}
+      - name: Persist historical intelligence without a deployment
+        if: ${{ success() && env.SIGNAL_ARCHIVE_RECOVERY == 'true' }}
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
       - name: Publish current podcast coverage status
         if: ${{ always() && !cancelled() }}
