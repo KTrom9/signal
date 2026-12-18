@@ -15,7 +15,7 @@ test('fails closed on authentication, tier, schema, cursor loop and resource lim
  await assert.rejects(collectProvider({...fixture([account,page(true,'a')]),maxPages:1}),/pagination_limit/);
 });
 test('schedule config and reservation keys align across every hour and dispatch window',()=>{
- const config=JSON.parse(readFileSync('vercel.json','utf8')),entries=Object.values(config.schedules);
+ const config=JSON.parse(readFileSync('vercel.json','utf8')),entries=Object.values(config.schedules).filter(x=>x.path==="/api/collect-odds");
  assert.equal(entries.length,1);assert.equal(entries[0].schedule,'0 * * * *');assert.equal(entries[0].path,'/api/collect-odds');
  const day=Date.parse('2026-12-17T00:00:00Z'),keys=new Set();
  for(let i=0;i<24;i++){const t=day+i*3600000;for(let j=0;j<=15;j++){assert(allowedSlot(t+j*60000));assert.equal(slotPath(t+j*60000),slotPath(t));}keys.add(slotPath(t));}

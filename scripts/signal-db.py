@@ -5,10 +5,19 @@ import datetime as dt, hashlib, importlib.util, json, os, pathlib, sys, time
 import urllib.request, urllib.parse, urllib.error
 
 BASE=pathlib.Path(".signal-private")
-BASELINE=pathlib.Path("/tmp/signal-db-baseline.json")
+BASELINE=pathlib.Path(os.environ.get("SIGNAL_BASELINE_PATH","/tmp/signal-db-baseline.json"))
 URL=os.environ.get("SIGNAL_SUPABASE_URL","").rstrip("/")
 KEY=os.environ.get("SIGNAL_SUPABASE_SERVICE_ROLE_KEY","")
+OIDC=os.environ.get("SIGNAL_WORKER_OIDC_TOKEN","")
 def get_json(path,params=None,payload=None,method=None):
+ if OIDC:
+  if not URL.startswith("https://"):raise RuntimeError("Signal database URL missing")
+  body={"path":path,"params":params or {},"payload":payload,"method":method or ("POST" if payload is not None else "GET")}
+  req=urllib.request.Request(URL+"/functions/v1/signal-worker",headers={"Authorization":"Bearer "+OIDC,"Content-Type":"application/json"},data=json.dumps(body).encode(),method="POST")
+  try:
+   with urllib.request.urlopen(req,timeout=45) as res:return json.load(res)
+  except urllib.error.HTTPError as exc:raise RuntimeError("Signal worker HTTP "+str(exc.code)+" ("+path+")") from None
+  except Exception as exc:raise RuntimeError("Signal worker request failed: "+type(exc).__name__) from None
  if not URL.startswith("https://") or not KEY: raise RuntimeError("Signal database credentials missing")
  target=URL+"/rest/v1/"+path
  if params:target+="?"+urllib.parse.urlencode(params)
@@ -141,9 +150,10 @@ def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_
   tid=review.get("transcriptId")
   unresolved=sum(len(review.get(k,[])) for k in ("unresolved","unresolvedCandidates","conflictingCandidates"))
   batch["processing"].append({"episode_id":eid,"transcript_status":ep.get("state"),"review_status":review.get("state"),"transcript_id":tid,"transcript_version":version,
-   "private_ref":"signal-transcripts:.signal-private/transcripts/"+tid+".json" if tid else None,"unresolved_count":unresolved if review else None,
+   "private_ref":"signal-transcripts:.signal-private/transcripts/"+tid+".json" if tid and not OIDC else None,"unresolved_count":unresolved if review else None,
    "inventory":{**{k:ep[k] for k in ("retryAfter","publisherRetryAfter","lastAttempt") if k in ep},"processingStages":ep.get("processingStages",{})},"review":{**{k:review[k] for k in ("evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","deferredPublication") if k in review},"processingStages":review.get("processingStages",{})},"source_revision":revision,"audio_url":ep.get("audioUrl"),"eligible":ep.get("eligible"),"priority":str(ep.get("priority")) if ep.get("priority") is not None else None,
    "last_attempt":review.get("lastReviewAttempt") or ep.get("lastAttempt"),"reviewed_at":review.get("reviewedAt")})
+  if OIDC:continue # Vercel retains verified picks and compact processing status, not candidate archives.
   for i,lead in enumerate(review.get("reviewLeads",[]),1):
    ck=f"lead:{i}"
    prior_lead=known_leads.get((eid,ck))
@@ -169,9 +179,9 @@ def persist(root):
  pipeline.record_stage(inventory,"database_persistence",started_at,"running")
  pipeline.save(BASE/"inventory.json",inventory)
  known={x["episode_id"]:x.get("transcript_version") for x in rows("episode_processing","episode_id,transcript_version","episode_id.asc")}
- revision=os.environ.get("GITHUB_SHA","")
+ revision=os.environ.get("SIGNAL_SOURCE_REVISION") or os.environ.get("GITHUB_SHA","")
  if not revision:raise RuntimeError("Missing source revision")
- known_leads={(x["episode_id"],x["candidate_key"]):[x["start_index"],x["end_index"],x["start_seconds"],x["end_seconds"]] for x in rows("extraction_candidates","episode_id,candidate_key,start_index,end_index,start_seconds,end_seconds","episode_id.asc,candidate_key.asc")}
+ known_leads={} if OIDC else {(x["episode_id"],x["candidate_key"]):[x["start_index"],x["end_index"],x["start_seconds"],x["end_seconds"]] for x in rows("extraction_candidates","episode_id,candidate_key,start_index,end_index,start_seconds,end_seconds","episode_id.asc,candidate_key.asc")}
  publication_time=dt.datetime.now(dt.timezone.utc).isoformat()
  batch=build_batch(data,baseline,inventory,queue,revision,publication_time,known,known_leads)
  try:

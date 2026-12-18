@@ -47,15 +47,18 @@ export default async function handler(req,res){
  if(!url||!key)return res.status(503).json({error:'Database unavailable'});
  try{
   const opts={url,key};
-  const [picks,sources,episodes,registered,podcastHealth,affiliations,people]=await Promise.all([
+  const [picks,sources,episodes,registered,podcastHealth,affiliations,people,publicationQuotes]=await Promise.all([
    readPages('signal_published_picks',{select:'*',order:'date.desc.nullslast,id.asc'},opts),
    readPages('sources',{select:'id,name,sport,url,status,note,enabled',order:'name.asc'},opts),
    readPages('episodes',{select:'id,guid,source_id,title,episode_date,published_at,url',published:'eq.true',order:'episode_date.desc.nullslast,id.asc'},opts),
    readPages('signal_retrieval_sources',{select:'id,display_name,platform,handle,profile_url,enabled',enabled:'eq.true',order:'display_name.asc'},opts),
    readPages('signal_podcast_health',{select:'source,coverage_date,checked_at,feed_checked_at,status,message,episode_count,selection_count',order:'source.asc'},opts).catch(()=>[]),
    readPages('source_handicappers',{select:'source_id,handicapper_id',order:'source_id.asc,handicapper_id.asc'},opts).catch(()=>[]),
-   readPages('handicappers',{select:'id,name',order:'id.asc'},opts).catch(()=>[])
+   readPages('handicappers',{select:'id,name',order:'id.asc'},opts).catch(()=>[]),
+   readPages('signal_publication_quotes',{select:'selection_id,captured_at,status,quotes',order:'selection_id.asc'},opts).catch(()=>[])
   ]);
+  const publications=new Map(publicationQuotes.map(q=>[q.selection_id,q]));
+  for(const pick of picks)if(publications.has(pick.id))pick.publicationQuote=publications.get(pick.id);
   if(!picks.length||!sources.length)throw Error('Unexpected empty database');
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
   return res.status(200).json({...buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes),podcastHealth,sourceHosts:affiliations.filter(r=>podcastHealth.some(h=>h.source===r.source_id)).map(r=>({source:r.source_id,name:people.find(p=>p.id===r.handicapper_id)?.name})).filter(r=>r.name)});

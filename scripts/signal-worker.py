@@ -1,0 +1,169 @@
+"""Single Vercel worker using the existing discovery, publication and grading modules.
+The database is the durable queue. Only incomplete/retry work can retain temporary text.
+"""
+import datetime as dt, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, time, uuid
+from zoneinfo import ZoneInfo
+
+HERE=pathlib.Path(__file__).resolve().parent
+def module(name,filename):
+ spec=importlib.util.spec_from_file_location(name,HERE/filename)
+ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+def in_lane(ep,now,lane,p):
+ return p.in_window(ep,now) and (p.fresh_row(ep,now)==(lane=="fresh"))
+
+def compact_review(item):
+ keys=("state","evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","recoveryStatus","blockedReassessmentAfter","blockedReassessmentCount","deferredPublication","transcriptId","transcriptVersion","candidateVersion","contextRevision","registeredPodcastRevision","attributionRevision","autoVerifiedIds","reconciledIds","reviewedAt","processingStages")
+ return {k:item[k] for k in keys if k in item}
+
+def finish_episode(ep,item,picks,now):
+ """A determinate, persisted episode is terminal; ambiguous declarations remain retryable."""
+ if not item.get("evaluationComplete"):return False
+ linked={x["id"] for x in picks if x.get("episodeGuid")==ep.get("guid")}
+ ids=set(item.get("autoVerifiedIds",[]))|set(item.get("reconciledIds",[]))
+ if not ids<=linked:return False
+ if any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors","blocker")):return False
+ expected=item.get("expectedAnnouncedCount")
+ if expected and len(linked)<expected:return False
+ if not linked and (item.get("reviewLeadCount") or item.get("explicitCandidates")):return False
+ if item.get("deferredPublication"):return False
+ ep["processingComplete"]=True
+ ep["completedAt"]=now.isoformat()
+ item["state"]="full_review_complete"
+ item["reviewedAt"]=now.isoformat()
+ item["linkedSelectionCount"]=len(linked)
+ return True
+
+def checkpoint_after_receipt(state,queue,root,picks,now):
+ """Retain only the metadata of evaluated episodes. Unfinished media stays temporary."""
+ for ep in state["episodes"].values():
+  path=root/(ep["id"]+".json")
+  if not path.exists():continue
+  raw=json.loads(path.read_text(encoding="utf-8"))
+  item=queue.get(ep.get("guid"),{})
+  if not raw.get("complete") or not item.get("evaluationComplete"):continue
+  terminal=finish_episode(ep,item,picks,now)
+  if not terminal:
+   ep["state"]="review_pending"
+   # A retry obtains the original evidence again. No long-term text archive.
+   ep["retryAfter"]=item.get("retryAfter") or (now+dt.timedelta(hours=6)).isoformat()
+   ep["publisherRetryAfter"]=ep["retryAfter"]
+  queue[ep["guid"]]=compact_review(item)
+  path.unlink()
+ return {"inventory":state,"reviews":queue,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
+
+def process(lane):
+ # Isolate all worker files in an ephemeral directory. No Git checkout, commits or archives.
+ os.environ["SIGNAL_WORKER_MODE"]="vercel"
+ os.environ["SIGNAL_FRESH_ONLY"]="true" if lane=="fresh" else "false"
+ os.environ["SIGNAL_RECOVERY_SECONDS"]="75"
+ os.environ["SIGNAL_AUDIO_CHUNK_SECONDS"]="240"
+ os.environ["SIGNAL_AUDIO_MAX_CHUNKS"]="2"
+ os.environ["SIGNAL_HTTP_TIMEOUT"]="15"
+ os.environ["SIGNAL_AUDIO_THREADS"]="1"
+ started=time.monotonic()
+ now=dt.datetime.now(dt.timezone.utc)
+ with tempfile.TemporaryDirectory(prefix="signal-worker-") as work:
+  old=os.getcwd();os.chdir(work)
+  try:
+   os.environ["SIGNAL_BASELINE_PATH"]=str(pathlib.Path(work)/"baseline.json")
+   db=module("db","signal-db.py");p=module("podcast","transcribe-podcasts.py");pub=module("publisher","publish-transcript.py")
+   lease=str(uuid.uuid4())
+   saved=db.get_json("rpc/signal_worker_claim",payload={"p_lane":lane,"p_lease":lease})
+   if saved is None:print("Worker already running",lane);return
+   root=p.ROOT;root.mkdir(parents=True,exist_ok=True)
+   state=saved.get("inventory") or {"episodes":{},"sources":{},"lastAttempt":{}}
+   queue=saved.get("reviews") or {}
+   p.save(p.STATE,state)
+   for key,value in saved.get("transcripts",{}).items():
+    if key.isalnum() and len(key)<=80 and key in state["episodes"]:p.save(root/(key+".json"),value)
+   qpath=p.BASE/"publication-review.json";p.save(qpath,queue)
+   receipt=None
+   def checkpoint(finish=False):
+    state_now=p.load(p.STATE,state);queue_now=p.load(qpath,queue)
+    value={"inventory":state_now,"reviews":queue_now,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
+    rpc="rpc/signal_worker_finish" if finish else "rpc/signal_worker_save"
+    if not db.get_json(rpc,payload={"p_lane":lane,"p_lease":lease,"p_state":value}):raise RuntimeError("Worker lease expired")
+   try:
+    # The registry defines scope. X and disabled entries remain disabled.
+    p.configure_registered()
+    enabled={x["id"] for x in db.get_json("sources",{"select":"id","enabled":"eq.true"})}
+    if "Sports Gambling Podcast" in enabled:
+     p.FEEDS["Sports Gambling Podcast"]="https://feeds.simplecast.com/MqvHchJZ"
+     p.REGISTERED["Sports Gambling Podcast"]={}
+    p.FEEDS={k:v for k,v in p.FEEDS.items() if k in enabled}
+    if lane=="archive":
+     # Refresh the historical feed inventory so an episode moving out of
+     # the fresh lane is not lost to a conditional 304 response.
+     for source in state["sources"].values():source.pop("validators",None)
+     p.save(p.STATE,state)
+    p.discover(now,fresh_only=lane=="fresh")
+    state=p.load(p.STATE,{})
+    state["episodes"]={key:ep for key,ep in state["episodes"].items() if in_lane(ep,now,lane,p) and ep.get("source") in p.FEEDS}
+    completed={row["episode_id"] for row in db.rows("episode_processing","episode_id,worker_completed_at","episode_id.asc") if row.get("worker_completed_at")}
+    for eid,ep in state["episodes"].items():
+     if eid in completed:
+      ep["processingComplete"]=True
+      ep["state"]="transcribed"
+    # Keep resolved metadata. Historical rows rotate out automatically at the 60-day horizon.
+    queue={ep["guid"]:queue[ep["guid"]] for ep in state["episodes"].values() if ep.get("guid") in queue}
+    for path in root.glob("*.json"):
+     if path.stem not in state["episodes"]:path.unlink()
+    p.save(p.STATE,state);p.save(qpath,queue)
+    checkpoint()
+    eligible=[ep for ep in state["episodes"].values() if ep.get("eligible") and not p.complete(ep) and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
+    # Only obtain text for new/due work. Existing partial transcripts are resumed.
+    if eligible and time.monotonic()-started<95:
+     p.batch_publisher(state,now,max_items=4,fresh_only=lane=="fresh")
+    state=p.load(p.STATE,state)
+    checkpoint()
+    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
+    row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
+    # Publish text first so audio cannot delay it.
+    snapshot=pathlib.Path("snapshot");snapshot.mkdir()
+    for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
+    def publish():
+     db.hydrate(snapshot)
+     pub.main(snapshot,root,qpath)
+     db.persist(snapshot)
+     return p.load(snapshot/"data.json",{})
+    data=publish()
+    state=p.load(p.STATE,state);queue=p.load(qpath,queue)
+    data_picks=db.rows("signal_published_picks","id,episodeGuid","id.asc")
+    receipt=checkpoint_after_receipt(state,queue,root,data_picks,now)
+    p.save(p.STATE,state);p.save(qpath,queue)
+    checkpoint()
+    if row and time.monotonic()-started<100:
+     # Download dependencies only on audio work. The worker uses a private temporary path.
+     dep=pathlib.Path(work)/"deps"
+     subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","--quiet","--target",str(dep),"faster-whisper==1.2.1","imageio-ffmpeg==0.6.0"],check=True,timeout=60)
+     sys.path.insert(0,str(dep))
+     try:
+      row=state["episodes"][row["id"]]
+      done=p.transcribe(row);row["state"]="transcribed" if done else "partial"
+      row.pop("retryAfter",None)
+     except Exception as exc:
+      row["state"]="failed";row["retryAfter"]=(now+dt.timedelta(minutes=30)).isoformat()
+      print("Audio retry",type(exc).__name__)
+     p.save(p.STATE,state)
+     checkpoint()
+     data=publish();state=p.load(p.STATE,state);queue=p.load(qpath,queue)
+     receipt=checkpoint_after_receipt(state,queue,root,db.rows("signal_published_picks","id,episodeGuid","id.asc"),now)
+     p.save(p.STATE,state);p.save(qpath,queue)
+     checkpoint()
+    if lane=="archive" and time.monotonic()-started<100:
+     scoring=module("scoring","score-candidates.py")
+     db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
+    if lane=="fresh":
+     health=module("health","podcast-health.py");health.p.FEEDS=p.FEEDS;health.p.REGISTERED=p.REGISTERED
+     for status in health.health(state,queue,db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid","date":"eq."+now.astimezone(ZoneInfo("America/Detroit")).date().isoformat()}),now,root=root):
+      db.get_json("signal_podcast_health",{"source":"eq."+status["source"]},status,method="PATCH")
+    print("Signal worker complete",lane,"episodes",len(state["episodes"]),"temporary transcripts",len(receipt["transcripts"]))
+   finally:
+    # No complete text is deleted until the existing ingestion RPC returns a receipt.
+    checkpoint(finish=True)
+  finally:os.chdir(old)
+
+if __name__=="__main__":
+ if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive"):raise SystemExit("Specify fresh or archive")
+ process(sys.argv[1])

@@ -7,3 +7,11 @@ CLOUD-TRANSCRIPTION.md
 MARKET-INTELLIGENCE.md
 TRANSCRIPT-RETENTION.md
 SUPABASE-INTEGRATION.md
+
+!scripts/signal-worker.py
+!scripts/transcribe-podcasts.py
+!scripts/signal-db.py
+!scripts/publish-transcript.py
+!scripts/podcast-health.py
+!scripts/score-candidates.py
+supabase/
