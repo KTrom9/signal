@@ -20961,8 +20961,8 @@
           "method": "audio"
         }
       },
-      "state": "partial",
-      "lastAttempt": "2026-12-18T17:52:03.096780+00:00"
+      "state": "attempting",
+      "lastAttempt": "2026-12-18T18:10:15.704740+00:00"
     },
     "0a7741153d5a70ce47043aa5": {
       "transcriptLinks": [],
@@ -21157,7 +21157,7 @@
   "sources": {
     "The Daily Juice": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "newEpisodeCount": 0,
       "feedHost": "www.omnycontent.com",
@@ -21171,17 +21171,17 @@
       "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "www.omnycontent.com"
         }
       }
     },
     "Sharp or Square": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "omny.fm",
       "fallbackUsed": false,
@@ -21195,17 +21195,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "omny.fm"
         }
       }
     },
     "Kickoff with Boomer and Valenti": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "newEpisodeCount": 0,
       "feedHost": "rss.amperwave.net",
@@ -21219,41 +21219,42 @@
       "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "rss.amperwave.net"
         }
       }
     },
     "You Better You Bet": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
-      "discovered": 0,
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
+      "discovered": 419,
       "newEpisodeCount": 0,
       "feedHost": "rss.amperwave.net",
       "fallbackUsed": false,
       "priorFailures": [],
       "validators": {
         "https://rss.amperwave.net/v2/feed/audacy/0c00ec031c6665734b6cbf5cb3619324": {
-          "etag": "W/\"f746c-Y5LKfkVmK4y+C9AY0YiQxGyTu30\""
+          "etag": "W/\"f746c-+p2mdcOAl9EHNqLoDwETKtohoIk\""
         }
       },
-      "unchanged": true,
+      "unchanged": false,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
-          "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
-          "feedHost": "rss.amperwave.net"
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
+          "status": "completed",
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
+          "episodeCount": 419,
+          "newEpisodeCount": 0
         }
       }
     },
     "Beating The Book": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "feeds.simplecast.com",
       "fallbackUsed": false,
@@ -21268,17 +21269,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "feeds.simplecast.com"
         }
       }
     },
     "Bet The Board": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -21292,17 +21293,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "www.omnycontent.com"
         }
       }
     },
     "Gambling With Good JuJu": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -21317,17 +21318,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "feeds.buzzsprout.com"
         }
       }
     },
     "Risk of Ruin": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "feeds.buzzsprout.com",
       "fallbackUsed": false,
@@ -21342,17 +21343,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "feeds.buzzsprout.com"
         }
       }
     },
     "The Simple Handicap": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "rss.beehiiv.com",
       "fallbackUsed": false,
@@ -21366,17 +21367,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "rss.beehiiv.com"
         }
       }
     },
     "Sharp Football Analysis / Sharp Angles": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "newEpisodeCount": 0,
       "feedHost": "feeds.simplecast.com",
@@ -21391,17 +21392,17 @@
       "unchanged": true,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "feeds.simplecast.com"
         }
       }
     },
     "Big Bets On Campus": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "www.omnycontent.com",
       "fallbackUsed": false,
@@ -21415,17 +21416,17 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "www.omnycontent.com"
         }
       }
     },
     "Be Better Bettors": {
       "status": "ok",
-      "checkedAt": "2026-12-18T17:52:03.096780+00:00",
+      "checkedAt": "2026-12-18T18:10:15.704740+00:00",
       "discovered": 0,
       "feedHost": "anchor.fm",
       "fallbackUsed": false,
@@ -21439,10 +21440,10 @@
       "newEpisodeCount": 0,
       "processingStages": {
         "feed_discovery": {
-          "startedAt": "2026-12-18T17:52:03.096780+00:00",
+          "startedAt": "2026-12-18T18:10:15.704740+00:00",
           "status": "not_modified",
-          "completedAt": "2026-12-18T17:52:03.590124+00:00",
-          "durationMs": 493,
+          "completedAt": "2026-12-18T18:10:16.401156+00:00",
+          "durationMs": 696,
           "feedHost": "anchor.fm"
         }
       }
@@ -21451,45 +21452,45 @@
   "lastAttempt": {
     "Sharp or Square": "2026-12-17T17:57:56.473982+00:00",
     "The Daily Juice": "2026-12-18T11:06:25.718738+00:00",
-    "Kickoff with Boomer and Valenti": "2026-12-18T17:52:03.096780+00:00",
+    "Kickoff with Boomer and Valenti": "2026-12-18T18:10:15.704740+00:00",
     "Big Bets On Campus": "2026-12-17T11:37:40.215688+00:00",
     "You Better You Bet": "2026-12-18T16:19:25.326517+00:00"
   },
   "lastDiscoveryRun": {
-    "startedAt": "2026-12-18T17:52:03.096780+00:00",
-    "completedAt": "2026-12-18T17:52:03.590124+00:00",
-    "durationMs": 493,
+    "startedAt": "2026-12-18T18:10:15.704740+00:00",
+    "completedAt": "2026-12-18T18:10:16.401156+00:00",
+    "durationMs": 696,
     "newEpisodeIds": []
   },
   "processingStages": {
     "database_persistence": {
-      "startedAt": "2026-12-18T17:55:34.303794+00:00",
+      "startedAt": "2026-12-18T18:10:25.269117+00:00",
       "status": "completed",
-      "completedAt": "2026-12-18T17:55:39.979935+00:00",
-      "durationMs": 5676
+      "completedAt": "2026-12-18T18:10:29.251682+00:00",
+      "durationMs": 3982
     },
     "episode_linkage": {
-      "startedAt": "2026-12-18T17:55:39.979967+00:00",
+      "startedAt": "2026-12-18T18:10:29.251717+00:00",
       "status": "completed",
-      "completedAt": "2026-12-18T17:55:39.980511+00:00",
+      "completedAt": "2026-12-18T18:10:29.252434+00:00",
       "durationMs": 0,
       "reconciled": 0
     }
   },
   "lastDatabasePersistence": {
-    "startedAt": "2026-12-18T17:55:34.303794+00:00",
-    "completedAt": "2026-12-18T17:55:39.979935+00:00",
-    "durationMs": 5676,
+    "startedAt": "2026-12-18T18:10:25.269117+00:00",
+    "completedAt": "2026-12-18T18:10:29.251682+00:00",
+    "durationMs": 3982,
     "status": "completed",
     "receipt": {
       "settled": 0,
-      "inserted": 0,
+      "inserted": 1,
       "reconciled": 0
     }
   },
   "lastEpisodeLinkage": {
-    "startedAt": "2026-12-18T17:55:39.979967+00:00",
-    "completedAt": "2026-12-18T17:55:39.980511+00:00",
+    "startedAt": "2026-12-18T18:10:29.251717+00:00",
+    "completedAt": "2026-12-18T18:10:29.252434+00:00",
     "durationMs": 0,
     "status": "completed",
     "reconciled": 0
