@@ -114,7 +114,7 @@ jobs:
     timeout-minutes: 28
     env:
       SIGNAL_FRESH_ONLY: 'true'
-      SIGNAL_ARCHIVE_RECOVERY: ${{ (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[recover-history]') || contains(github.event.head_commit.modified, 'scripts/publish-transcript.py') || contains(github.event.head_commit.modified, '.github/workflows/signal-transcription.yml')))) && 'true' || 'false' }}
+      SIGNAL_ARCHIVE_RECOVERY: ${{ (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-history]'))) && 'true' || 'false' }}
       SIGNAL_ALTERNATE_FEEDS: ${{ vars.SIGNAL_ALTERNATE_FEEDS }}
       SIGNAL_SUPABASE_URL: https://fczibzjmsmiwiuiifigb.supabase.co
       SIGNAL_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SIGNAL_SUPABASE_SERVICE_ROLE_KEY }}
@@ -122,6 +122,40 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
+      - name: Enable archive recovery for extractor changes
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+
+          before = event.get("before", "")
+          after = event.get("after", os.environ["GITHUB_SHA"])
+          changed = set()
+          if before and set(before) != {"0"}:
+              result = subprocess.run(
+                  ["git", "diff", "--name-only", before, after],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              changed = set(result.stdout.splitlines())
+
+          recovery_files = {
+              ".github/workflows/signal-transcription.yml",
+              "scripts/publish-transcript.py",
+          }
+          if changed & recovery_files:
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+                  env_file.write("SIGNAL_ARCHIVE_RECOVERY=true\n")
+              print("Archive recovery enabled for changed extraction pipeline files.")
+          else:
+              print("No extraction pipeline changes detected.")
+          PY
       - name: Require Signal database credentials after cutover
         run: test -n "$SIGNAL_SUPABASE_SERVICE_ROLE_KEY"
       - name: Open private transcript branch
