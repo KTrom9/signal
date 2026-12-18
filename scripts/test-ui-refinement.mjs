@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {feedArtwork,latestItem} from '../api/podcast-feeds.js';import '../lib/ui-icons.js';import '../lib/account-ui.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import feedHandler,{feedArtwork,latestItem} from '../api/podcast-feeds.js';import '../lib/ui-icons.js';import '../lib/account-ui.js';
 test('league-scoped identity, no ambiguous cross-league or combined matchup guesses',()=>{
  const ui=globalThis.SignalUIIcons;
  assert.equal(ui.team('NFL','BUF').name,'Buffalo Bills');assert.equal(ui.team('NBA','WAS').name,'Washington Wizards');assert.equal(ui.team('NHL','MTL').name,'Montreal Canadiens');assert.equal(ui.team('MLB','DET').name,'Detroit Tigers');assert.equal(ui.team('NCAAF','North Texas Mean Green').id,'249');
@@ -10,6 +10,24 @@ test('use only channel artwork with HTTPS and retain a real thumbnail fallback',
  assert.equal(feedArtwork(channel),'https://example.com/show.jpg?a=1&b=2');assert.equal(latestItem(channel).title,'Latest');assert.equal(feedArtwork('<channel><image><url>https://example.com/fallback.png</url></image></channel>'),'https://example.com/fallback.png');
  assert.equal(feedArtwork('<channel><item id="1"><itunes:image href="https://example.com/episode.jpg"/></item></channel>'),null);assert.equal(feedArtwork('<channel><itunes:image href="http://example.com/x.png"/></channel>'),null);assert.equal(feedArtwork('<channel><itunes:image href="https://user:password@example.com/x.png"/></channel>'),null);
  const u=globalThis.SignalUIIcons;u.setFeedArt([{source:'Show',status:'ok',artwork:'https://example.com/show.jpg'},{source:'Bad',status:'ok',artwork:'javascript:alert(1)'}]);assert.match(u.sourceBadge('Show'),/https:\/\/example.com\/show.jpg/);assert.doesNotMatch(u.sourceBadge('Bad'),/<img/);assert.doesNotMatch(u.avatar('Unknown','UN'),/<img/);u.setFeedArt([]);
+});
+test('affected shows expose official feed artwork',async()=>{
+ const original=globalThis.fetch,requests=[];
+ globalThis.fetch=async url=>{requests.push(url);return new Response('<rss><channel><itunes:image href="https://example.com/show.jpg"/><item><title>Episode</title><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>')};
+ try{let body;const res={setHeader(){},status(){return this},json(value){body=value;return this}};await feedHandler({method:'GET'},res);
+  for(const name of ['Sports Gambling Podcast','Big Bets On Campus'])assert.equal(body.feeds.find(f=>f.source===name)?.artwork,'https://example.com/show.jpg');
+  assert.ok(requests.includes('https://feeds.simplecast.com/MqvHchJZ'));
+ }finally{globalThis.fetch=original}
+});
+test('personality portraits fall back to their show artwork and then initials on image error',()=>{
+ const handlers={},root={document:{addEventListener:(type,fn)=>{handlers[type]=fn}}};
+ new Function('globalThis',readFileSync(new URL('../lib/ui-icons.js',import.meta.url),'utf8'))(root);
+ root.SignalUIIcons.setFeedArt([{source:'Show',status:'ok',artwork:'https://example.com/show.jpg'}]);
+ assert.match(root.SignalUIIcons.avatar('Sean Green','SG','source-avatar','Show'),/src="https:\/\/example.com\/show.jpg"/);
+ assert.match(root.SignalUIIcons.avatar('Simon Hunter','SH','source-avatar','Show'),/data-fallback-src="https:\/\/example.com\/show.jpg"/);
+ const img={matches:()=>true,dataset:{fallbackSrc:'https://example.com/show.jpg'},src:'portrait',hidden:false};
+ handlers.error({target:img});assert.equal(img.src,'https://example.com/show.jpg');assert.equal(img.hidden,false);
+ handlers.error({target:img});assert.equal(img.hidden,true);
 });
 class Element{
  constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.dataset={};this.style={setProperty:(k,v)=>{this.style[k]=v}};this.listeners={};this.textContent='';this.innerHTML=''}
@@ -52,10 +70,11 @@ test("Source cards retain an attributed miniature trend, expand evidence on dema
  globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend,scope:"show"})};
  try{
   new Function(readFileSync(new URL("../lib/sources-ui.js",import.meta.url),"utf8"))();
+  globalThis.SignalUIIcons.setFeedArt([{source:"Show",status:"ok",artwork:"https://example.com/show.jpg"}]);
   const ui=globalThis.mountSignalSources(),data={history:[]},feed={feeds:[{source:"Show",status:"ok",latest:{title:"Latest real episode",publishedAt:"2026-12-16T13:00:00Z"}}]};
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
   const root=get("sourcelist"),html=root.innerHTML;
-  assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
+  assert.match(html,/src="https:\/\/example.com\/show.jpg"/);assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
   root.querySelectorAll=selector=>selector.includes("details.signal-source-detail")?[{dataset:{sourceDetail:person.id}}]:[];
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);assert.match(root.innerHTML,/data-source-detail="person:test" open>/);
   globalThis.SignalSourcePreferences.cards=()=>[person,{...person,id:"person:second",name:"Second Host",mark:"SH"}];
@@ -65,7 +84,7 @@ test("Source cards retain an attributed miniature trend, expand evidence on dema
   assert.match(root.innerHTML,/Daily episode retrieval needs attention/);assert.match(root.innerHTML,/No show results yet/);
   assert.match(root.innerHTML,/data-follow-id="person:test"/);assert.match(root.innerHTML,/data-follow-id="person:second"/);
 
- }finally{Object.assign(globalThis,original)}
+ }finally{globalThis.SignalUIIcons.setFeedArt([]);Object.assign(globalThis,original)}
 });
 
 test('all performance line variants use a non-scaling luminous stroke without changing recorded values',()=>{
