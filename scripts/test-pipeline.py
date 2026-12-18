@@ -204,6 +204,27 @@ class PipelineTests(unittest.TestCase):
  def test_no_fractional_prefix_or_pronoun(self):
   ep={"complete":True,"segments":[{"start":1,"text":"Give me the Bills minus 3.5 unrelated words."},{"start":5,"text":"I will bet them at plus 2.5 as well."}]}
   self.assertEqual(self.q.declarations(ep),[])
+ def test_explicit_final_recap_with_mixed_markets(self):
+  ep={"source":"The Daily Juice","title":"Friday Top 3 Sports Betting Picks","complete":True,"segments":[{"start":0,"text":"Welcome. Alpha vs Beta. Gamma vs Delta. Epsilon vs Zeta."},{"start":85,"text":"Once again, what we're playing for here today, Alpha first half team total over 55.5 at minus 110, Gamma and the Delta over 6, and Epsilon and Zeta under 42.5 at minus 110."},{"start":100,"text":"Goodbye."}]}
+  candidates=self.q.declarations(ep)
+  self.assertEqual(self.q.announced_count(ep["title"]),3)
+  self.assertEqual([(c["market"],c["line"]) for c in candidates],[("first-half team total",55.5),("totals",6),("totals",42.5)])
+  # A recap with no current declaration must not create selections.
+  ep["segments"][1]["text"]="Yesterday we played Alpha first half team total over 55.5."
+  self.assertFalse(self.q.declarations(ep))
+ def test_incomplete_announced_count_retries(self):
+  q=self.q;now=q.iso("2026-12-18T11:06:00Z")
+  item={"date":"2026-12-18","candidateVersion":q.RECOVERY_VERSION,"transcriptVersion":"v","expectedAnnouncedCount":3,"linkedSelectionCount":0,"evaluationComplete":True}
+  q.retry_review(item,{},now,"no_explicit_declarations")
+  self.assertTrue(q.needs_review(item,"v",set(),now+q.dt.timedelta(minutes=31)))
+ def test_first_half_team_total_uses_period_scores(self):
+  competitor=self.event["competitions"][0]["competitors"][0]
+  competitor["linescores"]=[{"value":28,"period":1},{"value":30,"period":2},{"value":10,"period":3},{"value":32,"period":4}]
+  pick=dict(self.pick,market="first-half team total",direction="over",line=58.5)
+  self.assertEqual(g.settle(pick,[self.event])["result"],"Loss")
+  self.assertEqual(g.settle(pick,[self.event])["observed"],58)
+  competitor.pop("linescores")
+  self.assertIsNone(g.settle(pick,[self.event]))
  def test_closing_card_current_not_historical(self):
   ep={"source":"The Daily Juice","complete":True,"segments":[{"start":1,"text":"Last week we lost three games."},{"start":10,"text":"Today we discuss Boston against New York."},{"start":80,"text":"Our plays for today, Boston minus two against New York, Dallas plus three and a half against Chicago."},{"start":95,"text":"My name is Matt."}]}
   rows=[x for x in self.q.declarations(ep) if x.get("cardEvidence")]

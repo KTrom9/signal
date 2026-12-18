@@ -203,7 +203,7 @@ def persist(root):
  receipt["reconciled"]=reconciled
  completed_at=dt.datetime.now(dt.timezone.utc).isoformat();duration_ms=int((time.monotonic()-linkage_clock)*1000)
  pipeline.record_stage(inventory,"episode_linkage",linkage_started_at,"completed",completed_at,duration_ms,reconciled=reconciled)
- newly_published={p["id"]:p for p in batch["picks"] if p["id"] not in baseline["db"]}
+ newly_published={p["selection"]["id"]:p["audit"]["original_record"] for p in batch["picks"] if p["selection"]["id"] not in baseline["db"]}
  published_ids=set(newly_published)
  for record in data.get("history",[])+data.get("pendingPicks",[]):
   if record.get("id") in published_ids and not record.get("firstPublishedAt"):

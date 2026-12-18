@@ -299,6 +299,7 @@ def declarations(episode):
   found.extend(candidates)
  if episode.get("source")=="The Daily Juice":
   found.extend(closing_declarations(episode,rows))
+  found.extend(final_recap_declarations(episode,rows))
   found.extend(weekend_card_declarations(episode))
  if episode.get("source")=="Sharp or Square":
   found.extend(contest_card_declarations(episode))
@@ -359,7 +360,7 @@ def registered_podcast_declarations(episode,rows):
  return out
 
 def announced_count(title):
- m=re.search(r"\btop\s+(\d+)\s+bets\b",title,re.I)
+ m=re.search(r"\btop\s+(\d+)\s+(?:sports\s+)?(?:betting\s+)?(?:bets|picks|plays)\b",title,re.I)
  return int(m[1]) if m and not re.search(r"\b(?:recap|reactions?)\b",title,re.I) else None
 
 def deferred_publication(episode):
@@ -368,7 +369,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=12
+RECOVERY_VERSION=13
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -378,7 +379,7 @@ def queue_write(path,queue):
  temp.replace(path)
 
 def retryable(item):
- return bool(item.get("scheduleErrors"))
+ return bool(item.get("scheduleErrors") or (item.get("expectedAnnouncedCount") and item.get("linkedSelectionCount",0)<item["expectedAnnouncedCount"] and not item.get("deferredPublication")))
 
 def needs_review(prior,version,existing_ids,now,registered_podcast=False):
  if registered_podcast and prior.get("registeredPodcastRevision")!=2:return True
@@ -604,6 +605,54 @@ def weekend_card_declarations(ep):
    c.update(quotation=raw[:240],context=card[:1500],cardEvidence=True,weekendCardEvidence=True)
    results.append(c)
  return results
+
+FINAL_RECAP_FRAME=re.compile(r"\bonce again[, ]+(?:what\s+)?we(?:'re| are) playing(?:\s+for)?(?:\s+here)?\s+(?:today|tonight)\b",re.I)
+FINAL_RECAP_BLOCK=re.compile(r"\b(?:if|unless|maybe|might|would|could|lean(?:ing)?|yesterday|last (?:week|night)|not (?:playing|betting|taking)|scratch that|parlay|teaser|hedge|alternate)\b",re.I)
+def final_recap_declarations(episode,rows):
+ # An explicit final current-day card is stronger evidence than isolated cues.
+ # Parse each independent clause; keep period markets distinct and never infer a line.
+ if not rows:return []
+ frames=[(stamp,raw) for stamp,raw in rows if stamp>=rows[-1][0]*.65 and FINAL_RECAP_FRAME.search(raw)]
+ if not frames:return []
+ stamp,raw=frames[-1]
+ tail=raw[FINAL_RECAP_FRAME.search(raw).end():].strip(" ,:")
+ if FINAL_RECAP_BLOCK.search(tail):return []
+ out=[]
+ for clause in re.split(r",\s*(?:and\s+)?|;\s*",tail):
+  clause=clause.strip(" .")
+  body=spoken(clause)
+  half=re.match(rf"^({TEAM})\s+first[- ]half\s+team total\s+(over|under)\s+({NUM}){TAIL}",body,re.I)
+  if half:
+   alias,direction,line=half.groups()
+   if not 0<float(line)<=400 or float(line)*2!=round(float(line)*2):continue
+   suffix=body[half.end():]
+   price=re.match(r"\s*(?:at\s+)?(minus|plus|[+-])\s*(\d{3,4})\b",suffix,re.I)
+   quoted=int(price[2])*(-1 if price[1].lower() in ("minus","-") else 1) if price else None
+   parsed=[{"alias":alias,"opponentAlias":None,"market":"first-half team total","direction":direction.lower(),"line":float(line),"quotedPrice":quoted,"reportedUnits":None,"seconds":int(stamp),"quotation":clause,"context":raw}]
+  else:
+   # Remove a definite article from a named opponent, not from the evidence.
+   body=re.sub(r"\b(and|against|versus|vs\.?|at)\s+the\s+",r"\1 ",body,flags=re.I)
+   parsed=declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+body+"."}]})
+  for c in parsed:
+   c.update(quotation=clause[:240],context=raw[:1500],cardEvidence=True)
+   # Earlier explicit quotes can corroborate a missing price or units. Require
+   # exact direction+line and a named team in a tight window, and no conflicting prices.
+   corroborated=[]
+   alias=c["alias"].split()[-1]
+   for i,(t,sentence) in enumerate(rows):
+    if t>=stamp:break
+    w=" ".join(x[1] for x in rows[max(0,i-2):i+3])
+    if not re.search(r"\b"+re.escape(alias)+r"\b",w,re.I):continue
+    normalized=spoken(w)
+    m=re.search(rf"\b{c.get('direction')}[. ]+{c['line']:g}\b(?P<between>[^.!?]{{0,100}}?)\s+at\s+(?P<sign>minus|plus|[+-])\s*(?P<price>\d{{3,4}})\b(?:\s+for\s+(?P<units>\d+(?:\.\d+)?)\s+units?)?",normalized,re.I)
+    if m:
+     val=int(m["price"])*(-1 if m["sign"].lower() in ("minus","-") else 1)
+     if abs(val)>=100:corroborated.append((val,float(m["units"]) if m["units"] else None))
+   if len({a for a,b in corroborated})==1 and c["quotedPrice"] is None:c["quotedPrice"]=corroborated[0][0]
+   units={b for a,b in corroborated if a==c["quotedPrice"] and b is not None}
+   if len(units)==1 and c["reportedUnits"] is None:c["reportedUnits"]=units.pop()
+   out.append(c)
+ return out
 
 def closing_declarations(episode,rows):
  # A final card only supplies a candidate. The event must still match independently.
@@ -1103,7 +1152,11 @@ def main(root,transcript_root,queue_path):
      item.setdefault("unresolvedCandidates",[]).append(c);continue
     market="puck line" if sport=="NHL" else "run line"
    if market=="totals":team,opp=sorted((team,opp))
-   if market in ("totals","team total"):selection=f"{team} {'vs '+opp+' ' if market=='totals' else 'team total '}{direction.title()} {line:g}"
+   if market=="first-half team total":
+    if sport!="NBA" and sport!="NCAAB":
+     item.setdefault("unresolvedCandidates",[]).append(c);continue
+    selection=f"{team} first-half team total {direction.title()} {line:g}"
+   elif market in ("totals","team total"):selection=f"{team} {'vs '+opp+' ' if market=='totals' else 'team total '}{direction.title()} {line:g}"
    elif market=="moneyline":selection=f"{team} moneyline"
    else:selection=f"{team} {line:+g}"
    key=hashlib.sha256(f"{ep['source']}|{sport}|{event}|{team}|{market}|{direction}|{line}".encode()).hexdigest()[:20]
@@ -1190,7 +1243,7 @@ def main(root,transcript_root,queue_path):
   # Only schedule failures that actually blocked a candidate warrant retry.
   if item.get("scheduleErrors") and not any(c.get("disposition")=="temporarily_blocked" for c in dispositions.values()):
    item["unrelatedScheduleErrors"]=item.pop("scheduleErrors")
-  if (item["linkedSelectionCount"] or item["deferredPublication"]) and not any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors")):
+  if (item["deferredPublication"] or (item["linkedSelectionCount"] and not (expected and item["linkedSelectionCount"]<expected))) and not any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors")):
    item["state"]="announced_card_reviewed";item["reviewedAt"]=now.isoformat()
   if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("unresolved") or item.get("scheduleErrors") or item["state"]=="full_review_required":
    reason="source_deferred" if item["deferredPublication"] else "unresolved_evidence" if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("scheduleErrors") else "coverage_or_context_review_pending"
