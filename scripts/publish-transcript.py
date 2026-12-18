@@ -84,6 +84,11 @@ def sentences(segments):
 CUE=re.compile(r"^(?:(?:so|but|and|again|once again)[, ]+)*(?:give me|i(?:'m| am) (?:taking|playing|laying|going with|betting)|i(?:'ll| will) (?:take|play|lay|bet)|we(?:'re| are) (?:going with|taking|playing)|(?:my|our) (?:official |best )?(?:pick|bet|play) is|(?:my|our|the) (?:official |best )?plays? for (?:today|tonight)|pick of the day)\s*[:,]?\s+",re.I)
 BLOCK=re.compile(r"\b(?:if|unless|maybe|might|would|could|lean(?:ing)?|hypothetical|yesterday|last (?:week|night|game)|teas(?:er|ing|e)|parlay|first half|second half|quarter|period|player prop|alternate|regulation|three.way|not (?:taking|playing|betting)|(?:he|she|you|they) (?:said|took|bet)|scratch that|take that back)\b",re.I)
 CONDITIONAL=re.compile(r"^(?:only if|if |unless |(?:but )?(?:i'm|i am) (?:not|no longer) (?:taking|playing|betting)|scratch that|take that back|actually[, ]+no\b)",re.I)
+ALTERNATE_LINE_ADJUSTMENT=re.compile(r"^if\b(?=.{0,140}\b(?:buy|get|take)\s+(?:it|the number)\b)",re.I)
+def conditional_follow_up(rows,index):
+ if index+1>=len(rows):return False
+ following=rows[index+1][1].strip()
+ return bool(CONDITIONAL.search(following) and not ALTERNATE_LINE_ADJUSTMENT.search(following))
 WORDS={w:i for i,w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
 TENS={w:10*i for i,w in enumerate("zero ten twenty thirty forty fifty sixty seventy eighty ninety".split()) if i>=2}
 def spoken(s):
@@ -100,7 +105,7 @@ def spoken(s):
 NUM=r"\d{1,3}(?:\.\d+)?(?!\d|\.\d)"
 TEAM=r"[A-Za-z][A-Za-z0-9 .&'’-]{1,55}?"
 SIGN=r"(?:minus|plus|laying|[+-])"
-TAIL=r"(?=\s*(?:$|[.,;!?]|\bat\b|\bhere\b|\btonight\b|\btoday\b|\bagainst\b|\bup against\b|\bon the road\b|\bin\b|\bfor\b|\bto beat\b|\bbecause\b|\bpoints?\b|\bas well\b|\bto cover\b|\bon (?:Sunday|Monday|Thursday|Friday|Saturday|Tuesday|Wednesday)\b|\band the (?:over|under)\b|\(-|\(\+))"
+TAIL=r"(?=\s*(?:$|[.,;!?]|\bat\b|\bhere\b|\btonight\b|\btoday\b|\bagainst\b|\bup against\b|\bon the road\b|\bon the game\b|\bin\b|\bfor\b|\bto beat\b|\bbecause\b|\bpoints?\b|\bas well\b|\bto cover\b|\bon (?:Sunday|Monday|Thursday|Friday|Saturday|Tuesday|Wednesday)\b|\band the (?:over|under)\b|\(-|\(\+))"
 RECAP_FRAME=re.compile(r"^(?:(?:so|now|okay)[, ]+)?(?:here (?:are|were)|let's recap|recapping|looking back at|a recap of).{0,100}\b(?:yesterday|last (?:week|night|game))\b",re.I)
 # Recommendations need not contain the words "official pick". Still require an
 # explicit market and original line; broad opinions remain private review leads.
@@ -119,7 +124,7 @@ def conversational_declarations(episode,rows):
   raw=original.strip().replace("’","'")
   if BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
   if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
-  if i+1<len(rows) and (CONDITIONAL.search(rows[i+1][1].strip()) or RECOMMENDATION_BLOCK.search(rows[i+1][1].strip())):continue
+  if conditional_follow_up(rows,i) or (i+1<len(rows) and RECOMMENDATION_BLOCK.search(rows[i+1][1].strip())):continue
   cue=CONVERSATIONAL_CUE.match(raw) or TAKE_AGAINST_CUE.match(raw)
   total=TOTAL_FIRST_CUE.match(raw)
   body=None
@@ -244,7 +249,7 @@ def declarations(episode):
   cue=CUE.match(raw)
   if not cue or BLOCK.search(raw):continue
   if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
-  if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+  if conditional_follow_up(rows,i):continue
   context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500]
   body=spoken(raw[cue.end():]).strip()
   body=re.sub(r"^(?:the\s+)","",body,flags=re.I)
@@ -324,7 +329,7 @@ def named_pick_declarations(episode,rows):
   m=NAMED_PICK.fullmatch(raw)
   if not m or BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
   if i and RECAP_FRAME.search(rows[i-1][1].strip()):continue
-  if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
+  if conditional_follow_up(rows,i):continue
   context=" ".join(x[1] for x in rows[max(0,i-3):i+2])[:1500]
   for c in declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+m["body"]+"."}]}):
    if c["market"]!="totals" or not c.get("opponentAlias"):continue
@@ -369,7 +374,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=13
+RECOVERY_VERSION=14
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -379,7 +384,14 @@ def queue_write(path,queue):
  temp.replace(path)
 
 def retryable(item):
- return bool(item.get("scheduleErrors") or (item.get("expectedAnnouncedCount") and item.get("linkedSelectionCount",0)<item["expectedAnnouncedCount"] and not item.get("deferredPublication")))
+ return bool(
+  item.get("scheduleErrors")
+  or (item.get("expectedAnnouncedCount") and item.get("linkedSelectionCount",0)<item["expectedAnnouncedCount"] and not item.get("deferredPublication"))
+  or (item.get("state")=="full_review_required" and not item.get("deferredPublication"))
+  or item.get("unresolvedCandidates")
+  or item.get("conflictingCandidates")
+  or item.get("unresolved")
+ )
 
 def needs_review(prior,version,existing_ids,now,registered_podcast=False):
  if registered_podcast and prior.get("registeredPodcastRevision")!=2:return True
@@ -486,7 +498,7 @@ def retry_review(item,prior,now,reason):
 
 # Explicit current-day closing card; do not treat analysis, ads, or historical recaps as cards.
 REPEATED_CARD_FRAME=re.compile(r"\bonce again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)\b",re.I)
-CARD_FRAME=re.compile(r"\b(?:once again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)|our plays(?: for (?:us|today|tonight))?|plays for us(?: coming up here)?(?: today| tonight)?|our picks for (?:today|tonight))\b",re.I)
+CARD_FRAME=re.compile(r"\b(?:once again[, ]+we(?:\'re| are) (?:going and playing|playing|taking)|our plays(?: for (?:us|today|tonight))?|plays for (?:us|today|tonight)(?: coming up here)?(?: today|tonight)?|our picks for (?:today|tonight))\b",re.I)
 CARD_END=re.compile(r"\b(?:my name is|you guys can follow|every morning|sign up|promo code|i will talk|i'll talk|you can follow|i like road dogs|we will talk|it is the daily juice)\b",re.I)
 CARD_PREFIX=re.compile(r"^(?:(?:and|so|once again|on a (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|today|for today|coming up here)[, :]+|(?:we(?:'re| are) (?:taking|going with|going|playing|dropping)|we (?:have|got)|we've got|i(?:'m| am) (?:taking|playing)|the)\s+)+",re.I)
 # The publisher sometimes punctuates a single closing card as separate fragments.
@@ -665,7 +677,7 @@ def closing_declarations(episode,rows):
   stop=CARD_END.search(raw)
   if stop:raw=raw[:stop.start()]
   if j==i:raw=raw[CARD_FRAME.search(raw).end():]
-  if BLOCK.search(raw):break
+  if BLOCK.search(raw):continue
   for clause in re.split(r"[,;](?!\d)|\s+and (?=(?:the )?[A-Z][A-Za-z])",raw):
    fragment=CARD_PREFIX.sub("",clause.strip(" ,:.")).strip()
    if not fragment or len(fragment)>160:continue
@@ -1259,7 +1271,8 @@ def main(root,transcript_root,queue_path):
  queue_write(queue_path,queue)
  ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
  remaining=sum(1 for _,ep in episodes if registered_episode(ep) and completed(ep) and ep.get("guid") and ep.get("date") and review_window(ep["date"],now) and needs_review(queue.get(ep["guid"],{}),ep.get("transcribedAt"),ids,now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"))
- print("RECOVERY",json.dumps({"status":"partial" if remaining else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
+ pending_review=sum(1 for _,ep in episodes if registered_episode(ep) and completed(ep) and ep.get("guid") and ep.get("date") and review_window(ep["date"],now) and (queue.get(ep["guid"],{}).get("state") in ("full_review_required","announced_card_reviewed_unresolved") or queue.get(ep["guid"],{}).get("unresolvedCandidates") or queue.get(ep["guid"],{}).get("conflictingCandidates") or queue.get(ep["guid"],{}).get("unresolved")))
+ print("RECOVERY",json.dumps({"status":"partial" if remaining or pending_review else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"pendingReviewEpisodes":pending_review,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
 

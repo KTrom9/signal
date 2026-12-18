@@ -131,6 +131,13 @@ class PipelineTests(unittest.TestCase):
   rows=self.q.declarations(ep)
   self.assertEqual([(x["market"],x["line"]) for x in rows],[("spreads",-2.5),("moneyline",None),("team total",21.5),("totals",6)])
   self.assertEqual(rows[-1]["direction"],"under")
+ def test_alternate_line_note_does_not_withdraw_explicit_pick(self):
+  ep={"complete":True,"segments":[
+   {"start":1,"text":"Give me the Chargers at plus 11 here."},
+   {"start":2,"text":"If it's 10.5, buy it to 11 just in case."}]}
+  self.assertEqual([(x["alias"],x["line"]) for x in self.q.declarations(ep)],[("Chargers",11)])
+  ep["segments"][1]["text"]="Only if the quarterback plays."
+  self.assertEqual(self.q.declarations(ep),[])
  def test_same_execution_settlement(self):
   c=g.settle(self.pick,[self.event])
   d={"history":[],"pendingPicks":[self.pick],"episodes":[]}
@@ -232,6 +239,17 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(all("Give me" not in x["quotation"] for x in rows))
   ep["segments"][2]["text"]="Our plays for today if the weather improves, Boston minus two against New York."
   self.assertEqual([x for x in self.q.declarations(ep) if x.get("cardEvidence")],[])
+ def test_unsupported_closing_card_market_does_not_hide_later_spread(self):
+  ep={"source":"The Daily Juice","title":"Chargers vs 49ers Predictions","complete":True,"segments":[
+   {"start":1,"text":"The Chargers face the San Francisco 49ers tonight."},
+   {"start":80,"text":"Our plays for today."},
+   {"start":81,"text":"We're going the puck line for the Devils at home against the Toronto Maple Leafs."},
+   {"start":82,"text":"We're going the Chargers Niners first half over 24.5."},
+   {"start":83,"text":"Chargers plus 11 on the game."},
+   {"start":84,"text":"And Justin Herbert going over 225 passing yards."},
+   {"start":90,"text":"My name is Matt."}]}
+  rows=[x for x in self.q.declarations(ep) if x.get("cardEvidence")]
+  self.assertEqual([(x["alias"],x["market"],x["line"]) for x in rows],[("Chargers","spreads",11)])
  def test_boomer_matchup_predictions(self):
   ep={"source":"Kickoff with Boomer and Valenti","title":"NFL Week 10 Picks","complete":True,"segments":[{"start":10,"text":"Lions lay in two and a half against the Pats. I'll take the Lions. Give me the Lions."},{"start":90,"text":"Chiefs lay in three and a half at Atlanta. Give me Atlanta."},{"start":150,"text":"Bills laying seven and a half against the Jets. I'll take the Bills. I'll take the jets."},{"start":200,"text":"Seattle lay in six and a half at the Raiders. I'll take Seattle if the quarterback plays."}]}
   rows=self.q.boomer_declarations(ep)
@@ -495,9 +513,10 @@ class PipelineTests(unittest.TestCase):
    self.assertEqual(self.q.declarations(dict(ep,segments=[{"start":1,"text":phrase}])),[])
  def test_recovery_terminal_and_bounded_retry(self):
   now=self.q.iso("2026-12-16T18:00:00Z")
-  item={"date":"2026-12-16","candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v"}
+  item={"date":"2026-12-16","state":"full_review_required","explicitCandidates":0,"linkedSelectionCount":0,"candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v"}
   self.q.retry_review(item,{},now,"no_explicit_declarations")
-  self.assertNotIn("retryAfter",item)
+  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
+  self.assertTrue(self.q.needs_review(item,"v",set(),now+self.q.dt.timedelta(minutes=31)))
   item["scheduleErrors"]=[{"error":"offline"}]
   self.q.retry_review(item,{},now,"schedule_unavailable")
   self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
@@ -545,7 +564,8 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(self.q.contextual_pair({"matchupWindows":["The Broncos face the Panthers."]},team,opponent))
   self.assertFalse(self.q.contextual_pair({"matchupWindows":["Broncos discussion","Panthers discussion"]},team,opponent))
  def test_large_backlog_and_checkpoint(self):
-  import tempfile,json
+  import tempfile,json,io
+  from contextlib import redirect_stdout
   from unittest.mock import patch
   now=self.q.iso("2026-12-16T18:00:00Z")
   class Clock(self.q.dt.datetime):
@@ -560,9 +580,12 @@ class PipelineTests(unittest.TestCase):
     ep={"source":"The Daily Juice","title":"Podcast","date":"2026-12-16","guid":str(i),"publishedAt":"2026-12-16T06:00:00Z","transcribedAt":"v","sourceUrl":"https://example.invalid/episode/"+str(i),"complete":True,"segments":[{"start":1,"text":"Welcome to the show."}]}
     (t/(str(i)+".json")).write_text(json.dumps(ep))
    q=root/"queue.json"
+   output=io.StringIO()
    with patch.object(self.q.dt,"datetime",Clock):
-    self.q.main(root,t,q)
+    with redirect_stdout(output):self.q.main(root,t,q)
     self.assertEqual(len(json.loads(q.read_text())),20)
+    self.assertIn('"status": "partial"',output.getvalue())
+    self.assertIn('"pendingReviewEpisodes": 20',output.getvalue())
     with patch.object(self.q,"declarations",side_effect=AssertionError("completed review repeated")):
      self.q.main(root,t,q)
  def test_episode_review_retries_and_publishes_verified_subset(self):
@@ -588,9 +611,48 @@ class PipelineTests(unittest.TestCase):
    with patch.object(self.q.dt,"datetime",Clock),patch.object(self.q,"schedule",schedule):
     self.q.main(root,t,q)
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
-    row=json.loads(q.read_text())["g"]
-    self.assertEqual(row["linkedSelectionCount"],1);self.assertTrue(row["deferredPublication"]);self.assertNotIn("retryAfter",row)
-    self.q.main(root,t,q)
+   row=json.loads(q.read_text())["g"]
+   self.assertEqual(row["linkedSelectionCount"],1);self.assertTrue(row["deferredPublication"]);self.assertNotIn("retryAfter",row)
+   self.q.main(root,t,q)
+   self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+
+ def test_daily_juice_mixed_card_publishes_only_verified_full_game_spread(self):
+  import tempfile,json
+  from unittest.mock import patch
+  now=self.q.iso("2026-12-18T18:00:00Z")
+  ep={"source":"The Daily Juice","title":"Chargers vs 49ers Predictions | Thursday Night Football Picks & NFL Player Props","date":"2026-12-17","guid":"daily-juice-acceptance","publishedAt":"2026-12-17T07:18:57Z","transcribedAt":"2026-12-17T11:33:41Z","sourceUrl":"https://example.invalid/chargers-49ers","complete":True,"segments":[
+   {"start":1,"text":"The Chargers face the San Francisco 49ers tonight."},
+   {"start":500,"text":"Give me the Chargers at plus 11 here."},
+   {"start":508,"text":"If it's 10.5, buy it to 11 just in case."},
+   {"start":819,"text":"So, plays for today."},
+   {"start":820,"text":"We're going the puck line for the Devils in the NHL at home against the Toronto Maple Leafs."},
+   {"start":827,"text":"We're going the Chargers Niners first half over 24.5."},
+   {"start":830,"text":"Chargers plus 11 on the game."},
+   {"start":836,"text":"And Justin Herbert going over 225 passing yards."},
+   {"start":864,"text":"My name is Matt."}]}
+  event={"id":"chargers-49ers","date":"2026-12-18T01:15:00Z","competitions":[{"status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Los Angeles Chargers","name":"Chargers"}},{"team":{"displayName":"San Francisco 49ers","name":"49ers"}}]}]}
+  def schedule(sport,day):
+   return ([event] if sport=="NFL" else [],"https://example.invalid/schedule")
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);transcripts=root/"transcripts";transcripts.mkdir()
+   (transcripts/"daily-juice-acceptance.json").write_text(json.dumps(ep))
+   data={"history":[],"pendingPicks":[],"episodes":[]}
+   (root/"data.json").write_text(json.dumps(data))
+   (root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   queue=root/"queue.json"
+   class Clock(self.q.dt.datetime):
+    @classmethod
+    def now(cls,tz=None):return now
+   with patch.object(self.q.dt,"datetime",Clock),patch.object(self.q,"schedule",schedule):
+    self.q.main(root,transcripts,queue)
+    picks=json.loads((root/"data.json").read_text())["pendingPicks"]
+    self.assertEqual(len(picks),1)
+    self.assertEqual((picks[0]["team"],picks[0]["opponent"],picks[0]["market"],picks[0]["line"]),("Los Angeles Chargers","San Francisco 49ers","spreads",11))
+    self.assertIsNone(picks[0]["quotedPrice"])
+    review=json.loads(queue.read_text())["daily-juice-acceptance"]
+    self.assertEqual(review["linkedSelectionCount"],1)
+    self.assertGreaterEqual(review["duplicateCandidateCount"],1)
+    self.q.main(root,transcripts,queue)
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
 
 class RegisteredPodcastTests(unittest.TestCase):
