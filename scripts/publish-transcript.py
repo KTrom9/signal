@@ -308,6 +308,7 @@ def declarations(episode):
   found.extend(conversational_declarations(episode,rows))
   found.extend(named_pick_declarations(episode,rows))
  if episode.get("registeredSource") is True and episode.get("sourcePlatform")=="Podcast":
+  found.extend(conversational_declarations(episode,rows))
   found.extend(registered_podcast_declarations(episode,rows))
  found.extend(announced_list_declarations(episode))
  return found
@@ -367,7 +368,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=11
+RECOVERY_VERSION=12
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):

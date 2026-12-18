@@ -259,6 +259,16 @@ class PipelineTests(unittest.TestCase):
   ep["title"]="Sunday Reactions"
   ep["segments"]=[{"start":10,"text":"I like the Lions minus three against Chicago."}]
   self.assertFalse([c for c in self.q.declarations(ep) if c.get("conversationalEvidence")])
+ def test_registered_podcasts_use_explicit_conversational_selections(self):
+  ep={"source":"Registered Podcast","registeredSource":True,"sourcePlatform":"Podcast","title":"NFL Picks","complete":True,"segments":[{"start":10,"text":"I like the Lions minus three against Chicago."}]}
+  rows=self.q.declarations(ep)
+  self.assertEqual([(x["alias"],x["line"]) for x in rows],[("Lions",-3)])
+  self.assertTrue(rows[0]["conversationalEvidence"])
+  ep["segments"]=[{"start":10,"text":"I like the Lions minus three if the quarterback plays."}]
+  self.assertFalse(self.q.declarations(ep))
+  ep["registeredSource"]=False
+  ep["segments"]=[{"start":10,"text":"I like the Lions minus three against Chicago."}]
+  self.assertFalse(self.q.declarations(ep))
  def test_conversational_original_quote_and_repeat(self):
   raw="I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers."
   ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":12,"text":raw}]}
@@ -437,6 +447,21 @@ class PipelineTests(unittest.TestCase):
     self.assertEqual(blocked["publisherReassessments"],1)
     p.batch_publisher(state,now+p.dt.timedelta(days=4),unavailable,max_items=1)
    self.assertEqual(len(calls),5)
+ def test_publisher_transcript_does_not_require_audio_eligibility(self):
+  import tempfile
+  now=p.dt.datetime(2026,12,16,18,tzinfo=p.UTC)
+  row={"id":"episode","guid":"guid","source":"Bet The Board","date":"2026-12-16","publishedAt":now.isoformat(),"audioUrl":"","eligible":False,"publisherOnly":True,"publisherTranscriptEligible":True,"transcriptLinks":[{"url":"https://omny.fm/transcript"}]}
+  segments=[{"start":0,"end":1,"text":"Public publisher transcript"}]
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);state_path=root/"inventory.json";state={"episodes":{"episode":dict(row)}};calls=[]
+   def fetch(_):
+    calls.append(1)
+    return ("https://omny.fm/transcript",segments)
+   with patch.object(p,"ROOT",root),patch.object(p,"STATE",state_path):
+    saved=p.batch_publisher(state,now,fetch,max_items=1)
+    self.assertEqual(saved,1)
+    self.assertTrue(p.complete(state["episodes"]["episode"]))
+   self.assertEqual(len(calls),1)
  def test_named_pick_and_deferred_recommendations(self):
   ep={"source":"The Daily Juice","title":"Top 3 Bets for Today","complete":True,"segments":[
    {"start":1,"text":"Today's NHL matchup is the Sharks and Golden Knights."},
