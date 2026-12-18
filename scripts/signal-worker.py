@@ -114,7 +114,7 @@ def process(lane):
     eligible=[ep for ep in state["episodes"].values() if ep.get("eligible") and not p.complete(ep) and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
     # Only obtain text for new/due work. Existing partial transcripts are resumed.
     if eligible and time.monotonic()-started<95:
-     p.batch_publisher(state,now,max_items=4,fresh_only=lane=="fresh")
+     p.batch_publisher(state,now,max_items=4 if lane=="fresh" else 8,fresh_only=lane=="fresh")
     state=p.load(p.STATE,state)
     checkpoint()
     audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
@@ -133,6 +133,10 @@ def process(lane):
     receipt=checkpoint_after_receipt(state,queue,root,data_picks,now)
     p.save(p.STATE,state);p.save(qpath,queue)
     checkpoint()
+    if lane=="archive" and time.monotonic()-started<100:
+     scoring=module("scoring","score-candidates.py")
+     db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
+     checkpoint()
     if row and time.monotonic()-started<100:
      # Download dependencies only on audio work. The worker uses a private temporary path.
      dep=pathlib.Path(work)/"deps"
@@ -140,7 +144,7 @@ def process(lane):
      sys.path.insert(0,str(dep))
      try:
       row=state["episodes"][row["id"]]
-      done=p.transcribe(row);row["state"]="transcribed" if done else "partial"
+      done=p.transcribe(row,on_checkpoint=checkpoint);row["state"]="transcribed" if done else "partial"
       row.pop("retryAfter",None)
      except Exception as exc:
       row["state"]="failed";row["retryAfter"]=(now+dt.timedelta(minutes=30)).isoformat()
@@ -151,9 +155,6 @@ def process(lane):
      receipt=checkpoint_after_receipt(state,queue,root,db.rows("signal_published_picks","id,episodeGuid","id.asc"),now)
      p.save(p.STATE,state);p.save(qpath,queue)
      checkpoint()
-    if lane=="archive" and time.monotonic()-started<100:
-     scoring=module("scoring","score-candidates.py")
-     db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
     if lane=="fresh":
      health=module("health","podcast-health.py");health.p.FEEDS=p.FEEDS;health.p.REGISTERED=p.REGISTERED
      for status in health.health(state,queue,db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid","date":"eq."+now.astimezone(ZoneInfo("America/Detroit")).date().isoformat()}),now,root=root):

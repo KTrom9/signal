@@ -388,7 +388,7 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
  return count
 
-def transcribe(row):
+def transcribe(row,on_checkpoint=None):
  path=ROOT/(row["id"]+".json")
  old=load(path,{})
  published=publisher_transcript(row)
@@ -424,6 +424,7 @@ def transcribe(row):
    if done and len(text)<3: raise ValueError("Insufficient transcript")
    offset+=CHUNK
    save(path,{**row,"transcribedAt":nowiso(),"model":"faster-whisper small.en int8","status":"machine_transcript_unreviewed" if done else "machine_transcript_partial","complete":done,"nextOffset":offset,"segments":text})
+   if on_checkpoint:on_checkpoint()
    print("Saved private transcript",row["id"],"complete",done,"segments",len(text),flush=True)
    if done:return True
    if time.monotonic()+5*60>deadline:break
