@@ -30,6 +30,8 @@ def relevant_metadata(title,description):
 CHUNK=1080
 OVERLAP=10
 MAX_BYTES=110*1024*1024
+MAX_PUBLISHER_ATTEMPTS=5
+PUBLISHER_HOSTS={"omny.fm","omnycontent.com","amperwave.net","audacy.com","simplecast.com","buzzsprout.com","beehiiv.com","anchor.fm","spotify.com"}
 BACKFILL_DAYS=60
 
 def in_window(row,now):
@@ -51,6 +53,12 @@ def save(path,value):
  tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  tmp.replace(path)
 def nowiso(): return dt.datetime.now(UTC).isoformat()
+def record_stage(row,name,started_at,status,completed_at=None,duration_ms=None,**details):
+ stage={"startedAt":started_at,"status":status}
+ if completed_at:stage["completedAt"]=completed_at
+ if duration_ms is not None:stage["durationMs"]=duration_ms
+ stage.update({key:value for key,value in details.items() if value is not None})
+ row.setdefault("processingStages",{})[name]=stage
 def dedicated_picks_title(title):
  # Accept both publisher title orders, not season-long futures chatter.
  return bool(re.search(r"\b(?:NFL\s+)?Week\s+\d+\s+Picks\b|\bPicks\s+and\s+Preview\s+for\s+Week\s+\d+\b",title,re.I))
@@ -63,6 +71,47 @@ def short_pick_audio(item,title):
   duration=sum(int(v)*60**i for i,v in enumerate(reversed(parts)))
   return 0<duration<=1200
  except ValueError:return False
+
+def publisher_links(links):
+ out=[]
+ for link in links:
+  if not isinstance(link,dict) or not isinstance(link.get("url"),str):continue
+  host=(urllib.parse.urlparse(link["url"]).hostname or "").lower()
+  if link["url"].startswith("https://") and any(host==domain or host.endswith("."+domain) for domain in PUBLISHER_HOSTS):
+   out.append(link)
+ return out
+
+def publisher_fingerprint(links):
+ usable=publisher_links(links)
+ if not usable:return None
+ value=json.dumps(usable,sort_keys=True,separators=(",",":"))
+ return hashlib.sha256(value.encode()).hexdigest()
+
+def publisher_retry_due(row,now):
+ if not row.get("publisherBlocked"):
+  return not row.get("publisherRetryAfter") or row["publisherRetryAfter"]<=now.isoformat()
+ due=row.get("publisherReassessmentAfter")
+ return int(row.get("publisherReassessments",0))<1 and bool(due) and due<=now.isoformat()
+
+def configure_registered_episode(row,cfg,item):
+ links=publisher_links(row.get("transcriptLinks",[]))
+ relevant=relevant_metadata(row["title"],item.findtext("description") or "")
+ metadata_only=bool(cfg.get("metadata_only"))
+ fallback=row.get("audioUrl","").startswith("https://") and short_pick_audio(item,row["title"]) and relevant and not metadata_only
+ row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
+ row["eligible"]=bool(links) or fallback
+ row["publisherOnly"]=not fallback
+ row["transcriptFingerprint"]=publisher_fingerprint(links)
+ if links:
+  row.pop("retrievalBlocker",None)
+ elif metadata_only:
+  row["retrievalBlocker"]="Metadata-only source; no supported publisher transcript is available."
+ elif not relevant:
+  row["retrievalBlocker"]="Episode metadata does not identify relevant betting content."
+ elif row.get("audioUrl","").startswith("https://"):
+  row["retrievalBlocker"]="No supported publisher transcript; audio does not meet the bounded 20-minute explicit-picks fallback."
+ else:
+  row["retrievalBlocker"]="No supported publisher transcript or public audio URL."
 
 def feed_validators(headers,prior=None):
  validators=dict(prior or {})
@@ -115,12 +164,9 @@ def read_feed(source,url,now,validators=None):
   row=dict(transcriptLinks=links,id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority)
   if source in REGISTERED:
    cfg=REGISTERED[source]
-   relevant=relevant_metadata(title,item.findtext("description") or "")
-   row.update(registeredSource=True,sourcePlatform="Podcast",registeredHosts=cfg.get("personalities",[]),registeredSpeakerAliases=cfg.get("speaker_aliases",{}),metadataRelevant=relevant,metadataOnly=bool(cfg.get("metadata_only")))
+   row.update(registeredSource=True,sourcePlatform="Podcast",registeredHosts=cfg.get("personalities",[]),registeredSpeakerAliases=cfg.get("speaker_aliases",{}))
    # CPU is a bounded evidence-recovery fallback, not proof of individual attribution.
-   fallback=audio.startswith("https://") and short_pick_audio(item,title)
-   row["publisherOnly"]=not fallback
-   row["eligible"]=(bool(links) or fallback) and relevant and not row["metadataOnly"]
+   configure_registered_episode(row,cfg,item)
   rows.append(row)
  return rows,next_validators
 def feed_alternates():
@@ -176,29 +222,60 @@ def fresh_row(row,now):
 
 def discover(now=None,fresh_only=False):
  now=now or dt.datetime.now(UTC)
+ started_at=now.isoformat();started_clock=time.monotonic()
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
  alternates=feed_alternates()
  with ThreadPoolExecutor(max_workers=4) as pool:
   results=list(pool.map(lambda pair: discover_feed(pair[0],pair[1],now,alternates,state["sources"].get(pair[0],{}).get("validators",{})),FEEDS.items()))
+ completed_at=nowiso();duration_ms=int((time.monotonic()-started_clock)*1000)
+ new_episode_ids=[]
  for (source,url),(rows,used,errors,validators) in zip(FEEDS.items(),results):
   try:
    if not used:raise RuntimeError("All configured feeds unavailable: "+json.dumps(errors))
+   prior=state["sources"].get(source,{})
+   new_count=0
    if rows is None:
-    prior=state["sources"].get(source,{})
-    state["sources"][source]={**prior,"status":"ok","checkedAt":now.isoformat(),"discovered":0,"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors,"validators":validators,"unchanged":True}
+    source_state={**prior,"status":"ok","checkedAt":now.isoformat(),"discovered":0,"newEpisodeCount":0,"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors,"validators":validators,"unchanged":True}
+    record_stage(source_state,"feed_discovery",started_at,"not_modified",completed_at,duration_ms,feedHost=urllib.parse.urlparse(used).hostname)
+    state["sources"][source]=source_state
     continue
    for row in rows:
     prior=state["episodes"].get(row["id"],{})
-    state["episodes"][row["id"]]={**prior,**row}
-   state["sources"][source]={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows),"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors,"validators":validators,"unchanged":False}
+    if prior.get("transcriptFingerprint") and row.get("transcriptFingerprint")!=prior.get("transcriptFingerprint"):
+     prior={**prior,"publisherAttempts":0}
+     prior.pop("publisherReassessments",None)
+     prior.pop("publisherBlocked",None)
+     prior.pop("publisherRetryAfter",None)
+     prior.pop("publisherError",None)
+     prior.pop("publisherAttemptErrors",None)
+    if not prior:
+     new_count+=1
+     new_episode_ids.append(row["id"])
+    row_state={**prior,**row,"firstDiscoveredAt":prior.get("firstDiscoveredAt",now.isoformat())}
+    if not prior and row.get("publishedAt"):
+     published_at=dt.datetime.fromisoformat(row["publishedAt"])
+     if published_at.tzinfo is None:published_at=published_at.replace(tzinfo=UTC)
+     row_state["discoveryLagSeconds"]=max(0,int((now.astimezone(UTC)-published_at.astimezone(UTC)).total_seconds()))
+    if not prior or any(prior.get(key)!=row.get(key) for key in ("title","publishedAt","sourceUrl","audioUrl","transcriptLinks","eligible","metadataRelevant","metadataOnly","transcriptFingerprint")):
+     row_state["lastDiscoveredAt"]=now.isoformat()
+     record_stage(row_state,"feed_discovery",started_at,"indexed" if not prior else "refreshed",completed_at,duration_ms)
+    state["episodes"][row["id"]]=row_state
+   source_state={"status":"ok","checkedAt":now.isoformat(),"discovered":len(rows),"newEpisodeCount":new_count,"feedHost":urllib.parse.urlparse(used).hostname,"fallbackUsed":used!=url,"priorFailures":errors,"validators":validators,"unchanged":False}
+   record_stage(source_state,"feed_discovery",started_at,"completed",completed_at,duration_ms,episodeCount=len(rows),newEpisodeCount=new_count)
+   state["sources"][source]=source_state
   except Exception as err:
    prior=state["sources"].get(source,{})
-   state["sources"][source]={**prior,"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220],"validators":validators}
+   source_state={**prior,"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220],"validators":validators}
+   record_stage(source_state,"feed_discovery",started_at,"failed",completed_at,duration_ms,error=str(err)[:220])
+   state["sources"][source]=source_state
+ state["lastDiscoveryRun"]={"startedAt":started_at,"completedAt":completed_at,"durationMs":duration_ms,"newEpisodeIds":new_episode_ids}
  podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
  for row in podcast_rows:
   if complete(row): row["state"]="transcribed"
-  elif row.get("metadataOnly"): row["state"]="metadata_only"
-  elif row.get("metadataRelevant") is False: row["state"]="metadata_filtered"
+  elif row.get("publisherBlocked"): row["state"]="publisher_blocked"
+  elif row.get("metadataOnly") and not row.get("publisherTranscriptEligible"): row["state"]="metadata_only"
+  elif row.get("metadataRelevant") is False and not row.get("publisherTranscriptEligible"): row["state"]="metadata_filtered"
+  elif not row["eligible"] and row.get("audioUrl","").startswith("https://"): row["state"]="audio_deferred"
   elif not row["eligible"]: row["state"]="audio_unavailable"
   elif row.get("state")!="failed": row["state"]="partial" if (ROOT/(row["id"]+".json")).exists() else "queued"
  ready=[r for r in podcast_rows if r.get("eligible") and not complete(r) and (not r.get("publisherOnly") or not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat()) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
@@ -236,17 +313,25 @@ def published_segments(raw):
  return out
 
 def publisher_transcript(row):
+ errors=[]
  for link in row.get("transcriptLinks",[]):
   url=link.get("url","")
   host=urllib.parse.urlparse(url).hostname or ""
   # Only known publisher-controlled transcript hosts; arbitrary RSS URLs are not fetched.
-  if not any(host==d or host.endswith("."+d) for d in ("omny.fm","omnycontent.com","amperwave.net","audacy.com","simplecast.com","buzzsprout.com","beehiiv.com","anchor.fm","spotify.com")): continue
+  if not any(host==d or host.endswith("."+d) for d in PUBLISHER_HOSTS):
+   errors.append({"host":host,"reason":"Transcript host is not allowlisted"})
+   continue
   try:
    segments=published_segments(read_url(url,8*1024*1024))
-   if len(segments)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in segments): continue
+   if len(segments)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in segments):
+    errors.append({"host":host,"reason":"Transcript is not sufficiently timestamped or valid"})
+    continue
+   row["publisherAttemptErrors"]=errors
    return url,segments
   except Exception as err:
-   print("Published transcript unavailable:",type(err).__name__,flush=True)
+   errors.append({"host":host,"reason":type(err).__name__+": "+str(err)[:160]})
+ row["publisherAttemptErrors"]=errors
+ if errors:print("Published transcript unavailable:",json.dumps(errors),flush=True)
  return None
 
 def save_publisher(row,published):
@@ -257,7 +342,7 @@ def save_publisher(row,published):
 
 def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only=False):
  cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
- rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and r.get("transcriptLinks") and r.get("eligible",True) and not complete(r) and (not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat())]
+ rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and publisher_links(r.get("transcriptLinks",[])) and not complete(r) and publisher_retry_due(r,now)]
  fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
  rows.sort(key=lambda r:(0 if r["date"]>=fresh else 1 if r["date"]>=cutoff else 2,r.get("priority",0),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
  deadline=time.monotonic()+180
@@ -266,12 +351,38 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
   for i in range(0,min(max_items,len(rows)),4):
    if time.monotonic()>deadline:break
    group=rows[i:min(i+4,max_items)]
-   for row,result in zip(group,pool.map(fetch,group)):
+   attempt_started=nowiso();attempt_clock=time.monotonic()
+   for row in group:
+    if row.get("publisherBlocked"):
+     row["publisherReassessments"]=int(row.get("publisherReassessments",0))+1
+     row.pop("publisherBlocked",None)
+     row.pop("publisherReassessmentAfter",None)
+    record_stage(row,"publisher_transcript",attempt_started,"running",attempt=int(row.get("publisherAttempts",0))+1)
+   save(STATE,state)
+   results=list(pool.map(fetch,group))
+   completed_at=nowiso();duration_ms=int((time.monotonic()-attempt_clock)*1000)
+   for row,result in zip(group,results):
     if result:
-     save_publisher(row,result);row["state"]="transcribed";row.pop("publisherRetryAfter",None);row.pop("publisherError",None);row.pop("retryAfter",None);count+=1
+     save_publisher(row,result);row["state"]="transcribed";row["publisherAttempts"]=0;row.pop("publisherRetryAfter",None);row.pop("publisherBlocked",None);row.pop("publisherError",None);row.pop("retryAfter",None);count+=1
+     record_stage(row,"publisher_transcript",attempt_started,"completed",completed_at,duration_ms,transcriptId=row["id"])
     else:
-     row["publisherError"]="No accessible timestamped publisher transcript"+("; short audio fallback eligible" if not row.get("publisherOnly") else "; no bounded audio fallback")
-     row["publisherRetryAfter"]=(now+dt.timedelta(minutes=30 if fresh_row(row,now) else 360)).isoformat()
+     attempts=int(row.get("publisherAttempts",0))+1
+     row["publisherAttempts"]=attempts
+     row["publisherError"]="No accessible timestamped publisher transcript"
+     if row.get("publisherAttemptErrors"):row["publisherError"]+=": "+json.dumps(row["publisherAttemptErrors"])[:500]
+     if attempts>=MAX_PUBLISHER_ATTEMPTS:
+      row["publisherBlocked"]=True
+      row.pop("publisherRetryAfter",None)
+      status="blocked_retry_exhausted"
+     elif attempts==MAX_PUBLISHER_ATTEMPTS-1:
+      row["publisherBlocked"]=True
+      row["publisherReassessmentAfter"]=(now+dt.timedelta(hours=24)).isoformat()
+      row.pop("publisherRetryAfter",None)
+      status="reassessment_scheduled"
+     else:
+      row["publisherRetryAfter"]=(now+dt.timedelta(minutes=30 if fresh_row(row,now) else 360)).isoformat()
+      status="unavailable"
+     record_stage(row,"publisher_transcript",attempt_started,status,completed_at,duration_ms,error=row["publisherError"],attempt=attempts)
    save(STATE,state)
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
  return count
@@ -341,14 +452,20 @@ def main():
  state=load(STATE,{"episodes":{},"sources":{},"lastAttempt":{}})
  current=state["episodes"][row["id"]]
  if row.get("publisherOnly"):return
+ started_at=nowiso();started_clock=time.monotonic()
+ record_stage(current,"transcription",started_at,"running",method="audio_or_publisher")
+ save(STATE,state)
  try:
   done=transcribe(row)
   current["state"]="transcribed" if done else "partial"
   current.pop("retryAfter",None);current.pop("error",None)
+  transcript=load(ROOT/(row["id"]+".json"),{})
+  record_stage(current,"transcription",started_at,"completed" if done else "partial",nowiso(),int((time.monotonic()-started_clock)*1000),method="publisher" if transcript.get("model")=="publisher transcript" else "audio")
  except Exception as err:
   current["state"]="failed";current["error"]=str(err)[:220]
   current["failureAttempts"]=int(current.get("failureAttempts",0))+1
   current["retryAfter"]=(dt.datetime.now(UTC)+dt.timedelta(minutes=30 if fresh_row(row,dt.datetime.now(UTC)) else min(1440,30*2**min(current["failureAttempts"],5)))).isoformat()
+  record_stage(current,"transcription",started_at,"failed",nowiso(),int((time.monotonic()-started_clock)*1000),error=str(err)[:220])
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()

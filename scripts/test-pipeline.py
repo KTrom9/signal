@@ -259,6 +259,16 @@ class PipelineTests(unittest.TestCase):
   ep["title"]="Sunday Reactions"
   ep["segments"]=[{"start":10,"text":"I like the Lions minus three against Chicago."}]
   self.assertFalse([c for c in self.q.declarations(ep) if c.get("conversationalEvidence")])
+ def test_registered_podcasts_use_explicit_conversational_selections(self):
+  ep={"source":"Registered Podcast","registeredSource":True,"sourcePlatform":"Podcast","title":"NFL Picks","complete":True,"segments":[{"start":10,"text":"I like the Lions minus three against Chicago."}]}
+  rows=self.q.declarations(ep)
+  self.assertEqual([(x["alias"],x["line"]) for x in rows],[("Lions",-3)])
+  self.assertTrue(rows[0]["conversationalEvidence"])
+  ep["segments"]=[{"start":10,"text":"I like the Lions minus three if the quarterback plays."}]
+  self.assertFalse(self.q.declarations(ep))
+  ep["registeredSource"]=False
+  ep["segments"]=[{"start":10,"text":"I like the Lions minus three against Chicago."}]
+  self.assertFalse(self.q.declarations(ep))
  def test_conversational_original_quote_and_repeat(self):
   raw="I'm going to go against the, quote, professional money here and take the Broncos laying 2.5 against the Panthers."
   ep={"source":"The Daily Juice","title":"Sunday Best Bets","complete":True,"segments":[{"start":12,"text":raw}]}
@@ -366,6 +376,92 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(updated["sources"]["The Daily Juice"]["status"],"ok")
   self.assertTrue(updated["sources"]["The Daily Juice"]["unchanged"])
   self.assertEqual(updated["sources"]["The Daily Juice"]["discovered"],0)
+  self.assertEqual(updated["sources"]["The Daily Juice"]["processingStages"]["feed_discovery"]["status"],"not_modified")
+ def test_discovery_persists_first_seen_and_latest_check_timestamps(self):
+  import tempfile,json
+  first=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  row={"id":"episode","source":"The Daily Juice","date":"2026-12-16","publishedAt":"2026-12-16T17:55:00+00:00","eligible":False}
+  result=([row],"https://example.invalid/feed",[],{})
+  with tempfile.TemporaryDirectory() as tmp:
+   state_path=Path(tmp)/"inventory.json"
+   with patch.object(p,"STATE",state_path),patch.object(p,"FEEDS",{"The Daily Juice":"https://example.invalid/feed"}),patch.object(p,"feed_alternates",return_value={}),patch.object(p,"discover_feed",return_value=result):
+    p.discover(first)
+    p.discover(first+p.dt.timedelta(hours=1))
+   updated=json.loads(state_path.read_text())
+  episode=updated["episodes"]["episode"]
+  self.assertEqual(episode["firstDiscoveredAt"],first.isoformat())
+  self.assertEqual(episode["lastDiscoveredAt"],first.isoformat())
+  self.assertEqual(episode["discoveryLagSeconds"],300)
+  self.assertEqual(episode["processingStages"]["feed_discovery"]["status"],"indexed")
+  self.assertEqual(updated["sources"]["The Daily Juice"]["checkedAt"],(first+p.dt.timedelta(hours=1)).isoformat())
+  self.assertEqual(updated["sources"]["The Daily Juice"]["newEpisodeCount"],0)
+ def test_registered_metadata_only_feed_uses_official_transcript(self):
+  from unittest.mock import patch
+  now=p.dt.datetime(2026,12,16,18,tzinfo=p.UTC)
+  raw=b"""<rss><channel><item xmlns:podcast=\"https://podcastindex.org/namespace/1.0\"><title>Publisher conversation</title><link>https://example.invalid/episode</link><guid>stable-guid</guid><pubDate>Wed, 16 Dec 2026 17:00:00 GMT</pubDate><enclosure url=\"https://audio.example.invalid/episode.mp3\"/><podcast:transcript url=\"https://omny.fm/transcript\" type=\"text/vtt\"/></item></channel></rss>"""
+  class Response:
+   headers={}
+   def __enter__(self):return self
+   def __exit__(self,*args):return None
+   def geturl(self):return "https://example.invalid/feed"
+   def read(self,limit):return raw
+  with patch.dict(p.REGISTERED,{"Metadata Show":{"metadata_only":True,"personalities":["Verified Host"]}}),patch.object(p.urllib.request,"urlopen",return_value=Response()):
+   rows,_=p.read_feed("Metadata Show","https://example.invalid/feed",now)
+  self.assertEqual(len(rows),1)
+  row=rows[0]
+  self.assertTrue(row["eligible"]);self.assertTrue(row["publisherOnly"])
+  self.assertTrue(row["metadataOnly"]);self.assertTrue(row["publisherTranscriptEligible"])
+  self.assertNotIn("retrievalBlocker",row)
+ def test_publisher_retry_recovers_and_exhausts_with_one_reassessment(self):
+  import tempfile
+  from unittest.mock import patch
+  now=p.dt.datetime(2026,12,16,18,tzinfo=p.UTC)
+  row={"id":"episode","guid":"guid","source":"Metadata Show","date":"2026-12-16","publishedAt":now.isoformat(),"eligible":True,"publisherOnly":True,"publisherTranscriptEligible":True,"transcriptLinks":[{"url":"https://omny.fm/transcript"}]}
+  segments=[{"start":i*2,"end":i*2+1,"text":"Transcript sentence"} for i in range(3)]
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);state_path=root/"inventory.json";state={"episodes":{"episode":dict(row)}}
+   calls=[]
+   def fetch(_):
+    calls.append(1)
+    return None if len(calls)==1 else ("https://omny.fm/transcript",segments)
+   with patch.object(p,"ROOT",root),patch.object(p,"STATE",state_path):
+    p.batch_publisher(state,now,fetch,max_items=1)
+    failed=state["episodes"]["episode"]
+    self.assertEqual(failed["publisherAttempts"],1)
+    self.assertTrue(failed["publisherRetryAfter"])
+    p.batch_publisher(state,now+p.dt.timedelta(minutes=31),fetch,max_items=1)
+    self.assertTrue(p.complete(state["episodes"]["episode"]))
+    self.assertEqual(state["episodes"]["episode"]["publisherAttempts"],0)
+   self.assertEqual(len(calls),2)
+
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);state_path=root/"inventory.json";state={"episodes":{"episode":dict(row)}};calls=[]
+   def unavailable(_):calls.append(1);return None
+   with patch.object(p,"ROOT",root),patch.object(p,"STATE",state_path):
+    for attempt in range(4):
+     p.batch_publisher(state,now+p.dt.timedelta(minutes=31*attempt),unavailable,max_items=1)
+    blocked=state["episodes"]["episode"]
+    self.assertTrue(blocked["publisherBlocked"]);self.assertTrue(blocked["publisherReassessmentAfter"])
+    p.batch_publisher(state,now+p.dt.timedelta(days=2),unavailable,max_items=1)
+    self.assertEqual(blocked["publisherAttempts"],5)
+    self.assertEqual(blocked["publisherReassessments"],1)
+    p.batch_publisher(state,now+p.dt.timedelta(days=4),unavailable,max_items=1)
+   self.assertEqual(len(calls),5)
+ def test_publisher_transcript_does_not_require_audio_eligibility(self):
+  import tempfile
+  now=p.dt.datetime(2026,12,16,18,tzinfo=p.UTC)
+  row={"id":"episode","guid":"guid","source":"Bet The Board","date":"2026-12-16","publishedAt":now.isoformat(),"audioUrl":"","eligible":False,"publisherOnly":True,"publisherTranscriptEligible":True,"transcriptLinks":[{"url":"https://omny.fm/transcript"}]}
+  segments=[{"start":0,"end":1,"text":"Public publisher transcript"}]
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);state_path=root/"inventory.json";state={"episodes":{"episode":dict(row)}};calls=[]
+   def fetch(_):
+    calls.append(1)
+    return ("https://omny.fm/transcript",segments)
+   with patch.object(p,"ROOT",root),patch.object(p,"STATE",state_path):
+    saved=p.batch_publisher(state,now,fetch,max_items=1)
+    self.assertEqual(saved,1)
+    self.assertTrue(p.complete(state["episodes"]["episode"]))
+   self.assertEqual(len(calls),1)
  def test_named_pick_and_deferred_recommendations(self):
   ep={"source":"The Daily Juice","title":"Top 3 Bets for Today","complete":True,"segments":[
    {"start":1,"text":"Today's NHL matchup is the Sharks and Golden Knights."},
@@ -387,12 +483,22 @@ class PipelineTests(unittest.TestCase):
   terminal=dict(item,reviewAttempts=3)
   item.pop("retryAfter")
   self.q.retry_review(item,terminal,now,"still_pending")
-  self.assertEqual(item["recoveryStatus"],"temporarily_blocked")
-  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
-  item["date"]="2026-12-01";item.pop("retryAfter")
+  self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
+  self.assertNotIn("retryAfter",item)
+  self.assertEqual(self.q.iso(item["blockedReassessmentAfter"]),now+self.q.dt.timedelta(hours=24))
+  item["date"]="2026-12-01";item.pop("retryAfter",None)
   self.q.retry_review(item,terminal,now,"historical_limit")
   self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
   self.assertNotIn("retryAfter",item)
+ def test_exhausted_review_gets_one_bounded_reassessment(self):
+  now=self.q.iso("2026-12-16T18:00:00Z")
+  blocked={"candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v","evaluationComplete":True,"scheduleErrors":[{"error":"offline"}],"reviewAttempts":self.q.MAX_RETRIES,"recoveryStatus":"blocked_retry_exhausted","blockedReassessmentAfter":(now+self.q.dt.timedelta(hours=24)).isoformat(),"blockedReassessmentCount":0}
+  self.assertTrue(self.q.needs_review(blocked,"v",set(),now+self.q.dt.timedelta(hours=25)))
+  reassessed=dict(blocked,blockedReassessmentCount=1)
+  self.q.retry_review(reassessed,blocked,now+self.q.dt.timedelta(hours=25),"still_pending")
+  self.assertEqual(reassessed["recoveryStatus"],"blocked_retry_exhausted")
+  self.assertNotIn("blockedReassessmentAfter",reassessed)
+  self.assertFalse(self.q.needs_review(reassessed,"v",set(),now+self.q.dt.timedelta(days=3)))
  def test_reconcile_only_exact_source_date_url(self):
   ep={"source":"The Daily Juice","date":"2026-12-16","guid":"g","sourceUrl":"https://example.invalid/episode"}
   old={"source":ep["source"],"date":ep["date"],"sourceUrl":ep["sourceUrl"]}
@@ -497,6 +603,11 @@ class RegisteredPodcastTests(unittest.TestCase):
     q.main(root,t,queue)
     calls=json.loads((root/"data.json").read_text())["pendingPicks"]
     self.assertEqual(len(calls),1);self.assertIsNone(calls[0]["handicapper"]);self.assertEqual(calls[0]["line"],-8)
+    stages=json.loads(queue.read_text())["new-show"]["processingStages"]
+    self.assertEqual(stages["contextual_review"]["status"],"completed")
+    self.assertEqual(stages["selection_extraction"]["status"],"completed")
+    self.assertEqual(stages["independent_verification"]["status"],"completed")
+    self.assertEqual(stages["selection_publication"]["status"],"staged")
     q.main(root,t,queue)
     self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
  def test_attribution_requires_named_publisher_speaker(self):

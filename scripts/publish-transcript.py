@@ -1,6 +1,6 @@
 """Immediate conservative transcript publisher. No AI, odds requests or paid service.
 Verified subsets publish independently; unsupported and ambiguous language stays private."""
-import datetime as dt, hashlib, json, os, pathlib, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, hashlib, importlib.util, json, os, pathlib, re, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 ET=ZoneInfo("America/Detroit")
 UTC=dt.timezone.utc
@@ -308,6 +308,7 @@ def declarations(episode):
   found.extend(conversational_declarations(episode,rows))
   found.extend(named_pick_declarations(episode,rows))
  if episode.get("registeredSource") is True and episode.get("sourcePlatform")=="Podcast":
+  found.extend(conversational_declarations(episode,rows))
   found.extend(registered_podcast_declarations(episode,rows))
  found.extend(announced_list_declarations(episode))
  return found
@@ -367,7 +368,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=11
+RECOVERY_VERSION=12
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -386,7 +387,9 @@ def needs_review(prior,version,existing_ids,now,registered_podcast=False):
  if prior.get("unresolvedCandidates") and prior.get("contextRevision")!=CONTEXT_REVISION:return True
  if prior.get("attributionRevision")!=1 and any(c.get("reason")=="speaker_attribution_unverified" for c in prior.get("unresolvedCandidates",[])):return True
  due=prior.get("retryAfter")
- return bool(retryable(prior) and due and iso(due)<=now)
+ if retryable(prior) and due and iso(due)<=now:return True
+ reassessment=prior.get("blockedReassessmentAfter")
+ return bool(retryable(prior) and prior.get("recoveryStatus")=="blocked_retry_exhausted" and int(prior.get("blockedReassessmentCount",0))<1 and reassessment and iso(reassessment)<=now)
 
 def reconcile(old,ep,call=None):
  # Exact source and publication day, and either exact transcript identity or
@@ -466,11 +469,16 @@ def retry_review(item,prior,now,reason):
  item.update(reviewAttempts=attempts,lastReviewAttempt=now.isoformat(),retryReason=reason)
  fresh=item.get("date","")>=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
  minutes=30 if fresh else min(1440,30*2**min(attempts-1,6))
- if retryable(item) and (fresh or attempts<MAX_RETRIES):
+ if retryable(item) and attempts<MAX_RETRIES:
   item["retryAfter"]=(now+dt.timedelta(minutes=minutes)).isoformat()
   item["recoveryStatus"]="temporarily_blocked"
  elif retryable(item):
   item["recoveryStatus"]="blocked_retry_exhausted"
+  item.pop("retryAfter",None)
+  count=int(item.get("blockedReassessmentCount",prior.get("blockedReassessmentCount",0)))
+  item["blockedReassessmentCount"]=count
+  if count<1:item["blockedReassessmentAfter"]=(now+dt.timedelta(hours=24)).isoformat()
+  else:item.pop("blockedReassessmentAfter",None)
  else:
   item["recoveryStatus"]="classified"
 
@@ -846,6 +854,8 @@ def write_snapshot(root,data):
  path.write_text(html[:a]+payload+html[b:],encoding="utf-8")
 def main(root,transcript_root,queue_path):
  root=pathlib.Path(root);queue_path=pathlib.Path(queue_path);now=dt.datetime.now(UTC)
+ spec=importlib.util.spec_from_file_location("podcast_pipeline",pathlib.Path(__file__).with_name("transcribe-podcasts.py"))
+ p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
  data=json.loads((root/"data.json").read_text(encoding="utf-8"))
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
  changed=False;cache={};evaluated=0;new_count=0;candidate_count=0
@@ -888,14 +898,17 @@ def main(root,transcript_root,queue_path):
   if not needs_review(prior,version,existing_ids,now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"):
    prior["activeBackfill"]=True
    continue
+  extraction_started=time.monotonic()
   repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
   conversational=conversational_declarations(ep,list(sentences(ep.get("segments",[]))))
   weekend_card=weekend_card_declarations(ep)
   contest_card=contest_card_declarations(ep)
   boomer=boomer_declarations(ep)
   evaluated+=1
-  item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None}
+  item={"source":ep["source"],"date":ep["date"],"title":ep["title"],"transcriptId":path.stem,"transcriptVersion":version,"state":"full_review_required","autoPrepared":0,"reviewedAt":None,"processingStages":dict(prior.get("processingStages",{}))}
   item["candidateVersion"]=RECOVERY_VERSION
+  if prior.get("recoveryStatus")=="blocked_retry_exhausted" and int(prior.get("blockedReassessmentCount",0))<1:
+   item["blockedReassessmentCount"]=int(prior.get("blockedReassessmentCount",0))+1
   item["contextRevision"]=CONTEXT_REVISION
   item["attributionRevision"]=1
   if ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast":item["registeredPodcastRevision"]=2
@@ -904,6 +917,10 @@ def main(root,transcript_root,queue_path):
   item["expectedAnnouncedCount"]=expected
   item["deferredPublication"]=deferred_publication(ep)
   item["lastReviewAttempt"]=now.isoformat()
+  review_started=time.monotonic()
+  p.record_stage(item,"contextual_review",now.isoformat(),"running")
+  queue[guid]=item
+  queue_write(queue_path,queue)
   if repeated_card:item["repeatedCardRevision"]=1
   if conversational:item["conversationalRevision"]=1
   if weekend_card:item["weekendCardRevision"]=1
@@ -927,16 +944,29 @@ def main(root,transcript_root,queue_path):
   candidates=item["declarations"]
   item["explicitCandidates"]=len(candidates)
   candidate_count+=len(candidates)
+  extraction_completed=dt.datetime.now(UTC).isoformat()
+  p.record_stage(item,"selection_extraction",now.isoformat(),"completed",extraction_completed,int((time.monotonic()-extraction_started)*1000),candidateCount=len(candidates))
   if not candidates:
    item["evaluationComplete"]=True
    item["linkedSelectionCount"]=previous_count
    item["state"]="announced_card_reviewed" if item["deferredPublication"] else "full_review_required"
    item["reviewLeadDisposition"]="unresolved_no_explicit_supported_declaration"
    retry_review(item,prior,now,"source_deferred_or_no_explicit_public_declarations" if item["deferredPublication"] else "no_explicit_declarations")
+   completed_at=dt.datetime.now(UTC).isoformat()
+   p.record_stage(item,"independent_verification",extraction_completed,"skipped",completed_at,0,reason="no_explicit_candidates")
+   p.record_stage(item,"contextual_review",item["lastReviewAttempt"],"completed",completed_at,int((time.monotonic()-review_started)*1000),candidateCount=0)
+   p.record_stage(item,"selection_publication",item["lastReviewAttempt"],"skipped",completed_at,0,verifiedSelectionCount=0)
+   queue_write(queue_path,queue)
    continue
   if ep["source"]=="Kickoff with Boomer and Valenti" and not re.search(r"\b(?:picks|best bets|predictions)\b",ep.get("title",""),re.I):
    item["blocker"]="Dedicated picks episode required";item["evaluationComplete"]=True
-   retry_review(item,prior,now,"no_dedicated_picks_episode");continue
+   retry_review(item,prior,now,"no_dedicated_picks_episode")
+   completed_at=dt.datetime.now(UTC).isoformat()
+   p.record_stage(item,"independent_verification",extraction_completed,"skipped",completed_at,0,reason="no_dedicated_picks_episode")
+   p.record_stage(item,"contextual_review",item["lastReviewAttempt"],"completed",completed_at,int((time.monotonic()-review_started)*1000),statusReason="no_dedicated_picks_episode")
+   p.record_stage(item,"selection_publication",item["lastReviewAttempt"],"skipped",completed_at,0,verifiedSelectionCount=0)
+   queue_write(queue_path,queue)
+   continue
   # Search all relevant leagues, so an ambiguous team name never silently selects a sport.
   # NFL-specific episode titles constrain to NFL only when the title contains no other league.
   sports=list(LEAGUES)
@@ -953,6 +983,7 @@ def main(root,transcript_root,queue_path):
   preview=ep["source"]=="The Daily Juice" and bool(re.search(r"\b(?:Thanksgiving|Black Friday|preview)\b",title,re.I))
   pub=iso(ep["publishedAt"])
   events=[];failures=[];event_keys=set();coverage={}
+  verification_started=time.monotonic()
   for sport in sports:
    days=(4 if preview else 1) if ep["source"]=="The Daily Juice" else (1 if focused_list else 8)
    # A local evening event may be indexed under the following UTC date.
@@ -1135,7 +1166,12 @@ def main(root,transcript_root,queue_path):
   for call in calls:
    idx=call.pop("_candidateIndex")
    item.setdefault("candidateDispositions",[]).append(dict(candidates[idx],candidateIndex=idx,disposition="verified",selectionIds=[call["id"]]))
-  if merge(data,ep,calls,now):
+  verification_completed=dt.datetime.now(UTC).isoformat()
+  p.record_stage(item,"independent_verification",now.isoformat(),"completed" if item.get("evaluationComplete") else "partial",verification_completed,int((time.monotonic()-verification_started)*1000),verifiedSelectionCount=len(calls),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
+  publication_started=time.monotonic()
+  published=merge(data,ep,calls,now)
+  publication_duration=int((time.monotonic()-publication_started)*1000)
+  if published:
    changed=True;item["autoPrepared"]=len(calls);new_count+=len(calls)
    ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
    item["autoVerifiedIds"]=sorted(set(item["autoVerifiedIds"])|{c["id"] for c in calls if c["id"] in ids})
@@ -1160,6 +1196,10 @@ def main(root,transcript_root,queue_path):
    reason="source_deferred" if item["deferredPublication"] else "unresolved_evidence" if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("scheduleErrors") else "coverage_or_context_review_pending"
    retry_review(item,prior,now,reason)
   else:item["recoveryStatus"]="classified"
+  completed_at=dt.datetime.now(UTC).isoformat()
+  p.record_stage(item,"contextual_review",item["lastReviewAttempt"],"completed" if item.get("evaluationComplete") else "partial",completed_at,int((time.monotonic()-review_started)*1000),candidateCount=len(candidates),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
+  publication_status="staged" if published else "no_new_selection" if item["linkedSelectionCount"] else "no_verified_selection"
+  p.record_stage(item,"selection_publication",item["lastReviewAttempt"],publication_status,completed_at,publication_duration,verifiedSelectionCount=item["linkedSelectionCount"],snapshotChanged=published)
  classify_lead_windows(episodes,queue)
  reconciled=reconcile_reviewed(data,episodes,queue)
  if changed or reconciled:write_snapshot(root,data)

@@ -1,7 +1,7 @@
 """Bridge the existing extraction/settlement pipeline to normalized Signal tables.
 No provider calls. The service key is only available to the private CI runner.
 """
-import datetime as dt, hashlib, importlib.util, json, os, pathlib, sys
+import datetime as dt, hashlib, importlib.util, json, os, pathlib, sys, time
 import urllib.request, urllib.parse, urllib.error
 
 BASE=pathlib.Path(".signal-private")
@@ -34,6 +34,9 @@ def load(path,default):
  return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 def publisher():
  spec=importlib.util.spec_from_file_location("publisher",pathlib.Path(__file__).with_name("publish-transcript.py"))
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+def podcast_pipeline():
+ spec=importlib.util.spec_from_file_location("podcast_pipeline",pathlib.Path(__file__).with_name("transcribe-podcasts.py"))
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 def history_state(data):
  return {p["id"]:{"record":p,"result":str(p.get("result") or "pending").lower()} for p in data.get("history",[])+data.get("pendingPicks",[])}
@@ -114,7 +117,8 @@ def pick_payload(p,revision,now,episode_ids):
  "source_url":p.get("sourceUrl"),"schedule_url":p.get("scheduleUrl"),"reasoning":p.get("reason"),"supporting_quotation":p.get("supportingQuotation"),
  "evidence_status":p.get("evidenceStatus"),"verification_status":"explicit_transcript_schedule_match" if p.get("evidenceStatus")=="Explicit transcript declaration; independent schedule match" else "legacy_or_provisional",
  "publication_status":"published","source_revision":revision,"source_as_of":now,"provenance":p.get("provenance"),
- "transcript_id":p.get("transcriptId"),"transcript_version":p.get("transcriptVersion")}
+ "transcript_id":p.get("transcriptId"),"transcript_version":p.get("transcriptVersion"),
+ "first_published_at":p.get("firstPublishedAt") or now}
  # Existing attribution stays in the existing selection; new automatic declarations never infer a speaker.
  g={"selection_id":p["id"],"result":result,"score":p.get("score"),"opponent_score":p.get("opponentScore"),"observed":p.get("observed"),
  "settled_date":p.get("settledDate"),"verification_url":p.get("scoreUrl"),"actual_units":actual,"simulated_units":sim,
@@ -138,7 +142,7 @@ def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_
   unresolved=sum(len(review.get(k,[])) for k in ("unresolved","unresolvedCandidates","conflictingCandidates"))
   batch["processing"].append({"episode_id":eid,"transcript_status":ep.get("state"),"review_status":review.get("state"),"transcript_id":tid,"transcript_version":version,
    "private_ref":"signal-transcripts:.signal-private/transcripts/"+tid+".json" if tid else None,"unresolved_count":unresolved if review else None,
-   "inventory":{k:ep[k] for k in ("retryAfter","publisherRetryAfter","lastAttempt") if k in ep},"review":{k:review[k] for k in ("evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","deferredPublication") if k in review},"source_revision":revision,"audio_url":ep.get("audioUrl"),"eligible":ep.get("eligible"),"priority":str(ep.get("priority")) if ep.get("priority") is not None else None,
+   "inventory":{**{k:ep[k] for k in ("retryAfter","publisherRetryAfter","lastAttempt") if k in ep},"processingStages":ep.get("processingStages",{})},"review":{**{k:review[k] for k in ("evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","deferredPublication") if k in review},"processingStages":review.get("processingStages",{})},"source_revision":revision,"audio_url":ep.get("audioUrl"),"eligible":ep.get("eligible"),"priority":str(ep.get("priority")) if ep.get("priority") is not None else None,
    "last_attempt":review.get("lastReviewAttempt") or ep.get("lastAttempt"),"reviewed_at":review.get("reviewedAt")})
   for i,lead in enumerate(review.get("reviewLeads",[]),1):
    ck=f"lead:{i}"
@@ -160,19 +164,63 @@ def persist(root):
  root=pathlib.Path(root);data=load(root/"data.json",{});baseline=load(BASELINE,None)
  if baseline is None:raise RuntimeError("Missing database baseline")
  inventory=load(BASE/"inventory.json",{"episodes":{}});queue=load(BASE/"publication-review.json",{})
+ pipeline=podcast_pipeline()
+ started_at=dt.datetime.now(dt.timezone.utc).isoformat();started_clock=time.monotonic()
+ pipeline.record_stage(inventory,"database_persistence",started_at,"running")
+ pipeline.save(BASE/"inventory.json",inventory)
  known={x["episode_id"]:x.get("transcript_version") for x in rows("episode_processing","episode_id,transcript_version","episode_id.asc")}
  revision=os.environ.get("GITHUB_SHA","")
  if not revision:raise RuntimeError("Missing source revision")
  known_leads={(x["episode_id"],x["candidate_key"]):[x["start_index"],x["end_index"],x["start_seconds"],x["end_seconds"]] for x in rows("extraction_candidates","episode_id,candidate_key,start_index,end_index,start_seconds,end_seconds","episode_id.asc,candidate_key.asc")}
- batch=build_batch(data,baseline,inventory,queue,revision,dt.datetime.now(dt.timezone.utc).isoformat(),known,known_leads)
- receipt=get_json("rpc/signal_ingest_batch",payload={"batch":batch})
- if not isinstance(receipt,dict) or "inserted" not in receipt or "settled" not in receipt:raise RuntimeError("Invalid database receipt")
+ publication_time=dt.datetime.now(dt.timezone.utc).isoformat()
+ batch=build_batch(data,baseline,inventory,queue,revision,publication_time,known,known_leads)
+ try:
+  receipt=get_json("rpc/signal_ingest_batch",payload={"batch":batch})
+  if not isinstance(receipt,dict) or "inserted" not in receipt or "settled" not in receipt:raise RuntimeError("Invalid database receipt")
+ except RuntimeError as err:
+  completed_at=dt.datetime.now(dt.timezone.utc).isoformat();duration_ms=int((time.monotonic()-started_clock)*1000)
+  pipeline.record_stage(inventory,"database_persistence",started_at,"failed",completed_at,duration_ms,error=str(err)[:220])
+  inventory["lastDatabasePersistence"]={"startedAt":started_at,"completedAt":completed_at,"durationMs":duration_ms,"status":"failed","error":str(err)[:220]}
+  pipeline.save(BASE/"inventory.json",inventory)
+  raise
+ ingest_completed_at=dt.datetime.now(dt.timezone.utc).isoformat()
+ ingest_duration_ms=int((time.monotonic()-started_clock)*1000)
+ pipeline.record_stage(inventory,"database_persistence",started_at,"completed",ingest_completed_at,ingest_duration_ms)
+ linkage_started_at=dt.datetime.now(dt.timezone.utc).isoformat();linkage_clock=time.monotonic()
+ pipeline.record_stage(inventory,"episode_linkage",linkage_started_at,"running")
  reconciled=0
- for pid,eid,source,day in link_delta(data,baseline,inventory,queue):
-  result=get_json("selections",{"id":"eq."+pid,"episode_id":"is.null","source_id":"eq."+source,"selection_date":"eq."+day},{"episode_id":eid},method="PATCH")
-  if not isinstance(result,list):raise RuntimeError("Invalid episode linkage receipt")
-  reconciled+=len(result)
+ try:
+  for pid,eid,source,day in link_delta(data,baseline,inventory,queue):
+   result=get_json("selections",{"id":"eq."+pid,"episode_id":"is.null","source_id":"eq."+source,"selection_date":"eq."+day},{"episode_id":eid},method="PATCH")
+   if not isinstance(result,list):raise RuntimeError("Invalid episode linkage receipt")
+   reconciled+=len(result)
+ except RuntimeError as err:
+  completed_at=dt.datetime.now(dt.timezone.utc).isoformat();duration_ms=int((time.monotonic()-linkage_clock)*1000)
+  pipeline.record_stage(inventory,"episode_linkage",linkage_started_at,"failed",completed_at,duration_ms,error=str(err)[:220])
+  inventory["lastEpisodeLinkage"]={"startedAt":linkage_started_at,"completedAt":completed_at,"durationMs":duration_ms,"status":"failed","error":str(err)[:220]}
+  pipeline.save(BASE/"inventory.json",inventory)
+  raise
  receipt["reconciled"]=reconciled
+ completed_at=dt.datetime.now(dt.timezone.utc).isoformat();duration_ms=int((time.monotonic()-linkage_clock)*1000)
+ pipeline.record_stage(inventory,"episode_linkage",linkage_started_at,"completed",completed_at,duration_ms,reconciled=reconciled)
+ newly_published={p["id"]:p for p in batch["picks"] if p["id"] not in baseline["db"]}
+ published_ids=set(newly_published)
+ for record in data.get("history",[])+data.get("pendingPicks",[]):
+  if record.get("id") in published_ids and not record.get("firstPublishedAt"):
+   record["firstPublishedAt"]=publication_time
+ if published_ids:
+  publisher().write_snapshot(root,data)
+  for record in newly_published.values():
+   guid=record.get("episodeGuid")
+   if not guid:continue
+   review=queue.get(guid)
+   if not review:continue
+   prior_stage=review.get("processingStages",{}).get("selection_publication",{})
+   pipeline.record_stage(review,"selection_publication",prior_stage.get("startedAt",started_at),"published",completed_at,duration_ms,selectionId=record["id"],firstPublishedAt=publication_time)
+  pipeline.save(BASE/"publication-review.json",queue)
+ inventory["lastDatabasePersistence"]={"startedAt":started_at,"completedAt":ingest_completed_at,"durationMs":ingest_duration_ms,"status":"completed","receipt":receipt}
+ inventory["lastEpisodeLinkage"]={"startedAt":linkage_started_at,"completedAt":completed_at,"durationMs":duration_ms,"status":"completed","reconciled":reconciled}
+ pipeline.save(BASE/"inventory.json",inventory)
  print("Signal database ingestion:",json.dumps(receipt),"episodes indexed:",len(batch["episodes"]),"private candidate references:",len(batch["candidates"]))
 
 if __name__=="__main__":
