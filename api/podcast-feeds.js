@@ -1,7 +1,9 @@
 const feeds=[
  {source:'The Daily Juice',url:'https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/58472ddd-be56-4002-8937-b2d70144b8d5/cddd4ab4-85f4-4769-9ca3-b2d70144b8ef/podcast.rss'},
  {source:'Sharp or Square',url:'https://omny.fm/shows/sharp-or-square/playlists/podcast.rss'},
- {source:'Kickoff with Boomer and Valenti',url:'https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti'}
+ {source:'Kickoff with Boomer and Valenti',url:'https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti'},
+ {source:'Sports Gambling Podcast',url:'https://feeds.simplecast.com/MqvHchJZ'},
+ {source:'Big Bets On Campus',url:'https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/61403825-97cd-4547-b4f2-b3ec011d3f83/b96a4573-5dc1-4181-add2-b3ec011d3f8a/podcast.rss'}
 ];
 function clean(s){return String(s||'').replace(/^<!\[CDATA\[|\]\]>$/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&apos;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]*>/g,'').trim().slice(0,600)}
 function tag(xml,name){return clean(xml.match(new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+name+'>','i'))?.[1])}
