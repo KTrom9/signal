@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../lib/ui-icons.js';
+import '../lib/market-board.js';
+
+const board=globalThis.SignalMarketBoard;
+const pick={id:'a',sport:'NFL',team:'Buffalo Bills',opponent:'Chicago Bears',market:'spread',line:-3,handicapper:'Alex',selection:'Bills -3',startTime:'2026-12-20T01:20:00Z'};
+const quote={eventId:'e1',sport:'NFL',home:'Buffalo Bills',away:'Chicago Bears',start:pick.startTime,market:'spreads',team:'Buffalo Bills',line:-3,price:110,bookmaker:'draftkings'};
+
+test('groups aliases and duplicates, but not different games or leagues',()=>{
+ const groups=board.groupPicks({history:[{...pick,result:'Win'}],pendingPicks:[pick,{...pick,id:'b',team:'CHI',opponent:'BUF',handicapper:'Blair'},{...pick,id:'c',startTime:'2026-12-21T01:20:00Z'},{...pick,id:'d',sport:'NBA'}]});
+ assert.equal(groups.length,3);
+ assert.equal(groups.find(g=>g.sport==='NFL'&&g.day==='2026-12-19').picks.length,2);
+ assert.equal(groups.find(g=>g.sport==='NFL'&&g.day==='2026-12-19').picks[0].result,'Win');
+});
+test('prices stay event-specific and prefer the better line before odds',()=>{
+ const group=board.groupPicks({pendingPicks:[pick]})[0];
+ const rows=board.eventQuotes(group,[quote,{...quote,bookmaker:'fanduel',line:-2.5,price:-115},{...quote,eventId:'other',away:'Detroit Lions'}]);
+ assert.equal(rows.length,2);
+ assert.equal(board.selectQuote(rows,'spreads','BUF','NFL').line,-2.5);
+ assert.equal(board.selectQuote(rows,'h2h','BUF','NFL'),null);
+});
+test('scoreboard pairs each team with its actual spread and book',()=>{
+ const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}},opponent={...quote,team:'Chicago Bears',line:3,bookmaker:'fanduel'};
+ board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote,opponent],getSplits:()=>[],today:()=>'2026-12-19'}).render();
+ assert.match(element.innerHTML,/market-match-spread">-3<\/strong><small>DK/);
+ assert.match(element.innerHTML,/market-match-spread">\+3<\/strong><small>FD/);
+});
+test('arbitrage requires opposing outcomes, lines and books from the same event',()=>{
+ const other={...quote,team:'Chicago Bears',line:3,bookmaker:'fanduel'};
+ assert.ok(board.possibleArb([quote,other]));
+ for(const change of [{eventId:'e2'},{line:2.5},{bookmaker:'draftkings'},{team:'BUF'},{start:'2026-12-21T01:20:00Z'},{price:-150}])assert.equal(board.possibleArb([quote,{...other,...change}]),null);
+ assert.ok(board.possibleArb([{...quote,market:'totals',team:'over',line:44.5},{...other,market:'totals',team:'under',line:44.5}]));
+ assert.equal(board.possibleArb([{...quote,market:'totals',team:'over',line:44.5},{...other,market:'totals',team:'under',line:45.5}]),null);
+});
+test('consensus counts named people once and excludes conflicting sides',()=>{
+ const group=board.groupPicks({pendingPicks:[pick,{...pick,id:'b'},{...pick,id:'c',team:'CHI',opponent:'BUF',handicapper:'Blair'},{...pick,id:'d',handicapper:'Casey'},{...pick,id:'e',team:'CHI',opponent:'BUF',handicapper:'Casey'}]})[0];
+ const result=board.consensus(group);
+ assert.equal(result.total,2);
+ assert.deepEqual(result.sides.map(x=>x[1]),[1,1]);
+});
+test('filters and expanded state survive refresh, with clear unavailable prices',()=>{
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ const data={pendingPicks:[pick]};
+ const ui=board.mount({element,getData:()=>data,getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>[],today:()=>'2026-12-19'});
+ ui.render();
+ assert.match(element.innerHTML,/Buffalo/);
+ assert.match(element.innerHTML,/Odds unavailable/);
+ const key=board.groupPicks(data)[0].key;
+ element.click({target:{closest:()=>({dataset:{marketGame:key}})}});
+ assert.match(element.innerHTML,/Bills -3/);
+ ui.render();assert.match(element.innerHTML,/Bills -3/);
+ element.click({target:{closest:()=>({dataset:{marketDay:'2026-12-20'}})}});
+ assert.match(element.innerHTML,/No tracked games/);
+});
+test('board limits sports and dates to the requested rolling three-day window',()=>{
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ const data={pendingPicks:[pick,{...pick,id:'mlb',sport:'MLB'},{...pick,id:'old',startTime:'2026-12-19T01:20:00Z'},{...pick,id:'late',startTime:'2026-12-23T01:20:00Z'}]};
+ board.mount({element,getData:()=>data,getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>[],today:()=>'2026-12-19'}).render();
+ assert.match(element.innerHTML,/Today/);assert.match(element.innerHTML,/Tomorrow/);
+ assert.doesNotMatch(element.innerHTML,/Yesterday|MLB|Dec 22/);
+ assert.match(element.innerHTML,/Data provided by SharpAPI/);
+ for(const league of ['nfl','nba','nhl'])assert.match(element.innerHTML,new RegExp('teamlogos/leagues/500(?:-dark)?/'+league+'\\.png'));
+ assert.equal((element.innerHTML.match(/ncaa-logo-1\.svg/g)||[]).length,2);
+ assert.match(element.innerHTML,/data-market-sport="NCAAF"/);assert.match(element.innerHTML,/data-market-sport="NCAAB"/);
+});
+test('featured games merge with matching picks without duplicating matchups',()=>{
+ const games=[{sport:'NFL',home:'Chicago Bears',away:'Buffalo Bills',start:pick.startTime,homeColor:'#0b162a',awayColor:'#00338d'},{sport:'NBA',home:'Boston Celtics',away:'Los Angeles Lakers',start:pick.startTime}];
+ const groups=board.groupGames({pendingPicks:[pick]},games);
+ assert.equal(groups.length,2);assert.equal(groups.find(g=>g.sport==='NFL').picks.length,1);assert.equal(groups.find(g=>g.sport==='NBA').picks.length,0);
+ const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>games,getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>[],today:()=>'2026-12-19'}).render();
+ assert.match(element.innerHTML,/offset="0%" stop-color="#00338d"/);assert.match(element.innerHTML,/offset="50%" stop-color="#11151a"/);assert.match(element.innerHTML,/offset="100%" stop-color="#0b162a"/);
+ assert.equal((element.innerHTML.match(/<linearGradient id="market-team-gradient-\d+"/g)||[]).length,2);
+ assert.match(element.innerHTML,/MARKET<br>MOVEMENT/);assert.match(element.innerHTML,/Movement history unavailable/);
+});
+test('matchups graph only real linked spread, total, and moneyline observations',()=>{
+ const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start));
+ const gamePick={...pick,startTime:start};
+ const quotes=[
+  {...quote,start,eventId:'e1',market:'spreads',team:'Buffalo Bills',line:-3,price:-110},
+  {...quote,start,eventId:'e1',market:'totals',team:'over',line:45.5,price:-110},
+  {...quote,start,eventId:'e1',market:'h2h',team:'Buffalo Bills',line:null,price:-115}
+ ];
+ const points=(line,firstPrice,secondPrice)=>[
+  {observedAt:new Date(now-120000).toISOString(),line,price:firstPrice},
+  {observedAt:new Date(now-60000).toISOString(),line:line===null?null:line+0.5,price:secondPrice}
+ ];
+ const observations=[
+  {eventId:'e1',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:points(-2.5,-110,-105)},
+  {eventId:'e1',bookmaker:'draftkings',market:'totals',team:'over',start,points:points(44.5,-110,-115)},
+  {eventId:'e1',bookmaker:'draftkings',market:'h2h',team:'Buffalo Bills',start,points:points(null,-110,-120)},
+  {eventId:'other',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:points(-4,-110,-115)}
+ ];
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>quotes,getObservations:()=>observations,getSplits:()=>[],today:()=>day}).render();
+ assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,3);
+ const key=board.groupPicks({pendingPicks:[gamePick]})[0].key;
+ element.click({target:{closest:()=>({dataset:{marketGame:key}})}});
+ assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,3);
+ assert.match(element.innerHTML,/Spread · Buffalo Bills/);
+ assert.match(element.innerHTML,/Total · Over/);
+ assert.match(element.innerHTML,/Moneyline · DK/);
+ assert.match(element.innerHTML,/gaps unestimated/);
+ const spreadSvg=element.innerHTML.match(/<svg viewBox="0 0 360 142"[\s\S]*?<\/svg>/)[0];
+ assert.match(spreadSvg,/viewBox="0 0 360 142"/);
+ assert.match(spreadSvg,/y1="24" x2="342" y2="24"/);
+ assert.match(spreadSvg,/<text x="36" y="27" text-anchor="end">-1\.9<\/text>/);
+ assert.match(spreadSvg,/<text x="36" y="107" text-anchor="end">-2\.6<\/text>/);
+ assert.match(spreadSvg,/<path d="M42\.0 94\.8 L318\.0 33\.2"/);
+});
+test('movement does not draw from a single timestamp or an unlinked event',()=>{
+ const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start)),gamePick={...pick,startTime:start};
+ const observation={eventId:'e1',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:[{observedAt:new Date(now-60000).toISOString(),line:-3,price:-110},{observedAt:new Date(now-30000).toISOString(),line:-2.5,price:-110}]};
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[],getObservations:()=>[{...observation,points:observation.points.slice(0,1)}],getSplits:()=>[],today:()=>day}).render();
+ element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
+ assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/Movement history unavailable/);
+ element.innerHTML='';
+ board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[],getObservations:()=>[observation],getSplits:()=>[],today:()=>day}).render();
+ element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
+ assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/Movement history unavailable/);
+});
+test('separate event IDs never share a movement series',()=>{
+ const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start)),gamePick={...pick,startTime:start};
+ const eventQuote=eventId=>({...quote,eventId,start,market:'spreads',team:'Buffalo Bills',line:-3,price:-110});
+ const points=(a,b,line)=>[{observedAt:new Date(now-a).toISOString(),line,price:-110},{observedAt:new Date(now-b).toISOString(),line:line+0.5,price:-110}];
+ const observations=[
+  {eventId:'e1',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:points(240000,180000,-2.5)},
+  {eventId:'e2',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:points(120000,60000,-3)}
+ ];
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[eventQuote('e1'),eventQuote('e2')],getObservations:()=>observations,getSplits:()=>[],today:()=>day}).render();
+ element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
+ const charts=element.innerHTML.match(/class="market-movement-series"/g)||[];
+ assert.equal(charts.length,2);
+ const chartSvgs=element.innerHTML.match(/<svg viewBox="0 0 360 142"[\s\S]*?<\/svg>/g)||[];
+ assert.equal(chartSvgs.length,2);
+ assert.ok(chartSvgs.every(svg=>/<path d="M[^"]+ L/.test(svg)));
+});

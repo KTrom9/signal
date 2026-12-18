@@ -5,6 +5,16 @@ test('league-scoped identity, no ambiguous cross-league or combined matchup gues
  assert.equal(ui.team('NFL','LA'),null);assert.equal(ui.team('NFL','MIN–NE'),null);assert.equal(ui.team('NBA','Los Angeles'),null);assert.equal(ui.team('NCAAF','Miami'),null);
  assert.match(ui.teamBadge('NFL','BUF'),/signal-identity-fallback/);assert.doesNotMatch(ui.avatar('Unknown','UN'),/<img/);
 });
+test('league logos are shared across sport filters with a readable fallback',()=>{
+ const ui=globalThis.SignalUIIcons;
+ for(const name of ['NFL','NBA','NHL','MLB','NCAAF','NCAAB']){
+  const logo=ui.league(name);
+  assert.match(logo,/class="signal-league-icon" aria-hidden="true"/);
+  assert.match(logo,/class="signal-identity-fallback"/);
+  assert.match(logo,/<img class="signal-identity-image"/);
+ }
+ assert.equal(ui.league('unknown'),'');
+});
 test('use only channel artwork with HTTPS and retain a real thumbnail fallback',()=>{
  const channel='<rss><channel><itunes:image href="https://example.com/show.jpg?a=1&amp;b=2"/><item id="1"><itunes:image href="https://example.com/episode.jpg"/><title>Latest</title><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>';
  assert.equal(feedArtwork(channel),'https://example.com/show.jpg?a=1&b=2');assert.equal(latestItem(channel).title,'Latest');assert.equal(feedArtwork('<channel><image><url>https://example.com/fallback.png</url></image></channel>'),'https://example.com/fallback.png');
@@ -28,6 +38,12 @@ test('personality portraits fall back to their show artwork and then initials on
  const img={matches:()=>true,dataset:{fallbackSrc:'https://example.com/show.jpg'},src:'portrait',hidden:false};
  handlers.error({target:img});assert.equal(img.src,'https://example.com/show.jpg');assert.equal(img.hidden,false);
  handlers.error({target:img});assert.equal(img.hidden,true);
+});
+test('pick explanations remain available without crowding the card',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),code=html.slice(html.indexOf('function whyDetails('),html.indexOf('function pickCard('));
+ const why=new Function('e',code+';return whyDetails;')(s=>String(s).replace(/</g,'&lt;'));
+ assert.equal(why('',"reference-quote"),'');
+ assert.match(why('A < B',"reference-quote"),/<details class="signal-pick-why"><summary>Why this pick<\/summary><div class="reference-quote">A &lt; B<\/div><\/details>/);
 });
 class Element{
  constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.dataset={};this.style={setProperty:(k,v)=>{this.style[k]=v}};this.listeners={};this.textContent='';this.innerHTML=''}
@@ -60,7 +76,7 @@ test('date scrubber keeps a selected recorded date across refresh and exposes ex
 });
 
 test("Market splits require exact published pick or event linkage and valid percentages",()=>{
- const source=readFileSync(new URL("../index.html",import.meta.url),"utf8"),code=source.slice(source.indexOf("function signalMatchedSplits"),source.indexOf("function market(pick="));
+ const source=readFileSync(new URL("../index.html",import.meta.url),"utf8"),code=source.slice(source.indexOf("function signalMatchedSplits"),source.indexOf("let quotes=[]"));
  const match=new Function(code+";return signalMatchedSplits;")(),p={id:"pick-1",eventId:"event-1"};
  const rows=[{pickId:"pick-1",eventId:"event-1",market:"Spread",selection:"BUF",tickets:40,handle:60},{eventId:"event-1",market:"Total",selection:"Over",tickets:50,handle:50},{pickId:"pick-1",eventId:"unrelated",market:"Spread",selection:"BUF",tickets:45,handle:40},{eventId:"unrelated",market:"Spread",selection:"BUF",tickets:40,handle:60},{eventId:"event-1",market:"Spread",selection:"BUF",tickets:110,handle:60},{game:"Buffalo Bills @ Chicago Bears",market:"Spread",selection:"BUF",tickets:40,handle:60}];
  const data={dataSource:"supabase",marketSplitsSource:"database",splits:rows};
@@ -90,6 +106,51 @@ test("Source cards retain an attributed miniature trend, expand evidence on dema
   assert.match(root.innerHTML,/data-follow-id="person:test"/);assert.match(root.innerHTML,/data-follow-id="person:second"/);
 
  }finally{globalThis.SignalUIIcons.setFeedArt([]);Object.assign(globalThis,original)}
+});
+
+test("Signals ranks verified performers above unranked cards and period controls refresh the leaderboard",()=>{
+ const nodes=new Map(),get=id=>{if(!nodes.has(id)){const el=new Element("div");el.value="all";el.querySelectorAll=()=>[];nodes.set(id,el)}return nodes.get(id)};
+ const original={document:globalThis.document,window:globalThis.window,SignalSourcePreferences:globalThis.SignalSourcePreferences,SignalProfiles:globalThis.SignalProfiles,mountSignalSources:globalThis.mountSignalSources};
+ const people=["First Host","Second Host","Third Host","Unranked Host"].map((name,index)=>({id:"person:"+index,name,kind:"person",feed:"Show",detail:"Show",sports:["NFL"],platforms:["Podcast"],mark:name.slice(0,1),active:true}));
+ let requestedPeriod,visible=people,opened;
+ globalThis.document={getElementById:get,querySelectorAll:()=>[],addEventListener(){}};
+ globalThis.window={localStorage:{getItem(){return null},setItem(){}},addEventListener(){}};
+ globalThis.SignalSourcePreferences={read:()=>({followed:[]}),cards:()=>people,enabled:()=>true,filter:()=>visible};
+ globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend:null,scope:"none"}),leaderboard:(_data,_grade,period)=>{requestedPeriod=period;return [{id:"person:1",name:"Second Host",feed:"Show",entries:5,w:4,l:1,p:0,rate:80,net:2.64},{id:"person:0",name:"First Host",feed:"Show",entries:4,w:3,l:1,p:0,rate:75,net:1.73},{id:"person:2",name:"Third Host",feed:"Show",entries:3,w:2,l:1,p:0,rate:66.7,net:.82}].map(p=>({...p,trend:{from:period==="7"?"2026-12-11":"2026-11-18",to:"2026-12-17",points:[{date:period==="7"?"2026-12-11":"2026-11-18",net:0},{date:"2026-12-17",net:p.net}]}}))}};
+ try{
+  globalThis.SignalUIIcons.setFeedArt([{source:"Show",status:"ok",artwork:"https://example.com/show.jpg"}]);
+  new Function(readFileSync(new URL("../lib/sources-ui.js",import.meta.url),"utf8"))();
+  const ui=globalThis.mountSignalSources(()=>{},id=>{opened=id},()=> "Win");
+  ui.render({history:[]},{feeds:[]},()=>({n:0,w:0,l:0,p:0,u:0}),()=> "0–0");
+  const html=get("sourceLeaderboard").innerHTML,sourceHtml=get("sourcelist").innerHTML;
+  assert.match(html,/Top performers/);assert.match(html,/5 verified graded picks/);assert.match(html,/data-leader-profile="person:1" aria-label="View profile for Second Host"/);
+  assert.ok(html.indexOf("signal-leader-place-1")<html.indexOf("signal-leader-place-2"));assert.ok(html.indexOf("signal-leader-place-2")<html.indexOf("signal-leader-place-3"));assert.equal((html.match(/src="https:\/\/example.com\/show.jpg"/g)||[]).length,3);
+  assert.equal((html.match(/class="signal-leader-line"/g)||[]).length,3);assert.match(html,/Second Host, cumulative simulated units from 2026-11-18 to 2026-12-17, ending \+2\.64u/);
+  assert.match(html,/points="4\.0,36\.0 116\.0,6\.0"/);
+  assert.ok(sourceHtml.indexOf("Second Host")<sourceHtml.indexOf("First Host"));assert.ok(sourceHtml.indexOf("First Host")<sourceHtml.indexOf("Third Host"));assert.ok(sourceHtml.indexOf("Third Host")<sourceHtml.indexOf("Unranked Host"));
+  get("sourceLeaderboard").listeners.click({target:{closest:selector=>selector==="[data-leader-profile]"?{dataset:{leaderProfile:"person:1"}}:null}});assert.equal(opened,"person:1");
+  get("sourceLeaderboard").listeners.click({target:{closest:selector=>selector==="[data-leader-period]"?{dataset:{leaderPeriod:"7"}}:null}});
+  assert.equal(requestedPeriod,"7");assert.match(get("sourceLeaderboard").innerHTML,/2026-12-11 to 2026-12-17/);
+  visible=people.slice(0,2);get("sourceSearch").listeners.input();
+  const two=get("sourceLeaderboard").innerHTML;
+  assert.ok(two.indexOf("signal-leader-place-1")<two.indexOf("signal-leader-place-2"));assert.ok(two.indexOf("signal-leader-place-2")<two.indexOf("signal-leader-place-3"));
+  assert.match(two,/data-leader-profile="person:1"/);assert.match(two,/data-leader-profile="person:0"/);assert.match(two,/aria-label="3rd place empty"/);assert.equal((two.match(/class="signal-leader-line"/g)||[]).length,2);assert.match(get("sourcelist").innerHTML,/Rank #1/);
+  visible=[people[1]];get("sourceSearch").listeners.input();
+  const one=get("sourceLeaderboard").innerHTML;
+  assert.match(one,/aria-label="2nd place empty"/);assert.match(one,/data-leader-profile="person:1"/);assert.match(one,/aria-label="3rd place empty"/);assert.equal((one.match(/class="signal-leader-line"/g)||[]).length,1);
+  visible=[];get("sourceSearch").listeners.input();assert.match(get("sourceLeaderboard").innerHTML,/No individually attributed, verified graded picks/);assert.doesNotMatch(get("sourceLeaderboard").innerHTML,/signal-leader-card/);
+  visible=people;globalThis.SignalProfiles.leaderboard=()=>[];
+  globalThis.SignalProfiles.showLeaderboard=()=>[{id:"Show",name:"Show",feed:"Show",entries:5,w:4,l:1,p:0,rate:80,net:2.64,trend:{from:"2026-12-11",to:"2026-12-17",points:[{date:"2026-12-11",net:0},{date:"2026-12-17",net:2.64}]}}];
+  get("sourceSearch").listeners.input();const showHtml=get("sourceLeaderboard").innerHTML;
+  assert.match(showHtml,/Top shows/);assert.match(showHtml,/5 show-level graded picks/);assert.match(showHtml,/Show-level results/);assert.doesNotMatch(showHtml,/data-leader-profile/);
+ }finally{globalThis.SignalUIIcons.setFeedArt([]);Object.assign(globalThis,original)}
+});
+
+test("performers use compact rows on mobile",()=>{
+ const css=readFileSync(new URL("../lib/sources.css",import.meta.url),"utf8");
+ assert.match(css,/\.signal-leaderboard-grid\{grid-template-columns:1fr;gap:6px/);
+ assert.match(css,/grid-template-areas:"rank person profile" "\. metrics trend"/);
+ assert.match(css,/\.signal-leader-avatar\{display:grid;place-items:center/);
 });
 
 test('all performance line variants use a non-scaling luminous stroke without changing recorded values',()=>{
