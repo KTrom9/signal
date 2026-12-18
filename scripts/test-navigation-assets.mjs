@@ -4,6 +4,14 @@ import {readFileSync} from 'node:fs';
 import '../lib/menu-tray.js';
 import '../lib/ui-icons.js';
 import teamAssets from '../api/team-assets.js';
+test('database personality artwork overrides local portraits and falls back to show covers',()=>{
+ const ui=globalThis.SignalUIIcons;
+ ui.setIdentityArtwork([{identity_kind:'person',identity_name:'Drew Dinsick',image_kind:'portrait',image_url:'https://example.org/drew.jpg'},{identity_kind:'show',identity_name:'Deep Dive',image_kind:'cover',image_url:'https://example.org/show.jpg'},{identity_kind:'person',identity_name:'Andy Molitor',image_kind:'portrait',image_url:'javascript:alert(1)'}]);
+ assert.match(ui.avatar('Drew Dinsick','DD','source-avatar','Deep Dive'),/src="https:\/\/example.org\/drew.jpg".*data-fallback-src="https:\/\/example.org\/show.jpg"/);
+ assert.match(ui.avatar('Andy Molitor','AM','source-avatar','Deep Dive'),/src="https:\/\/example.org\/show.jpg"/);
+ assert.doesNotMatch(ui.avatar('Andy Molitor','AM','source-avatar','Deep Dive'),/javascript:/);
+ ui.setIdentityArtwork([]);
+});
 test('touch tray accepts deliberate edge-open and left-close gestures, not vertical scroll or controls',()=>{
  const swipe=globalThis.SignalMenuTray.swipeIntent,opts={width:390,mobile:true};
  const start={x:18,y:300,time:100,excluded:false};
