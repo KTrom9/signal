@@ -1,4 +1,4 @@
-import importlib.util, pathlib, tempfile, unittest, datetime as dt, json
+import importlib.util, pathlib, tempfile, unittest, datetime as dt, json, io, email.utils
 spec=importlib.util.spec_from_file_location("worker",pathlib.Path(__file__).with_name("signal-worker.py"))
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 class WorkerTests(unittest.TestCase):
@@ -22,4 +22,10 @@ class WorkerTests(unittest.TestCase):
  def test_true_no_supported_picks(self):
   ep={"id":"a","guid":"g"}
   self.assertTrue(worker.finish_episode(ep,{"evaluationComplete":True,"reviewLeadCount":0,"explicitCandidates":0},[],dt.datetime.now(dt.timezone.utc)))
+ def test_large_feed_streams_only_recent_items(self):
+  p=worker.module("podcast","transcribe-podcasts.py")
+  days=[dt.datetime(2026,12,18,tzinfo=dt.timezone.utc),dt.datetime(2026,12,17,tzinfo=dt.timezone.utc)]+[dt.datetime(2026,9,1,tzinfo=dt.timezone.utc)]*15
+  body="<rss><channel>"+"".join("<item><title>"+str(i)+"</title><pubDate>"+email.utils.format_datetime(t)+"</pubDate></item>" for i,t in enumerate(days))+"</channel></rss>"
+  rows=p.recent_simplecast_items(io.BytesIO(body.encode()),"2026-10-20")
+  self.assertEqual([row.findtext("title") for row in rows],["0","1"])
 if __name__=="__main__":unittest.main()

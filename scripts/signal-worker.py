@@ -89,8 +89,8 @@ def process(lane):
     p.configure_registered()
     enabled={x["id"] for x in db.get_json("sources",{"select":"id","enabled":"eq.true"})}
     if "Sports Gambling Podcast" in enabled:
-     p.FEEDS["Sports Gambling Podcast"]="https://feeds.simplecast.com/MqvHchJZ"
-     p.REGISTERED["Sports Gambling Podcast"]={}
+     p.FEEDS.setdefault("Sports Gambling Podcast","https://feeds.simplecast.com/MqvHchJZ")
+     p.REGISTERED.setdefault("Sports Gambling Podcast",{"personalities":["Sean Green","Ryan Kramer"]})
     p.FEEDS={k:v for k,v in p.FEEDS.items() if k in enabled}
     if lane=="archive":
      # Refresh the historical feed inventory so an episode moving out of

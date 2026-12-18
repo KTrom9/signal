@@ -120,6 +120,25 @@ def feed_validators(headers,prior=None):
   if value:validators[key]=value
  return validators
 
+def recent_simplecast_items(stream,floor):
+ # This verified newest-first publisher feed is larger than 32 MB.
+ # Stop after ten consecutive older items instead of downloading years
+ # of unrelated episodes. Keep only the requested historical window.
+ items=[];older=0
+ for _,item in ET.iterparse(stream,events=("end",)):
+  if item.tag!="item":continue
+  try:
+   published=email.utils.parsedate_to_datetime(item.findtext("pubDate"))
+   if published.tzinfo is None:published=published.replace(tzinfo=UTC)
+   day=published.astimezone(ET_ZONE).date().isoformat()
+  except (ValueError,TypeError):item.clear();continue
+  if day<floor:
+   older+=1;item.clear()
+   if older>=10:break
+  else:
+   older=0;items.append(item)
+ return items
+
 def read_feed(source,url,now,validators=None):
  if urllib.parse.urlparse(url).scheme!="https":raise ValueError("HTTPS required")
  validators=validators if isinstance(validators,dict) else {}
@@ -127,20 +146,23 @@ def read_feed(source,url,now,validators=None):
  if isinstance(validators.get("etag"),str) and len(validators["etag"])<=1024 and "\r" not in validators["etag"] and "\n" not in validators["etag"]:headers["If-None-Match"]=validators["etag"]
  if isinstance(validators.get("lastModified"),str) and len(validators["lastModified"])<=1024 and "\r" not in validators["lastModified"] and "\n" not in validators["lastModified"]:headers["If-Modified-Since"]=validators["lastModified"]
  req=urllib.request.Request(url,headers=headers)
+ floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
  try:
   with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:
    if urllib.parse.urlparse(res.geturl()).scheme!="https":raise ValueError("Insecure redirect")
-   data=res.read(12*1024*1024+1)
-   if len(data)>12*1024*1024:raise ValueError("Response exceeds bounded size")
+   if source=="Sports Gambling Podcast":
+    items=recent_simplecast_items(res,floor)
+   else:
+    data=res.read(12*1024*1024+1)
+    if len(data)>12*1024*1024:raise ValueError("Response exceeds bounded size")
+    items=ET.fromstring(data).findall("./channel/item")
    next_validators=feed_validators(res.headers)
  except urllib.error.HTTPError as err:
   if err.code!=304:raise
   try:return None,feed_validators(err.headers,validators)
   finally:err.close()
- root=ET.fromstring(data)
  rows=[]
- floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
- for item in root.findall("./channel/item"):
+ for item in items:
   title=(item.findtext("title") or "").strip()
   try:
    published=email.utils.parsedate_to_datetime(item.findtext("pubDate"))

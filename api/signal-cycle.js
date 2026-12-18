@@ -27,7 +27,7 @@ export default async function handler(req,res){
   if(command.exitCode!==0){console.warn('Signal worker failed',lane,command.exitCode,(await command.stderr()).slice(-1800));return res.status(503).json({status:'retry',lane});}
   const out=await command.stdout();
   console.info('Signal worker',lane,out.slice(-6000));
-  if(lane==='fresh'&&Date.now()-started<265000)try{await capturePublicationQuotes(started,{...process.env,VERCEL_OIDC_TOKEN:oidc})}catch{console.warn('Publication snapshot unavailable')}
+  if(Date.now()-started<265000)try{await capturePublicationQuotes(started,{...process.env,VERCEL_OIDC_TOKEN:oidc})}catch{console.warn('Publication snapshot unavailable')}
   return res.status(200).json({status:'complete',lane});
  }catch(err){console.warn('Signal worker runtime failure',lane,err?.name);return res.status(503).json({status:'retry',lane});}
  finally{if(sandbox)try{await sandbox.stop()}catch{console.warn('Signal sandbox will expire automatically')}}
