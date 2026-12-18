@@ -19,16 +19,23 @@
       "status": "indexed",
       "completedAt": "2026-12-18T17:45:24.811381+00:00",
       "durationMs": 782
+    },
+    "transcription": {
+      "startedAt": "2026-12-18T18:19:00.945317+00:00",
+      "status": "partial",
+      "completedAt": "2026-12-18T18:23:38.990698+00:00",
+      "durationMs": 278045,
+      "method": "audio"
     }
   },
   "state": "attempting",
-  "lastAttempt": "2026-12-18T18:18:47.199638+00:00",
+  "lastAttempt": "2026-12-18T18:38:50.434416+00:00",
   "publisherAttemptErrors": [],
-  "transcribedAt": "2026-12-18T18:23:38.965548+00:00",
+  "transcribedAt": "2026-12-18T18:39:53.133389+00:00",
   "model": "faster-whisper small.en int8",
-  "status": "machine_transcript_partial",
-  "complete": false,
-  "nextOffset": 1080,
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 2160,
   "segments": [
     {
       "start": 0.18,
@@ -2195,6 +2202,492 @@
       "end": 1080.02,
       "text": "I mean, they got better call Saul.",
       "avgLogprob": -0.306
+    },
+    {
+      "start": 1079.68,
+      "end": 1080.56,
+      "text": "Thank God.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1080.56,
+      "end": 1082.08,
+      "text": "I mean, they got better call Saul's now",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1082.08,
+      "end": 1083.24,
+      "text": "as their kicker, fine.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1083.24,
+      "end": 1084.12,
+      "text": "I don't care.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1084.12,
+      "end": 1086.58,
+      "text": "They could get someone off the street, enough Zavada.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1086.58,
+      "end": 1087.66,
+      "text": "I can't take any more.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1087.66,
+      "end": 1089.44,
+      "text": "He never missed a kick at U of M.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1089.44,
+      "end": 1091.52,
+      "text": "He comes here and he's kicking like the clown",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1091.52,
+      "end": 1092.92,
+      "text": "from Uncle Buck.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1092.92,
+      "end": 1095.16,
+      "text": "So I just, you can't keep doing it.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1096.0,
+      "end": 1096.92,
+      "text": "You're right.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1096.92,
+      "end": 1099.84,
+      "text": "The Jets, look, I wanted to bring it to you.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 1099.84,
+      "end": 1104.84,
+      "text": "I've tried with Aaron Glenn, that zero blitz, a corner having somehow somebody",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1104.84,
+      "end": 1108.8,
+      "text": "get behind them. Why are we doing this? You have David Bailey, nobody can block",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1108.8,
+      "end": 1113.64,
+      "text": "David Bailey. Yeah. Why are we bringing everyone? Aaron, is that the end? Was",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1113.64,
+      "end": 1118.7,
+      "text": "that singular? Was that the moment Glenn lost his job? No, not yet. Not yet. I'm",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1118.7,
+      "end": 1123.08,
+      "text": "telling you, not yet. There's still four games to go. Still more ways to show",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1123.08,
+      "end": 1126.48,
+      "text": "how you've improved. And by the way, I know the record is better than it was",
+      "avgLogprob": -0.147
+    },
+    {
+      "start": 1126.48,
+      "end": 1130.08,
+      "text": "last year, but they have improved significantly on both sides of the ball.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1130.08,
+      "end": 1131.2,
+      "text": "There's no question about that.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1131.2,
+      "end": 1132.4,
+      "text": "You know, I like Aaron Glenn.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1132.6,
+      "end": 1136.92,
+      "text": "My fear is that Aaron Glenn's in New York and will not have the time necessary.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1136.96,
+      "end": 1138.4,
+      "text": "And I understand.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1138.44,
+      "end": 1139.56,
+      "text": "Rami hates Aaron Glenn.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1139.56,
+      "end": 1141.56,
+      "text": "So I'm just doing this for Rami's sake.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1141.84,
+      "end": 1144.96,
+      "text": "This is not, Rami's not in a good emotional spot this holiday season.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1145.16,
+      "end": 1145.6,
+      "text": "All right.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1145.64,
+      "end": 1147.56,
+      "text": "So look, let's, let's just stop there.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1147.6,
+      "end": 1149.0,
+      "text": "I know we got to talk about key Irving.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1149.04,
+      "end": 1150.32,
+      "text": "I know we have more to do.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1150.44,
+      "end": 1151.52,
+      "text": "I have to stay timely.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1151.52,
+      "end": 1153.16,
+      "text": "There is a stop sign in the studio.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1153.16,
+      "end": 1154.16,
+      "text": "So let's do that.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1154.36,
+      "end": 1155.32,
+      "text": "We'll get the picks.",
+      "avgLogprob": -0.179
+    },
+    {
+      "start": 1155.32,
+      "end": 1157.04,
+      "text": "We've got a lot more to talk about.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1157.04,
+      "end": 1158.84,
+      "text": "This is Kickoff with Boomer and Valentin.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1158.84,
+      "end": 1159.84,
+      "text": "We've all been there.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1159.84,
+      "end": 1162.52,
+      "text": "You stop listening for a second to jot down a note and suddenly you've missed the most",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1162.52,
+      "end": 1164.28,
+      "text": "critical part of the conversation.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1164.28,
+      "end": 1165.4,
+      "text": "That's where Plaud comes in.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1165.4,
+      "end": 1169.22,
+      "text": "Plaud is an AI-powered note-taking device built for real-world conversations.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1169.22,
+      "end": 1173.52,
+      "text": "With the hands-free Note Pin S, OneTap captures everything so you can stay fully present.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1173.52,
+      "end": 1177.64,
+      "text": "Afterwards, Plaud's AI automatically generates structured summaries, key insights, and action",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1177.64,
+      "end": 1178.64,
+      "text": "items.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1178.64,
+      "end": 1180.44,
+      "text": "Don't let important details slip through the cracks.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1180.44,
+      "end": 1184.6,
+      "text": "Get 10% off at plaud.ai-slash-podcast with Code Podcast.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 1184.6,
+      "end": 1189.48,
+      "text": "P-L-A-U-D-dot-A-I-slash-podcast-with-code-podcast-for-ten-percent-off.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1189.48,
+      "end": 1192.56,
+      "text": "T'was the night before the holidays, all through the town.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1192.56,
+      "end": 1194.72,
+      "text": "People woke up to a plan they could change around.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1194.72,
+      "end": 1196.02,
+      "text": "T-Mix by T-Mobile.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1196.02,
+      "end": 1198.64,
+      "text": "Use your T-Mix plan to get four iPhone 17es on us.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1198.64,
+      "end": 1199.64,
+      "text": "Wait, wait.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1199.64,
+      "end": 1201.16,
+      "text": "I can get four iPhones with T-Mix?",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1201.16,
+      "end": 1202.16,
+      "text": "Yes.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1202.16,
+      "end": 1204.28,
+      "text": "I was going to say that my holiday poem.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1204.28,
+      "end": 1205.28,
+      "text": "Where was I?",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1205.28,
+      "end": 1209.4,
+      "text": "Four new iPhone 17es and four lines for $25 a month per line when you switch.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1209.4,
+      "end": 1210.4,
+      "text": "Wow.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1210.4,
+      "end": 1211.4,
+      "text": "I love that.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1211.4,
+      "end": 1212.4,
+      "text": "Great.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1212.4,
+      "end": 1213.4,
+      "text": "Now can I finish?",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1213.4,
+      "end": 1214.4,
+      "text": "Hold up.",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 1214.4,
+      "end": 1215.8,
+      "text": "me pick what's in my plan?",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1215.8,
+      "end": 1218.96,
+      "text": "Yes, if I could just get to that part.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1218.96,
+      "end": 1221.56,
+      "text": "T-Mix for all and for all, a good night.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1221.56,
+      "end": 1222.96,
+      "text": "There's been a change in plans.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1222.96,
+      "end": 1224.92,
+      "text": "With T-Mix by T-Mobile, you can use your plan",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1224.92,
+      "end": 1227.24,
+      "text": "to get four iPhone 17es on us and four lines",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1227.24,
+      "end": 1229.4,
+      "text": "for $25 a month per line when you switch.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1229.4,
+      "end": 1232.28,
+      "text": "Find out how at T-Mobile.com.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1232.28,
+      "end": 1233.88,
+      "text": "With 36 monthly bill credits on T-Mix standard,",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1233.88,
+      "end": 1235.68,
+      "text": "four well-qualified customers with auto pay plus taxes,",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1235.68,
+      "end": 1237.2,
+      "text": "fees, and $35 per line connection charge,",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1237.2,
+      "end": 1238.88,
+      "text": "credits end in balance due if you pay off earlier cancel",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1238.88,
+      "end": 1240.52,
+      "text": "contact us, four iPhone 17e devices,",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1240.52,
+      "end": 1242.68,
+      "text": "finance agreement iPhone 17e 69999,",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 1242.68,
+      "end": 1243.96,
+      "text": "Four new lines, eligible portents.",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 1243.96,
+      "end": 1245.32,
+      "text": "Four picks for duration of finance agreement,",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 1245.32,
+      "end": 1246.84,
+      "text": "subject to pick rules, plus $10 per line",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 1246.84,
+      "end": 1248.24,
+      "text": "without auto pay, debit or bank account required.",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 1248.24,
+      "end": 1249.84,
+      "text": "Visit tmobile.com slash picks.",
+      "avgLogprob": -0.265
     }
   ]
 }
