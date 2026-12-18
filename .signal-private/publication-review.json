@@ -22044,14 +22044,52 @@
     "transcriptVersion": "2026-12-16T17:32:38.260690+00:00",
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
-    "reviewedAt": "2026-12-17T02:25:17.373264+00:00",
-    "candidateVersion": 11,
+    "reviewedAt": "2026-12-18T03:27:20.080392+00:00",
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.289059+00:00",
+        "durationMs": 1828,
+        "candidateCount": 1,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:23.470763+00:00",
+        "durationMs": 13,
+        "candidateCount": 1
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.288134+00:00",
+        "durationMs": 1817,
+        "verifiedSelectionCount": 0,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "no_new_selection",
+        "completedAt": "2026-12-18T03:27:25.289059+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 1,
+        "snapshotChanged": false
+      }
+    },
+    "candidateVersion": 12,
+    "contextRevision": 1,
+    "attributionRevision": 1,
     "autoVerifiedIds": [
       "AUTO-fb60136fd33d35cff4e4"
     ],
+    "reconciledIds": [],
     "expectedAnnouncedCount": 3,
     "deferredPublication": true,
-    "lastReviewAttempt": "2026-12-17T02:25:17.373264+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -22605,16 +22643,54 @@
     "transcriptVersion": "2026-12-17T01:21:14.892507+00:00",
     "state": "announced_card_reviewed",
     "autoPrepared": 0,
-    "reviewedAt": "2026-12-17T02:25:17.373264+00:00",
-    "candidateVersion": 11,
+    "reviewedAt": "2026-12-18T03:27:20.080392+00:00",
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.325623+00:00",
+        "durationMs": 31,
+        "candidateCount": 3,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.321952+00:00",
+        "durationMs": 28,
+        "candidateCount": 3
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.324834+00:00",
+        "durationMs": 2,
+        "verifiedSelectionCount": 0,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "no_new_selection",
+        "completedAt": "2026-12-18T03:27:25.325623+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 3,
+        "snapshotChanged": false
+      }
+    },
+    "candidateVersion": 12,
+    "contextRevision": 1,
+    "attributionRevision": 1,
     "autoVerifiedIds": [
       "AUTO-566c20dfa6bb765f0eba",
       "AUTO-9ef5fe5512dd818f9000",
       "AUTO-c42335b68da435d55e7d"
     ],
+    "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T02:25:17.373264+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -23060,13 +23136,44 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 11,
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:20.223704+00:00",
+        "durationMs": 12,
+        "candidateCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:20.223665+00:00",
+        "durationMs": 20,
+        "candidateCount": 0
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:20.223665+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:20.223704+00:00",
+        "durationMs": 0,
+        "reason": "no_explicit_candidates"
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:20.223704+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 0
+      }
+    },
+    "candidateVersion": 12,
     "contextRevision": 1,
+    "attributionRevision": 1,
     "autoVerifiedIds": [],
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T11:33:45.060512+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -23175,9 +23282,44 @@
     "transcriptId": "023a56acc375be4c01e88b2f",
     "transcriptVersion": "2026-12-17T11:37:42.227269+00:00",
     "state": "announced_card_reviewed",
-    "autoPrepared": 2,
-    "reviewedAt": "2026-12-17T12:45:55.077273+00:00",
-    "candidateVersion": 11,
+    "autoPrepared": 0,
+    "reviewedAt": "2026-12-18T03:27:20.080392+00:00",
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:23.423963+00:00",
+        "durationMs": 1344,
+        "candidateCount": 2,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:22.130420+00:00",
+        "durationMs": 73,
+        "candidateCount": 2
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:23.423178+00:00",
+        "durationMs": 1292,
+        "verifiedSelectionCount": 0,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "no_new_selection",
+        "completedAt": "2026-12-18T03:27:23.423963+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 2,
+        "snapshotChanged": false
+      }
+    },
+    "candidateVersion": 12,
     "contextRevision": 1,
     "attributionRevision": 1,
     "registeredPodcastRevision": 2,
@@ -23188,7 +23330,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:45:55.077273+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -23462,7 +23604,6 @@
     },
     "evaluationComplete": true,
     "unresolvedCandidates": [],
-    "duplicateCandidateCount": 0,
     "candidateDispositions": [
       {
         "alias": "Iowa",
@@ -23476,7 +23617,7 @@
         "quotation": "Give me Iowa money line.",
         "context": "Bear Bachmeier is going to be a real problem, so BYU. Calvary's? Jesus, take the wheel. Give me Iowa money line. Kirk Ferentz finally gets it done in a huge spot. The big bad SEC turns out to just be another Iowa in disguise.",
         "candidateIndex": 0,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-d1a1ca4e704ab86fe863"
         ]
@@ -23494,12 +23635,13 @@
         "context": "Western Michigan can't throw it. And Texas State, assuming Brad Jackson plays, should move the ball at will on them. Now. This number is getting rich. I bet Texas State minus 8. I would like this still at this current price, 13.5, if I knew Jackson was playing and I knew there wasn't any other opt-outs.",
         "registeredWagerEvidence": true,
         "candidateIndex": 1,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-e7640ab311a7afbb91a2"
         ]
       }
     ],
+    "existingMatches": 2,
     "linkedSelectionCount": 2,
     "recoveryStatus": "classified"
   },
@@ -25778,7 +25920,37 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 11,
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.392423+00:00",
+        "durationMs": 34,
+        "candidateCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:25.392371+00:00",
+        "durationMs": 37,
+        "candidateCount": 0
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:25.392371+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:25.392423+00:00",
+        "durationMs": 0,
+        "reason": "no_explicit_candidates"
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:25.392423+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 0
+      }
+    },
+    "candidateVersion": 12,
     "contextRevision": 1,
     "attributionRevision": 1,
     "registeredPodcastRevision": 2,
@@ -25786,7 +25958,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T12:45:55.077273+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -25830,7 +26002,7 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 2,
+    "reviewAttempts": 1,
     "retryReason": "no_explicit_declarations",
     "recoveryStatus": "classified"
   },
@@ -28205,9 +28377,44 @@
     "transcriptId": "21ab92ef084f33b278584628",
     "transcriptVersion": "2026-12-17T17:57:59.175916+00:00",
     "state": "announced_card_reviewed",
-    "autoPrepared": 1,
-    "reviewedAt": "2026-12-17T17:58:02.492336+00:00",
-    "candidateVersion": 11,
+    "autoPrepared": 0,
+    "reviewedAt": "2026-12-18T03:27:20.080392+00:00",
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:21.958385+00:00",
+        "durationMs": 1709,
+        "candidateCount": 1,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:20.284518+00:00",
+        "durationMs": 50,
+        "candidateCount": 1
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:21.957428+00:00",
+        "durationMs": 1672,
+        "verifiedSelectionCount": 0,
+        "unresolvedCount": 0,
+        "scheduleErrorCount": 0
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "no_new_selection",
+        "completedAt": "2026-12-18T03:27:21.958385+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 1,
+        "snapshotChanged": false
+      }
+    },
+    "candidateVersion": 12,
     "contextRevision": 1,
     "attributionRevision": 1,
     "autoVerifiedIds": [
@@ -28216,7 +28423,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": true,
-    "lastReviewAttempt": "2026-12-17T17:58:02.492336+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -28514,8 +28721,7 @@
       "NFL": 20
     },
     "evaluationComplete": true,
-    "unresolvedCandidates": [],
-    "duplicateCandidateCount": 0,
+    "existingMatches": 1,
     "candidateDispositions": [
       {
         "alias": "Baltimore",
@@ -28529,7 +28735,7 @@
         "quotation": "Give me Baltimore plus two.",
         "context": "Like, I could say Carolina and just live with it because I've been on it all week. You know what I'm going to do? Baltimore. Give me Baltimore plus two. And I'll even take the two and a half. That's sweet.",
         "candidateIndex": 0,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-d1d44accc2d7c1a06a00"
         ]
@@ -28547,7 +28753,37 @@
     "state": "full_review_required",
     "autoPrepared": 0,
     "reviewedAt": null,
-    "candidateVersion": 11,
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:23.440345+00:00",
+        "durationMs": 9,
+        "candidateCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:23.440305+00:00",
+        "durationMs": 11,
+        "candidateCount": 0
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:23.440305+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:23.440345+00:00",
+        "durationMs": 0,
+        "reason": "no_explicit_candidates"
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:23.440345+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 0
+      }
+    },
+    "candidateVersion": 12,
     "contextRevision": 1,
     "attributionRevision": 1,
     "registeredPodcastRevision": 2,
@@ -28555,7 +28791,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-17T18:59:34.636350+00:00",
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -31672,6 +31908,268 @@
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
     "reviewAttempts": 1,
     "retryReason": "no_explicit_declarations",
+    "recoveryStatus": "classified"
+  },
+  "6cfdcafb-d37d-46bc-9886-b523012c0d70": {
+    "source": "Bet The Board",
+    "date": "2026-12-17",
+    "title": "Bet The Board: 10-1 Run \ud83d\udd25!  Week 15 NFL Picks and Predictions",
+    "transcriptId": "4f43bbc6aa20f076adb58606",
+    "transcriptVersion": "2026-12-18T03:27:17.853521+00:00",
+    "state": "announced_card_reviewed",
+    "autoPrepared": 0,
+    "reviewedAt": null,
+    "processingStages": {
+      "contextual_review": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:22.046515+00:00",
+        "durationMs": 57,
+        "candidateCount": 0
+      },
+      "selection_extraction": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "completed",
+        "completedAt": "2026-12-18T03:27:22.046454+00:00",
+        "durationMs": 83,
+        "candidateCount": 0
+      },
+      "independent_verification": {
+        "startedAt": "2026-12-18T03:27:22.046454+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:22.046515+00:00",
+        "durationMs": 0,
+        "reason": "no_explicit_candidates"
+      },
+      "selection_publication": {
+        "startedAt": "2026-12-18T03:27:20.080392+00:00",
+        "status": "skipped",
+        "completedAt": "2026-12-18T03:27:22.046515+00:00",
+        "durationMs": 0,
+        "verifiedSelectionCount": 0
+      }
+    },
+    "candidateVersion": 12,
+    "contextRevision": 1,
+    "attributionRevision": 1,
+    "registeredPodcastRevision": 2,
+    "autoVerifiedIds": [],
+    "reconciledIds": [],
+    "expectedAnnouncedCount": null,
+    "deferredPublication": true,
+    "lastReviewAttempt": "2026-12-18T03:27:20.080392+00:00",
+    "activeBackfill": true,
+    "priority": 0,
+    "reviewLeads": [
+      {
+        "startIndex": 4,
+        "endIndex": 29,
+        "cueIndexes": [
+          7,
+          8,
+          13,
+          14,
+          19,
+          20,
+          24,
+          25
+        ],
+        "startSeconds": 42.729,
+        "endSeconds": 119.0,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 319,
+        "endIndex": 327,
+        "cueIndexes": [
+          322,
+          323
+        ],
+        "startSeconds": 1033.39,
+        "endSeconds": 1064.24,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 627,
+        "endIndex": 638,
+        "cueIndexes": [
+          630,
+          631,
+          632,
+          633,
+          634
+        ],
+        "startSeconds": 1959.76,
+        "endSeconds": 1989.18,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 645,
+        "endIndex": 653,
+        "cueIndexes": [
+          648,
+          649
+        ],
+        "startSeconds": 2007.59,
+        "endSeconds": 2034.74,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 934,
+        "endIndex": 945,
+        "cueIndexes": [
+          937,
+          938,
+          940,
+          941
+        ],
+        "startSeconds": 2926.14,
+        "endSeconds": 2971.969,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1002,
+        "endIndex": 1010,
+        "cueIndexes": [
+          1005,
+          1006
+        ],
+        "startSeconds": 3136.63,
+        "endSeconds": 3168.239,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1085,
+        "endIndex": 1093,
+        "cueIndexes": [
+          1088,
+          1089
+        ],
+        "startSeconds": 3383.59,
+        "endSeconds": 3415.509,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1096,
+        "endIndex": 1104,
+        "cueIndexes": [
+          1099,
+          1100
+        ],
+        "startSeconds": 3422.25,
+        "endSeconds": 3456.08,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1109,
+        "endIndex": 1117,
+        "cueIndexes": [
+          1112,
+          1113
+        ],
+        "startSeconds": 3466.93,
+        "endSeconds": 3497.95,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1167,
+        "endIndex": 1185,
+        "cueIndexes": [
+          1170,
+          1171,
+          1177,
+          1178,
+          1180,
+          1181
+        ],
+        "startSeconds": 3643.92,
+        "endSeconds": 3724.08,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1272,
+        "endIndex": 1280,
+        "cueIndexes": [
+          1275,
+          1276
+        ],
+        "startSeconds": 4008.27,
+        "endSeconds": 4046.37,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1298,
+        "endIndex": 1306,
+        "cueIndexes": [
+          1301,
+          1302
+        ],
+        "startSeconds": 4108.729,
+        "endSeconds": 4141.439,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1663,
+        "endIndex": 1671,
+        "cueIndexes": [
+          1666,
+          1667
+        ],
+        "startSeconds": 5237.75,
+        "endSeconds": 5262.22,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      },
+      {
+        "startIndex": 1684,
+        "endIndex": 1694,
+        "cueIndexes": [
+          1687,
+          1688,
+          1691,
+          1692
+        ],
+        "startSeconds": 5289.33,
+        "endSeconds": 5317.57,
+        "status": "candidate_only_context_review_required",
+        "disposition": "unresolved_no_supported_explicit_declaration",
+        "reason": "Cue window has no independently resolved explicit full-game market declaration from the supported parser; retained for evidence review, not a confirmed omission."
+      }
+    ],
+    "reviewLeadCount": 14,
+    "reviewResolutions": [],
+    "declarations": [],
+    "explicitCandidates": 0,
+    "evaluationComplete": true,
+    "linkedSelectionCount": 0,
+    "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
+    "reviewAttempts": 1,
+    "retryReason": "source_deferred_or_no_explicit_public_declarations",
     "recoveryStatus": "classified"
   }
 }
