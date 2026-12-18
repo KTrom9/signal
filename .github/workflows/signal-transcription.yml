@@ -1,13 +1,13 @@
 name: Signal private podcast transcription
 on:
   schedule:
-    # 30-minute release-window polling; UTC ranges include Eastern DST shifts.
+    # Existing 30-minute release windows are retained until shared runner usage is verified.
     - cron: '7,37 5-10 * * *'    # Daily Juice early morning
     - cron: '17,47 17-20 * * 2,4' # Sharp Tuesday/Thursday
     - cron: '17,47 14-18 * * 5'   # Boomer/Valenti Friday
     - cron: '17,47 16-20 * * 0'   # Sharp Sunday midday
     - cron: '17,47 1-4 * * 1'     # Sharp Sunday evening
-    - cron: '11 0,14,20 * * *'   # low-frequency daytime/evening retries
+    - cron: '11 0,14,20 * * *'   # Low-frequency conditional RSS fallback
     - cron: '17 12 * * *'        # daily grading, recent episodes only
   workflow_dispatch:
   push:
@@ -38,6 +38,7 @@ on:
       - 'lib/source-preferences.js'
       - 'scripts/test-source-preferences.mjs'
       - 'supabase/migrations/20261217001000_signal_retrieval_sources.sql'
+      - 'supabase/migrations/20261218020000_signal_first_publication_timestamp.sql'
 permissions:
   contents: write
 concurrency:
@@ -159,8 +160,8 @@ jobs:
         if: ${{ steps.fresh.outputs.due == 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --fresh-only --max-publisher-items 8
-      - name: Recover bounded historical publisher batch only when current work is clear
-        if: ${{ steps.fresh.outputs.due != 'true' && steps.fresh.outputs.archived_review_due != 'true' }}
+      - name: Recover bounded historical publisher batch only in the daily recovery run
+        if: ${{ github.event.schedule == '17 12 * * *' && steps.fresh.outputs.due != 'true' && steps.fresh.outputs.archived_review_due != 'true' }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/transcribe-podcasts.py --batch-publisher --max-publisher-items 8
       - name: Prioritize completed transcripts before CPU work
@@ -178,7 +179,7 @@ jobs:
       - name: Extract explicit declarations immediately and queue full review
         if: ${{ success() }}
         env:
-          SIGNAL_FRESH_ONLY: ${{ steps.fresh.outputs.due == 'true' && 'true' || 'false' }}
+          SIGNAL_FRESH_ONLY: ${{ (steps.fresh.outputs.due == 'true' || (github.event_name == 'schedule' && github.event.schedule != '17 12 * * *') || github.event_name == 'push') && 'true' || 'false' }}
         run: |
           git fetch origin main
           git worktree add --detach /tmp/signal-publish FETCH_HEAD
@@ -186,7 +187,7 @@ jobs:
           python /tmp/signal-pipeline/publish-transcript.py /tmp/signal-publish .signal-private/transcripts .signal-private/publication-review.json
       - name: Grade verified selections in the current publication snapshot
         timeout-minutes: 3
-        if: ${{ success() && (steps.fresh.outputs.due != 'true' || github.event.schedule == '17 12 * * *') }}
+        if: ${{ success() && (github.event.schedule == '17 12 * * *' || github.event_name == 'workflow_dispatch') }}
         continue-on-error: true
         run: python /tmp/signal-pipeline/score-candidates.py /tmp/signal-publish/data.json
       - name: Flag missing episode and game-date coverage
@@ -194,19 +195,8 @@ jobs:
         continue-on-error: true
         run: python /tmp/signal-pipeline/coverage-review.py /tmp/signal-publish
       - name: Persist normalized intelligence without a deployment
-        if: ${{ success() }}
+        if: ${{ success() && (steps.fresh.outputs.due == 'true' || github.event.schedule == '17 12 * * *' || github.event_name != 'schedule') }}
         run: python /tmp/signal-pipeline/signal-db.py persist /tmp/signal-publish
-
-      - name: Preserve private queue, scores and transcripts
-        if: ${{ success() }}
-        run: |
-          if test "$(git branch --show-current)" = signal-transcripts && test -d .signal-private; then
-            git add .signal-private vercel.json
-            if ! git diff --cached --quiet; then
-              git commit -m 'Archive unreviewed Signal machine transcript'
-              git push origin HEAD:refs/heads/signal-transcripts
-            fi
-          fi
       - name: Publish current podcast coverage status
         if: ${{ always() && !cancelled() }}
         env:
@@ -215,6 +205,16 @@ jobs:
       - name: Audit transcript retention eligibility without deletion
         if: ${{ success() && (github.event.schedule == '17 12 * * *') }}
         run: python /tmp/signal-pipeline/transcript-retention.py
+      - name: Preserve private queue, scores and transcripts
+        if: ${{ always() && !cancelled() }}
+        run: |
+          if test "$(git branch --show-current)" = signal-transcripts && test -d .signal-private; then
+            git add .signal-private vercel.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Archive unreviewed Signal machine transcript'
+              git push origin HEAD:refs/heads/signal-transcripts
+            fi
+          fi
 
 
 
