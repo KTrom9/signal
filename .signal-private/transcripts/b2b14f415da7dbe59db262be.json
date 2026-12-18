@@ -21,21 +21,21 @@
       "durationMs": 782
     },
     "transcription": {
-      "startedAt": "2026-12-18T17:45:39.113921+00:00",
+      "startedAt": "2026-12-18T17:52:15.680080+00:00",
       "status": "partial",
-      "completedAt": "2026-12-18T17:50:22.308215+00:00",
-      "durationMs": 283194,
+      "completedAt": "2026-12-18T17:55:31.429115+00:00",
+      "durationMs": 195749,
       "method": "audio"
     }
   },
   "state": "attempting",
-  "lastAttempt": "2026-12-18T17:52:03.096780+00:00",
+  "lastAttempt": "2026-12-18T18:12:10.315207+00:00",
   "publisherAttemptErrors": [],
-  "transcribedAt": "2026-12-18T17:55:31.404216+00:00",
+  "transcribedAt": "2026-12-18T18:17:11.048213+00:00",
   "model": "faster-whisper small.en int8",
-  "status": "machine_transcript_partial",
-  "complete": false,
-  "nextOffset": 2160,
+  "status": "machine_transcript_unreviewed",
+  "complete": true,
+  "nextOffset": 3240,
   "segments": [
     {
       "start": 0.0,
@@ -4368,6 +4368,1920 @@
       "end": 2160.2,
       "text": "I know it's a fluid.",
       "avgLogprob": -0.178
+    },
+    {
+      "start": 2169.6,
+      "end": 2173.28,
+      "text": "Bills and Bears, we've talked a lot about that game already, but Vikings, Lions, and",
+      "avgLogprob": -0.224
+    },
+    {
+      "start": 2173.28,
+      "end": 2178.6,
+      "text": "NFC North Tilt will be that game. But Boomer, on a serious note, I know there's not a lot",
+      "avgLogprob": -0.224
+    },
+    {
+      "start": 2178.6,
+      "end": 2182.32,
+      "text": "we can say, but I also know we can't not bring it up.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2182.32,
+      "end": 2186.16,
+      "text": "The bucky Irving situation, I term it as pretty scary.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2186.16,
+      "end": 2187.84,
+      "text": "You could say cryptic.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2187.84,
+      "end": 2189.78,
+      "text": "How do you view how the Bucks have handled it?",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2189.78,
+      "end": 2191.44,
+      "text": "How do you think this shakes out?",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2191.44,
+      "end": 2193.16,
+      "text": "I know it's a fluid deal.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2193.16,
+      "end": 2195.04,
+      "text": "Yeah, I think the Bucks have got to be really careful",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2195.04,
+      "end": 2197.14,
+      "text": "about saying anything publicly.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2197.14,
+      "end": 2199.32,
+      "text": "So they're not going to do that.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2199.32,
+      "end": 2200.84,
+      "text": "I'm sure that Todd Bowles,",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2200.84,
+      "end": 2203.24,
+      "text": "if there's ever a coach in this league",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2203.24,
+      "end": 2206.44,
+      "text": "that the players love is Todd Bowles",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2206.44,
+      "end": 2208.4,
+      "text": "and he's highly respected.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2208.4,
+      "end": 2211.98,
+      "text": "I'm sure he's got a great relationship with pretty much every player on that team.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2212.38,
+      "end": 2214.64,
+      "text": "And I would think a lot of this is falling on his desk.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2215.06,
+      "end": 2217.78,
+      "text": "Look, it's a, it's a very fluid situation.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2217.78,
+      "end": 2219.76,
+      "text": "As you said, he's not retiring.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2220.06,
+      "end": 2223.14,
+      "text": "It looks like he actually re injured himself again.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2223.58,
+      "end": 2226.9,
+      "text": "And according to reports from last year, when he was injured and he",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2226.9,
+      "end": 2231.54,
+      "text": "missed like, I think seven or eight games, he was really depressed during that time.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2231.94,
+      "end": 2236.54,
+      "text": "So this could be something personal that we don't know anything about.",
+      "avgLogprob": -0.12
+    },
+    {
+      "start": 2236.54,
+      "end": 2244.14,
+      "text": "This could also be, you know, a, just another setback in a young man's career where there's",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 2244.14,
+      "end": 2247.62,
+      "text": "an injury that is leading to some sort of depression.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 2247.62,
+      "end": 2252.62,
+      "text": "So I don't want to really truly speculate about this, but I do know this.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 2252.62,
+      "end": 2254.5,
+      "text": "He's got a lot of friends on that team.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 2254.5,
+      "end": 2260.7,
+      "text": "He's got a coach who cares and a team like every other team in the NFL that has mental",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 2260.7,
+      "end": 2264.46,
+      "text": "health available for somebody that looks like they need it.",
+      "avgLogprob": -0.123
+    },
+    {
+      "start": 2264.46,
+      "end": 2268.98,
+      "text": "And from where I sit, I think he needs somebody to talk to.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2268.98,
+      "end": 2273.26,
+      "text": "And hopefully he's getting that to help him get through whatever he's dealing with now.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2273.26,
+      "end": 2274.26,
+      "text": "Yeah.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2274.26,
+      "end": 2275.74,
+      "text": "And Baker Mayfield did a great job at the podium.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2275.74,
+      "end": 2278.78,
+      "text": "That's not an easy situation, but it felt very authentic.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2278.78,
+      "end": 2282.3,
+      "text": "He talked about, you know, he's as close to a best friend as it gets.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2282.3,
+      "end": 2290.14,
+      "text": "And yeah, it's just always scary when it's scary enough if someone has, hey, he is walking",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2290.14,
+      "end": 2292.7,
+      "text": "away for personal reasons, we're going to give him time.",
+      "avgLogprob": -0.148
+    },
+    {
+      "start": 2292.7,
+      "end": 2295.52,
+      "text": "I think it's, and this is where we're at in 2026.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2295.52,
+      "end": 2298.5,
+      "text": "It's really scary when it's broadcast live.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2298.5,
+      "end": 2300.52,
+      "text": "And, you know, I can't,",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2300.52,
+      "end": 2302.98,
+      "text": "players do things differently than I would do them.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2302.98,
+      "end": 2304.98,
+      "text": "I mean, Boomer, you didn't have that opportunity",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2304.98,
+      "end": 2305.94,
+      "text": "back when you played.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2305.94,
+      "end": 2308.82,
+      "text": "It's like, man, he's crashing out live.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2308.82,
+      "end": 2311.38,
+      "text": "It's like, it just, I don't need to see it.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2311.38,
+      "end": 2313.76,
+      "text": "I don't, I don't need to be a part of the,",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2313.76,
+      "end": 2315.88,
+      "text": "like I don't like the voyeuristic stuff.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2315.88,
+      "end": 2318.8,
+      "text": "It's just, I really wish it wasn't broadcast live",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2318.8,
+      "end": 2320.92,
+      "text": "because it's clear he's going through a really hard time.",
+      "avgLogprob": -0.114
+    },
+    {
+      "start": 2320.92,
+      "end": 2325.28,
+      "text": "Well, you know, I did have a teammate that went to a really hard time back in the",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2325.28,
+      "end": 2328.56,
+      "text": "eighties, we all knew he had an addiction problem.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2329.04,
+      "end": 2333.6,
+      "text": "And many of us really went to the mad form to really try to help him and",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2333.6,
+      "end": 2335.38,
+      "text": "support him the best we could.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2336.06,
+      "end": 2340.08,
+      "text": "The problem is, is that when he was around us and on the football team,",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2340.12,
+      "end": 2341.08,
+      "text": "everything was great.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2341.6,
+      "end": 2345.06,
+      "text": "And I think you really enjoyed his teammates and he loved his coaches and",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2345.06,
+      "end": 2346.48,
+      "text": "he loved the success on the field.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2346.48,
+      "end": 2348.06,
+      "text": "He too was a running back, by the way.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 2348.06,
+      "end": 2351.66,
+      "text": "And ultimately, Wilson, Stanley Wilson.",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2351.66,
+      "end": 2355.74,
+      "text": "And he ultimately crashed and burned",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2355.74,
+      "end": 2357.78,
+      "text": "the night before Super Bowl 23.",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2357.78,
+      "end": 2359.7,
+      "text": "And it was a very, very sad story.",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2359.7,
+      "end": 2361.92,
+      "text": "Ended up spending many years in jail.",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2361.92,
+      "end": 2365.74,
+      "text": "And I think back and you always wondered,",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2365.74,
+      "end": 2366.58,
+      "text": "did you do enough?",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2366.58,
+      "end": 2369.12,
+      "text": "Did you step out enough for him?",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2369.12,
+      "end": 2369.96,
+      "text": "Did you help him?",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2369.96,
+      "end": 2371.86,
+      "text": "I think we all felt like we did.",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2371.86,
+      "end": 2374.18,
+      "text": "It was just that when he got away from us",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2374.18,
+      "end": 2376.18,
+      "text": "and he was by himself,",
+      "avgLogprob": -0.213
+    },
+    {
+      "start": 2376.18,
+      "end": 2378.7,
+      "text": "That's when the bad decision-making came.",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2378.7,
+      "end": 2382.98,
+      "text": "And unfortunately for us, when this came about",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2382.98,
+      "end": 2385.22,
+      "text": "and the end of his career came about,",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2385.22,
+      "end": 2386.86,
+      "text": "there was nothing that we could do.",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2386.86,
+      "end": 2389.5,
+      "text": "And we thought probably that we did as much",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2389.5,
+      "end": 2390.46,
+      "text": "as we possibly could.",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2390.46,
+      "end": 2393.5,
+      "text": "Now back then, we also didn't have the mental health",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2393.5,
+      "end": 2395.3,
+      "text": "that's available to today's players.",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2395.3,
+      "end": 2398.58,
+      "text": "So that was probably a big missing part",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2398.58,
+      "end": 2402.06,
+      "text": "of Stanley's recovery, if you will.",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2402.06,
+      "end": 2404.66,
+      "text": "All right, I think we've said all we could say there.",
+      "avgLogprob": -0.081
+    },
+    {
+      "start": 2404.66,
+      "end": 2406.5,
+      "text": "So let's get to our game of the week.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2406.54,
+      "end": 2409.18,
+      "text": "Vikings are a four and a half point favorite.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2409.18,
+      "end": 2410.12,
+      "text": "They bring in the lions.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2410.12,
+      "end": 2411.3,
+      "text": "I'll just give you a couple notes.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2411.3,
+      "end": 2414.72,
+      "text": "Boomer one, this open lions minus one and a half.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2414.72,
+      "end": 2416.0,
+      "text": "The thing is totally flipped.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2416.44,
+      "end": 2419.9,
+      "text": "Uh, planet earth is on the lions yet the line keeps getting bigger.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2420.26,
+      "end": 2423.78,
+      "text": "Lions are going to enter this game without Penne, Sewell without Blake Miller",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2423.86,
+      "end": 2427.9,
+      "text": "without forgive me, I forget his first name, but his last name is Cochran.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2427.9,
+      "end": 2430.18,
+      "text": "The guy they brought off the practice squad to play tackle.",
+      "avgLogprob": -0.193
+    },
+    {
+      "start": 2430.18,
+      "end": 2435.32,
+      "text": "They're, they're just, I don't think you're playing against Brian Flores without your",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2435.32,
+      "end": 2440.24,
+      "text": "top two, three, four tackles, uh, and going to have a successful week.",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2440.24,
+      "end": 2442.64,
+      "text": "I think it's a terrible spot for the lions.",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2442.64,
+      "end": 2445.52,
+      "text": "You know, all I could go by is my own credibility of playing.",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2445.52,
+      "end": 2447.12,
+      "text": "We went into Philadelphia one year.",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2447.12,
+      "end": 2451.94,
+      "text": "We were missing our starting right tackle and our backup right tackle ends up twisting",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2451.94,
+      "end": 2452.94,
+      "text": "his ankle.",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2452.94,
+      "end": 2457.44,
+      "text": "And then we have to put a, uh, undrafted free agent rookie in there against Reggie",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2457.44,
+      "end": 2458.44,
+      "text": "white.",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2458.44,
+      "end": 2460.8,
+      "text": "And the guy came into the huddle to me and he said, you know, Mr.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2460.8,
+      "end": 2462.46,
+      "text": "Asaias and I can't block that guy.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2463.18,
+      "end": 2463.84,
+      "text": "I said, thank you.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2464.2,
+      "end": 2465.04,
+      "text": "Thank you for telling me.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2465.04,
+      "end": 2465.76,
+      "text": "And thank you for being on.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2466.72,
+      "end": 2468.78,
+      "text": "He was not trying to be terrible.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2468.78,
+      "end": 2470.92,
+      "text": "I am just not physically capable of this assignment.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2471.26,
+      "end": 2471.64,
+      "text": "Right.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2471.64,
+      "end": 2475.26,
+      "text": "Then, you know, Sam Wyshyn is infinite wisdom called the pass play.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2475.76,
+      "end": 2478.92,
+      "text": "Both he and I got sacked together as Reggie white, just absolutely",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2478.92,
+      "end": 2480.48,
+      "text": "pile drove us into the vet.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2481.08,
+      "end": 2483.82,
+      "text": "And then I'm looking up at him and he's looking down at me.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2483.82,
+      "end": 2485.36,
+      "text": "I told you, I can't block him.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2485.36,
+      "end": 2487.52,
+      "text": "I'm like, I know I'm not playing anymore.",
+      "avgLogprob": -0.25
+    },
+    {
+      "start": 2487.52,
+      "end": 2492.04,
+      "text": "So I walked off the field, I walked off the field and said, Sam, you know, what are we",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2492.04,
+      "end": 2493.04,
+      "text": "doing here?",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2493.04,
+      "end": 2494.04,
+      "text": "He goes, take a seat.",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2494.04,
+      "end": 2499.36,
+      "text": "And they ran the backup quarterback out there, you know, as a blocking and tackling dummy.",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2499.36,
+      "end": 2500.36,
+      "text": "Who was the backup?",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2500.36,
+      "end": 2504.04,
+      "text": "It was either Don Hollis or Eric Wilhelm.",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2504.04,
+      "end": 2508.72,
+      "text": "I'm not, I don't really remember, could have been Doug Gaynor too, for all that matter.",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2508.72,
+      "end": 2509.72,
+      "text": "Wow.",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2509.72,
+      "end": 2516.32,
+      "text": "I just, yeah, I look and so I'm saying in general, this is Jared Goff's alamo.",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2516.32,
+      "end": 2517.32,
+      "text": "You know what I mean?",
+      "avgLogprob": -0.283
+    },
+    {
+      "start": 2517.32,
+      "end": 2522.04,
+      "text": "I know and look, I like Jared Goff and sometimes I battle people in Detroit where it's like",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2522.04,
+      "end": 2525.52,
+      "text": "guys, you can win a Super Bowl with Jared Goff, but everything has to be right.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2525.52,
+      "end": 2527.8,
+      "text": "He has to be highly insulated.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2527.8,
+      "end": 2531.96,
+      "text": "He's not going to be able to fix a broken play.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2531.96,
+      "end": 2535.76,
+      "text": "He's just going to, he does the Eli, he'll crumble and protect himself and fall to the",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2535.76,
+      "end": 2536.76,
+      "text": "grave.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2536.76,
+      "end": 2537.76,
+      "text": "He can't.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2537.76,
+      "end": 2540.48,
+      "text": "How are you going to face Flores on this week?",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2540.48,
+      "end": 2541.48,
+      "text": "You're down, bolt your tackles.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2541.48,
+      "end": 2543.2,
+      "text": "Do you know who's playing right tackle for the Lions?",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2543.2,
+      "end": 2544.96,
+      "text": "You're not going to believe this name.",
+      "avgLogprob": -0.144
+    },
+    {
+      "start": 2544.96,
+      "end": 2547.52,
+      "text": "He may have played with you in Cincinnati.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2547.52,
+      "end": 2548.52,
+      "text": "Kelvin Beacham.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2548.52,
+      "end": 2554.6,
+      "text": "Oh, yeah, Kelvin, OK, yeah, well, he's they unfrozen like Walt Disney's head.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2554.6,
+      "end": 2557.32,
+      "text": "And now Kelvin Beacham is playing right tackle this week.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2557.32,
+      "end": 2558.88,
+      "text": "It's a young man's game, Michael.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2558.88,
+      "end": 2559.88,
+      "text": "I tell you this.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2559.88,
+      "end": 2560.88,
+      "text": "This is why I'm taking a bikings.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2560.88,
+      "end": 2561.88,
+      "text": "I'm laying the points.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2561.88,
+      "end": 2563.72,
+      "text": "I don't care what anybody says.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2563.72,
+      "end": 2565.8,
+      "text": "And you know, Kirk Cousins should be able to.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2565.8,
+      "end": 2570.8,
+      "text": "Now you also have what happened last week with the with the Lions defense.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2570.8,
+      "end": 2573.28,
+      "text": "They're losing one of their better players who's suspended.",
+      "avgLogprob": -0.261
+    },
+    {
+      "start": 2573.28,
+      "end": 2575.32,
+      "text": "Yeah, Chuck Clark lost his mind.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2575.32,
+      "end": 2577.5,
+      "text": "I didn't like what Dan Campbell said after the game.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2577.5,
+      "end": 2579.64,
+      "text": "I don't need you defending his character.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2579.64,
+      "end": 2583.7,
+      "text": "I mean, I'm not, I'm not doing a power ranking of degenerate behavior, but like, it's like",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2583.7,
+      "end": 2587.2,
+      "text": "when Salah went out and was like, listen, I know the guy brought a gun back into the",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2587.2,
+      "end": 2591.92,
+      "text": "facility, but if anyone needs a run stopping D tackle, call 1-800-TACKLE.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2591.92,
+      "end": 2597.14,
+      "text": "No, I just look, the Lions, they get pressure.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2597.14,
+      "end": 2598.14,
+      "text": "It's a group effort.",
+      "avgLogprob": -0.191
+    },
+    {
+      "start": 2598.14,
+      "end": 2602.66,
+      "text": "Lee McNeil is having every bit the season Jeffrey Simmons is he just doesn't get the",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 2602.66,
+      "end": 2605.54,
+      "text": "PR and I don't think this will be pretty.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 2605.54,
+      "end": 2610.66,
+      "text": "I don't think this will be some kind of walkthrough for the Vikings, but I just can't take the",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 2610.66,
+      "end": 2616.7,
+      "text": "Lions because so much of it is tied to the O-line, the running game, Gibbs can only do",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 2616.7,
+      "end": 2617.7,
+      "text": "so much.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 2617.7,
+      "end": 2623.98,
+      "text": "You lose a penaecil and the best rookie tackle lineman out, then you lose the backup.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 2623.98,
+      "end": 2627.42,
+      "text": "I got Larry Borem at the left and I got Kelvin Beach.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2627.42,
+      "end": 2628.42,
+      "text": "I'm on run.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2628.42,
+      "end": 2629.76,
+      "text": "I got to see that to believe it.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2629.76,
+      "end": 2630.76,
+      "text": "I'm taking the bikes.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2630.76,
+      "end": 2631.76,
+      "text": "Right.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2631.76,
+      "end": 2632.76,
+      "text": "So we're both taking the Vikings.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2632.76,
+      "end": 2635.32,
+      "text": "The Vikings are a serious Super Bowl contender.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2635.32,
+      "end": 2640.74,
+      "text": "Remember, still have four games left in the regular season and a lot can happen to any",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2640.74,
+      "end": 2643.08,
+      "text": "one of these teams that is headed towards the playoffs.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2643.08,
+      "end": 2646.52,
+      "text": "I like to wear the Vikings are and I like the way that they beat New England.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2646.52,
+      "end": 2650.56,
+      "text": "And I think they come back offensively this week after having a 10 day break.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2650.56,
+      "end": 2652.42,
+      "text": "They needed it should be healthy.",
+      "avgLogprob": -0.208
+    },
+    {
+      "start": 2652.42,
+      "end": 2657.5,
+      "text": "offensive line was morbid against New England. That's not going to work. Cousins can't turn",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2657.5,
+      "end": 2662.36,
+      "text": "it over. Look, this is similar to Seattle last year. They don't have the running game,",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2662.36,
+      "end": 2666.6,
+      "text": "but defensively, it's good enough to carry it. They have the quarterback. I think Kirk",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2666.6,
+      "end": 2671.42,
+      "text": "can take on more things than Sam Darnold. So that's the counterbalance, but yeah, it",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2671.42,
+      "end": 2676.14,
+      "text": "can't get out of whack. You can't be turning the ball over. It just, please a punt is",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2676.14,
+      "end": 2681.98,
+      "text": "a win. All right. Ramy, what do you got here? We've got some fun and this is fun",
+      "avgLogprob": -0.173
+    },
+    {
+      "start": 2681.98,
+      "end": 2684.78,
+      "text": "because you guys have talked about how volatile this season is.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2684.78,
+      "end": 2688.46,
+      "text": "And we're always trying to figure out when a result happens, what does it mean",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2688.7,
+      "end": 2689.86,
+      "text": "for the rest of the season?",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2689.86,
+      "end": 2692.1,
+      "text": "And a lot of times there are things that tell us something",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2692.1,
+      "end": 2693.94,
+      "text": "and some things are just totally random.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2693.94,
+      "end": 2696.9,
+      "text": "So I'm going to give you a list of games that at the time we said, oh,",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2696.9,
+      "end": 2698.86,
+      "text": "that's an interesting result that shouldn't have happened.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2699.02,
+      "end": 2701.98,
+      "text": "And I want you guys to fit them into one of these two categories.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2702.22,
+      "end": 2703.78,
+      "text": "Was this just a dumb result?",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2704.14,
+      "end": 2707.46,
+      "text": "Or should we have looked at this and said, Oh, this is telling us something here.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2707.46,
+      "end": 2707.94,
+      "text": "I like it.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2708.3,
+      "end": 2708.9,
+      "text": "I like this.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2709.26,
+      "end": 2711.1,
+      "text": "It started with week one, right?",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2711.1,
+      "end": 2715.44,
+      "text": "They go to Melbourne, Australia, and all of a sudden the Niners blow out the Rams.",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2715.44,
+      "end": 2717.74,
+      "text": "And a lot of people said, well, the Rams are the Super Bowl favorites.",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2717.74,
+      "end": 2718.44,
+      "text": "They'll be back.",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2719.02,
+      "end": 2721.44,
+      "text": "Was this result more telling than we initially thought?",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2722.28,
+      "end": 2724.18,
+      "text": "I think it was more telling for sure.",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2724.28,
+      "end": 2726.36,
+      "text": "And it showed how great the 49ers were.",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2726.36,
+      "end": 2731.0,
+      "text": "But if you remember, they each took different travel schedules or",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2731.0,
+      "end": 2732.82,
+      "text": "itineraries into the game.",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2733.04,
+      "end": 2736.88,
+      "text": "And I think Sean McVeigh really fumbled the ball, if you will, on that",
+      "avgLogprob": -0.206
+    },
+    {
+      "start": 2736.88,
+      "end": 2742.48,
+      "text": "and in that vein, but I thought that the Rams were better than they were, but injuries",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2742.48,
+      "end": 2745.4,
+      "text": "got the best of them and now they're going to be outside the playoffs now.",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2745.4,
+      "end": 2750.96,
+      "text": "The game from week one, and I see Rami has this on the list, so let me slander myself.",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2750.96,
+      "end": 2756.32,
+      "text": "The game I should have listened to was Arizona beating the Chargers in week one.",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2756.32,
+      "end": 2760.66,
+      "text": "That should have been break glass in case of emergency, shoot a flare into the sky and",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2760.66,
+      "end": 2762.64,
+      "text": "lower the boats.",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2762.64,
+      "end": 2763.64,
+      "text": "That was the one.",
+      "avgLogprob": -0.134
+    },
+    {
+      "start": 2763.64,
+      "end": 2768.36,
+      "text": "week one and you're going, ah, something goofy happens every week. No, this is actually who",
+      "avgLogprob": -0.113
+    },
+    {
+      "start": 2768.36,
+      "end": 2772.52,
+      "text": "the Chargers were. You know, it's so funny. I have Arizona on this list a couple of times",
+      "avgLogprob": -0.113
+    },
+    {
+      "start": 2772.52,
+      "end": 2777.24,
+      "text": "because they had a couple of these wins. They also beat the Rams. They beat the Rams and they beat",
+      "avgLogprob": -0.113
+    },
+    {
+      "start": 2777.24,
+      "end": 2781.4,
+      "text": "the Chargers. That's the dumbest one. That's not what we need to learn from. That's the",
+      "avgLogprob": -0.113
+    },
+    {
+      "start": 2781.4,
+      "end": 2784.76,
+      "text": "dumbest result of the year, because at the end of this year, that's the game that's going to",
+      "avgLogprob": -0.113
+    },
+    {
+      "start": 2784.76,
+      "end": 2789.16,
+      "text": "keep the Rams out of the playoffs. Yeah, there was also another dumb result. And that was the",
+      "avgLogprob": -0.113
+    },
+    {
+      "start": 2789.16,
+      "end": 2795.64,
+      "text": "Falcons beating the 49ers. Yeah, it was dumb. And let's remember, the Niners were trying to",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2795.64,
+      "end": 2800.28,
+      "text": "stumble into the bye. They had a number of injuries. They just, they were out of gas.",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2800.28,
+      "end": 2805.48,
+      "text": "And you're right. They lost a weird, inexplicable, I think they turned it over what, four times that",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2805.48,
+      "end": 2812.12,
+      "text": "day. Just a weird game. Incredibly stupid. Incredibly. To think that that game is the",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2812.12,
+      "end": 2816.6,
+      "text": "difference between them going for an undefeated season right now and not, and you talked about",
+      "avgLogprob": -0.161
+    },
+    {
+      "start": 2816.6,
+      "end": 2820.84,
+      "text": "the UNK offense, they're probably better off not having an undefeated season on their mind,",
+      "avgLogprob": -0.13
+    },
+    {
+      "start": 2820.84,
+      "end": 2825.32,
+      "text": "knowing they could just rest guys and get ready for the playoffs. I have the Cowboys on this list",
+      "avgLogprob": -0.13
+    },
+    {
+      "start": 2825.32,
+      "end": 2831.32,
+      "text": "three times, so let's start with the Thanksgiving game. Like, my god, Joe Milton, we thought he",
+      "avgLogprob": -0.13
+    },
+    {
+      "start": 2831.32,
+      "end": 2836.04,
+      "text": "was for real after that game. Maybe the Cowboys defense just stinks. Was that just a dumb result",
+      "avgLogprob": -0.13
+    },
+    {
+      "start": 2836.04,
+      "end": 2841.8,
+      "text": "or did that teach us anything? I think the whole Cowboys season has been a dumb result,",
+      "avgLogprob": -0.13
+    },
+    {
+      "start": 2841.8,
+      "end": 2845.08,
+      "text": "And a dumb result from defense, especially.",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2845.44,
+      "end": 2847.72,
+      "text": "And, you know, that was the Joe Milton revenge game.",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2847.78,
+      "end": 2850.68,
+      "text": "Cause you remember the Philadelphia Eagles took them off the practice squad",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2850.68,
+      "end": 2852.36,
+      "text": "of the Cowboys earlier in the season.",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2852.8,
+      "end": 2856.8,
+      "text": "I mean, Joe Milton physically gifted and talented, and he can do that in any game",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2856.8,
+      "end": 2860.86,
+      "text": "that he plays the question is consistency for him, but the Cowboys have been dumb",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2860.86,
+      "end": 2862.9,
+      "text": "all season, haven't they been that way, Mike?",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2863.06,
+      "end": 2863.54,
+      "text": "Yes.",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2863.62,
+      "end": 2866.86,
+      "text": "I mean, hell, look at the, look at the night they let Jaylen Daniels beat him.",
+      "avgLogprob": -0.247
+    },
+    {
+      "start": 2866.86,
+      "end": 2872.46,
+      "text": "An untrafted free agent and he comes into town and they beat you by damn near double figures.",
+      "avgLogprob": -0.194
+    },
+    {
+      "start": 2872.46,
+      "end": 2878.62,
+      "text": "Was it 24 14 or something like that? Like, yeah, 24 16. And I think all of us, like, I don't have",
+      "avgLogprob": -0.194
+    },
+    {
+      "start": 2878.62,
+      "end": 2882.86,
+      "text": "to like the Cowboys to separate it from the moves they've made. A lot of it made sense.",
+      "avgLogprob": -0.194
+    },
+    {
+      "start": 2882.86,
+      "end": 2887.58,
+      "text": "You thought the defense would be better. My God, it's just the whole thing is dumb. You're right.",
+      "avgLogprob": -0.194
+    },
+    {
+      "start": 2888.22,
+      "end": 2891.58,
+      "text": "Dumb. Did it start week one though, because the Giants,",
+      "avgLogprob": -0.194
+    },
+    {
+      "start": 2892.54,
+      "end": 2896.46,
+      "text": "they put up 28 points on the Cowboys. Was that as real as we think it is?",
+      "avgLogprob": -0.194
+    },
+    {
+      "start": 2896.46,
+      "end": 2900.78,
+      "text": "Yeah, I think we probably should have known, Houston, we have a problem.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2900.78,
+      "end": 2904.38,
+      "text": "If the Giants were putting four touchdowns on you in the opener, that's a problem.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2904.38,
+      "end": 2905.74,
+      "text": "But also credit the Giants.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2905.74,
+      "end": 2908.22,
+      "text": "I think the Giants have had a couple of spots where they taught us something.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2908.22,
+      "end": 2911.5,
+      "text": "Like, no, this is materially different with John Harbaugh.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2911.5,
+      "end": 2915.02,
+      "text": "And I hope I get to say that at the end of the year, I think it'd be pretty",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2915.02,
+      "end": 2918.62,
+      "text": "heartbreaking for the franchise to collapse and not make it after all this.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2918.62,
+      "end": 2922.7,
+      "text": "But yeah, that win and the Texans win are the two that are like, no, this team is different.",
+      "avgLogprob": -0.1
+    },
+    {
+      "start": 2922.7,
+      "end": 2927.24,
+      "text": "I also think that Jackson Dart had something to do with that week one.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2927.24,
+      "end": 2934.0,
+      "text": "There were so many expectations with him and Matt Nagy that that actually I think got giant",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2934.0,
+      "end": 2938.0,
+      "text": "fans excited by the way their defense played and of course the way that Jackson Dart and",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2938.0,
+      "end": 2939.38,
+      "text": "the offense played.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2939.38,
+      "end": 2941.48,
+      "text": "It is something to remember as we wrap the show.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2941.48,
+      "end": 2946.08,
+      "text": "I mean you lose sight of it because you get in the mud week to week watching the team.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2946.08,
+      "end": 2947.82,
+      "text": "They are playing with a backup quarterback.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2947.82,
+      "end": 2952.04,
+      "text": "They are playing with a quarterback who kind of got thrown in the garbage in Minnesota.",
+      "avgLogprob": -0.17
+    },
+    {
+      "start": 2952.04,
+      "end": 2955.72,
+      "text": "The fact that they're here, one game lead, four games to go.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2955.72,
+      "end": 2957.8,
+      "text": "Yeah, I would have taken that all day.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2957.8,
+      "end": 2959.84,
+      "text": "All right, we got a lot to do next week.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2959.84,
+      "end": 2961.92,
+      "text": "These games next week are gonna be outstanding.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2961.92,
+      "end": 2963.32,
+      "text": "We're in the stretch drive.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2963.32,
+      "end": 2965.28,
+      "text": "This is kickoff with Boomer and Valenti.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2965.28,
+      "end": 2969.38,
+      "text": "It's kickoff with Boomer and Valenti.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2974.7,
+      "end": 2976.66,
+      "text": "There's the guy you are right now",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2976.66,
+      "end": 2978.82,
+      "text": "and there's the guy you know you could be.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2978.82,
+      "end": 2982.18,
+      "text": "Hymns is here to help you close that gap and get there.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2982.18,
+      "end": 2983.82,
+      "text": "There's a specific feeling that comes",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2983.82,
+      "end": 2986.34,
+      "text": "from actually taking control of your health.",
+      "avgLogprob": -0.143
+    },
+    {
+      "start": 2986.34,
+      "end": 2989.54,
+      "text": "Not from talking about it, from actually doing it.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 2989.54,
+      "end": 2992.18,
+      "text": "Whatever's been holding you back, your hair, your weight,",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 2992.18,
+      "end": 2993.94,
+      "text": "your sex drive, your energy,",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 2993.94,
+      "end": 2996.62,
+      "text": "HIMS has a real plan for it built around you.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 2996.62,
+      "end": 2998.3,
+      "text": "Confidence isn't an accident.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 2998.3,
+      "end": 3000.08,
+      "text": "It's what happens when you actually know",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3000.08,
+      "end": 3001.46,
+      "text": "what's going on in your body",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3001.46,
+      "end": 3003.2,
+      "text": "and you've got a plan built for it.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3003.2,
+      "end": 3004.22,
+      "text": "That's HIMS.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3004.22,
+      "end": 3006.14,
+      "text": "That is what's possible once you are actually",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3006.14,
+      "end": 3008.74,
+      "text": "taking care of yourself and taking control.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3008.74,
+      "end": 3011.02,
+      "text": "More energy, more confidence, more you.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3011.02,
+      "end": 3014.88,
+      "text": "Be prepared, be strong, be confident, be him.",
+      "avgLogprob": -0.099
+    },
+    {
+      "start": 3014.88,
+      "end": 3017.04,
+      "text": "Ready to be HIM?",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3017.04,
+      "end": 3019.84,
+      "text": "Visit HIMSS.com to get personalized, affordable care",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3019.84,
+      "end": 3023.12,
+      "text": "for weight loss, hair loss, performance, and more.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3023.12,
+      "end": 3025.28,
+      "text": "That's HIMSS.com.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3025.28,
+      "end": 3026.4,
+      "text": "HIMSS.com.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3026.4,
+      "end": 3028.2,
+      "text": "Prescription required, restrictions apply,",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3028.2,
+      "end": 3030.28,
+      "text": "not available in all 50 states.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3030.28,
+      "end": 3032.48,
+      "text": "For important safety information and restrictions,",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3032.48,
+      "end": 3034.04,
+      "text": "visit HIMSS.com.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3034.04,
+      "end": 3034.84,
+      "text": "We've all been there.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3034.84,
+      "end": 3036.84,
+      "text": "You stop listening for a second and jot down a note",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3036.84,
+      "end": 3038.44,
+      "text": "and suddenly you've missed the most critical part",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3038.44,
+      "end": 3039.36,
+      "text": "of the conversation.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3039.36,
+      "end": 3040.72,
+      "text": "That's where Plaud comes in.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3040.72,
+      "end": 3042.72,
+      "text": "Plaud is an AI-powered note-taking device",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3042.72,
+      "end": 3044.4,
+      "text": "built for real-world conversations.",
+      "avgLogprob": -0.168
+    },
+    {
+      "start": 3044.4,
+      "end": 3048.64,
+      "text": "With the hands-free Notepin S, OneTap captures everything so you can stay fully present.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3048.64,
+      "end": 3053.0,
+      "text": "Afterwards, Plaude's AI automatically generates structured summaries, key insights, and action",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3053.0,
+      "end": 3054.0,
+      "text": "items.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3054.0,
+      "end": 3055.64,
+      "text": "Don't let important details slip through the cracks.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3055.64,
+      "end": 3059.8,
+      "text": "Get 10% off at plaude.ai-slash-podcast with code podcast.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3059.8,
+      "end": 3065.12,
+      "text": "That's plaud.ai-slash-podcast with code podcast for 10% off.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3065.12,
+      "end": 3068.56,
+      "text": "Towards the night before the holidays, all through the town, people woke up to a plan",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3068.56,
+      "end": 3069.92,
+      "text": "they could change around.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3069.92,
+      "end": 3071.2,
+      "text": "T-Mix by T-Mobile.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3071.2,
+      "end": 3073.84,
+      "text": "Use your T-Mix plan to get four iPhone 17es on us.",
+      "avgLogprob": -0.229
+    },
+    {
+      "start": 3073.84,
+      "end": 3076.4,
+      "text": "Wait, wait, I can get four iPhones with T-MIX?",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3076.4,
+      "end": 3079.2,
+      "text": "Yes, I was going to say that my holiday poem.",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3079.2,
+      "end": 3080.16,
+      "text": "Where was I?",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3080.16,
+      "end": 3084.48,
+      "text": "Four new iPhone 17es and four lines for $25 a month per line when you switch.",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3084.48,
+      "end": 3086.0,
+      "text": "Wow, I love that.",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3086.0,
+      "end": 3087.68,
+      "text": "Great. Now can I finish?",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3087.68,
+      "end": 3090.96,
+      "text": "Hold up. So T-MIX lets me pick what's in my plan?",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3090.96,
+      "end": 3092.96,
+      "text": "Yes, if I could just get to that part.",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3094.08,
+      "end": 3096.64,
+      "text": "T-MIX for all and for all, a good night.",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3096.64,
+      "end": 3098.08,
+      "text": "There's been a change in plans.",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3098.08,
+      "end": 3101.76,
+      "text": "With T-MIX by T-Mobile, you can use your plan to get four iPhone 17es on us",
+      "avgLogprob": -0.158
+    },
+    {
+      "start": 3101.76,
+      "end": 3104.8,
+      "text": "and four lines for $25 a month per line when you switch.",
+      "avgLogprob": -0.268
+    },
+    {
+      "start": 3104.8,
+      "end": 3124.88,
+      "text": "Find out how at T-Mobile.com.",
+      "avgLogprob": -0.268
     }
   ]
 }
