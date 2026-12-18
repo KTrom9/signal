@@ -1,0 +1,1445 @@
+{
+  "transcriptLinks": [],
+  "id": "e50daf560ea2c0a13cb0c808",
+  "title": "Kostos Krystal Ball: CFB Playoff Predictions",
+  "publishedAt": "2026-12-18T15:48:39+00:00",
+  "date": "2026-12-18",
+  "source": "You Better You Bet",
+  "sourceUrl": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9230972_2026-12-18-153912&playerDisplay-logoType=Audacy",
+  "audioUrl": "https://serve.castfire.com/audio/9230972/9230972_2026-12-18-153912.128.mp3?rssID=5320",
+  "guid": "XSfqgJER91stP8PnJ0OfwQGXZqtYm02Q",
+  "eligible": true,
+  "priority": 0,
+  "registeredSource": true,
+  "sourcePlatform": "Podcast",
+  "registeredHosts": [
+    "Nick Kostos",
+    "Femi Abebefe"
+  ],
+  "registeredSpeakerAliases": {},
+  "metadataRelevant": true,
+  "metadataOnly": false,
+  "publisherTranscriptEligible": false,
+  "publisherOnly": false,
+  "transcriptFingerprint": null,
+  "retrievalBlocker": "No supported publisher transcript; audio does not meet the bounded 20-minute explicit-picks fallback.",
+  "firstDiscoveredAt": "2026-12-18T16:19:25.326517+00:00",
+  "discoveryLagSeconds": 1846,
+  "lastDiscoveredAt": "2026-12-18T16:19:25.326517+00:00",
+  "processingStages": {
+    "feed_discovery": {
+      "startedAt": "2026-12-18T16:19:25.326517+00:00",
+      "status": "indexed",
+      "completedAt": "2026-12-18T16:19:26.216016+00:00",
+      "durationMs": 889
+    }
+  },
+  "state": "attempting",
+  "lastAttempt": "2026-12-18T16:19:25.326517+00:00",
+  "publisherAttemptErrors": [],
+  "transcribedAt": "2026-12-18T16:23:14.280936+00:00",
+  "model": "faster-whisper small.en int8",
+  "status": "machine_transcript_partial",
+  "complete": false,
+  "nextOffset": 1080,
+  "segments": [
+    {
+      "start": 1.23,
+      "end": 4.23,
+      "text": "Whew, it's a cold one out there.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 5.23,
+      "end": 10.23,
+      "text": "On nights like these, there's nothing better than bundling up with Virginia Lottery's Holiday Scratchers.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 10.23,
+      "end": 16.23,
+      "text": "I always buy a handful around the holidays as gifts and give them out at the office or to friends and family.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 16.23,
+      "end": 19.23,
+      "text": "But I make sure to keep some just for me.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 19.23,
+      "end": 22.23,
+      "text": "Give the gift of play with Virginia Lottery Scratchers.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 22.23,
+      "end": 27.23,
+      "text": "Must be 18 and older to play. Please play responsibly. 888-532-3500.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 27.23,
+      "end": 30.23,
+      "text": "The Virginia Lottery.",
+      "avgLogprob": -0.171
+    },
+    {
+      "start": 30.23,
+      "end": 32.91,
+      "text": "Big truck, big impact, big problems.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 32.91,
+      "end": 36.59,
+      "text": "If you or someone you love has been injured in a truck accident, you need an experienced",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 36.59,
+      "end": 37.75,
+      "text": "legal team in your corner.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 37.75,
+      "end": 42.57,
+      "text": "At Azari Law, we understand that truck accident cases can be complicated, from serious injuries",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 42.57,
+      "end": 45.55,
+      "text": "to dealing with trucking companies and insurance companies.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 45.55,
+      "end": 47.03,
+      "text": "Don't try to handle it alone.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 47.03,
+      "end": 48.03,
+      "text": "Fight back.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 48.03,
+      "end": 50.15,
+      "text": "Call Azari Law today for a free consultation.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 50.15,
+      "end": 54.35,
+      "text": "Remember, when a truck accident changes your life, you need a law firm ready to fight",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 54.35,
+      "end": 55.35,
+      "text": "for you.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 55.35,
+      "end": 56.35,
+      "text": "Call 888-828-HERT.",
+      "avgLogprob": -0.146
+    },
+    {
+      "start": 56.35,
+      "end": 65.59,
+      "text": "It's December, which means it's time to holiday the Bob's Way at Bob's Discount",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 65.59,
+      "end": 66.91,
+      "text": "Furniture.",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 66.91,
+      "end": 71.51,
+      "text": "At Bob's, stylish and affordable furniture is the gift that gives you more.",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 71.51,
+      "end": 76.59,
+      "text": "Like dining sets made for hosting more family dinners, living rooms made for more holiday",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 76.59,
+      "end": 83.27,
+      "text": "gatherings and bedrooms made for more silent nights after a day of stress-free shopping.",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 83.27,
+      "end": 89.83,
+      "text": "So stop in or shop online and get the gift of more all December long when you holiday",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 89.83,
+      "end": 91.39,
+      "text": "the Bob's Way.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 91.39,
+      "end": 94.91,
+      "text": "This is 1580 The Bet presented by BetMGM.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 94.91,
+      "end": 120.51,
+      "text": "Now back to You Better You Bet with Nick Costos presented by BetMGM on Westwood One Sports.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 120.51,
+      "end": 123.79,
+      "text": "This segment on You Better You Bet is sponsored by our friends at Progressive Commercial Insurance",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 123.79,
+      "end": 127.09,
+      "text": "protecting small businesses with affordable coverage options.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 127.09,
+      "end": 134.09,
+      "text": "to quote today at progressivecommercial.com, progressivecommercial.com.",
+      "avgLogprob": -0.196
+    },
+    {
+      "start": 134.09,
+      "end": 144.2,
+      "text": "Is it better to have a gigantic dome or a smaller dome?",
+      "avgLogprob": -0.196
+    },
+    {
+      "start": 144.2,
+      "end": 151.8,
+      "text": "Like if you couldn't have a regular sized head, small head or big head?",
+      "avgLogprob": -0.196
+    },
+    {
+      "start": 151.8,
+      "end": 153.32,
+      "text": "Which is better to have?",
+      "avgLogprob": -0.196
+    },
+    {
+      "start": 153.32,
+      "end": 159.12,
+      "text": "Probably big head, right?",
+      "avgLogprob": -0.196
+    },
+    {
+      "start": 159.12,
+      "end": 161.08,
+      "text": "Big head has to be better.",
+      "avgLogprob": -0.196
+    },
+    {
+      "start": 161.08,
+      "end": 168.44,
+      "text": "If you have, if you have a really small head, that's a tough draw, like that's tough.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 168.44,
+      "end": 172.72,
+      "text": "Is there like a surgery you could get, like to expand your dome?",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 172.72,
+      "end": 174.88,
+      "text": "You might need that.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 174.88,
+      "end": 176.56,
+      "text": "So Bruce was like, yeah, I understand that.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 176.56,
+      "end": 181.5,
+      "text": "Really like Bruce's complaint is, yeah, like I can't find a hat that fits.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 181.5,
+      "end": 186.12,
+      "text": "Also like, I feel like if he headbutted you, he'd kill you.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 186.12,
+      "end": 190.8,
+      "text": "Eight and a half is his hat's eight and a half.",
+      "avgLogprob": -0.241
+    },
+    {
+      "start": 190.8,
+      "end": 195.24,
+      "text": "You know what else is preposterous?",
+      "avgLogprob": -0.16
+    },
+    {
+      "start": 195.24,
+      "end": 198.46,
+      "text": "This quarterback situation at Texas Tech.",
+      "avgLogprob": -0.16
+    },
+    {
+      "start": 198.46,
+      "end": 207.6,
+      "text": "So I give a lot of credit to Danny Kanell, CBS, Tyler's Muse, came on the show yesterday.",
+      "avgLogprob": -0.16
+    },
+    {
+      "start": 207.6,
+      "end": 212.76,
+      "text": "And I led the show yesterday talking about Texas Tech and talking about the fact that",
+      "avgLogprob": -0.16
+    },
+    {
+      "start": 212.76,
+      "end": 215.76,
+      "text": "I thought it was going to be Will Hammond at quarterback.",
+      "avgLogprob": -0.16
+    },
+    {
+      "start": 215.76,
+      "end": 218.72,
+      "text": "And I felt like Texas Tech was going to blink.",
+      "avgLogprob": -0.16
+    },
+    {
+      "start": 218.72,
+      "end": 222.26,
+      "text": "It turns out I was wildly incorrect canal goes no",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 222.26,
+      "end": 229.66,
+      "text": "I think it's 90% those were his words the Castellanos is gonna play that they'll find some judge this stuffs all insane",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 230.78,
+      "end": 237.9,
+      "text": "That they'll find some judge that will give him a TRO a temporary restraining order aren't restraining order supposed to be bad",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 239.08,
+      "end": 241.08,
+      "text": "Like this is a good restraining order",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 242.2,
+      "end": 247.28,
+      "text": "Like growing up you all you hear is restraining orders like you got a restraining order put against you like you're an a-hole",
+      "avgLogprob": -0.185
+    },
+    {
+      "start": 247.28,
+      "end": 252.28,
+      "text": "This is a good restraining order. I didn't know that they were good and bad restraining orders",
+      "avgLogprob": -0.186
+    },
+    {
+      "start": 252.38,
+      "end": 256.12,
+      "text": "Like this is a restraining order you want to get it means you can play football",
+      "avgLogprob": -0.186
+    },
+    {
+      "start": 256.76,
+      "end": 261.16,
+      "text": "Generally when you get a restraining order, it means you need to stay away from someone or something because because you're an idiot",
+      "avgLogprob": -0.186
+    },
+    {
+      "start": 261.8,
+      "end": 267.92,
+      "text": "This is a good restraining order. This restraining order means you get to show up and be around people other",
+      "avgLogprob": -0.186
+    },
+    {
+      "start": 268.56,
+      "end": 271.72,
+      "text": "Restraining orders means you have to stay away from people",
+      "avgLogprob": -0.186
+    },
+    {
+      "start": 272.36,
+      "end": 276.64,
+      "text": "This is my Seinfeld bed on Friday morning on what's the deal with restraining orders?",
+      "avgLogprob": -0.186
+    },
+    {
+      "start": 277.28,
+      "end": 282.0,
+      "text": "So, Thomas Castellanos receives, also, it's Castellanos, right?",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 282.0,
+      "end": 285.88,
+      "text": "I've been saying Castellanos for days, like he's the Cincinnati Reds outfielder that Tom",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 285.88,
+      "end": 289.64,
+      "text": "Brenneman referenced after he, you know, said something that would ultimately end up getting",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 289.64,
+      "end": 290.64,
+      "text": "him fired.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 290.64,
+      "end": 294.56,
+      "text": "Thanks for correcting me, everybody.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 294.56,
+      "end": 297.84,
+      "text": "So deep drive to left.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 297.84,
+      "end": 304.0,
+      "text": "So Thomas Castellanos, I don't know, whatever, he's going to play tomorrow night.",
+      "avgLogprob": -0.237
+    },
+    {
+      "start": 304.0,
+      "end": 311.0,
+      "text": "They found a judge that ruled in his favor and gave him this TRO.",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 311.0,
+      "end": 313.84,
+      "text": "Now let's say Texas Tech wins this weekend.",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 313.84,
+      "end": 315.2,
+      "text": "Wins tomorrow night against Miami.",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 315.2,
+      "end": 316.2,
+      "text": "Not impossible, right?",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 316.2,
+      "end": 320.94,
+      "text": "Are they going to rule him like what?",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 320.94,
+      "end": 325.28,
+      "text": "Are they going to rule him ineligible again at another TRO?",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 325.28,
+      "end": 330.2,
+      "text": "Like this is just, it's just going to keep getting played out in court, right?",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 330.2,
+      "end": 332.08,
+      "text": "It's so stupid.",
+      "avgLogprob": -0.242
+    },
+    {
+      "start": 332.08,
+      "end": 338.2,
+      "text": "Again, like better suited for conversation on C-SPAN than ESPN.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 338.2,
+      "end": 342.46,
+      "text": "We live in a world where when we talk about football, college football specifically, we",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 342.46,
+      "end": 350.31,
+      "text": "use the words waver and injunction more than blitz and touchdown.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 350.31,
+      "end": 357.35,
+      "text": "So look, it's the theater of the absurd, we've descended into madness and lunacy.",
+      "avgLogprob": -0.165
+    },
+    {
+      "start": 357.35,
+      "end": 364.53,
+      "text": "With that being said, the sports fan and me, I'm very happy that there is resolution.",
+      "avgLogprob": -0.142
+    },
+    {
+      "start": 364.53,
+      "end": 366.85,
+      "text": "That we know what's going to happen now.",
+      "avgLogprob": -0.142
+    },
+    {
+      "start": 366.85,
+      "end": 370.17,
+      "text": "And honestly, the game is going to be better as a result tomorrow night now.",
+      "avgLogprob": -0.142
+    },
+    {
+      "start": 370.17,
+      "end": 373.37,
+      "text": "So I'm not unhappy with how this went.",
+      "avgLogprob": -0.142
+    },
+    {
+      "start": 373.37,
+      "end": 378.09,
+      "text": "The analogy that I used the other day was as a sports fan, I feel like someone who",
+      "avgLogprob": -0.142
+    },
+    {
+      "start": 378.09,
+      "end": 381.95,
+      "text": "doesn't care about politics until my money gets impacted.",
+      "avgLogprob": -0.142
+    },
+    {
+      "start": 381.95,
+      "end": 387.43,
+      "text": "As a sports fan, I really start to care when you mess with my games.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 387.43,
+      "end": 389.79,
+      "text": "And you mess with playoff games.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 389.79,
+      "end": 391.23,
+      "text": "Games with real stakes.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 391.23,
+      "end": 396.11,
+      "text": "So now, we know that Castellanos is going to play.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 396.11,
+      "end": 398.11,
+      "text": "And we can have a conversation about the game.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 398.11,
+      "end": 400.83,
+      "text": "You better be met on this Friday, Nick Castos and U.S. would have won sports.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 400.83,
+      "end": 403.63,
+      "text": "Laura, what music do we have here for the Crystal Ball?",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 403.63,
+      "end": 404.63,
+      "text": "Surprise me.",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 404.63,
+      "end": 411.36,
+      "text": "How do we feel about this, True?",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 411.36,
+      "end": 415.24,
+      "text": "We like it?",
+      "avgLogprob": -0.262
+    },
+    {
+      "start": 415.24,
+      "end": 421.64,
+      "text": "Lawrence, Lawrence pretty- Oh, Dan likes it.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 421.64,
+      "end": 424.0,
+      "text": "That's a rough transition.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 424.0,
+      "end": 427.0,
+      "text": "Is there something in the middle?",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 427.0,
+      "end": 431.74,
+      "text": "Or is this- is this just it?",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 431.74,
+      "end": 435.38,
+      "text": "Okay, Laura has just informed me that this is it.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 435.38,
+      "end": 439.94,
+      "text": "So let's play this out, and we gaze into the crystal ball.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 439.94,
+      "end": 440.94,
+      "text": "College football playoff.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 440.94,
+      "end": 443.5,
+      "text": "You know what's gonna happen tonight?",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 443.5,
+      "end": 446.67,
+      "text": "Vacuum.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 446.67,
+      "end": 447.67,
+      "text": "Damn.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 447.67,
+      "end": 451.52,
+      "text": "Herbert.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 451.52,
+      "end": 455.98,
+      "text": "Hoover.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 455.98,
+      "end": 459.25,
+      "text": "Indiana.",
+      "avgLogprob": -0.309
+    },
+    {
+      "start": 459.25,
+      "end": 468.53,
+      "text": "has as much talent as anybody. It's just, can the quarterback up his level of play?",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 468.53,
+      "end": 480.37,
+      "text": "Tonight, in frigid provo, Josh Hoover does just that. He gets the ball to",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 480.37,
+      "end": 489.69,
+      "text": "Charlie Becker. He gets the ball to Nick Marsh. And the Hoosiers defense slows",
+      "avgLogprob": -0.231
+    },
+    {
+      "start": 489.69,
+      "end": 498.47,
+      "text": "down the BYU quarterback run game with Bear Bachmeyer. Random question, how much",
+      "avgLogprob": -0.2
+    },
+    {
+      "start": 498.47,
+      "end": 505.85,
+      "text": "money would you need to change your name legally to Bear Bachmeyer? Like, Kenny",
+      "avgLogprob": -0.2
+    },
+    {
+      "start": 505.85,
+      "end": 511.05,
+      "text": "Henderson's birth name, his government name is Kenneth Henderson. What's a",
+      "avgLogprob": -0.2
+    },
+    {
+      "start": 511.05,
+      "end": 517.07,
+      "text": "cooler name? Kenneth Henderson or Bear Bachmeyer. I'm just, these are the things",
+      "avgLogprob": -0.2
+    },
+    {
+      "start": 517.07,
+      "end": 522.67,
+      "text": "I think about him, just saying. Indiana slows down. Kenny has said in the chat that he would",
+      "avgLogprob": -0.164
+    },
+    {
+      "start": 522.67,
+      "end": 530.64,
+      "text": "choose Bear Bachmeier. Indiana will slow down the BYU run game. Josh Hoover makes enough",
+      "avgLogprob": -0.164
+    },
+    {
+      "start": 530.64,
+      "end": 539.64,
+      "text": "plays and they make Kurt Signetti look like a genius. When Kurt Signetti tweeted, after",
+      "avgLogprob": -0.164
+    },
+    {
+      "start": 539.64,
+      "end": 545.68,
+      "text": "the bracket was revealed, corrupted and rigged, the only thing that was missing was a shot",
+      "avgLogprob": -0.164
+    },
+    {
+      "start": 545.68,
+      "end": 551.3,
+      "text": "at the Democrats. When he tweeted that, everyone's goes to go, Oh my God, how could, how could",
+      "avgLogprob": -0.201
+    },
+    {
+      "start": 551.3,
+      "end": 559.16,
+      "text": "he say this? You know what he's doing? He's taking the, the heat, the slings and the arrows,",
+      "avgLogprob": -0.201
+    },
+    {
+      "start": 559.16,
+      "end": 567.24,
+      "text": "the attention off his quarterback and onto himself. By the end of tonight's game, Indiana",
+      "avgLogprob": -0.201
+    },
+    {
+      "start": 567.24,
+      "end": 576.28,
+      "text": "will advance to play Georgia, and we will be saying, oops, Sig did it again. You better",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 576.28,
+      "end": 580.98,
+      "text": "you bet on this Friday, Nick Costos and U.S. would want sports. We move to tomorrow. Now",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 580.98,
+      "end": 589.08,
+      "text": "that song's in my head. I played with your heart, got lost in the game. Great legendary",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 589.08,
+      "end": 596.4,
+      "text": "music video. Men of a certain age or nodding all across the country right now. Shout out",
+      "avgLogprob": -0.265
+    },
+    {
+      "start": 596.4,
+      "end": 602.09,
+      "text": "to Britney Spears, wherever it is, and whatever it is she's doing right now.",
+      "avgLogprob": -0.199
+    },
+    {
+      "start": 602.09,
+      "end": 611.85,
+      "text": "Tennessee and Iowa, mirror images, Iowa, in a world where everyone and everything lets",
+      "avgLogprob": -0.199
+    },
+    {
+      "start": 611.85,
+      "end": 618.61,
+      "text": "you down, the Iowa Hawkeyes, a bastion of reliability.",
+      "avgLogprob": -0.199
+    },
+    {
+      "start": 618.61,
+      "end": 626.77,
+      "text": "Every year, hard-nosed defense, grinded-out approach, a team that takes an almost sexual",
+      "avgLogprob": -0.199
+    },
+    {
+      "start": 626.77,
+      "end": 631.33,
+      "text": "approach to punting the football.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 631.33,
+      "end": 637.29,
+      "text": "This year, Tennessee, their opponent, has not been a bastion of reliability, because",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 637.29,
+      "end": 640.41,
+      "text": "normally we see an explosive Josh Eiffel offense.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 640.41,
+      "end": 643.45,
+      "text": "This year, quarterback's in and out.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 643.45,
+      "end": 650.41,
+      "text": "This year, it's a punishing ground game, and a defense that gets after that ass.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 650.41,
+      "end": 653.69,
+      "text": "Two evenly matched teams.",
+      "avgLogprob": -0.197
+    },
+    {
+      "start": 653.69,
+      "end": 658.67,
+      "text": "Tennessee's at home, at Kneeland, and it gon' be raucous.",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 658.67,
+      "end": 663.71,
+      "text": "It is going to be electric tomorrow, at Kneeland Stadium.",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 663.71,
+      "end": 670.07,
+      "text": "And that will push Tennessee over the top to win against Iowa.",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 670.07,
+      "end": 672.03,
+      "text": "Well they cover, I'm not so sure.",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 672.03,
+      "end": 676.07,
+      "text": "People smarter than me like the under in the game, but I expect the Vols to win before",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 676.07,
+      "end": 681.07,
+      "text": "their season draws to a close against Notre Dame.",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 681.07,
+      "end": 683.51,
+      "text": "Texas is gonna be Boise State.",
+      "avgLogprob": -0.225
+    },
+    {
+      "start": 683.51,
+      "end": 705.96,
+      "text": "end. And tomorrow night, pastelanos, injunctions, judges, Cody Campbell, wheelbarrows of money.",
+      "avgLogprob": -0.187
+    },
+    {
+      "start": 705.96,
+      "end": 712.9,
+      "text": "I don't trust the Miami defense. You know who else doesn't trust the Miami defense?",
+      "avgLogprob": -0.187
+    },
+    {
+      "start": 712.9,
+      "end": 718.84,
+      "text": "Mario Cristobal. Because if he did, you'd think he would have really attempted a fake",
+      "avgLogprob": -0.187
+    },
+    {
+      "start": 718.84,
+      "end": 722.68,
+      "text": "field goal with six minutes to go in a tie game in the ACC title game against",
+      "avgLogprob": -0.205
+    },
+    {
+      "start": 722.68,
+      "end": 731.16,
+      "text": "Wake Forest or did he know we're gonna give up points we need a touchdown",
+      "avgLogprob": -0.205
+    },
+    {
+      "start": 731.16,
+      "end": 738.36,
+      "text": "Castellano set to play Texas Tech's offense more than capable of scoring",
+      "avgLogprob": -0.205
+    },
+    {
+      "start": 738.36,
+      "end": 746.76,
+      "text": "against the Miami defense that can be had my best guess Miami wins a close",
+      "avgLogprob": -0.205
+    },
+    {
+      "start": 746.76,
+      "end": 756.28,
+      "text": "game but the red Raiders of Texas Tech fall inside the number and just to play",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 756.28,
+      "end": 763.64,
+      "text": "out the old racket Georgia over Indiana in what should be an awesome Peach Bowl",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 763.64,
+      "end": 772.04,
+      "text": "Georgia over Indiana in the next round Texas over wake in the Rose Bowl",
+      "avgLogprob": -0.195
+    },
+    {
+      "start": 772.04,
+      "end": 784.03,
+      "text": "Notre Dame over Tennessee, Utah over Miami, Georgia over Texas in an SEC",
+      "avgLogprob": -0.178
+    },
+    {
+      "start": 784.03,
+      "end": 791.01,
+      "text": "title game rematch, Notre Dame over the Utah Utes, and in the national",
+      "avgLogprob": -0.178
+    },
+    {
+      "start": 791.01,
+      "end": 797.73,
+      "text": "championship game, it's time for the Fighting Irish. When Irish eyes are",
+      "avgLogprob": -0.178
+    },
+    {
+      "start": 797.73,
+      "end": 805.9,
+      "text": "smiling. I'm gonna type this out and make sure I have it right. That's what",
+      "avgLogprob": -0.178
+    },
+    {
+      "start": 805.9,
+      "end": 809.74,
+      "text": "happens, right? That's the next line in the song when Irish eyes are smiling.",
+      "avgLogprob": -0.178
+    },
+    {
+      "start": 809.74,
+      "end": 811.74,
+      "text": "Can we just confirm that?",
+      "avgLogprob": -0.286
+    },
+    {
+      "start": 812.02,
+      "end": 818.1,
+      "text": "Irish eyes will be smiling. Yes, when Irish eyes are smiling the world seems bright and gay.",
+      "avgLogprob": -0.286
+    },
+    {
+      "start": 819.26,
+      "end": 824.84,
+      "text": "Oh baby, Notre Dame, we gon' be smiling. The world's gonna be smiling",
+      "avgLogprob": -0.286
+    },
+    {
+      "start": 825.34,
+      "end": 829.46,
+      "text": "when the Irish win the national championship for the first time since the late 80s.",
+      "avgLogprob": -0.286
+    },
+    {
+      "start": 829.9,
+      "end": 834.04,
+      "text": "Marcus Freeman and Notre Dame beat Georgia to win it all.",
+      "avgLogprob": -0.286
+    },
+    {
+      "start": 834.04,
+      "end": 842.54,
+      "text": "On the other side, the crystal ball for week 15 in the NFL starting Saturday night tomorrow night with the Bills and the Bears right after this.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 842.54,
+      "end": 846.54,
+      "text": "All we want for Christmas is more football.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 846.54,
+      "end": 849.54,
+      "text": "Two NFL games on a Saturday.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 849.54,
+      "end": 851.54,
+      "text": "Happy holidays indeed.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 851.54,
+      "end": 854.54,
+      "text": "First, Sam Darnold and the Seahawks visit Philadelphia.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 854.54,
+      "end": 858.54,
+      "text": "Then it's Kayla Williams and the Bears against Josh Allen and the Bills.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 858.54,
+      "end": 861.54,
+      "text": "Two games.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 861.54,
+      "end": 863.54,
+      "text": "One football filled Saturday.",
+      "avgLogprob": -0.214
+    },
+    {
+      "start": 863.54,
+      "end": 868.54,
+      "text": "Starting it for Eastern. Westwood One Sports.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 868.54,
+      "end": 874.96,
+      "text": "Straight Talk Wireless presents Pick Up Truck Wisdom.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 874.96,
+      "end": 876.96,
+      "text": "You know, I've met all kinds of people.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 876.96,
+      "end": 878.96,
+      "text": "But never met anyone who wanted less for their money.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 878.96,
+      "end": 881.96,
+      "text": "That's why with Straight Talk, you get more. More Hot Spot.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 881.96,
+      "end": 886.96,
+      "text": "More 5G speed in more places. More free 5G phones with a plan for new and existing customers.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 886.96,
+      "end": 888.96,
+      "text": "But same price since 2009.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 888.96,
+      "end": 890.96,
+      "text": "Find us at StraightTalk.com and Walmart.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 890.96,
+      "end": 893.96,
+      "text": "Straight Talk Wireless. Straight forward. Always.",
+      "avgLogprob": -0.209
+    },
+    {
+      "start": 893.96,
+      "end": 897.32,
+      "text": "More hotspot 5G speed claims compare updated $45 plans and higher to prior versions.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 897.32,
+      "end": 900.76,
+      "text": "Same price applies only to the base monthly price for a $45 plan since October 2009.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 900.76,
+      "end": 905.0,
+      "text": "You check the traffic report to see which routes are moving and which are stalled.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 905.0,
+      "end": 908.12,
+      "text": "You should be doing the same thing when marketing your business.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 908.12,
+      "end": 911.0,
+      "text": "CallRail acts as a map to your business growth.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 911.0,
+      "end": 916.28,
+      "text": "It tracks every call, text, and form fill back to the exact campaign that drove it,",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 916.28,
+      "end": 921.48,
+      "text": "so you can stop wasting money on stalled marketing and put your budget behind what actually works.",
+      "avgLogprob": -0.139
+    },
+    {
+      "start": 921.48,
+      "end": 926.58,
+      "text": "grow your business faster and smarter with CallRail. Start your free trial",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 926.58,
+      "end": 937.1,
+      "text": "today at CallRail.com. Check engine ABS or maintenance light on, take the guess",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 937.1,
+      "end": 941.26,
+      "text": "work out of your warning lights with O'Reilly Vera scan. The service is free",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 941.26,
+      "end": 945.66,
+      "text": "and provides a report with solutions verified by ASE certified master",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 945.66,
+      "end": 950.1,
+      "text": "technicians and if you need help we could recommend a shop for you. Ask for",
+      "avgLogprob": -0.202
+    },
+    {
+      "start": 950.1,
+      "end": 952.26,
+      "text": "O'Reilly Veruscan today.",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 959.77,
+      "end": 962.77,
+      "text": "For most of us, the holidays are a time to take a break.",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 963.21,
+      "end": 966.17,
+      "text": "From work, from school, from the everyday rush.",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 966.73,
+      "end": 970.41,
+      "text": "But the one thing that doesn't break for the holidays is disaster.",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 970.89,
+      "end": 975.49,
+      "text": "Every year, the American Red Cross responds to nearly 60,000 disasters,",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 975.49,
+      "end": 978.21,
+      "text": "including tornadoes, floods and home fires,",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 978.61,
+      "end": 981.89,
+      "text": "providing shelter and care to families when they need it most.",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 982.57,
+      "end": 984.45,
+      "text": "But they can't do it without your support.",
+      "avgLogprob": -0.251
+    },
+    {
+      "start": 984.61,
+      "end": 991.26,
+      "text": "This holiday season, please donate at redcross.org.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 991.26,
+      "end": 994.26,
+      "text": "It's a cold one out there.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 994.26,
+      "end": 1000.26,
+      "text": "On nights like these, there's nothing better than bundling up with Virginia Lottery's Holiday Scratchers.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 1000.26,
+      "end": 1005.26,
+      "text": "I always buy a handful around the holidays as gifts and give them out of the office or to friends and family.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 1005.26,
+      "end": 1008.26,
+      "text": "But I make sure to keep some just for me.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 1008.26,
+      "end": 1011.26,
+      "text": "Give the gift of play with Virginia Lottery Scratchers.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 1011.26,
+      "end": 1016.26,
+      "text": "Must be 18 in order to play. Please play responsibly. 888-532-3500.",
+      "avgLogprob": -0.155
+    },
+    {
+      "start": 1016.26,
+      "end": 1019.68,
+      "text": "The Virginia Lottery",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1019.68,
+      "end": 1020.68,
+      "text": "Big truck.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1020.68,
+      "end": 1021.68,
+      "text": "Big impact.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1021.68,
+      "end": 1022.68,
+      "text": "Big problems.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1022.68,
+      "end": 1026.0,
+      "text": "If you or someone you love has been injured in a truck accident, you need an experienced",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1026.0,
+      "end": 1027.04,
+      "text": "legal team in your corner.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1027.04,
+      "end": 1031.98,
+      "text": "At Azari Law, we understand that truck accident cases can be complicated, from serious injuries",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1031.98,
+      "end": 1034.64,
+      "text": "to dealing with trucking companies and insurance companies.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1034.64,
+      "end": 1036.44,
+      "text": "Don't try to handle it alone.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1036.44,
+      "end": 1037.44,
+      "text": "Fight back.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1037.44,
+      "end": 1039.56,
+      "text": "Call Azari Law today for a free consultation.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1039.56,
+      "end": 1043.76,
+      "text": "Remember, when a truck accident changes your life, you need a law firm ready to fight",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1043.76,
+      "end": 1044.76,
+      "text": "for you.",
+      "avgLogprob": -0.172
+    },
+    {
+      "start": 1044.76,
+      "end": 1049.8,
+      "text": "That's 888-828-Hert, that's 888-828-Hert, or go to Azari.law.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1049.8,
+      "end": 1054.48,
+      "text": "Honey, I know how we can save some money.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1054.48,
+      "end": 1056.84,
+      "text": "Okay, but please don't cut my Saturday golf.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1056.84,
+      "end": 1058.52,
+      "text": "Yes, I know.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1058.52,
+      "end": 1060.04,
+      "text": "Or our family pizza night.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1060.04,
+      "end": 1061.26,
+      "text": "Relax, babe.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1061.26,
+      "end": 1066.32,
+      "text": "We can switch to T-Mobile and bundle four lines and home internet for just $27 a month",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1066.32,
+      "end": 1067.32,
+      "text": "per line.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1067.32,
+      "end": 1068.32,
+      "text": "Nice!",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1068.32,
+      "end": 1072.44,
+      "text": "Plus, with T-Mix by T-Mobile, we can pick and change what benefits we want, like streaming",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1072.44,
+      "end": 1073.44,
+      "text": "and travel.",
+      "avgLogprob": -0.232
+    },
+    {
+      "start": 1073.44,
+      "end": 1077.2,
+      "text": "So we could pay less and get what we'd actually use?",
+      "avgLogprob": -0.39
+    },
+    {
+      "start": 1077.2,
+      "end": 1078.64,
+      "text": "Yeah, exactly!",
+      "avgLogprob": -0.39
+    },
+    {
+      "start": 1078.64,
+      "end": 1079.92,
+      "text": "Now that is what I'm talk-",
+      "avgLogprob": -0.39
+    }
+  ]
+}
