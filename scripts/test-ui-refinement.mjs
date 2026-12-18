@@ -35,14 +35,19 @@ class Element{
  getScreenCTM(){return {inverse:()=>null}}createSVGPoint(){return {matrixTransform(){return this}}}
 }
 const textTree=el=>[el.textContent,...el.children.map(textTree)].join(' ');
-test('account dashboard uses saved IDs only and current delayed quote data',async()=>{
+test('account profile keeps avatar, provider, counts and saved ownership consistent',async()=>{
  const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Element('div'));return nodes.get(id)},original={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};
- globalThis.document={getElementById:get,createElement:t=>new Element(t),addEventListener(){}};globalThis.window={addEventListener(){}};globalThis.fetch=async()=>new Response(JSON.stringify({signedIn:true,googleEnabled:true,userId:'owner',profile:{name:'Tester',role:'user'},preferences:{followed:[]},saved:['p','r','not-published']}),{status:200});
+ globalThis.document={getElementById:get,createElement:t=>new Element(t),addEventListener(){}};globalThis.window={addEventListener(){}};globalThis.fetch=async()=>new Response(JSON.stringify({signedIn:true,googleEnabled:true,userId:'owner',profile:{name:'Tester Person',email:'tester@example.com',avatarUrl:'https://example.com/avatar.png',provider:'google',role:'user'},preferences:{followed:['person:one']},saved:['p','r','not-published']}),{status:200});
  try{
   const data={dataSource:'supabase',history:[{id:'r',selection:'Bills -3',sport:'NFL',team:'Buffalo Bills',source:'Show',result:'Win',score:21,opponentScore:17,date:'2026-12-01'},{id:'someone-else',selection:'Unsaved private item',result:'Win'}],pendingPicks:[{id:'p',selection:'Celtics +2',source:'Show',sport:'NBA',team:'Boston Celtics',date:'2026-12-02',quotedPrice:-110,reportedUnits:1}]};
-  const source={getGuestPreferences:()=>({followed:[]}),setAccountPreferences(){}};
+  const source={getGuestPreferences:()=>({followed:[]}),getPreferences:()=>({followed:['person:one']}),setAccountPreferences(){}};
+  const priorPreferences=globalThis.SignalSourcePreferences;globalThis.SignalSourcePreferences={list:()=>[{id:'person:one',kind:'person'}],enabled:prefs=>prefs.followed.includes('person:one')};
   globalThis.mountSignalAccount(source,{getData:()=>data,redraw(){},navigate(){},grade:x=>x.result,metrics:rows=>({n:rows.length,w:rows.length,l:0,p:0,rate:100,u:.91}),resultDate:x=>x.date||'',getQuotes:x=>x.id==='p'?[{bookmaker:'draftkings',price:-105,line:2}]:[]});
-  await new Promise(setImmediate);const output=textTree(get('mySignalContent'));assert.match(output,/Tester/);assert.match(output,/Saved signals/);assert.match(output,/Celtics \+2/);assert.match(output,/Bills -3/);assert.match(output,/-105/);assert.match(output,/not in the current snapshot/);assert.doesNotMatch(output,/Unsaved private item/);assert.doesNotMatch(output,/Following ·/);
+  await new Promise(setImmediate);const output=textTree(get('mySignalContent'));assert.match(output,/Tester Person/);assert.match(output,/tester@example.com/);assert.match(output,/Google/);assert.match(output,/1 Following personalities/);assert.match(output,/3 Saved Signals/);assert.match(output,/Account information/);assert.match(output,/Manage following/);assert.match(output,/Version 0.2.0/);assert.doesNotMatch(output,/Celtics \+2/);assert.doesNotMatch(output,/Unsaved private item/);assert.doesNotMatch(output,/Reported stake/);
+  const headerAvatar=get('signalHeaderAccount').children[0],profileAvatar=get('mySignalContent').children[0].children[0];assert.equal(headerAvatar.children[1].src,'https://example.com/avatar.png');assert.equal(profileAvatar.children[1].src,'https://example.com/avatar.png');assert.match(headerAvatar.children[1].referrerPolicy,/no-referrer/);assert.match(get('mySignalContent').children[2].children[1].children[0].children[1].textContent,/Google/);
+  headerAvatar.children[1].onerror();assert.equal(headerAvatar.children[1].hidden,true);assert.equal(headerAvatar.children[0].textContent,'TP');
+  await get('mySignalLogout').onclick();assert.match(textTree(get('mySignalContent')),/Make Signal yours/);assert.equal(get('mySignalLogout').hidden,true);
+  globalThis.SignalSourcePreferences=priorPreferences;
  }finally{Object.assign(globalThis,original)}
 });
 test('date scrubber keeps a selected recorded date across refresh and exposes exact values',()=>{
