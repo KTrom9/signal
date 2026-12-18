@@ -11178,7 +11178,7 @@
         "reportedUnits": null,
         "seconds": 777,
         "quotation": "But I will take Wake Forest on the money line.",
-        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is– I would take UCLA– The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
+        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA."
       },
       {
         "alias": "Creighton Blue Jays",
@@ -11272,7 +11272,7 @@
         "reportedUnits": null,
         "seconds": 777,
         "quotation": "But I will take Wake Forest on the money line.",
-        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is– I would take UCLA– The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA.",
+        "context": "I don't think they go and blow out anybody, to be quite honest. I think this is\u2013 I would take UCLA\u2013 The dog in the under. Take the points in the under. But I will take Wake Forest on the money line. I will take UCLA plus the points today. But I think the better place in those game is Wake Forest plus three and a half in the under for Indiana and for UCLA.",
         "candidateIndex": 1,
         "disposition": "already_published",
         "selectionIds": [
@@ -29143,7 +29143,7 @@
         "reportedUnits": null,
         "seconds": 1461,
         "quotation": "I played Boise State minus 16 and a half.",
-        "context": "So, I– look, this line, this is not a bet that I love. I don't love this game by any stretch of the imagination. Boise State is a 17-point favorite. These are 17 and a halves out there, 17s. I played Boise State minus 16 and a half. And partly because I make it over 17.",
+        "context": "So, I\u2013 look, this line, this is not a bet that I love. I don't love this game by any stretch of the imagination. Boise State is a 17-point favorite. These are 17 and a halves out there, 17s. I played Boise State minus 16 and a half. And partly because I make it over 17.",
         "registeredWagerEvidence": true
       }
     ],
@@ -29164,7 +29164,7 @@
         "reportedUnits": null,
         "seconds": 1461,
         "quotation": "I played Boise State minus 16 and a half.",
-        "context": "So, I– look, this line, this is not a bet that I love. I don't love this game by any stretch of the imagination. Boise State is a 17-point favorite. These are 17 and a halves out there, 17s. I played Boise State minus 16 and a half. And partly because I make it over 17.",
+        "context": "So, I\u2013 look, this line, this is not a bet that I love. I don't love this game by any stretch of the imagination. Boise State is a 17-point favorite. These are 17 and a halves out there, 17s. I played Boise State minus 16 and a half. And partly because I make it over 17.",
         "registeredWagerEvidence": true,
         "candidateIndex": 0,
         "disposition": "already_published",
@@ -31508,7 +31508,7 @@
         "reportedUnits": null,
         "seconds": 4036,
         "quotation": "I like Purdue plus six.",
-        "context": "The Wisconsin offense is not trustworthy at all. I don't even know if they're going to go back to– if they're sticking with Hopkins or they're going to go back to Joseph. I don't know. I like Purdue plus six. Played it earlier this week. Over 46.5 for me.",
+        "context": "The Wisconsin offense is not trustworthy at all. I don't even know if they're going to go back to\u2013 if they're sticking with Hopkins or they're going to go back to Joseph. I don't know. I like Purdue plus six. Played it earlier this week. Over 46.5 for me.",
         "conversationalEvidence": true
       }
     ],
@@ -31529,7 +31529,7 @@
         "reportedUnits": null,
         "seconds": 4036,
         "quotation": "I like Purdue plus six.",
-        "context": "The Wisconsin offense is not trustworthy at all. I don't even know if they're going to go back to– if they're sticking with Hopkins or they're going to go back to Joseph. I don't know. I like Purdue plus six. Played it earlier this week. Over 46.5 for me.",
+        "context": "The Wisconsin offense is not trustworthy at all. I don't even know if they're going to go back to\u2013 if they're sticking with Hopkins or they're going to go back to Joseph. I don't know. I like Purdue plus six. Played it earlier this week. Over 46.5 for me.",
         "conversationalEvidence": true,
         "candidateIndex": 0,
         "disposition": "already_published",
@@ -33464,30 +33464,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T18:48:08.425492+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:48:08.712867+00:00",
+        "completedAt": "2026-12-18T22:10:58.260481+00:00",
         "durationMs": 13,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T18:48:08.425492+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:48:08.712818+00:00",
-        "durationMs": 16,
+        "completedAt": "2026-12-18T22:10:58.260436+00:00",
+        "durationMs": 15,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T18:48:08.712818+00:00",
+        "startedAt": "2026-12-18T22:10:58.260436+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T18:48:08.712867+00:00",
+        "completedAt": "2026-12-18T22:10:58.260481+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T18:48:08.425492+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T18:48:08.712867+00:00",
+        "completedAt": "2026-12-18T22:10:58.260481+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -33500,7 +33500,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T18:48:08.425492+00:00",
+    "lastReviewAttempt": "2026-12-18T22:10:56.770035+00:00",
     "activeBackfill": true,
     "priority": 0,
     "reviewLeads": [
@@ -33527,9 +33527,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 2,
+    "reviewAttempts": 3,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T19:18:08.425492+00:00",
+    "retryAfter": "2026-12-18T22:40:56.770035+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "24P8FIlyqApO98vPrmBSkB4y01jnbQU5": {
@@ -37075,7 +37075,7 @@
   "6cfdcafb-d37d-46bc-9886-b523012c0d70": {
     "source": "Bet The Board",
     "date": "2026-12-17",
-    "title": "Bet The Board: 10-1 Run 🔥!  Week 15 NFL Picks and Predictions",
+    "title": "Bet The Board: 10-1 Run \ud83d\udd25!  Week 15 NFL Picks and Predictions",
     "transcriptId": "4f43bbc6aa20f076adb58606",
     "transcriptVersion": "2026-12-18T03:27:17.853521+00:00",
     "state": "announced_card_reviewed",
@@ -37621,30 +37621,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T18:48:08.425492+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:48:08.650240+00:00",
-        "durationMs": 45,
+        "completedAt": "2026-12-18T22:10:57.026587+00:00",
+        "durationMs": 40,
         "statusReason": "no_dedicated_picks_episode"
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T18:48:08.425492+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:48:08.650081+00:00",
-        "durationMs": 52,
+        "completedAt": "2026-12-18T22:10:57.026322+00:00",
+        "durationMs": 47,
         "candidateCount": 1
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T18:48:08.650081+00:00",
+        "startedAt": "2026-12-18T22:10:57.026322+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T18:48:08.650240+00:00",
+        "completedAt": "2026-12-18T22:10:57.026587+00:00",
         "durationMs": 0,
         "reason": "no_dedicated_picks_episode"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T18:48:08.425492+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T18:48:08.650240+00:00",
+        "completedAt": "2026-12-18T22:10:57.026587+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -37656,7 +37656,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T18:48:08.425492+00:00",
+    "lastReviewAttempt": "2026-12-18T22:10:56.770035+00:00",
     "activeBackfill": true,
     "priority": 1,
     "reviewLeads": [
@@ -37943,9 +37943,9 @@
     "explicitCandidates": 1,
     "blocker": "Dedicated picks episode required",
     "evaluationComplete": true,
-    "reviewAttempts": 2,
+    "reviewAttempts": 3,
     "retryReason": "no_dedicated_picks_episode",
-    "retryAfter": "2026-12-18T19:18:08.425492+00:00",
+    "retryAfter": "2026-12-18T22:40:56.770035+00:00",
     "recoveryStatus": "temporarily_blocked",
     "linkedSelectionCount": 0
   },
@@ -37960,30 +37960,30 @@
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T18:39:54.673649+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:39:54.802473+00:00",
-        "durationMs": 10,
+        "completedAt": "2026-12-18T22:10:56.965333+00:00",
+        "durationMs": 18,
         "candidateCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T18:39:54.673649+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:39:54.802440+00:00",
-        "durationMs": 13,
+        "completedAt": "2026-12-18T22:10:56.965281+00:00",
+        "durationMs": 22,
         "candidateCount": 0
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T18:39:54.802440+00:00",
+        "startedAt": "2026-12-18T22:10:56.965281+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T18:39:54.802473+00:00",
+        "completedAt": "2026-12-18T22:10:56.965333+00:00",
         "durationMs": 0,
         "reason": "no_explicit_candidates"
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T18:39:54.673649+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "skipped",
-        "completedAt": "2026-12-18T18:39:54.802473+00:00",
+        "completedAt": "2026-12-18T22:10:56.965333+00:00",
         "durationMs": 0,
         "verifiedSelectionCount": 0
       }
@@ -37995,7 +37995,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T18:39:54.673649+00:00",
+    "lastReviewAttempt": "2026-12-18T22:10:56.770035+00:00",
     "activeBackfill": true,
     "priority": 1,
     "reviewLeads": [
@@ -38033,9 +38033,9 @@
     "evaluationComplete": true,
     "linkedSelectionCount": 0,
     "reviewLeadDisposition": "unresolved_no_explicit_supported_declaration",
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "no_explicit_declarations",
-    "retryAfter": "2026-12-18T19:09:54.673649+00:00",
+    "retryAfter": "2026-12-18T22:40:56.770035+00:00",
     "recoveryStatus": "temporarily_blocked"
   },
   "VcITzayAPehnCDRIEUjZC0eVnOKpowjA": {
@@ -38045,41 +38045,41 @@
     "transcriptId": "21896477b7233e38a7261f7d",
     "transcriptVersion": "2026-12-18T18:59:00.541383+00:00",
     "state": "full_review_required",
-    "autoPrepared": 4,
+    "autoPrepared": 0,
     "reviewedAt": null,
     "processingStages": {
       "contextual_review": {
-        "startedAt": "2026-12-18T18:59:03.201754+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:59:05.388890+00:00",
-        "durationMs": 2050,
+        "completedAt": "2026-12-18T22:10:58.204425+00:00",
+        "durationMs": 1152,
         "candidateCount": 6,
         "unresolvedCount": 2,
         "scheduleErrorCount": 0
       },
       "selection_extraction": {
-        "startedAt": "2026-12-18T18:59:03.201754+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:59:03.352899+00:00",
-        "durationMs": 24,
+        "completedAt": "2026-12-18T22:10:57.076496+00:00",
+        "durationMs": 35,
         "candidateCount": 6
       },
       "independent_verification": {
-        "startedAt": "2026-12-18T18:59:03.201754+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
         "status": "completed",
-        "completedAt": "2026-12-18T18:59:05.384665+00:00",
-        "durationMs": 2031,
-        "verifiedSelectionCount": 4,
+        "completedAt": "2026-12-18T22:10:58.203434+00:00",
+        "durationMs": 1126,
+        "verifiedSelectionCount": 0,
         "unresolvedCount": 2,
         "scheduleErrorCount": 0
       },
       "selection_publication": {
-        "startedAt": "2026-12-18T18:59:03.201754+00:00",
-        "status": "published",
-        "completedAt": "2026-12-18T18:59:11.611543+00:00",
+        "startedAt": "2026-12-18T22:10:56.770035+00:00",
+        "status": "no_new_selection",
+        "completedAt": "2026-12-18T22:10:58.204425+00:00",
         "durationMs": 0,
-        "selectionId": "AUTO-d2a13986050e83684a88",
-        "firstPublishedAt": "2026-12-18T18:59:09.428711+00:00"
+        "verifiedSelectionCount": 4,
+        "snapshotChanged": false
       }
     },
     "candidateVersion": 14,
@@ -38094,7 +38094,7 @@
     "reconciledIds": [],
     "expectedAnnouncedCount": null,
     "deferredPublication": false,
-    "lastReviewAttempt": "2026-12-18T18:59:03.201754+00:00",
+    "lastReviewAttempt": "2026-12-18T22:10:56.770035+00:00",
     "boomerPredictionRevision": 2,
     "activeBackfill": true,
     "priority": 0,
@@ -38436,7 +38436,7 @@
         "reason": "no_unique_context_supported_event"
       }
     ],
-    "duplicateCandidateCount": 0,
+    "existingMatches": 4,
     "candidateDispositions": [
       {
         "alias": "Saints",
@@ -38451,7 +38451,7 @@
         "context": "Bucks lay in six and a half against the Saints | So I'm going to take the Saints and you know, I'll take the, I'll take the six and a half points",
         "boomerPredictionEvidence": true,
         "candidateIndex": 2,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-399d701ce1a1ef239cf2"
         ]
@@ -38469,7 +38469,7 @@
         "context": "Commanders lay in five and a half against Atlanta | I'll take the commanders",
         "boomerPredictionEvidence": true,
         "candidateIndex": 3,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-9e9359f7b2ea427d2c27"
         ]
@@ -38487,7 +38487,7 @@
         "context": "Steelers laying two and a half against the Ravens | I'm taking the Steelers",
         "boomerPredictionEvidence": true,
         "candidateIndex": 4,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-0ce05f12bace8b15ce92"
         ]
@@ -38505,7 +38505,7 @@
         "context": "Texans lay in two and a half against the Jags | I'll take the Texans",
         "boomerPredictionEvidence": true,
         "candidateIndex": 5,
-        "disposition": "verified",
+        "disposition": "already_published",
         "selectionIds": [
           "AUTO-d2a13986050e83684a88"
         ]
@@ -38542,9 +38542,9 @@
       }
     ],
     "linkedSelectionCount": 4,
-    "reviewAttempts": 1,
+    "reviewAttempts": 2,
     "retryReason": "unresolved_evidence",
-    "retryAfter": "2026-12-18T19:29:03.201754+00:00",
+    "retryAfter": "2026-12-18T22:40:56.770035+00:00",
     "recoveryStatus": "temporarily_blocked"
   }
 }
