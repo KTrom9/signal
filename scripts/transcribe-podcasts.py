@@ -16,7 +16,7 @@ REGISTERED={}
 def configure_registered(rows=None):
  # Existing feeds remain the default. New feeds are data-driven and require explicit enablement.
  if rows is None:
-  if not os.environ.get("SIGNAL_SUPABASE_SERVICE_ROLE_KEY"):return
+  if not (os.environ.get("SIGNAL_SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SIGNAL_WORKER_OIDC_TOKEN")):return
   import importlib.util
   spec=importlib.util.spec_from_file_location("signal_db",pathlib.Path(__file__).with_name("signal-db.py"))
   db=importlib.util.module_from_spec(spec);spec.loader.exec_module(db)
@@ -27,7 +27,7 @@ def configure_registered(rows=None):
   FEEDS[name]=url;REGISTERED[name]=row.get("config") or {}
 def relevant_metadata(title,description):
  return bool(re.search(r"\b(?:best bets?|picks?|predictions?|wagers?|betting (?:preview|card|lines?|odds)|sports betting|point spreads?|moneylines?|player props?|college football|college basketball|NFL|NBA|NHL|MLB|NCAAF|NCAAB)\b",title+" "+description,re.I)) and not bool(re.search(r"\b(?:casino|lottery|scratch.off|craps|slots|fantasy|best ball|dynasty)\b",title,re.I))
-CHUNK=1080
+CHUNK=int(os.environ.get("SIGNAL_AUDIO_CHUNK_SECONDS","1080"))
 OVERLAP=10
 MAX_BYTES=110*1024*1024
 MAX_PUBLISHER_ATTEMPTS=5
@@ -40,7 +40,7 @@ def in_window(row,now):
 def read_url(url,limit):
  if urllib.parse.urlparse(url).scheme!="https": raise ValueError("HTTPS required")
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
- with urllib.request.urlopen(req,timeout=45) as res:
+ with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:
   if urllib.parse.urlparse(res.geturl()).scheme!="https": raise ValueError("Insecure redirect")
   data=res.read(limit+1)
   if len(data)>limit: raise ValueError("Response exceeds bounded size")
@@ -97,14 +97,14 @@ def configure_registered_episode(row,cfg,item):
  links=publisher_links(row.get("transcriptLinks",[]))
  relevant=relevant_metadata(row["title"],item.findtext("description") or "")
  metadata_only=bool(cfg.get("metadata_only"))
- fallback=row.get("audioUrl","").startswith("https://") and short_pick_audio(item,row["title"]) and relevant and not metadata_only
+ fallback=row.get("audioUrl","").startswith("https://") and relevant and (short_pick_audio(item,row["title"]) or os.environ.get("SIGNAL_WORKER_MODE")=="vercel") and (not metadata_only or os.environ.get("SIGNAL_WORKER_MODE")=="vercel")
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
  row["publisherOnly"]=not fallback
  row["transcriptFingerprint"]=publisher_fingerprint(links)
  if links:
   row.pop("retrievalBlocker",None)
- elif metadata_only:
+ elif metadata_only and not fallback:
   row["retrievalBlocker"]="Metadata-only source; no supported publisher transcript is available."
  elif not relevant:
   row["retrievalBlocker"]="Episode metadata does not identify relevant betting content."
@@ -128,7 +128,7 @@ def read_feed(source,url,now,validators=None):
  if isinstance(validators.get("lastModified"),str) and len(validators["lastModified"])<=1024 and "\r" not in validators["lastModified"] and "\n" not in validators["lastModified"]:headers["If-Modified-Since"]=validators["lastModified"]
  req=urllib.request.Request(url,headers=headers)
  try:
-  with urllib.request.urlopen(req,timeout=45) as res:
+  with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:
    if urllib.parse.urlparse(res.geturl()).scheme!="https":raise ValueError("Insecure redirect")
    data=res.read(12*1024*1024+1)
    if len(data)>12*1024*1024:raise ValueError("Response exceeds bounded size")
@@ -187,6 +187,7 @@ def discover_feed(source,primary,now,alternates,validators=None,fetch=read_feed)
  return [],None,errors,validators_by_url
 
 def complete(row):
+ if row.get("processingComplete"):return True
  path=ROOT/(row["id"]+".json")
  obj=load(path,{})
  return obj.get("status")=="machine_transcript_unreviewed" and obj.get("complete",True)
@@ -405,7 +406,7 @@ def transcribe(row):
   audio.write_bytes(read_url(row["audioUrl"],MAX_BYTES))
   model=None
   # One download/model per run; checkpoint every chunk and stop before runner timeout.
-  for _ in range(4):
+  for _ in range(int(os.environ.get("SIGNAL_AUDIO_MAX_CHUNKS","4"))):
    if offset>7200: raise ValueError("Episode exceeds bounded 120-minute transcription window")
    start=max(0,offset-OVERLAP)
    limit=CHUNK+(offset-start)
@@ -414,7 +415,7 @@ def transcribe(row):
    duration=samples.size/16000
    if not samples.size and offset==0: raise ValueError("Empty audio")
    if duration>offset-start:
-    if model is None: model=WhisperModel("small.en",device="cpu",compute_type="int8",cpu_threads=4)
+    if model is None: model=WhisperModel("small.en",device="cpu",compute_type="int8",cpu_threads=int(os.environ.get("SIGNAL_AUDIO_THREADS","4")))
     segments,_=model.transcribe(samples,language="en",beam_size=3,vad_filter=True,condition_on_previous_text=False)
     for s in segments:
      if s.text.strip() and start+s.end>offset and start+s.start>=offset-0.5:

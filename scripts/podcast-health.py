@@ -43,7 +43,7 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    elif ep.get("state")=="metadata_filtered":issue="episode metadata does not identify relevant betting content"
    elif ep.get("state")=="publisher_blocked":issue="publisher transcript retries exhausted; episode retained for reassessment"
    elif ep.get("state")=="audio_deferred":issue="audio is public but outside the bounded transcription fallback"
-   elif not reviewer.completed(raw):issue="transcript unavailable" if ep.get("state") in ("failed","audio_unavailable") else "transcript pending"
+   elif not (ep.get("processingComplete") or reviewer.completed(raw)):issue="transcript unavailable" if ep.get("state") in ("failed","audio_unavailable") else "transcript pending"
    elif q.get("deferredPublication"):issue="additional selections deferred by source"
    elif expected is not None and linked<expected:issue="announced selections not fully verified"
    elif q.get("scheduleErrors") or q.get("unresolvedCandidates") or q.get("conflictingCandidates") or q.get("unresolved") or not q.get("evaluationComplete") or q.get("state") not in ("announced_card_reviewed","full_review_complete"):issue="review or verification pending"
@@ -63,7 +63,7 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    historical=[ep for ep in inventory.get("episodes",{}).values() if ep.get("source")==source and ep.get("date","")<day and p.in_window(ep,now)]
    if historical:
     metadata=len([ep for ep in historical if ep.get("state") in ("metadata_only","metadata_filtered")])
-    transcribed=len([ep for ep in historical if reviewer.completed(p.load(root/(ep["id"]+".json"),{}))])
+    transcribed=len([ep for ep in historical if ep.get("processingComplete") or reviewer.completed(p.load(root/(ep["id"]+".json"),{}))])
     message+=f" Historical inventory: {len(historical)} indexed, {transcribed} complete transcripts, {metadata} metadata-only or screened; publication verification separate."
   out.append({"source":source,"coverage_date":day,"checked_at":now.isoformat(),"feed_checked_at":feed.get("checkedAt"),"status":status,"message":message,"episode_count":len(episodes),"selection_count":count})
  return out
