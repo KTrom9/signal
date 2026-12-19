@@ -7,3 +7,52 @@ test('counts each independent show/person once, and requires future verified sel
 test('following filter works and differing spreads are not opposed',()=>{const g=SignalDNA.groups({entries:[a,b,c]},today,{includes:r=>r.source==='Show A'},now);assert.equal(g[0].items.length,1);assert.equal(SignalDNA.split(SignalDNA.groups({entries:[a,item('5','Show D','chicago',4)]},today,null,now)),undefined)});
 
 test('a real upcoming selection fills the hero when no agreement exists',()=>{const r={id:'x',source:'Source',team:'Detroit',opponent:'Chicago',selection:'Detroit -3',sourceUrl:'https://example.com',startTime}; const other={...r,id:'z',startTime:'2026-12-19T23:00:00Z'};assert.equal(SignalDNA.featured({pendingPicks:[other,r]},today,null,now).id,'x');assert.equal(SignalDNA.featured({history:[r],pendingPicks:[r,other]},today,null,now).id,'z');assert.equal(SignalDNA.featured({pendingPicks:[r]},today,{includes:()=>false},now),null)});
+
+
+const historical=(id,extra={})=>({id,source:'Show A',handicapper:'A',sport:'NFL',market:'spreads',team:'DET',opponent:'CHI',line:-3,score:24,opponentScore:20,result:'Win',scoreUrl:'https://example.org/score',settledDate:'2026-12-17',gameDate:'2026-12-17',...extra});
+test('historical filters, dedup, prior period, and simulated results are correct',()=>{
+ const data={history:[historical('a'),historical('a'),historical('b',{result:'Loss',source:'Show B',handicapper:'B'}),historical('p',{result:'Push',score:23}),historical('c',{settledDate:'2026-11-17'}),historical('f',{settledDate:'2026-12-19'}),historical('x',{result:'Pending'}),historical('no-proof',{scoreUrl:null})]};
+ const m=SignalDNA.buildHistory(data,today,null,'30');
+ assert.deepEqual([m.m.w,m.m.l,m.m.p,m.m.n],[1,1,1,3]);
+ assert.equal(m.m.rate,50);assert.equal(m.previous.n,1);assert.equal(m.base.length,30);assert.equal(m.ref.length,30);
+ assert.ok(Math.abs(m.m.net-(100/110-1))<1e-9);
+ assert.equal(SignalDNA.buildHistory(data,today,{includes:r=>r.source==='Show B'},'30').m.n,1);
+ assert.equal(SignalDNA.buildHistory(data,today,null,'all').previous.n,0);
+ assert.equal(SignalDNA.buildHistory({history:[]},today,null,'7').m.rate,null);
+ assert.equal(m.sports.find(x=>x.label==='MLB').current.rate,null);
+ assert.equal(m.markets.find(x=>x.label==='Spreads').current.n,3);
+});
+test('margins require exact compatible full-game data',()=>{
+ assert.equal(SignalDNA.margin(historical('x')),1);
+ assert.equal(SignalDNA.margin(historical('x',{market:'First-half spread'})),null);
+ assert.equal(SignalDNA.margin(historical('x',{market:'Team total',direction:'over',observed:30})),null);
+ assert.equal(SignalDNA.margin(historical('x',{market:'total',line:43,direction:'under'})),-1);
+ assert.equal(SignalDNA.margin(historical('x',{market:'total',line:45,direction:'over',observed:48})),3);
+});
+test('agreement counts distinct independent matched outcomes and skips contradictory grades',()=>{
+ globalThis.SignalProfiles.pickKey=r=>JSON.stringify([r.gameDate,r.market,r.team,r.line]);
+ const a=historical('1'),b=historical('2',{source:'Show B',handicapper:'B'}),c=historical('3',{source:'Show B',handicapper:'C'}),d=historical('4',{source:'Show C',handicapper:'B'});
+ const g=SignalDNA.agreements([a,b,c,d]);assert.equal(g.buckets[1].n,1);assert.equal(g.buckets[2].n,0);
+ assert.equal(SignalDNA.agreements([a,{...b,result:'Loss'}]).inconsistent,1);
+});
+test('radar never invents values for missing sports and labels sample size',()=>{
+ const axes=SignalDNA.buildHistory({history:[historical('1')]},today,null,'30').sports;
+ const html=SignalDNA.radar(axes,false);assert.match(html,/n=1/);assert.match(html,/MLB/);assert.match(html,/—/);assert.doesNotMatch(html,/NaN|undefined/);
+});
+test('history UI renders actual snapshot, filters on interaction and retains stale data after refresh',()=>{
+ globalThis.SignalProfiles.collect=()=>[];
+ const data={dataSource:'supabase',history:[historical('1'),historical('2',{source:'Show B',handicapper:'B',sport:'NBA',result:'Loss'})],pendingPicks:[]},daily={innerHTML:''};
+ const root={innerHTML:'',querySelectorAll:()=>[]};const options={data,today,scope:{includes:r=>r.source==='Show A'},allScope:null,daily,dna:root};
+ SignalDNA.render({...options,data:{...data,dataSource:'fallback'}});assert.match(root.innerHTML,/Waiting for the live database/);
+ SignalDNA.render(options);assert.match(root.innerHTML,/50\.0%/);assert.match(root.innerHTML,/data-dna-tray="performance" open/);
+ root.onclick({target:{closest:()=>({dataset:{dnaScope:'following'}})}});assert.match(root.innerHTML,/100\.0%/);assert.match(root.innerHTML,/data-dna-scope="following" class="active" aria-pressed="true"/);
+ root.onclick({target:{closest:()=>({dataset:{dnaPeriod:'7'}})}});assert.match(root.innerHTML,/data-dna-period="7" class="active"/);
+ root.onclick({target:{closest:()=>({dataset:{dnaRadar:'markets'}})}});assert.match(root.innerHTML,/Bet Type DNA/);
+ SignalDNA.render({...options,data:{...data,dataSource:'fallback',history:[]}});assert.match(root.innerHTML,/Stale · last database snapshot/);assert.match(root.innerHTML,/100\.0%/);
+});
+test('database numeric strings normalize without converting nulls to zero',()=>{
+ const r=historical('str',{line:'-3.5',score:'24',opponentScore:'20',quotedPrice:'-110',reportedUnits:null});
+ const data=SignalDNA.buildHistory({history:[r]},today,null,'30');
+ assert.equal(data.rows[0].line,-3.5);assert.equal(data.rows[0].reportedUnits,null);
+ assert.equal(data.marginRows[0].value,.5);assert.equal(data.odds[0].n,1);
+});

@@ -220,3 +220,65 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 /* Today now owns the Daily Board / Market switch, while DNA stands alone. */
 #today .signal-today-view,#market .signal-today-view{margin:0 0 10px}
 #today .signal-today-view+.signal-today-controls{margin-top:0!important}
+
+
+/* Signal DNA — FlexDNA-inspired, fixed percentage axes, restrained gold glow. */
+#sdna #signalDNAContent{max-width:760px;margin:auto}
+.sdna-v2{--dna-gold:#e8c66a;--dna-muted:#b6b2a7;--dna-border:#29271f;display:grid;gap:13px;min-width:0;padding-bottom:10px}
+.sdna-v2 *{box-sizing:border-box}
+.sdna-v2 h2,.sdna-v2 h3{margin:0;color:#f5f3ee;line-height:1.2;letter-spacing:-.025em;text-transform:none}
+.sdna-v2 h2{font-size:clamp(20px,5.3vw,30px);font-weight:850}
+.sdna-v2 h3{font-size:17px;font-weight:820}
+.sdna-v2 .sdna-panel{position:relative;min-width:0;overflow:hidden;padding:15px;background:linear-gradient(145deg,#14130f 0%,#0b0b0b 46%,#0c0c0c 100%);border:1px solid var(--dna-border);border-radius:19px;box-shadow:inset 0 1px 0 #ffffff04}
+.sdna-v2 .sdna-dna-hero{text-align:left;background:radial-gradient(ellipse at 49% 33%,#51421b44 0%,#201b0e33 42%,transparent 73%),linear-gradient(155deg,#1a160e,#0a0a0a 76%);border-color:#51452a;padding:18px 13px 15px}
+.sdna-kicker{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#e2c465;font-size:10px;font-weight:850;letter-spacing:.16em}
+.sdna-date{font-size:11px;color:#d6bc72;font-weight:700;letter-spacing:.045em;margin:14px 0 8px}
+.sdna-data-status{display:block;margin:8px 0 15px;color:var(--dna-muted);font-size:11px;line-height:1.45}
+.sdna-method{position:relative;letter-spacing:0;font-weight:500}
+.sdna-method>summary{list-style:none;cursor:pointer;border:1px solid #51452a;color:#e8c66a;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.sdna-method>summary::-webkit-details-marker,.sdna-tray>summary::-webkit-details-marker{display:none}
+.sdna-method p{position:absolute;right:0;top:26px;z-index:3;width:min(252px,70vw);margin:4px 0;padding:12px;background:#1b1913;border:1px solid #665736;border-radius:10px;color:#e8e4da;line-height:1.5;font-size:12px;box-shadow:0 8px 18px #0009}
+.sdna-controls{display:grid;gap:8px}
+.sdna-switch{display:flex;gap:3px;align-items:stretch;padding:4px;background:#0c0c0c;border:1px solid #2f2c24;border-radius:12px;overflow:auto;scrollbar-width:none}
+.sdna-switch::-webkit-scrollbar{display:none}
+.sdna-switch button{flex:1 0 auto;min-width:0;min-height:34px;padding:7px 9px;border:0;border-radius:8px;background:transparent;color:#bbb7ad;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.sdna-switch button.active{background:linear-gradient(110deg,#98732d,#f2d782 48%,#ba913b);color:#181208;box-shadow:inset 0 1px 0 #ffe9a7a0}
+.sdna-switch button:focus-visible,.sdna-tray>summary:focus-visible,.sdna-method>summary:focus-visible,.sdna-scrubber input:focus-visible{outline:2px solid #f5d97c;outline-offset:-2px}
+.sdna-radar,.sdna-plot{width:100%;height:auto;display:block;overflow:visible;margin-inline:auto}
+.sdna-radar{max-width:470px;margin-top:10px}
+.sdna-plot{max-width:650px}
+.sdna-radar text,.sdna-plot text{font-family:system-ui,-apple-system,sans-serif}
+.sdna-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;color:#d6c18a;font-size:10px;line-height:1.6;margin:4px 0 12px}
+.sdna-legend span:nth-child(2){color:#aaa79b}
+.sdna-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#30291c66;border-radius:12px;overflow:hidden;margin-top:9px}
+.sdna-kpi{padding:12px 5px;background:#11100dad;min-width:0;display:flex;align-items:center;flex-direction:column;gap:3px;text-align:center}
+.sdna-kpi strong{font-size:clamp(21px,5.7vw,30px);line-height:1.1;color:#e8c66a;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.045em;overflow-wrap:anywhere}
+.sdna-kpi span{font-size:9px;text-transform:uppercase;letter-spacing:.055em;color:#d6d2c9;font-weight:700}
+.sdna-kpi small{font-size:10px;color:#a7a298}
+.sdna-v2 .sdna-tray{padding:0}
+.sdna-tray>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:16px;min-height:68px}
+.sdna-tray>summary small{display:block;color:var(--dna-muted);font-size:11px;margin-top:5px;font-weight:500}
+.sdna-chevron{border:1px solid #51452b;color:#e8c66a;border-radius:50%;font-size:19px;display:grid;place-items:center;width:28px;height:28px;line-height:1;flex:none;transition:transform .18s}
+.sdna-tray[open] .sdna-chevron{transform:rotate(180deg)}
+.sdna-tray-body{padding:0 14px 15px;min-width:0}
+.sdna-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 2px}
+.sdna-chart-head strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.035em;color:#e8c66a;font-weight:850;font-variant-numeric:tabular-nums}
+.sdna-chart-head small{display:block;color:#b6b2a7;font-size:11px;margin-top:4px}
+.sdna-chart-head>div:last-child:not(:first-child){text-align:right;color:#c4c0b8}
+.sdna-scrubber{display:flex;align-items:center;gap:12px;color:#b6b2a7;font-size:11px;padding:4px 0 10px}
+.sdna-scrubber input{width:100%;min-width:0;accent-color:#deb954;height:22px}
+.sdna-data-row{display:grid;grid-template-columns:minmax(83px,1.05fr) minmax(65px,1fr) minmax(46px,auto);align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #ffffff0b}
+.sdna-data-row:last-child{border-bottom:0}
+.sdna-row-label{min-width:0;overflow-wrap:anywhere}
+.sdna-row-label b{display:block;color:#e8e5dc;font-size:12px;line-height:1.3;font-weight:750}
+.sdna-row-label small{display:block;color:#a9a398;font-size:10px;line-height:1.4;margin-top:3px}
+.sdna-data-row>strong{color:#e8c66a;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.sdna-track{height:8px;border-radius:20px;background:#22221f;position:relative}
+.sdna-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8c682b,#d4ad52 65%,#f6dd91);box-shadow:0 0 7px #d4af3755}
+.sdna-track em{position:absolute;top:-3px;height:14px;width:2px;background:#f0e9d0;transform:translateX(-50%);box-shadow:0 0 4px #fff5}
+.sdna-explain{border-top:1px solid #302d23;margin-top:14px;padding-top:10px;color:#ccc8be;font-size:11px;line-height:1.55}
+.sdna-explain>summary{cursor:pointer;font-weight:700}
+.sdna-explain p{margin:8px 0 0;color:#b8b3a7}
+.sdna-no-data{padding:9px 0;color:#b6b2a7;font-size:12px;line-height:1.6;margin:5px 0}
+@media(min-width:650px){.sdna-controls{grid-template-columns:1fr 1fr}.sdna-v2 .sdna-dna-hero{padding:22px;}.sdna-v2 .sdna-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.sdna-tray-body{padding:0 20px 18px}.sdna-tray>summary{padding:18px 20px}.sdna-data-row{grid-template-columns:minmax(140px,1fr) minmax(115px,2fr) minmax(60px,auto)}}
+@media(prefers-reduced-motion:reduce){.sdna-chevron{transition:none}}
