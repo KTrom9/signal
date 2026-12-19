@@ -212,3 +212,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #sources .source-tabs.signal-follow-slider{margin:0 0 12px}
 #sdna{max-width:none}
 #sdna #signalDNAContent{max-width:720px;margin-inline:auto}
+
+/* Approved custom navigation icons and original black Signal brand mark. */
+.bottom-nav .bottom-nav-inner button:not(.signal-center-nav) .bottom-nav-icon svg{width:26px;height:26px;stroke-width:2.2}
+.bottom-nav .bottom-nav-inner .signal-center-nav .signal-nav-brand-mark{display:block;width:40px;height:auto;max-width:82%;max-height:32px;object-fit:contain;flex:none;filter:none}
