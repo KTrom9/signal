@@ -202,3 +202,13 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #market .signal-market-toolbar{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin:4px 0 8px;padding:0;gap:8px}
 #market .signal-market-toolbar .signal-market-status{font-size:11px;color:#aaa;line-height:1.2;flex:1;min-width:0}
 @media(max-width:360px){#performance .signal-performance-filters{gap:4px}#performance .signal-performance-filters .signal-select-button{padding:5px 6px;font-size:11px}#performance .signal-performance-meta #resultwindow{font-size:10px}}
+
+/* Shared full-width segmented controls for Recent, Sources and DNA. */
+#history>.personal-scope{margin:0 0 10px;padding:0;display:block;overflow:visible}
+#history>.personal-scope .personal-scope-label{display:none}
+#history .personal-scope-buttons.signal-follow-slider,#sources .source-tabs.signal-follow-slider{display:flex;width:100%;gap:0;border:1px solid #333;background:#171717;border-radius:24px;margin:0 0 10px;padding:0;overflow:hidden}
+#history .signal-follow-slider button,#sources .source-tabs.signal-follow-slider button{flex:1;min-width:0;min-height:34px;margin:0;border:0;border-radius:24px;padding:8px;background:transparent;color:#bbb;font-size:13px;font-weight:700;line-height:1.2}
+#history .signal-follow-slider button.active,#sources .source-tabs.signal-follow-slider button.active{background:var(--signal-metal);color:#16120b;border:0}
+#sources .source-tabs.signal-follow-slider{margin:0 0 12px}
+#sdna{max-width:none}
+#sdna #signalDNAContent{max-width:720px;margin-inline:auto}

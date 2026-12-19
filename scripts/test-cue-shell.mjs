@@ -1,26 +1,37 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import '../lib/account-ui.js';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../lib/signal-redesign.css',import.meta.url),'utf8'),market=readFileSync(new URL('../lib/market-board.js',import.meta.url),'utf8');
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../lib/signal-redesign.css',import.meta.url),'utf8'),source=readFileSync(new URL('../lib/sources-ui.js',import.meta.url),'utf8'),dna=readFileSync(new URL('../lib/sdna-ui.js',import.meta.url),'utf8'),market=readFileSync(new URL('../lib/market-board.js',import.meta.url),'utf8');
 test('Cue nav uses the PourCue Dna SVG and no active underline',()=>{assert.match(html,/data-tab="sdna"[\s\S]*?M2 15c6\.667-6 13\.333 0 20-6/);assert.match(css,/button\.active:after\{display:none!important;content:none!important\}/);assert.match(css,/scrollbar-width:none!important/)});
 test('sign in control belongs only to the header account panel',()=>{const header=html.slice(html.indexOf('<header>'),html.indexOf('</header>'));const sources=html.slice(html.indexOf('<section id="sources"'),html.indexOf('</section><footer'));assert.match(header,/id="signalAccountMenu"[\s\S]*?id="signalAccountButton"/);assert.doesNotMatch(sources,/id="signalAccountButton"|id="signalAccountStatus"/);assert.match(html,/\["signalHeaderAccount","signalAccountMenu"\]/);assert.doesNotMatch(market,/market-sport-all">ALL/);});
 class E {constructor(){this.children=[];this.attrs={};this.textContent=''}append(...items){this.children.push(...items)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}}
 test('guest header opens the menu rather than directly initiating OAuth',async()=>{const old={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};const nodes=new Map();const get=id=>{if(!nodes.has(id))nodes.set(id,new E());return nodes.get(id)};globalThis.document={getElementById:get,createElement:()=>new E(),addEventListener(){}};globalThis.window={addEventListener(){}};globalThis.fetch=async()=>new Response(JSON.stringify({signedIn:false,googleEnabled:true}),{status:200});try{mountSignalAccount({setAccountPreferences(){}},{getData:()=>({}),redraw(){},navigate(){}});await new Promise(setImmediate);assert.equal(get('signalHeaderAccount').attrs['aria-label'],'Open account menu');assert.equal(get('signalHeaderAccount').onclick,undefined);assert.equal(get('signalAccountButton').hidden,false);assert.equal(get('signalAccountButton').children.at(-1).textContent,'Sign in with Google')}finally{Object.assign(globalThis,old)}});
 
-test('center Signal opens leaderboard, Recent is the right-hand view, and manage link is removed',()=>{
- const performance=html.slice(html.indexOf('<section id="performance"'),html.indexOf('<section id="performance"')+800),recent=html.slice(html.indexOf('<section id="history"'),html.indexOf('<section id="history"')+800);
- assert.ok(html.includes('data-tab="performance" class="signal-center-nav" aria-label="Signal"'));
- assert.ok(performance.includes('data-go="performance" aria-current="page">Signal</button><button type="button" data-go="history">Recent'));
- assert.ok(recent.includes('data-go="performance">Signal</button><button type="button" data-go="history" aria-current="page">Recent'));
+test('bottom tray is Today, Recent, Signal, Sources, DNA; Market is a DNA subview',()=>{
+ const nav=html.slice(html.indexOf('<nav class="bottom-nav"'),html.indexOf('</nav>',html.indexOf('<nav class="bottom-nav"')));
+ assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['today','history','performance','sources','sdna']);
+ assert.ok(nav.includes('aria-label="DNA"'));assert.ok(!html.includes('>sDNA<'));assert.ok(!dna.includes('View sDNA'));
+ assert.ok(html.includes('data-go="sdna" aria-current="page">DNA</button><button type="button" data-go="market">Market'));
+ assert.ok(html.includes('data-go="sdna">DNA</button><button type="button" data-go="market" aria-current="page">Market'));
+ assert.ok(html.includes('(t==="market"&&b.dataset.tab==="sdna")'));
  assert.ok(!html.includes('Manage Signals ↗'));
  assert.ok(css.includes('#history .signal-cross-sport-pills{scrollbar-width:none!important'));
+ const performance=html.slice(html.indexOf('<section id="performance"'),html.indexOf('<section id="performance"')+1000);
+ assert.ok(!performance.includes('signal-results-link'));
 });
-test('swiping horizontally switches Signal and Recent but vertical scrolling and filters do not',()=>{
- const code=html.slice(html.indexOf('function bindSignalViewSwipe('),html.indexOf('bindSignalViewSwipe($("performance")'));
+test('Recent and Sources open Following first and have the two matching slider options',()=>{
+ assert.ok(html.includes('personal-scope-buttons signal-follow-slider'));
+ assert.ok(html.includes('data-source-view="following" aria-pressed="true" class="active">Following</button><button type="button" data-source-view="all" aria-pressed="false">All Sources'));
+ assert.ok(source.includes('view="following",last=null'));
+ assert.ok(source.includes('library.querySelector(".source-tabs").after(leaderRoot)'));
+ assert.ok(!html.includes('data-source-view="discover"'));
+});
+test('swiping horizontally switches DNA and Market but vertical scrolling and filters do not',()=>{
+ const code=html.slice(html.indexOf('function bindSignalViewSwipe('),html.indexOf('bindSignalViewSwipe($("sdna")'));
  const visits=[],bind=new Function('navigateTab','getComputedStyle',code+';return bindSignalViewSwipe')(id=>visits.push(id),()=>({overflowX:'visible'}));
  const section={};const listeners={};section.addEventListener=(name,fn)=>listeners[name]=fn;
  function swipe(x,y,interactive=false){const target={closest:()=>interactive,parentElement:section};listeners.touchstart({touches:[{clientX:100,clientY:100}],target});listeners.touchend({changedTouches:[{clientX:x,clientY:y}]})}
- bind(section,'performance','history');swipe(10,110);swipe(10,300);swipe(10,100,true);swipe(200,100);
- bind(section,'history','performance');swipe(200,100);swipe(10,100);
- assert.deepEqual(visits,['history','performance']);
+ bind(section,'sdna','market');swipe(10,110);swipe(10,300);swipe(10,100,true);swipe(200,100);
+ bind(section,'market','sdna');swipe(200,100);swipe(10,100);
+ assert.deepEqual(visits,['market','sdna']);
 });
 
 test('filter options use an anchored overlay without shifting the page',()=>{
