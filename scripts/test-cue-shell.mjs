@@ -4,3 +4,21 @@ test('Cue nav uses the PourCue Dna SVG and no active underline',()=>{assert.matc
 test('sign in control belongs only to the header account panel',()=>{const header=html.slice(html.indexOf('<header>'),html.indexOf('</header>'));const sources=html.slice(html.indexOf('<section id="sources"'),html.indexOf('</section><footer'));assert.match(header,/id="signalAccountMenu"[\s\S]*?id="signalAccountButton"/);assert.doesNotMatch(sources,/id="signalAccountButton"|id="signalAccountStatus"/);assert.match(html,/\["signalHeaderAccount","signalAccountMenu"\]/);assert.doesNotMatch(market,/market-sport-all">ALL/);});
 class E {constructor(){this.children=[];this.attrs={};this.textContent=''}append(...items){this.children.push(...items)}replaceChildren(){this.children=[]}setAttribute(k,v){this.attrs[k]=v}}
 test('guest header opens the menu rather than directly initiating OAuth',async()=>{const old={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};const nodes=new Map();const get=id=>{if(!nodes.has(id))nodes.set(id,new E());return nodes.get(id)};globalThis.document={getElementById:get,createElement:()=>new E(),addEventListener(){}};globalThis.window={addEventListener(){}};globalThis.fetch=async()=>new Response(JSON.stringify({signedIn:false,googleEnabled:true}),{status:200});try{mountSignalAccount({setAccountPreferences(){}},{getData:()=>({}),redraw(){},navigate(){}});await new Promise(setImmediate);assert.equal(get('signalHeaderAccount').attrs['aria-label'],'Open account menu');assert.equal(get('signalHeaderAccount').onclick,undefined);assert.equal(get('signalAccountButton').hidden,false);assert.equal(get('signalAccountButton').children.at(-1).textContent,'Sign in with Google')}finally{Object.assign(globalThis,old)}});
+
+test('center Signal opens leaderboard, Recent is the right-hand view, and manage link is removed',()=>{
+ const performance=html.slice(html.indexOf('<section id="performance"'),html.indexOf('<section id="performance"')+800),recent=html.slice(html.indexOf('<section id="history"'),html.indexOf('<section id="history"')+800);
+ assert.ok(html.includes('data-tab="performance" class="signal-center-nav" aria-label="Signal"'));
+ assert.ok(performance.includes('data-go="performance" aria-current="page">Signal</button><button type="button" data-go="history">Recent'));
+ assert.ok(recent.includes('data-go="performance">Signal</button><button type="button" data-go="history" aria-current="page">Recent'));
+ assert.ok(!html.includes('Manage Signals ↗'));
+ assert.ok(css.includes('#history .signal-cross-sport-pills{scrollbar-width:none!important'));
+});
+test('swiping horizontally switches Signal and Recent but vertical scrolling and filters do not',()=>{
+ const code=html.slice(html.indexOf('function bindSignalViewSwipe('),html.indexOf('bindSignalViewSwipe($("performance")'));
+ const visits=[],bind=new Function('navigateTab','getComputedStyle',code+';return bindSignalViewSwipe')(id=>visits.push(id),()=>({overflowX:'visible'}));
+ const section={};const listeners={};section.addEventListener=(name,fn)=>listeners[name]=fn;
+ function swipe(x,y,interactive=false){const target={closest:()=>interactive,parentElement:section};listeners.touchstart({touches:[{clientX:100,clientY:100}],target});listeners.touchend({changedTouches:[{clientX:x,clientY:y}]})}
+ bind(section,'performance','history');swipe(10,110);swipe(10,300);swipe(10,100,true);swipe(200,100);
+ bind(section,'history','performance');swipe(200,100);swipe(10,100);
+ assert.deepEqual(visits,['history','performance']);
+});

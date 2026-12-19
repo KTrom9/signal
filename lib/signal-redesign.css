@@ -159,3 +159,10 @@ header #signalAccountMenu #signalAccountButton{display:flex;align-items:center;j
 header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 
 #today .signal-compact-text strong{color:#f5f5f5!important}
+
+/* Center Signal page: leaderboard first, Recent to its right. */
+#history .signal-cross-sport-pills{scrollbar-width:none!important;-ms-overflow-style:none;overscroll-behavior-inline:contain;padding-bottom:2px}
+#history .signal-cross-sport-pills::-webkit-scrollbar{display:none!important;width:0;height:0}
+#history .signal-cross-sport-pills button{min-height:34px;padding:5px 10px;font-size:12px}
+#history .signal-cross-sport-pills .signal-league-icon{width:20px;height:20px}
+.signal-results-link button{min-height:34px;min-width:0;white-space:nowrap}
