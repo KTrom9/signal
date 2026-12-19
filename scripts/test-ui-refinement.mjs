@@ -82,7 +82,7 @@ test("Market splits require exact published pick or event linkage and valid perc
  const data={dataSource:"supabase",marketSplitsSource:"database",splits:rows};
  assert.deepEqual(match(data,p),rows.slice(0,2));assert.deepEqual(match({...data,marketSplitsSource:"archive"},p),[]);assert.deepEqual(match({...data,dataSource:"fallback"},p),[]);assert.deepEqual(match(data,null),[]);
 });
-test("Source cards retain an attributed miniature trend, expand evidence on demand and preserve open state",()=>{
+test("Source cards retain an attributed miniature trend and open a dedicated identity",()=>{
  const nodes=new Map(),get=id=>{if(!nodes.has(id)){const el=new Element("div");el.value="all";el.querySelectorAll=()=>[];nodes.set(id,el)}return nodes.get(id)},original={document:globalThis.document,window:globalThis.window,SignalSourcePreferences:globalThis.SignalSourcePreferences,SignalProfiles:globalThis.SignalProfiles,mountSignalSources:globalThis.mountSignalSources};
  const person={id:"person:test",name:"Tester",kind:"person",feed:"Show",detail:"Show",sports:["NFL"],mark:"T",url:"https://example.com/show",active:true};
  globalThis.document={getElementById:get,querySelectorAll:()=>[],addEventListener(){}};globalThis.window={localStorage:{getItem(){return null},setItem(){}},addEventListener(){}};
@@ -95,9 +95,7 @@ test("Source cards retain an attributed miniature trend, expand evidence on dema
   const ui=globalThis.mountSignalSources(),data={history:[]},feed={feeds:[{source:"Show",status:"ok",latest:{title:"Latest real episode",publishedAt:"2026-12-16T13:00:00Z"}}]};
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
   const root=get("sourcelist"),html=root.innerHTML;
-  assert.match(html,/src="https:\/\/example.com\/show.jpg"/);assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/class="signal-source-detail" data-source-detail="person:test" >/);assert.match(html,/<details[\s\S]*?Latest real episode[\s\S]*?<\/details>/);
-  root.querySelectorAll=selector=>selector.includes("details.signal-source-detail")?[{dataset:{sourceDetail:person.id}}]:[];
-  ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);assert.match(root.innerHTML,/data-source-detail="person:test" open>/);
+  assert.match(html,/src="https:\/\/example.com\/show.jpg"/);assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/data-profile-id="person:test"/);assert.match(html,/role="link"/);assert.doesNotMatch(html,/signal-source-detail/);
   globalThis.SignalSourcePreferences.cards=()=>[person,{...person,id:"person:second",name:"Second Host",mark:"SH"}];
   globalThis.SignalProfiles.podcastStatus=()=>({status:"retrieval_failed",message:"Daily episode retrieval needs attention"});
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
