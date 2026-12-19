@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../lib/sdna-ui.js';
+const now=Date.parse('2026-12-18T16:00:00Z'),startTime='2026-12-18T23:00:00Z',today='2026-12-18';
+const item=(id,source,team,line,extra={})=>({id,quality:'verified',settled:false,key:JSON.stringify(['event','spread',team,line]),row:{source,team,opponent:team==='detroit'?'chicago':'detroit',line,startTime,selection:team+' '+line,sourceUrl:'https://example.org/'+id,...extra}});
+const a=item('1','Show A','detroit',-3),b=item('2','Show B','detroit',-3),c=item('3','Show C','chicago',3),d=item('4','Show A','detroit',-3);
+globalThis.SignalProfiles={collect:data=>data.entries};
+test('counts each independent show/person once, and requires future verified selection on today',()=>{const groups=SignalDNA.groups({entries:[a,b,c,d,{...a,id:'7',quality:'unverified'},{...b,id:'8',settled:true},{...c,id:'9',row:{...c.row,startTime:'2026-12-19T23:00:00Z'}}]},today,null,now);assert.equal(groups[0].items.length,2);assert.equal(groups[1].items.length,1);const s=SignalDNA.split(groups);assert.equal(s.left.length,2);assert.equal(s.right.length,1)});
+test('following filter works and differing spreads are not opposed',()=>{const g=SignalDNA.groups({entries:[a,b,c]},today,{includes:r=>r.source==='Show A'},now);assert.equal(g[0].items.length,1);assert.equal(SignalDNA.split(SignalDNA.groups({entries:[a,item('5','Show D','chicago',4)]},today,null,now)),undefined)});

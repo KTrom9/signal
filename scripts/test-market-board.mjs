@@ -107,7 +107,7 @@ test('matchups graph only real linked spread, total, and moneyline observations'
  assert.match(spreadSvg,/y1="24" x2="342" y2="24"/);
  assert.match(spreadSvg,/<text x="36" y="27" text-anchor="end">-1\.9<\/text>/);
  assert.match(spreadSvg,/<text x="36" y="107" text-anchor="end">-2\.6<\/text>/);
- assert.match(spreadSvg,/<path d="M42\.0 94\.8 L318\.0 33\.2"/);
+ assert.match(spreadSvg,/<path d="M42\.0 94\.8 H318\.0 V33\.2"/);
 });
 test('movement does not draw from a single timestamp or an unlinked event',()=>{
  const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start)),gamePick={...pick,startTime:start};
@@ -136,5 +136,5 @@ test('separate event IDs never share a movement series',()=>{
  assert.equal(charts.length,2);
  const chartSvgs=element.innerHTML.match(/<svg viewBox="0 0 360 142"[\s\S]*?<\/svg>/g)||[];
  assert.equal(chartSvgs.length,2);
- assert.ok(chartSvgs.every(svg=>/<path d="M[^"]+ L/.test(svg)));
+ assert.ok(chartSvgs.every(svg=>/<path d="M[^"]+ H/.test(svg)));
 });
