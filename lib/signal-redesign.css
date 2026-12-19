@@ -12,7 +12,7 @@ main.wrap{padding-top:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom
 .bottom-nav .bottom-nav-inner button{min-height:66px!important;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:4px 0 8px!important;color:#a2a2a2;background:transparent!important}
 .bottom-nav .bottom-nav-inner button.active{color:var(--signal-redesign-gold)!important}
 .bottom-nav .bottom-nav-inner .bottom-nav-label{font-size:11px;font-weight:650;white-space:nowrap}
-.bottom-nav .bottom-nav-inner button.active:after{top:auto!important;bottom:1px!important;background:var(--signal-redesign-gold)!important;width:55%}
+.bottom-nav .bottom-nav-inner button.active:after{display:none!important;content:none!important}
 .bottom-nav .bottom-nav-inner .signal-center-nav{color:var(--signal-redesign-gold)!important}
 .bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon{display:grid!important;place-items:center;width:52px;height:52px;border:1px solid #f3d67c;border-radius:50%;background:var(--signal-metal);color:#16120b;transform:translateY(-5px);box-shadow:0 0 14px #d4af3740;flex:none}
 .bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon svg{width:32px;height:25px;display:block;fill:currentColor}
@@ -129,3 +129,33 @@ header .brand-wordmark{font-style:normal!important;font-size:23px!important}
 
 #today .signal-today-filters #todaySports button{display:inline-flex!important;align-items:center;justify-content:center;gap:2px;flex:none}
 #today .signal-today-filters #todaySports .signal-league-icon img{width:100%;height:100%;object-fit:contain}
+
+/* Cue family consistency: compact controls, icon highlight only, unobtrusive swipe filters. */
+.bottom-nav .bottom-nav-inner button::before,.bottom-nav .bottom-nav-inner button::after{content:none!important;display:none!important}
+.bottom-nav .bottom-nav-inner button:not(.signal-center-nav) .bottom-nav-icon{color:inherit}
+.bottom-nav .bottom-nav-inner button[data-tab=sdna] svg{stroke-width:2.2}
+#today .signal-today-controls{min-width:0;flex-wrap:nowrap!important;gap:8px!important}
+#today .signal-today-controls .signal-today-date{font-size:clamp(13px,3.6vw,16px)!important;min-width:0;flex:1}
+#today .signal-today-controls .personal-scope-buttons{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);width:clamp(132px,45%,188px)!important;max-width:52%;min-width:0!important;flex:none;padding:2px!important;box-sizing:border-box;overflow:hidden}
+#today .signal-today-controls .personal-scope-buttons button{min-width:0!important;width:100%!important;max-width:100%!important;min-height:32px!important;padding:5px 6px!important;font-size:12px!important;box-sizing:border-box;white-space:nowrap;line-height:1.1}
+#today .signal-today-filters #todaySports,#market .market-sports,#sources .source-tabs{scrollbar-width:none!important;-ms-overflow-style:none;overscroll-behavior-inline:contain}
+#today .signal-today-filters #todaySports::-webkit-scrollbar,#market .market-sports::-webkit-scrollbar,#sources .source-tabs::-webkit-scrollbar{display:none!important;width:0;height:0}
+#today .signal-today-filters #todaySports{gap:5px!important;align-items:center}
+#today .signal-today-filters #todaySports button{min-width:0!important;min-height:34px!important;padding:5px 8px!important;font-size:12px!important;gap:3px}
+#today .signal-today-filters #todaySports .signal-league-icon{width:16px;height:16px;margin:0}
+#today .signal-today-person>summary{width:34px;height:34px;border-radius:50%;border:1px solid #3b3b3b;background:#141414}
+#market .signal-market-toolbar{gap:10px;align-items:center;padding:4px 0 10px}
+#market #refreshodds{display:grid;place-items:center;min-width:34px;width:34px;height:34px;border-radius:50%;background:#141414;border:1px solid #3b3b3b;color:var(--signal-redesign-gold);padding:0}
+#market .market-sports button{min-height:36px;min-width:0;flex:none;padding:5px 10px!important;font-size:12px!important}
+#market .market-sports .signal-league-icon{width:22px;height:22px}
+#market .market-dates button{border-radius:20px;min-height:34px}
+#sources .source-tabs button{min-height:34px;padding:5px 12px}
+header .wrap{position:relative}
+header .signal-header-actions #signalHeaderAccount{min-width:36px;width:36px;height:36px;box-sizing:border-box}
+header #signalAccountMenu{position:absolute;top:calc(100% - 1px);right:12px;z-index:100;min-width:220px;width:min(280px,calc(100% - 24px));margin:0;border:1px solid #403725;background:#111;box-shadow:0 8px 28px #0008;padding:12px;border-radius:12px}
+header #signalAccountMenu .signal-account-menu-title{font-weight:750;color:#e6bd5a;font-size:14px;margin-bottom:7px}
+header #signalAccountMenu #signalAccountStatus{display:block;color:#b8b8b8;font-size:12px;line-height:1.4}
+header #signalAccountMenu #signalAccountButton{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #8f7339;background:#231e13;border-radius:10px;color:#efd076;margin-top:10px;padding:8px;min-height:38px}
+header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
+
+#today .signal-compact-text strong{color:#f5f5f5!important}
