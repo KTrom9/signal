@@ -166,3 +166,12 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #history .signal-cross-sport-pills button{min-height:34px;padding:5px 10px;font-size:12px}
 #history .signal-cross-sport-pills .signal-league-icon{width:20px;height:20px}
 .signal-results-link button{min-height:34px;min-width:0;white-space:nowrap}
+
+/* Dropdowns float over the page rather than shifting adjacent cards. */
+.signal-select-wrap{position:relative}
+.signal-select-wrap:has(.signal-select-button[aria-expanded=true]){z-index:25}
+.signal-select-list{position:absolute;top:calc(100% + 4px);left:0;right:0;margin:0;z-index:30;max-height:min(240px,40vh);box-shadow:0 8px 22px #000a;overscroll-behavior:contain}
+#performance .signal-filterbar .filters{overflow:visible;flex-wrap:wrap;scrollbar-width:none}
+#performance .signal-filterbar .signal-select-list{min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#performance .signal-filterbar .signal-select-list button{white-space:normal}
+#market .signal-market-toolbar{margin:3px 0 10px;padding:3px 0 8px;border-bottom:0}

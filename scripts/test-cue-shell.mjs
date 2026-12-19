@@ -22,3 +22,14 @@ test('swiping horizontally switches Signal and Recent but vertical scrolling and
  bind(section,'history','performance');swipe(200,100);swipe(10,100);
  assert.deepEqual(visits,['history','performance']);
 });
+
+test('filter options use an anchored overlay without shifting the page',()=>{
+ assert.ok(css.includes('.signal-select-list{position:absolute;top:calc(100% + 4px)'));
+ assert.ok(css.includes('#performance .signal-filterbar .filters{overflow:visible;flex-wrap:wrap'));
+ const performance=html.slice(html.indexOf('<section id="performance"'),html.indexOf('<section id="performance"')+4000);
+ assert.ok(performance.indexOf('id="resultwindow"')>performance.indexOf('id="trackReset"'));
+});
+test('market timestamp and refresh toolbar are kept after the sport and date filters on every render',()=>{
+ assert.ok(html.includes('toolbar:$("marketStatusToolbar")'));
+ assert.ok(market.includes("if(toolbar)element.querySelector('.market-dates')?.after(toolbar)"));
+});
