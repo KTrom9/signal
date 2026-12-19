@@ -1,0 +1,38 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {marketSnapshot,visibleEventQuotes,marketSlotPath,slotPath,expiredMarketPaths,readLatestSnapshot,LEAGUES,sharpRequest} from '../lib/market-intelligence.js';
+import {collectProvider} from '../lib/provider-collection.js';
+import '../lib/market-board.js';
+const now=Date.parse('2026-12-19T17:00:00Z'),start='2026-12-19T22:00:00Z';
+const row={sportsbook:'draftkings',league:'nfl',event_id:'e1',home_team:'Buffalo Bills',away_team:'Chicago Bears',market_type:'point_spread',selection_type:'home',line:-3,odds_american:-110,is_live:false,is_main_line:true,event_start_time:start,timestamp:new Date(now-60000).toISOString()};
+const pick={id:'p',sport:'NFL',market:'spread',team:'Buffalo Bills',opponent:'Chicago Bears',startTime:start};
+const rows=[row,{...row,sportsbook:'fanduel',line:-2.5},{...row,selection_type:'away',line:3},{...row,market_type:'moneyline',line:null,odds_american:-150},{...row,market_type:'total_points',selection_type:'over',line:45.5},{...row,event_id:'e2',league:'nba',home_team:'Boston Celtics',away_team:'Los Angeles Lakers'}];
+test('shared collection serves no-pick events and linked personality picks',()=>{
+ const empty=marketSnapshot({rows,pages:1,now});assert.equal(empty.quotes.length,0);assert.equal(empty.eventQuotes.length,6);assert.equal(empty.diagnostics.marketEvents,2);
+ const full=marketSnapshot({rows,pages:1,picks:[pick],now});assert.equal(full.quotes.length,2);assert.equal(full.eventQuotes.length,6);assert.ok(full.eventQuotes.every(q=>!q.pickId));assert.equal(sharpRequest(LEAGUES.join(',')).searchParams.get('league'),LEAGUES.join(',').toLowerCase());
+ const failedDb=marketSnapshot({rows,pages:1,picksAvailable:false,now});assert.equal(failedDb.partial,true);assert.equal(failedDb.eventQuotes.length,6);
+});
+test('event prices expire at game start; stale pregame snapshots are clearly marked',()=>{
+ const s=marketSnapshot({rows,pages:1,picks:[pick],now});assert.equal(visibleEventQuotes(s,now).length,6);assert.ok(visibleEventQuotes(s,now+2*3600000).every(q=>q.stale));assert.equal(visibleEventQuotes(s,Date.parse(start)).length,0);
+ assert.equal(visibleEventQuotes({...s,eventQuotes:s.eventQuotes.map(q=>({...q,start:'2026-12-21T22:00:00Z'}))},now+7*3600000).length,0);
+});
+test('duplicate market rows do not multiply or select conflicting newest data',()=>{
+ const s=marketSnapshot({rows:[row,row,{...row,timestamp:new Date(now-120000).toISOString(),line:-4}],pages:1,now});
+ assert.equal(s.eventQuotes.length,1);assert.equal(s.eventQuotes[0].line,-3);
+ assert.equal(marketSnapshot({rows:[row,{...row,line:-4}],pages:1,now}).eventQuotes.length,0);
+});
+test('transient storage expiry never includes original archives or current snapshots',async()=>{
+ const past=marketSlotPath(now-25*3600000),old=slotPath(now-25*3600000),current=marketSlotPath(now);
+ assert.deepEqual(expiredMarketPaths([past,old,current,'odds/sharp/market-v2/other.json'].map(pathname=>({pathname})),now),[past]);
+ const s=marketSnapshot({rows:rows.map(r=>({...r,timestamp:new Date(now-3660000).toISOString()})),pages:1,now:now-3600000});assert.equal(await readLatestSnapshot(async path=>path===marketSlotPath(now-3600000)?s:null,now,marketSlotPath),s);
+});
+test('bounded full-market pagination returns validated partial without additional calls',async()=>{
+ let calls=0;const account={body:{data:{tier:'free',features:['odds'],rate_limit:{requests_per_minute:12}}},remaining:'11'};
+ const page={body:{data:rows,pagination:{has_more:true,next_cursor:'next'}},remaining:'8'};
+ const r=await collectProvider({request:async()=>++calls===1?account:page,accountUrl:'account',urlFor:()=>'',maxPages:1,allowPartial:true});
+ assert.equal(calls,2);assert.equal(r.partial,true);assert.equal(r.rows.length,6);
+});
+test('Market renders provider games with no picks or featured schedule',()=>{
+ const s=marketSnapshot({rows,pages:1,now}),element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19'}).render();
+ assert.match(element.innerHTML,/Celtics/);assert.match(element.innerHTML,/Bills/);assert.match(element.innerHTML,/0 verified Signals/);assert.match(element.innerHTML,/\+3/);assert.match(element.innerHTML,/O45.5/);
+});
