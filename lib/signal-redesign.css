@@ -216,3 +216,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 /* Approved custom navigation icons and original black Signal brand mark. */
 .bottom-nav .bottom-nav-inner button:not(.signal-center-nav) .bottom-nav-icon svg{width:26px;height:26px;stroke-width:2.2}
 .bottom-nav .bottom-nav-inner .signal-center-nav .signal-nav-brand-mark{display:block;width:40px;height:auto;max-width:82%;max-height:32px;object-fit:contain;flex:none;filter:none}
+
+/* Today now owns the Daily Board / Market switch, while DNA stands alone. */
+#today .signal-today-view,#market .signal-today-view{margin:0 0 10px}
+#today .signal-today-view+.signal-today-controls{margin-top:0!important}
