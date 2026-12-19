@@ -27,9 +27,11 @@ test('filter options use an anchored overlay without shifting the page',()=>{
  assert.ok(css.includes('.signal-select-list{position:absolute;top:calc(100% + 4px)'));
  assert.ok(css.includes('#performance .signal-filterbar .filters{overflow:visible;flex-wrap:wrap'));
  const performance=html.slice(html.indexOf('<section id="performance"'),html.indexOf('<section id="performance"')+4000);
- assert.ok(performance.indexOf('id="resultwindow"')>performance.indexOf('id="trackReset"'));
+ assert.ok(performance.indexOf('id="resultwindow"')>performance.indexOf('id="trackMarket"'));
 });
 test('market timestamp and refresh toolbar are kept after the sport and date filters on every render',()=>{
  assert.ok(html.includes('toolbar:$("marketStatusToolbar")'));
  assert.ok(market.includes("if(toolbar)element.querySelector('.market-dates')?.after(toolbar)"));
 });
+
+test('Signal filters share a compact two-row grid with reset beside the date range',()=>{const view=html.slice(html.indexOf('<section id="performance"'),html.indexOf('<section id="performance"')+5000);assert.ok(view.includes('signal-performance-filters"><div class="personal-scope signal-performance-scope"'));assert.ok(view.includes('signal-period-filter'));assert.ok(view.indexOf('id="trackReset"')>view.indexOf('id="resultwindow"'));assert.ok(css.includes('grid-template-columns:repeat(6,minmax(0,1fr))'));assert.ok(css.includes('.signal-select-button .signal-chevron{display:block!important'));});

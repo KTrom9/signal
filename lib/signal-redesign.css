@@ -175,3 +175,30 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #performance .signal-filterbar .signal-select-list{min-width:100%;max-width:100%;overflow-wrap:anywhere}
 #performance .signal-filterbar .signal-select-list button{white-space:normal}
 #market .signal-market-toolbar{margin:3px 0 10px;padding:3px 0 8px;border-bottom:0}
+
+/* One compact, consistently sized Signal filter group. */
+#performance .signal-filterbar{margin:8px 0 0;padding:0}
+#performance .signal-filterbar .signal-performance-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:center;overflow:visible;margin:0;padding:0}
+#performance .signal-performance-filters .signal-performance-scope{grid-column:span 4;display:block;min-width:0;margin:0;padding:0;overflow:visible}
+#performance .signal-performance-scope .personal-scope-label{display:none}
+#performance .signal-performance-scope .personal-scope-buttons{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2px;width:100%;padding:2px;border:1px solid #3a3b3d;background:#171717;border-radius:999px;box-sizing:border-box}
+#performance .signal-performance-scope .personal-scope-buttons button{min-height:30px;height:30px;width:100%;min-width:0;padding:4px 5px;border:0;border-radius:999px;font-size:12px;line-height:1.1;background:transparent;color:#bcbcbc;white-space:nowrap}
+#performance .signal-performance-scope .personal-scope-buttons button.active{background:var(--signal-metal);color:#16120b}
+#performance .signal-performance-filters>label{grid-column:span 2;min-width:0;width:100%;margin:0;padding:0;display:block}
+#performance .signal-performance-filters .signal-select-wrap{display:flex;min-width:0;width:100%;max-width:none}
+#performance .signal-performance-filters .signal-select-button{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;width:100%;height:36px;min-height:36px;padding:5px 9px;border:1px solid #3a3b3d;border-radius:999px;background:#171717;color:#dedede;font-size:12px;line-height:1.2;font-weight:600}
+#performance .signal-performance-filters .signal-select-button>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#performance .signal-performance-filters .signal-select-button .signal-chevron{display:block!important;font-size:16px;color:#b5b5b5;line-height:1;flex:none}
+#performance .signal-performance-filters .signal-select-button[aria-expanded=true]{border-color:#b58f46}
+#performance .signal-performance-filters .signal-select-button[aria-expanded=true] .signal-chevron{transform:rotate(180deg)}
+#performance .signal-performance-filters .signal-select-list{min-width:min(168px,calc(100vw - 32px));max-width:none;width:max(100%,168px);left:0;right:auto}
+#performance .signal-performance-filters .signal-period-filter .signal-select-list,#performance .signal-performance-filters>label:last-child .signal-select-list{left:auto;right:0}
+#performance .signal-performance-meta{display:flex;align-items:center;gap:6px;margin:6px 0 8px;min-height:28px;flex-wrap:nowrap}
+#performance .signal-performance-meta #resultwindow{font-size:11px;line-height:1.2;color:#aaa;min-width:0;white-space:nowrap}
+#performance .signal-performance-meta .signal-info{position:relative;flex:none}
+#performance .signal-performance-meta .signal-info[open]>p{position:absolute;top:100%;left:auto;right:-45px;width:min(250px,70vw);z-index:24;background:#151515;border:1px solid #4c4129;padding:10px;border-radius:8px;box-shadow:0 6px 20px #0009}
+#performance .signal-performance-meta #trackReset{margin-left:auto;min-height:28px;padding:3px 6px;background:transparent;border:0;color:#e4bd61;font-size:11px;font-weight:600;flex:none}
+#performance .performance-hero{margin-top:8px}
+#market .signal-market-toolbar{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin:4px 0 8px;padding:0;gap:8px}
+#market .signal-market-toolbar .signal-market-status{font-size:11px;color:#aaa;line-height:1.2;flex:1;min-width:0}
+@media(max-width:360px){#performance .signal-performance-filters{gap:4px}#performance .signal-performance-filters .signal-select-button{padding:5px 6px;font-size:11px}#performance .signal-performance-meta #resultwindow{font-size:10px}}
