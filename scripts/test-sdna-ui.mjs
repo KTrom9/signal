@@ -96,6 +96,7 @@ test('DNA compact trend and relationship trays preserve expansion across refresh
  const opts={data,today,daily:{},dna:root,scope:{includes:()=>true}};
  SignalDNA.render(opts);
  assert.match(root.innerHTML,/sdna-trend-tiles/);
+ assert.match(root.innerHTML,/sdna-tray-toggle/);assert.match(root.innerHTML,/sdna-toggle-vertical/);assert.doesNotMatch(root.innerHTML,/sdna-chevron/);
  assert.match(root.innerHTML,/75\.0%/);
  assert.match(root.innerHTML,/data-dna-tray="genomeDetails">/);
  opened=[{dataset:{dnaTray:'genomeDetails'},open:true},{dataset:{dnaTray:'trends'},open:true}];
