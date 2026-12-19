@@ -240,6 +240,33 @@ def announced_list_declarations(episode):
  if len({(norm(c["alias"]),c["line"]) for c in candidates})!=expected:return []
  return candidates
 
+def priced_card_declarations(episode,rows):
+ if episode.get("source")!="The Daily Juice":return []
+ out=[]
+ for i,(stamp,raw) in enumerate(rows):
+  m=re.fullmatch(r"(?:And )?take (?:the )?("+TEAM+r"),?\s+("+SIGN+r")\s*("+NUM+r")\s+at\s+(minus|plus)\s+(\d{3})[.!]?",spoken(raw),re.I)
+  if not m or not i or not re.search(r"\b(?:rather just lay|my (?:pick|bet|play) is|I'm taking)\b",rows[i-1][1],re.I):continue
+  alias,sign,n,ps,price=m.groups();line=float(n)*(1 if sign.lower() in ("plus","+") else -1)
+  out.append(dict(alias=alias,opponentAlias=None,market="spreads",line=line,direction=None,quotedPrice=int(price)*(1 if ps.lower()=="plus" else -1),reportedUnits=None,seconds=int(stamp),quotation=raw[:240],context=" ".join(t for _,t in rows[max(0,i-5):i+2])[:1500],cardEvidence=True))
+ return out
+
+def same_game_teaser_declarations(episode,rows):
+ if episode.get("source")!="The Daily Juice":return []
+ out=[]
+ for i,(stamp,raw) in enumerate(rows):
+  normalized=spoken(raw)
+  m=re.search(r"\bI(?:'m| am) going to tease\s+("+TEAM+r")\s+("+SIGN+r")\s*("+NUM+r"),?\s+same.game teaser\s+(over|under)\s+("+NUM+r")(?:\s+for\s+(minus|plus)\s+(\d{1,3}(?: \d{2})?))?(?:\s+for\s+("+NUM+r")\s+units?)?",normalized,re.I)
+  if not m or re.search(r"\b(?:if|maybe|might|not going to)\b",normalized,re.I):continue
+  alias,sign,line,direction,total,price_sign,price,units=m.groups()
+  line=float(line)*(1 if sign.lower() in ("plus","+") else -1);total=float(total)
+  if not (0<abs(line)<=45 and 0<total<=400):continue
+  # Half-point lines have unambiguous two-leg grading, independent of push rules.
+  if line%1==0 or total%1==0:continue
+  odds=int(price.replace(" ",""))*(1 if price_sign.lower()=="plus" else -1) if price else None
+  if odds is not None and abs(odds)<100:odds=None
+  out.append(dict(alias=alias,opponentAlias=None,market="same-game teaser",line=line,direction=direction.lower(),teaserTotal=total,quotedPrice=odds,reportedUnits=float(units) if units else None,seconds=int(stamp),quotation=raw[:240],context=" ".join(t for _,t in rows[max(0,i-4):i+2])[:1500],cardEvidence=True))
+ return out
+
 def declarations(episode):
  if not completed(episode):return []
  found=[]
@@ -303,7 +330,9 @@ def declarations(episode):
   # Multiple independent bets in one card are not assumed to be separate official plays.
   found.extend(candidates)
  if episode.get("source")=="The Daily Juice":
+  found.extend(priced_card_declarations(episode,rows))
   found.extend(closing_declarations(episode,rows))
+  found.extend(same_game_teaser_declarations(episode,rows))
   found.extend(final_recap_declarations(episode,rows))
   found.extend(weekend_card_declarations(episode))
  if episode.get("source")=="Sharp or Square":
@@ -374,7 +403,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=14
+RECOVERY_VERSION=15
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -481,7 +510,7 @@ def retry_review(item,prior,now,reason):
  attempts=(int(prior.get("reviewAttempts",0)) if prior.get("candidateVersion")==RECOVERY_VERSION and prior.get("transcriptVersion")==item.get("transcriptVersion") else 0)+1
  item.update(reviewAttempts=attempts,lastReviewAttempt=now.isoformat(),retryReason=reason)
  fresh=item.get("date","")>=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
- minutes=30 if fresh else min(1440,30*2**min(attempts-1,6))
+ minutes=(30 if fresh else min(1440,30*2**min(attempts-1,6))) if item.get("scheduleErrors") or item.get("deferredPublication") or reason=="no_explicit_declarations" else 0
  if retryable(item) and attempts<MAX_RETRIES:
   item["retryAfter"]=(now+dt.timedelta(minutes=minutes)).isoformat()
   item["recoveryStatus"]="temporarily_blocked"
@@ -866,7 +895,7 @@ def semantic(p):
  market={"spread":"spreads","total":"totals","h2h":"moneyline"}.get(market,market)
  team,opp=norm(p.get("team","")),norm(p.get("opponent",""))
  if market=="totals":team,opp=sorted((team,opp))
- return (p.get("source"),p.get("gameDate") or p.get("date"),p.get("sport"),team,opp,market,p.get("direction"),p.get("line"))
+ return (p.get("source"),p.get("gameDate") or p.get("date"),p.get("sport"),team,opp,market,p.get("selection") if market=="same-game teaser" else p.get("direction"),p.get("line"))
 def equivalent(a,b):
  ka,kb=semantic(a),semantic(b)
  if ka==kb:return True
@@ -1141,6 +1170,8 @@ def main(root,transcript_root,queue_path):
     item.setdefault("unresolvedCandidates",[]).append(dict(c,reason="independent_schedule_unavailable"));continue
    if re.match(r"^it\s+",opts["alias"],re.I) and re.search(r"\blay it\b",c.get("quotation",""),re.I):opts["alias"]=re.sub(r"^it\s+","",opts["alias"],flags=re.I)
    result=match(opts,events,now,pub)
+   if not result and ep["source"]=="The Daily Juice" and c.get("cardEvidence") and len(title_hint)>1 and re.search(r"\b(?:against|versus|vs\.?)\s+.+\s+in the (?:NFL|NBA|NHL|MLB)\.?$",quote,re.I):
+    result=match(dict(opts,sportConstraint=sorted(title_hint),requirePair=True,allowFuzzy=False),events,now,pub)
    if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
     result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
    if not result:
@@ -1169,9 +1200,10 @@ def main(root,transcript_root,queue_path):
      item.setdefault("unresolvedCandidates",[]).append(c);continue
     selection=f"{team} first-half team total {direction.title()} {line:g}"
    elif market in ("totals","team total"):selection=f"{team} {'vs '+opp+' ' if market=='totals' else 'team total '}{direction.title()} {line:g}"
+   elif market=="same-game teaser":selection=f"{team} {line:+g} & {direction.title()} {c['teaserTotal']:g} (same-game teaser)"
    elif market=="moneyline":selection=f"{team} moneyline"
    else:selection=f"{team} {line:+g}"
-   key=hashlib.sha256(f"{ep['source']}|{sport}|{event}|{team}|{market}|{direction}|{line}".encode()).hexdigest()[:20]
+   key=hashlib.sha256((f"{ep['source']}|{sport}|{event}|{team}|{market}|{direction}|{line}"+(f"|{c['teaserTotal']}" if market=="same-game teaser" else "")).encode()).hexdigest()[:20]
    # Match legacy abbreviations against the exact independently matched event.
    aliases={}
    for sp,e,_ in events:
@@ -1183,6 +1215,14 @@ def main(root,transcript_root,queue_path):
        for field in ("displayName","shortDisplayName","name","abbreviation","location"):
         if t.get(field):aliases[norm(t[field])]=full
    call={"id":"AUTO-"+key,"selection":selection,"source":ep["source"],"date":ep["date"],"episodeGuid":guid,"sport":sport,"market":market,"team":team,"opponent":opp,"line":line,"direction":direction,"gameDate":start.astimezone(ET).date().isoformat(),"startTime":start.isoformat(),"quotedPrice":c["quotedPrice"],"reportedUnits":c["reportedUnits"],"quotedBookmaker":None,"handicapper":ep.get("personality"),"type":"Reported podcast selection" if ep.get("sourcePlatform")=="Podcast" or ep.get("source") in SOURCES else "Reported public selection","reason":None,"timestamp":f"{minute:02}:{second:02}","sourceUrl":ep["sourceUrl"],"supportingQuotation":" ".join(c["quotation"].split()[:20]),"scheduleUrl":url,"eventId":event,"transcriptId":path.stem,"transcriptVersion":version,"evidenceStatus":"Explicit transcript declaration; independent schedule match","provenance":str(ep.get("model") or "Transcript")+"; no inferred price, stake, speaker or reasoning"}
+   if market=="spreads" and call.get("reportedUnits") is None:
+    for _,raw in transcript_rows:
+     stated=re.fullmatch(r"("+TEAM+r"),?\s+("+SIGN+r")\s*("+NUM+r")\s+for\s+("+NUM+r")\s+units?[.!]?",spoken(raw),re.I)
+     if not stated:continue
+     name,sign,n,units=stated.groups()
+     signed=float(n)*(1 if sign.lower() in ("plus","+") else -1)
+     if aliases.get(norm(name))==team and signed==line:
+      call["reportedUnits"]=float(units);break
    if c.get("conversationalEvidence"):
     call["provenance"]+="; explicit conversational recommendation, not proof of a wager"
    if c.get("contestCardEvidence"):
@@ -1222,6 +1262,7 @@ def main(root,transcript_root,queue_path):
   for group in groups.values():
    if len({x["line"] for x in group})>1:
     item.setdefault("conflictingCandidates",[]).extend(group);continue
+   group.sort(key=lambda x:(x.get("quotedPrice") is None,x.get("reportedUnits") is None))
    calls.append(group[0])
    for repeat in group[1:]:
     idx=repeat["_candidateIndex"]
@@ -1275,6 +1316,7 @@ def main(root,transcript_root,queue_path):
  print("RECOVERY",json.dumps({"status":"partial" if remaining or pending_review else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"pendingReviewEpisodes":pending_review,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 
 

@@ -41,6 +41,10 @@ def settle(p,events):
   if market!="first-half team total" and ("first" in market or "half" in market or "quarter" in market or "period" in market or "prop" in market or "regulation" in market):return None
   line=p.get("line")
   if market in ("spread","spreads","puck line","run line") and isinstance(line,(int,float)) and not isinstance(line,bool):margin=score+line-opp
+  elif market=="same-game teaser" and isinstance(line,(int,float)) and direction in ("over","under"):
+   leg=re.search(r" & (Over|Under) (\d+(?:\.\d+)?) \(same-game teaser\)$",p.get("selection",""))
+   if not leg or leg[1].lower()!=direction or line%1==0 or float(leg[2])%1==0:return None
+   margin=min(score+line-opp,(score+opp-float(leg[2]))*(1 if direction=="over" else -1))
   elif market in ("moneyline","h2h"):
    if score==opp:return None # unknown two-way versus three-way settlement rules
    margin=score-opp
@@ -145,4 +149,5 @@ def main(path):
   publisher.write_snapshot(pathlib.Path(path).parent,d)
  print("Score candidates",len(result),"newly settled",len(fresh),"errors",len(errors),flush=True)
 if __name__=="__main__":main(sys.argv[1])
+
 

@@ -62,16 +62,6 @@ def record_stage(row,name,started_at,status,completed_at=None,duration_ms=None,*
 def dedicated_picks_title(title):
  # Accept both publisher title orders, not season-long futures chatter.
  return bool(re.search(r"\b(?:NFL\s+)?Week\s+\d+\s+Picks\b|\bPicks\s+and\s+Preview\s+for\s+Week\s+\d+\b",title,re.I))
-def short_pick_audio(item,title):
- # Only explicit picks segments, with a publisher-declared duration <=20 minutes.
- if not re.search(r"\b(?:best bets?|picks?|predictions?|betting card|official plays?)\b",title,re.I):return False
- raw=next((n.text or "" for n in item if n.tag.endswith("}duration")), "").strip()
- try:
-  parts=raw.split(":")
-  duration=sum(int(v)*60**i for i,v in enumerate(reversed(parts)))
-  return 0<duration<=1200
- except ValueError:return False
-
 def publisher_links(links):
  out=[]
  for link in links:
@@ -97,19 +87,19 @@ def configure_registered_episode(row,cfg,item):
  links=publisher_links(row.get("transcriptLinks",[]))
  relevant=relevant_metadata(row["title"],item.findtext("description") or "")
  metadata_only=bool(cfg.get("metadata_only"))
- fallback=row.get("audioUrl","").startswith("https://") and relevant and (short_pick_audio(item,row["title"]) or os.environ.get("SIGNAL_WORKER_MODE")=="vercel") and (not metadata_only or os.environ.get("SIGNAL_WORKER_MODE")=="vercel")
+ fallback=row.get("audioUrl","").startswith("https://") and relevant
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
  row["publisherOnly"]=not fallback
  row["transcriptFingerprint"]=publisher_fingerprint(links)
- if links:
+ if links or fallback:
   row.pop("retrievalBlocker",None)
  elif metadata_only and not fallback:
   row["retrievalBlocker"]="Metadata-only source; no supported publisher transcript is available."
  elif not relevant:
   row["retrievalBlocker"]="Episode metadata does not identify relevant betting content."
  elif row.get("audioUrl","").startswith("https://"):
-  row["retrievalBlocker"]="No supported publisher transcript; audio does not meet the bounded 20-minute explicit-picks fallback."
+  row.pop("retrievalBlocker",None)
  else:
   row["retrievalBlocker"]="No supported publisher transcript or public audio URL."
 
@@ -232,6 +222,8 @@ def choose_next(ready,state,now,partial):
           0 if isfresh else r.get("priority",0),
           0 if isfresh or r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 1,
           0 if isfresh and r["source"]==preferred else 1 if not r.get("registeredSource") else 2,
+          0 if partial(r) else 1,
+          r.get("lastAttempt",""),
           -dt.datetime.fromisoformat(r["publishedAt"]).timestamp() if isfresh else 0,
           r.get("priority",0),
           0 if partial(r) else 1,
@@ -420,7 +412,7 @@ def transcribe(row,on_checkpoint=None):
  from faster_whisper import WhisperModel
  import subprocess,imageio_ffmpeg,numpy as np
  offset=int(old.get("nextOffset",0))
- if offset<0 or offset>7200: raise ValueError("Episode exceeds bounded 120-minute transcription window")
+ if offset<0: raise ValueError("Invalid audio checkpoint offset")
  deadline=time.monotonic()+8*60
  text=list(old.get("segments",[]))
  with tempfile.TemporaryDirectory() as tmp:
@@ -429,7 +421,6 @@ def transcribe(row,on_checkpoint=None):
   model=None
   # One download/model per run; checkpoint every chunk and stop before runner timeout.
   for _ in range(int(os.environ.get("SIGNAL_AUDIO_MAX_CHUNKS","4"))):
-   if offset>7200: raise ValueError("Episode exceeds bounded 120-minute transcription window")
    start=max(0,offset-OVERLAP)
    limit=CHUNK+(offset-start)
    pcm=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-nostdin","-v","error","-ss",str(start),"-i",str(audio),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=110).stdout
@@ -493,6 +484,7 @@ def main():
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
 
 
 

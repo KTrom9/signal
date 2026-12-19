@@ -46,11 +46,25 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
   if not terminal:
    ep["state"]="review_pending"
    # A retry obtains the original evidence again. No long-term text archive.
-   ep["retryAfter"]=item.get("retryAfter") or (now+dt.timedelta(hours=6)).isoformat()
+   ep["retryAfter"]=item.get("retryAfter") or now.isoformat()
    ep["publisherRetryAfter"]=ep["retryAfter"]
   queue[ep["guid"]]=compact_review(item)
   path.unlink()
  return {"inventory":state,"reviews":queue,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
+
+def requeue_targeted(state,queue):
+ for ep in state["episodes"].values():
+  if ep.get("processingComplete") or ep.get("targetedRecoveryRevision")==1:continue
+  blocker=ep.get("retrievalBlocker","")
+  if "20-minute" in blocker and ep.get("audioUrl","").startswith("https://") and ep.get("metadataRelevant",True):
+   ep.update(eligible=True,publisherOnly=False,state="queued")
+   ep.pop("retrievalBlocker",None)
+  review=queue.get(ep.get("guid"),{})
+  if ep.get("eligible") and not review.get("deferredPublication"):
+   for k in ("retryAfter","publisherRetryAfter"):ep.pop(k,None)
+   if review.get("retryReason") in ("unresolved_evidence","coverage_or_context_review_pending","no_explicit_declarations"):
+    for k in ("retryAfter","blockedReassessmentAfter","recoveryStatus"):review.pop(k,None)
+  ep["targetedRecoveryRevision"]=1
 
 def process(lane):
  # Isolate all worker files in an ephemeral directory. No Git checkout, commits or archives.
@@ -110,6 +124,8 @@ def process(lane):
     for path in root.glob("*.json"):
      if path.stem not in state["episodes"]:path.unlink()
     p.save(p.STATE,state);p.save(qpath,queue)
+    requeue_targeted(state,queue)
+    p.save(p.STATE,state);p.save(qpath,queue)
     checkpoint()
     eligible=[ep for ep in state["episodes"].values() if ep.get("eligible") and not p.complete(ep) and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
     # Only obtain text for new/due work. Existing partial transcripts are resumed.
@@ -137,6 +153,8 @@ def process(lane):
      scoring=module("scoring","score-candidates.py")
      db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
      checkpoint()
+    audio=[ep for ep in audio if not p.complete(ep) and ep.get("id") not in {r["id"] for r in state["episodes"].values() if (r.get("processingStages",{}).get("publisher_transcript",{}).get("status")=="completed" and r.get("state")=="review_pending")}]
+    row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
     if row and time.monotonic()-started<100:
      # Download dependencies only on audio work. The worker uses a private temporary path.
      dep=pathlib.Path(work)/"deps"
@@ -144,11 +162,12 @@ def process(lane):
      sys.path.insert(0,str(dep))
      try:
       row=state["episodes"][row["id"]]
+      row["lastAttempt"]=now.isoformat()
       done=p.transcribe(row,on_checkpoint=checkpoint);row["state"]="transcribed" if done else "partial"
       row.pop("retryAfter",None)
      except Exception as exc:
-      row["state"]="failed";row["retryAfter"]=(now+dt.timedelta(minutes=30)).isoformat()
-      print("Audio retry",type(exc).__name__)
+      row["state"]="failed";row["retryAfter"]=now.isoformat();row["error"]=str(exc)[:220]
+      print("Audio retry",type(exc).__name__,str(exc)[:220])
      p.save(p.STATE,state)
      checkpoint()
      data=publish();state=p.load(p.STATE,state);queue=p.load(qpath,queue)
@@ -168,3 +187,4 @@ def process(lane):
 if __name__=="__main__":
  if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive"):raise SystemExit("Specify fresh or archive")
  process(sys.argv[1])
+

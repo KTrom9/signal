@@ -9,6 +9,10 @@ class PipelineTests(unittest.TestCase):
  def setUp(self):
   self.pick={"id":"a","gameDate":"2026-12-15","sport":"NBA","team":"AAA","opponent":"BBB","market":"spreads","line":-3}
   self.event={"id":"e","date":"2026-12-16T01:00:00Z","competitions":[{"status":{"type":{"completed":True,"state":"post","name":"STATUS_FINAL"}},"competitors":[{"team":{"abbreviation":"AAA"},"score":"100"},{"team":{"abbreviation":"BBB"},"score":"97"}]}]}
+ def test_teaser_two_leg_grading(self):
+  pick=dict(self.pick,market="same-game teaser",line=-2.5,direction="under",selection="AAA -2.5 & Under 197.5 (same-game teaser)")
+  self.assertEqual(g.settle(pick,[self.event])["result"],"Win")
+  self.assertEqual(g.settle(dict(pick,selection="AAA -2.5 & Under 196.5 (same-game teaser)"),[self.event])["result"],"Loss")
  def test_push(self):self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
  def test_win_loss(self):
   self.assertEqual(g.settle(dict(self.pick,line=-2),[self.event])["result"],"Win")
@@ -703,13 +707,16 @@ class RegisteredPodcastTests(unittest.TestCase):
   import xml.etree.ElementTree as ET
   p=module("bounded_podcast","transcribe-podcasts.py")
   row=ET.fromstring('<item xmlns:i="urn:itunes"><i:duration>00:18:00</i:duration></item>')
-  self.assertTrue(p.short_pick_audio(row,"Friday Best Bets"))
-  self.assertFalse(p.short_pick_audio(row,"NFL Discussion"))
+  row=ET.fromstring('<item xmlns:i="urn:itunes"><i:duration>01:18:00</i:duration></item>')
+  episode={"title":"NFL Discussion","audioUrl":"https://example.invalid/audio.mp3"}
+  p.configure_registered_episode(episode,{"metadata_only":True},row)
+  self.assertTrue(episode["eligible"]);self.assertFalse(episode["publisherOnly"])
   q=module("numbered_publisher","publish-transcript.py")
   ep={"model":"publisher transcript","registeredHosts":["Test Host"],"registeredSpeakerAliases":{"T":"Test Host"},"segments":[{"start":40,"end":42,"text":"Speaker 2: I'm your"},{"start":42,"end":44,"text":"Speaker 2: host tonight, T, and welcome."},{"start":200.5,"end":202,"text":"Speaker 2: My pick."}]}
   self.assertEqual(q.verified_podcast_speaker(ep,200),"Test Host")
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),200))
 if __name__=="__main__":unittest.main()
+
 
 
 

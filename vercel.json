@@ -46,7 +46,7 @@
       "jitter": 15
     },
     "signal-historical-recovery": {
-      "schedule": "35 */2 * * *",
+      "schedule": "5 * * * *",
       "path": "/api/signal-cycle?lane=archive",
       "requestMethod": "GET",
       "timezone": "UTC",
@@ -54,3 +54,4 @@
     }
   }
 }
+

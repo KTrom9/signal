@@ -19,6 +19,10 @@ class WorkerTests(unittest.TestCase):
   ep={"id":"a","guid":"g"}
   self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"autoVerifiedIds":["missing"]},[],dt.datetime.now(dt.timezone.utc)))
   self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"reviewLeadCount":3},[],dt.datetime.now(dt.timezone.utc)))
+ def test_requeue_blocked_audio(self):
+  ep={"id":"a","guid":"g","eligible":False,"publisherOnly":True,"audioUrl":"https://example.invalid/a","retrievalBlocker":"20-minute explicit-picks fallback","retryAfter":"later"}
+  state={"episodes":{"a":ep}};worker.requeue_targeted(state,{})
+  self.assertTrue(ep["eligible"]);self.assertFalse(ep["publisherOnly"]);self.assertNotIn("retryAfter",ep)
  def test_true_no_supported_picks(self):
   ep={"id":"a","guid":"g"}
   self.assertTrue(worker.finish_episode(ep,{"evaluationComplete":True,"reviewLeadCount":0,"explicitCandidates":0},[],dt.datetime.now(dt.timezone.utc)))
@@ -29,3 +33,4 @@ class WorkerTests(unittest.TestCase):
   rows=p.recent_simplecast_items(io.BytesIO(body.encode()),"2026-10-20")
   self.assertEqual([row.findtext("title") for row in rows],["0","1"])
 if __name__=="__main__":unittest.main()
+
