@@ -1,0 +1,214 @@
+/* Shared navigation follows PourCueMobileNav / FlexCue center-tray anatomy; Signal's own artwork and color palette. */
+:root{--signal-redesign-gold:#e6bd5a;--signal-metal:linear-gradient(145deg,#fff0ab 0%,#e8bd53 55%,#b68629 100%);}
+body{background:#060606}
+header .brand img,header .brand small{display:none!important}
+header .brand-wordmark{color:var(--signal-redesign-gold)!important;font-size:20px!important;letter-spacing:.02em!important;font-weight:850!important}
+header .top{min-height:60px!important;gap:12px!important}
+header .header-refresh{display:none!important}
+main .hero{display:none!important}
+main.wrap{padding-top:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.bottom-nav{background:#0b0b0b!important;border-top:1px solid #343434!important;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bottom-nav .bottom-nav-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:0;overflow:visible!important}
+.bottom-nav .bottom-nav-inner button{min-height:66px!important;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:4px 0 8px!important;color:#a2a2a2;background:transparent!important}
+.bottom-nav .bottom-nav-inner button.active{color:var(--signal-redesign-gold)!important}
+.bottom-nav .bottom-nav-inner .bottom-nav-label{font-size:11px;font-weight:650;white-space:nowrap}
+.bottom-nav .bottom-nav-inner button.active:after{display:none!important;content:none!important}
+.bottom-nav .bottom-nav-inner .signal-center-nav{color:var(--signal-redesign-gold)!important}
+.bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon{display:grid!important;place-items:center;width:52px;height:52px;border:1px solid #f3d67c;border-radius:50%;background:var(--signal-metal);color:#16120b;transform:translateY(-5px);box-shadow:0 0 14px #d4af3740;flex:none}
+.bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon svg{width:32px;height:25px;display:block;fill:currentColor}
+.bottom-nav .bottom-nav-inner .signal-center-nav:after{display:none}
+.bottom-nav .bottom-nav-inner .signal-center-nav.active .bottom-nav-icon{box-shadow:0 0 18px #e8bd5370}
+#today .signal-today-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;margin:0 0 12px;border:0;background:none}
+#today .signal-today-controls .personal-scope-buttons{display:flex;gap:0;border:1px solid #393939;border-radius:30px;background:#151515;padding:0;margin:0}
+#today .signal-today-controls .personal-scope-buttons button{font-size:13px;padding:7px 14px;border:0;border-radius:30px;color:#bbb;min-width:48px}
+#today .signal-today-controls .personal-scope-buttons button.active{background:var(--signal-metal);color:#14110b}
+.signal-today-date{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.sdna-card{border:1px solid #3d3d3d;border-radius:15px;background:linear-gradient(140deg,#1a1a1a,#101010);padding:15px;margin:0 0 12px;overflow:hidden;color:#f9f9f9}
+.sdna-hero{border-color:#ac8741;background:radial-gradient(ellipse at 85% 0%,#50401e 0%,transparent 55%),linear-gradient(145deg,#242014,#0e0e0e 80%);box-shadow:0 0 12px #d4af371c;text-align:center}
+.sdna-card h2{margin:0 0 12px;text-align:left;font-size:13px;letter-spacing:.04em;color:#e7c363;font-weight:800}
+.sdna-matchup{display:flex;justify-content:center;align-items:center;gap:28px;margin:7px 0 9px}
+.sdna-matchup .signal-team-art{width:57px;height:57px;flex:none}
+.sdna-matchup>span:not(.signal-team-art){font-weight:800}
+.sdna-match-name{font-weight:800;font-size:17px;line-height:1.25;text-wrap:balance}
+.sdna-time{display:block;color:#b9b9b9;font-size:12px;margin:3px 0 10px}
+.sdna-selection{display:block;font-size:14px;line-height:1.4;margin:6px 0}
+.sdna-segments{display:flex;gap:5px;max-width:250px;margin:12px auto 6px}
+.sdna-segments i{display:block;height:7px;flex:1;border-radius:7px;background:var(--signal-metal)}
+.sdna-action{display:flex;align-items:center;justify-content:center;position:relative;margin-top:14px;border:1px solid #b89446;border-radius:30px;min-height:36px;color:#fff;font-weight:750;text-decoration:none;background:#e7bf5010}
+.sdna-action span{position:absolute;right:13px;color:#e7c363;font-size:22px}
+.sdna-wordmark{font-size:19px;font-style:italic;font-weight:850;color:#e7c363;margin:4px 0 12px}
+.sdna-avatars{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.sdna-avatar{width:40px;height:40px;border:1px solid #c9a552;border-radius:50%;overflow:hidden;display:grid;place-items:center;position:relative;background:#242424;font-size:12px}
+.sdna-avatar img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.sdna-empty{color:#bbb;font-size:13px;line-height:1.4;margin:12px 0}
+.sdna-evidence{text-align:left;margin-top:10px;border-top:1px solid #ffffff18;padding-top:8px;font-size:12px}
+.sdna-evidence summary{display:flex;justify-content:space-between;color:#e7c363;cursor:pointer}
+.sdna-evidence a{display:block;color:#ddd;padding:6px 0}
+.sdna-split-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}
+.sdna-split{height:9px;border-radius:9px;background:#535353;margin:10px 0;overflow:hidden}
+.sdna-split i{display:block;height:100%;background:var(--signal-metal)}
+#today .signal-today-filters{display:flex;align-items:flex-start;gap:6px;position:relative;margin:10px 0}
+#today .signal-today-filters #todaySports{display:flex;flex:1;min-width:0;overflow-x:auto;gap:6px;margin:0;padding:0}
+#today .signal-today-filters #todaySports button{min-height:31px;white-space:nowrap;border-radius:24px;padding:5px 12px;border:1px solid #3d3d3d;background:#161616;color:#bbb;font-size:12px}
+#today .signal-today-filters #todaySports button.active{background:var(--signal-metal);color:#14110b;border-color:#e7c363}
+#today .signal-today-filters #todaySports .signal-league-icon{display:inline-grid;place-items:center;flex:none;width:17px;height:17px;vertical-align:middle;margin-right:4px}
+.signal-today-person>summary{display:grid;place-items:center;min-height:32px;width:34px;border-radius:13px;background:#151515;border:1px solid #3a3a3a;cursor:pointer}
+.signal-today-person[open] .signal-board-filter{position:absolute;top:38px;right:0;z-index:4;background:#151515;border:1px solid #3a3a3a;padding:8px;border-radius:8px;width:min(270px,100%)}
+#today .signal-day-tray{border:0;background:none;padding:0}
+#today .signal-board-heading{display:none}
+#today .signal-board-group h2{font-size:12px;color:#bdbdbd;margin:10px 0 5px}
+#today .reference-picks{display:grid;grid-template-columns:1fr!important;gap:8px}
+.signal-compact-pick{background:linear-gradient(145deg,#191919,#111);border:1px solid #363636;border-radius:12px;padding:10px;min-width:0}
+.signal-compact-main{display:flex;align-items:center;gap:9px}
+.signal-compact-teams{display:flex;align-items:center;gap:3px;min-width:72px;flex:none;padding-right:7px;border-right:1px solid #363636}
+.signal-compact-teams .signal-team-art{width:29px;height:29px;flex:none}
+.signal-compact-teams>small{font-size:9px;color:#ccc}
+.signal-compact-text{flex:1;min-width:0}
+.signal-compact-text strong{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.signal-compact-text small{display:block;color:#aaa;font-size:11px;margin-top:2px}
+.signal-compact-verified{color:#e7c363}
+.signal-compact-main .signal-bookmark{flex:none;min-width:30px;padding:3px}
+.signal-compact-details{margin-top:4px}
+.signal-compact-details>summary{font-size:10px;color:#e7c363;text-align:right;cursor:pointer}
+.signal-compact-details[open] .reference-pick{margin-top:8px}
+#market .market-game{border:1px solid #4a4740!important;border-radius:14px!important;background:#111!important}
+#market .market-board-heading{display:none}
+#market .market-sports{gap:7px;overflow-x:auto}
+#market .market-sports button{display:flex!important;align-items:center;justify-content:center;gap:4px;border-radius:24px;padding:6px 10px!important;min-width:56px;background:#161616;font-size:12px;white-space:nowrap}
+#market .market-sports button[aria-pressed=true],#market .market-dates button[aria-pressed=true]{border-color:#d9b55c!important;color:#f3c95d!important;background:#3d3017!important}
+#market .market-match-team,#market .market-match-team:last-child{min-height:108px}
+#market .market-match-team .signal-team-art{width:40px;height:40px}
+#market .market-game-topline{background:#0f0f0f!important}
+#market .market-match-spread{font-size:30px!important;color:#ffe19a!important}
+#market .market-movement{background:#111!important}
+#market .market-movement svg path{stroke:#f3c34e}
+#market .market-game-footer{padding-top:10px;border-top:1px solid #333}
+.signal-results-link{display:flex;border:1px solid #333;background:#171717;border-radius:24px;margin-bottom:12px;overflow:hidden}
+.signal-results-link button{flex:1;border:0;border-radius:24px;padding:8px;color:#bbb;background:transparent;font-weight:700}
+.signal-results-link button[aria-current=page]{background:var(--signal-metal);color:#16120b}
+@media(min-width:760px){#today .sdna-hero{max-width:720px;margin-inline:auto}#sdna{max-width:720px;margin-inline:auto}}
+@media(max-width:370px){#today .signal-today-controls .personal-scope-buttons button{padding:7px 9px}.signal-compact-teams{min-width:64px}.signal-compact-teams .signal-team-art{width:24px;height:24px}}
+
+#market .market-price-details>summary{display:flex;justify-content:space-between;padding:10px 12px;color:#e7c363;font-size:12px;border-top:1px solid #333;cursor:pointer}
+
+/* Phase 2: reference hero and single-row expandable selections. */
+header .brand-wordmark{font-style:normal!important;font-size:23px!important}
+#today .signal-today-controls{margin:2px 0 15px!important}
+#today .signal-today-date{font-size:16px!important}
+#today #dailySignal .sdna-hero{max-width:none;border:1px solid #d4ad57;border-radius:16px;padding:17px 17px 16px;background:radial-gradient(ellipse at 95% 0%,#4e3b17 0%,transparent 50%),linear-gradient(145deg,#2b2517,#111 77%);box-shadow:0 0 12px #c0963520}
+#today #dailySignal .sdna-hero h2{font-size:16px;letter-spacing:.025em;margin-bottom:16px}
+#today #dailySignal .sdna-matchup{gap:34px;margin:12px 0 13px}
+#today #dailySignal .sdna-matchup .signal-team-art{width:64px;height:64px;border:0;background:transparent}
+#today #dailySignal .sdna-matchup .signal-team-art img{object-fit:contain}
+#today #dailySignal .sdna-match-name{font-size:21px;line-height:1.2}
+#today #dailySignal .sdna-time{font-size:13px;margin:6px 0 13px}
+#today #dailySignal .sdna-feature-pick{font-size:18px;font-weight:800;margin:5px 0 10px}
+#today #dailySignal .sdna-feature-source{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:#c7c7c7;margin:0 0 10px}
+#today #dailySignal .sdna-feature-source .sdna-avatar{width:28px;height:28px}
+#today #dailySignal .sdna-action{margin-top:12px;border-color:#d1ac52;min-height:40px;font-size:15px}
+#today .signal-today-filters{margin:14px 0 10px!important;align-items:center}
+#today .signal-today-filters #todaySports button{font-size:13px;min-height:34px;padding:6px 13px}
+#today .signal-today-person>summary{min-height:34px;width:34px;padding:0!important}
+#today .signal-today-person>summary:after,#today .signal-compact-details>summary:after{content:none!important;display:none!important}
+#today .signal-compact-pick{position:relative;border-radius:12px;padding:0;background:linear-gradient(140deg,#191919,#101010);border-color:#3b3b3b}
+#today .signal-compact-details{border:0!important;margin:0!important;padding:0!important;background:none!important}
+#today .signal-compact-details>summary.signal-compact-main{display:flex!important;gap:10px!important;align-items:center;min-height:77px;padding:10px 11px!important;text-align:left;background:none!important;border:0!important;color:#f8f8f8}
+#today .signal-compact-teams{width:100px;min-width:100px;justify-content:center;gap:5px;padding-right:8px}
+#today .signal-compact-teams .signal-team-art{width:36px;height:36px;background:transparent;border:0}
+#today .signal-compact-text strong{font-size:15px;line-height:1.25}
+#today .signal-compact-text small{font-size:12px;line-height:1.35;font-weight:500}
+#today .signal-compact-chevron{color:#acacac;font-size:25px;flex:none}
+#today .signal-compact-save{position:absolute;right:10px;top:27px}
+#today .signal-compact-save:empty{display:none}
+#today .signal-compact-pick:has(.signal-compact-save:not(:empty)) .signal-compact-main{padding-right:44px!important}
+#today .signal-compact-pick:has(.signal-compact-save:not(:empty)) .signal-compact-chevron{display:none}
+#today .signal-compact-details[open]>.reference-pick{margin:0 8px 8px}
+#today .signal-board-group h2{font-size:12px;font-weight:750;margin:12px 0 8px}
+.bottom-nav .bottom-nav-inner .signal-center-nav.active .bottom-nav-icon{box-shadow:0 0 15px #e8bd5370}
+@media(max-width:370px){#today .signal-compact-teams{width:83px;min-width:83px;gap:3px}#today .signal-compact-teams .signal-team-art{width:29px;height:29px}#today .signal-compact-text strong{font-size:14px}}
+
+#today .signal-today-filters #todaySports button{display:inline-flex!important;align-items:center;justify-content:center;gap:2px;flex:none}
+#today .signal-today-filters #todaySports .signal-league-icon img{width:100%;height:100%;object-fit:contain}
+
+/* Cue family consistency: compact controls, icon highlight only, unobtrusive swipe filters. */
+.bottom-nav .bottom-nav-inner button::before,.bottom-nav .bottom-nav-inner button::after{content:none!important;display:none!important}
+.bottom-nav .bottom-nav-inner button:not(.signal-center-nav) .bottom-nav-icon{color:inherit}
+.bottom-nav .bottom-nav-inner button[data-tab=sdna] svg{stroke-width:2.2}
+#today .signal-today-controls{min-width:0;flex-wrap:nowrap!important;gap:8px!important}
+#today .signal-today-controls .signal-today-date{font-size:clamp(13px,3.6vw,16px)!important;min-width:0;flex:1}
+#today .signal-today-controls .personal-scope-buttons{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);width:clamp(132px,45%,188px)!important;max-width:52%;min-width:0!important;flex:none;padding:2px!important;box-sizing:border-box;overflow:hidden}
+#today .signal-today-controls .personal-scope-buttons button{min-width:0!important;width:100%!important;max-width:100%!important;min-height:32px!important;padding:5px 6px!important;font-size:12px!important;box-sizing:border-box;white-space:nowrap;line-height:1.1}
+#today .signal-today-filters #todaySports,#market .market-sports,#sources .source-tabs{scrollbar-width:none!important;-ms-overflow-style:none;overscroll-behavior-inline:contain}
+#today .signal-today-filters #todaySports::-webkit-scrollbar,#market .market-sports::-webkit-scrollbar,#sources .source-tabs::-webkit-scrollbar{display:none!important;width:0;height:0}
+#today .signal-today-filters #todaySports{gap:5px!important;align-items:center}
+#today .signal-today-filters #todaySports button{min-width:0!important;min-height:34px!important;padding:5px 8px!important;font-size:12px!important;gap:3px}
+#today .signal-today-filters #todaySports .signal-league-icon{width:16px;height:16px;margin:0}
+#today .signal-today-person>summary{width:34px;height:34px;border-radius:50%;border:1px solid #3b3b3b;background:#141414}
+#market .signal-market-toolbar{gap:10px;align-items:center;padding:4px 0 10px}
+#market #refreshodds{display:grid;place-items:center;min-width:34px;width:34px;height:34px;border-radius:50%;background:#141414;border:1px solid #3b3b3b;color:var(--signal-redesign-gold);padding:0}
+#market .market-sports button{min-height:36px;min-width:0;flex:none;padding:5px 10px!important;font-size:12px!important}
+#market .market-sports .signal-league-icon{width:22px;height:22px}
+#market .market-dates button{border-radius:20px;min-height:34px}
+#sources .source-tabs button{min-height:34px;padding:5px 12px}
+header .wrap{position:relative}
+header .signal-header-actions #signalHeaderAccount{min-width:36px;width:36px;height:36px;box-sizing:border-box}
+header #signalAccountMenu{position:absolute;top:calc(100% - 1px);right:12px;z-index:100;min-width:220px;width:min(280px,calc(100% - 24px));margin:0;border:1px solid #403725;background:#111;box-shadow:0 8px 28px #0008;padding:12px;border-radius:12px}
+header #signalAccountMenu .signal-account-menu-title{font-weight:750;color:#e6bd5a;font-size:14px;margin-bottom:7px}
+header #signalAccountMenu #signalAccountStatus{display:block;color:#b8b8b8;font-size:12px;line-height:1.4}
+header #signalAccountMenu #signalAccountButton{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #8f7339;background:#231e13;border-radius:10px;color:#efd076;margin-top:10px;padding:8px;min-height:38px}
+header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
+
+#today .signal-compact-text strong{color:#f5f5f5!important}
+
+/* Center Signal page: leaderboard first, Recent to its right. */
+#history .signal-cross-sport-pills{scrollbar-width:none!important;-ms-overflow-style:none;overscroll-behavior-inline:contain;padding-bottom:2px}
+#history .signal-cross-sport-pills::-webkit-scrollbar{display:none!important;width:0;height:0}
+#history .signal-cross-sport-pills button{min-height:34px;padding:5px 10px;font-size:12px}
+#history .signal-cross-sport-pills .signal-league-icon{width:20px;height:20px}
+.signal-results-link button{min-height:34px;min-width:0;white-space:nowrap}
+
+/* Dropdowns float over the page rather than shifting adjacent cards. */
+.signal-select-wrap{position:relative}
+.signal-select-wrap:has(.signal-select-button[aria-expanded=true]){z-index:25}
+.signal-select-list{position:absolute;top:calc(100% + 4px);left:0;right:0;margin:0;z-index:30;max-height:min(240px,40vh);box-shadow:0 8px 22px #000a;overscroll-behavior:contain}
+#performance .signal-filterbar .filters{overflow:visible;flex-wrap:wrap;scrollbar-width:none}
+#performance .signal-filterbar .signal-select-list{min-width:100%;max-width:100%;overflow-wrap:anywhere}
+#performance .signal-filterbar .signal-select-list button{white-space:normal}
+#market .signal-market-toolbar{margin:3px 0 10px;padding:3px 0 8px;border-bottom:0}
+
+/* One compact, consistently sized Signal filter group. */
+#performance .signal-filterbar{margin:8px 0 0;padding:0}
+#performance .signal-filterbar .signal-performance-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:center;overflow:visible;margin:0;padding:0}
+#performance .signal-performance-filters .signal-performance-scope{grid-column:span 4;display:block;min-width:0;margin:0;padding:0;overflow:visible}
+#performance .signal-performance-scope .personal-scope-label{display:none}
+#performance .signal-performance-scope .personal-scope-buttons{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2px;width:100%;padding:2px;border:1px solid #3a3b3d;background:#171717;border-radius:999px;box-sizing:border-box}
+#performance .signal-performance-scope .personal-scope-buttons button{min-height:30px;height:30px;width:100%;min-width:0;padding:4px 5px;border:0;border-radius:999px;font-size:12px;line-height:1.1;background:transparent;color:#bcbcbc;white-space:nowrap}
+#performance .signal-performance-scope .personal-scope-buttons button.active{background:var(--signal-metal);color:#16120b}
+#performance .signal-performance-filters>label{grid-column:span 2;min-width:0;width:100%;margin:0;padding:0;display:block}
+#performance .signal-performance-filters .signal-select-wrap{display:flex;min-width:0;width:100%;max-width:none}
+#performance .signal-performance-filters .signal-select-button{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;width:100%;height:36px;min-height:36px;padding:5px 9px;border:1px solid #3a3b3d;border-radius:999px;background:#171717;color:#dedede;font-size:12px;line-height:1.2;font-weight:600}
+#performance .signal-performance-filters .signal-select-button>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#performance .signal-performance-filters .signal-select-button .signal-chevron{display:block!important;font-size:16px;color:#b5b5b5;line-height:1;flex:none}
+#performance .signal-performance-filters .signal-select-button[aria-expanded=true]{border-color:#b58f46}
+#performance .signal-performance-filters .signal-select-button[aria-expanded=true] .signal-chevron{transform:rotate(180deg)}
+#performance .signal-performance-filters .signal-select-list{min-width:min(168px,calc(100vw - 32px));max-width:none;width:max(100%,168px);left:0;right:auto}
+#performance .signal-performance-filters .signal-period-filter .signal-select-list,#performance .signal-performance-filters>label:last-child .signal-select-list{left:auto;right:0}
+#performance .signal-performance-meta{display:flex;align-items:center;gap:6px;margin:6px 0 8px;min-height:28px;flex-wrap:nowrap}
+#performance .signal-performance-meta #resultwindow{font-size:11px;line-height:1.2;color:#aaa;min-width:0;white-space:nowrap}
+#performance .signal-performance-meta .signal-info{position:relative;flex:none}
+#performance .signal-performance-meta .signal-info[open]>p{position:absolute;top:100%;left:auto;right:-45px;width:min(250px,70vw);z-index:24;background:#151515;border:1px solid #4c4129;padding:10px;border-radius:8px;box-shadow:0 6px 20px #0009}
+#performance .signal-performance-meta #trackReset{margin-left:auto;min-height:28px;padding:3px 6px;background:transparent;border:0;color:#e4bd61;font-size:11px;font-weight:600;flex:none}
+#performance .performance-hero{margin-top:8px}
+#market .signal-market-toolbar{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin:4px 0 8px;padding:0;gap:8px}
+#market .signal-market-toolbar .signal-market-status{font-size:11px;color:#aaa;line-height:1.2;flex:1;min-width:0}
+@media(max-width:360px){#performance .signal-performance-filters{gap:4px}#performance .signal-performance-filters .signal-select-button{padding:5px 6px;font-size:11px}#performance .signal-performance-meta #resultwindow{font-size:10px}}
+
+/* Shared full-width segmented controls for Recent, Sources and DNA. */
+#history>.personal-scope{margin:0 0 10px;padding:0;display:block;overflow:visible}
+#history>.personal-scope .personal-scope-label{display:none}
+#history .personal-scope-buttons.signal-follow-slider,#sources .source-tabs.signal-follow-slider{display:flex;width:100%;gap:0;border:1px solid #333;background:#171717;border-radius:24px;margin:0 0 10px;padding:0;overflow:hidden}
+#history .signal-follow-slider button,#sources .source-tabs.signal-follow-slider button{flex:1;min-width:0;min-height:34px;margin:0;border:0;border-radius:24px;padding:8px;background:transparent;color:#bbb;font-size:13px;font-weight:700;line-height:1.2}
+#history .signal-follow-slider button.active,#sources .source-tabs.signal-follow-slider button.active{background:var(--signal-metal);color:#16120b;border:0}
+#sources .source-tabs.signal-follow-slider{margin:0 0 12px}
+#sdna{max-width:none}
+#sdna #signalDNAContent{max-width:720px;margin-inline:auto}

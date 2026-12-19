@@ -32,12 +32,15 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
   ]},
   etDay:()=> '2026-12-18',
   $:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)},
-  e:String,pickCard:(_,pick)=>pick.selection,
+  e:String,pickCard:(_,pick)=>pick.selection,reportedOdds:()=>null,saveSignalButton:()=>"",
   verifiedSourceAgreement:()=>new Map(),
   SignalSourcePreferences:m
  });
  vm.runInContext(modes+'\n'+board+'\nfunction personalScope(page){return SignalSourcePreferences.scope(d,{followed:["feed:daily-juice"]},personalModes[page])}\npodcards();',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
+ assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick B/);
+ assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick C/);
+ vm.runInContext('personalModes.today="all";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick B/);
  assert.match(nodes.get('podcards').innerHTML,/Pick C/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Old pick/);
