@@ -56,3 +56,30 @@ test('database numeric strings normalize without converting nulls to zero',()=>{
  assert.equal(data.rows[0].line,-3.5);assert.equal(data.rows[0].reportedUnits,null);
  assert.equal(data.marginRows[0].value,.5);assert.equal(data.odds[0].n,1);
 });
+test('trend discovery uses disjoint period evidence, identifies limited samples, and deduplicates matches',()=>{
+ globalThis.SignalProfiles.pickKey=r=>r.matchKey||null;
+ const make=(n,prefix,win,sport)=>Array.from({length:n},(_,i)=>historical(prefix+i,{sport,result:i<win?'Win':'Loss',matchKey:prefix+i}));
+ const current=[...make(20,'a',15,'NFL'),...make(4,'b',4,'NBA')],prior=make(20,'old',12,'NFL');
+ const t=SignalDNA.discoverTrends(current,prior),p=t.patterns.find(x=>x.label==='NFL');
+ assert.equal(p.current.rate,75);assert.equal(p.prior.rate,60);assert.equal(p.delta,15);assert.equal(p.repeated,true);
+ assert.ok(t.emerging.some(x=>x.label==='NBA'));assert.ok(!t.positives.some(x=>x.label==='NBA'));
+ assert.equal(SignalDNA.distinctResults([current[0],{...current[0],id:'repeat'}]).length,1);
+ assert.equal(SignalDNA.distinctResults([current[0],{...current[0],id:'conflict',result:'Loss'}]).length,0);
+});
+test('genome links count actual classified rows exactly and do not invent absent relationships',()=>{
+ const rows=[historical('1'),historical('2',{sport:'NBA',market:'totals',handicapper:'B'}),historical('3',{sport:'NFL',handicapper:'B'})];
+ for(const mode of ['sources','markets']){
+  const g=SignalDNA.genomeData(rows,mode);
+  assert.equal(g.total,3);assert.equal(g.edges.reduce((n,e)=>n+e.n,0),3);assert.equal(g.edges.length,mode==='sources'?3:2);
+  assert.ok(!g.right.includes('MLB'));
+ }
+ assert.equal(SignalDNA.genomeData([],'sources').edges.length,0);
+});
+test('new scientific panels render real scope data and switch genome dimension',()=>{
+ globalThis.SignalProfiles.collect=()=>[];
+ const data={dataSource:'supabase',history:[historical('1',{market:'spreads'}),historical('2',{sport:'NBA',handicapper:'B',market:'totals'})],pendingPicks:[]};
+ const root={innerHTML:'',querySelectorAll:()=>[]};SignalDNA.render({data,today,daily:{},dna:root,scope:{includes:()=>true}});
+ for(const label of ['Trend Intelligence','Signal Genome','Signal Matrix','Signal Chromosome','Source Fingerprints'])assert.ok(root.innerHTML.includes(label));
+ root.onclick({target:{closest:()=>({dataset:{dnaGenome:'markets'}})}});assert.ok(root.innerHTML.includes('NFL × Spreads'));
+ assert.doesNotMatch(root.innerHTML,/NaN|undefined/);
+});
