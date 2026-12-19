@@ -69,9 +69,11 @@ begin
      case when result='win' then 100.0/110 when result='loss' then -1 else 0 end)),0),6)::float8 as net
   from verified group by result_day
  ), summary as (
-  select coalesce(sum(w),0)::int as w,coalesce(sum(l),0)::int as l,coalesce(sum(p),0)::int as p,
-   coalesce(sum(n),0)::int as n,coalesce(sum(net),0)::float8 as net
-  from daily
+  select count(*) filter(where result='win')::int as w,count(*) filter(where result='loss')::int as l,
+   count(*) filter(where result='push')::int as p,count(*)::int as n,
+   round(coalesce(sum(coalesce(simulated_units,
+     case when result='win' then 100.0/110 when result='loss' then -1 else 0 end)),0),6)::float8 as net
+  from verified
  ), tendency as (
   select jsonb_build_object(
    'favorites',count(*) filter(where lower(market) in ('spread','spreads','puck line','run line') and quoted_line<0),
