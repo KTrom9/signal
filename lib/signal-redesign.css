@@ -51,7 +51,7 @@ main.wrap{padding-top:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom
 #today .signal-today-filters #todaySports{display:flex;flex:1;min-width:0;overflow-x:auto;gap:6px;margin:0;padding:0}
 #today .signal-today-filters #todaySports button{min-height:31px;white-space:nowrap;border-radius:24px;padding:5px 12px;border:1px solid #3d3d3d;background:#161616;color:#bbb;font-size:12px}
 #today .signal-today-filters #todaySports button.active{background:var(--signal-metal);color:#14110b;border-color:#e7c363}
-#today .signal-today-filters #todaySports .signal-league-icon{display:none}
+#today .signal-today-filters #todaySports .signal-league-icon{display:inline-grid;place-items:center;flex:none;width:17px;height:17px;vertical-align:middle;margin-right:4px}
 .signal-today-person>summary{display:grid;place-items:center;min-height:32px;width:34px;border-radius:13px;background:#151515;border:1px solid #3a3a3a;cursor:pointer}
 .signal-today-person[open] .signal-board-filter{position:absolute;top:38px;right:0;z-index:4;background:#151515;border:1px solid #3a3a3a;padding:8px;border-radius:8px;width:min(270px,100%)}
 #today .signal-day-tray{border:0;background:none;padding:0}
@@ -126,3 +126,6 @@ header .brand-wordmark{font-style:normal!important;font-size:23px!important}
 #today .signal-board-group h2{font-size:12px;font-weight:750;margin:12px 0 8px}
 .bottom-nav .bottom-nav-inner .signal-center-nav.active .bottom-nav-icon{box-shadow:0 0 15px #e8bd5370}
 @media(max-width:370px){#today .signal-compact-teams{width:83px;min-width:83px;gap:3px}#today .signal-compact-teams .signal-team-art{width:29px;height:29px}#today .signal-compact-text strong{font-size:14px}}
+
+#today .signal-today-filters #todaySports button{display:inline-flex!important;align-items:center;justify-content:center;gap:2px;flex:none}
+#today .signal-today-filters #todaySports .signal-league-icon img{width:100%;height:100%;object-fit:contain}

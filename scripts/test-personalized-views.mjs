@@ -38,6 +38,9 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
  });
  vm.runInContext(modes+'\n'+board+'\nfunction personalScope(page){return SignalSourcePreferences.scope(d,{followed:["feed:daily-juice"]},personalModes[page])}\npodcards();',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
+ assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick B/);
+ assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick C/);
+ vm.runInContext('personalModes.today="all";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick B/);
  assert.match(nodes.get('podcards').innerHTML,/Pick C/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Old pick/);
