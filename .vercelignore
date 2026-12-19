@@ -14,4 +14,7 @@ SUPABASE-INTEGRATION.md
 !scripts/publish-transcript.py
 !scripts/podcast-health.py
 !scripts/score-candidates.py
-supabase/
+supabase/*
+!supabase/migrations/
+supabase/migrations/*
+!supabase/migrations/20261219162000_signal_source_intelligence.sql
