@@ -259,7 +259,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 .sdna-tray>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:16px;min-height:68px}
 .sdna-tray>summary small{display:block;color:var(--dna-muted);font-size:11px;margin-top:5px;font-weight:500}
 .sdna-chevron{border:1px solid #51452b;color:#e8c66a;border-radius:50%;font-size:19px;display:grid;place-items:center;width:28px;height:28px;line-height:1;flex:none;transition:transform .18s}
-.sdna-tray[open] .sdna-chevron{transform:rotate(180deg)}
+.sdna-tray[open]>summary>.sdna-chevron{transform:rotate(180deg)}
 .sdna-tray-body{padding:0 14px 15px;min-width:0}
 .sdna-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 2px}
 .sdna-chart-head strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.035em;color:#e8c66a;font-weight:850;font-variant-numeric:tabular-nums}
@@ -324,3 +324,20 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 .sdna-fingerprint-row>div{min-width:0;flex:1}
 .sdna-fingerprint-row strong{font-size:12px;color:#e8c66a;white-space:nowrap}
 @media(max-width:390px){.sdna-trend-meta b{font-size:11px}.sdna-trend-val strong{font-size:17px}.sdna-matrix th[scope="row"]{min-width:89px}.sdna-fingerprint-row b{font-size:10px}}
+
+/* Compact DNA overview, with details on demand. */
+.sdna-trend-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sdna-trend-tile{min-width:0;display:flex;flex-direction:column;gap:5px;padding:12px 10px;border:1px solid #ffffff17;border-radius:12px;background:linear-gradient(145deg,#1b1a15,#10100e)}
+.sdna-trend-tile strong{font-size:clamp(22px,6vw,32px);line-height:1.1;letter-spacing:-.04em;font-weight:850;font-variant-numeric:tabular-nums}
+.sdna-trend-tile b{font-size:12px;color:#eeeae1;line-height:1.35;overflow-wrap:anywhere}
+.sdna-trend-tile small{font-size:10px;color:#b9b2a4;line-height:1.35}
+.sdna-trend-tile .sdna-tile-status{color:inherit;font-weight:750}
+.sdna-tray-body>.sdna-tray{margin-top:12px;background:#141411;border-color:#383329;box-shadow:none}
+#sdna .sdna-tray-body>.sdna-tray>summary{min-height:48px;padding:10px 12px}
+.sdna-tray-body>.sdna-tray>summary h3{font-size:13px}
+.sdna-tray-body>.sdna-tray>summary small{font-size:10px}
+.sdna-genome-key{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 10px;font-size:10px;color:#b9b2a4;line-height:1.5;text-align:center}
+.sdna-genome-key>span:first-child{flex-basis:100%;color:#d5c49c}
+.sdna-network-list{max-height:none;overflow:visible}
+.sdna-network-row>strong.positive{color:#83c8a6}.sdna-network-row>strong.negative{color:#d28a83}.sdna-network-row>strong.limited{color:#e5c675}.sdna-network-row>strong.neutral{color:#bcb5a2}
+.sdna-range-status{font-size:10px;color:#b9b2a4;text-align:center;margin:-5px 0 0}
