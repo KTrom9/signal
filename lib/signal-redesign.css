@@ -90,3 +90,39 @@ main.wrap{padding-top:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom
 @media(max-width:370px){#today .signal-today-controls .personal-scope-buttons button{padding:7px 9px}.signal-compact-teams{min-width:64px}.signal-compact-teams .signal-team-art{width:24px;height:24px}}
 
 #market .market-price-details>summary{display:flex;justify-content:space-between;padding:10px 12px;color:#e7c363;font-size:12px;border-top:1px solid #333;cursor:pointer}
+
+/* Phase 2: reference hero and single-row expandable selections. */
+header .brand-wordmark{font-style:normal!important;font-size:23px!important}
+#today .signal-today-controls{margin:2px 0 15px!important}
+#today .signal-today-date{font-size:16px!important}
+#today #dailySignal .sdna-hero{max-width:none;border:1px solid #d4ad57;border-radius:16px;padding:17px 17px 16px;background:radial-gradient(ellipse at 95% 0%,#4e3b17 0%,transparent 50%),linear-gradient(145deg,#2b2517,#111 77%);box-shadow:0 0 12px #c0963520}
+#today #dailySignal .sdna-hero h2{font-size:16px;letter-spacing:.025em;margin-bottom:16px}
+#today #dailySignal .sdna-matchup{gap:34px;margin:12px 0 13px}
+#today #dailySignal .sdna-matchup .signal-team-art{width:64px;height:64px;border:0;background:transparent}
+#today #dailySignal .sdna-matchup .signal-team-art img{object-fit:contain}
+#today #dailySignal .sdna-match-name{font-size:21px;line-height:1.2}
+#today #dailySignal .sdna-time{font-size:13px;margin:6px 0 13px}
+#today #dailySignal .sdna-feature-pick{font-size:18px;font-weight:800;margin:5px 0 10px}
+#today #dailySignal .sdna-feature-source{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:#c7c7c7;margin:0 0 10px}
+#today #dailySignal .sdna-feature-source .sdna-avatar{width:28px;height:28px}
+#today #dailySignal .sdna-action{margin-top:12px;border-color:#d1ac52;min-height:40px;font-size:15px}
+#today .signal-today-filters{margin:14px 0 10px!important;align-items:center}
+#today .signal-today-filters #todaySports button{font-size:13px;min-height:34px;padding:6px 13px}
+#today .signal-today-person>summary{min-height:34px;width:34px;padding:0!important}
+#today .signal-today-person>summary:after,#today .signal-compact-details>summary:after{content:none!important;display:none!important}
+#today .signal-compact-pick{position:relative;border-radius:12px;padding:0;background:linear-gradient(140deg,#191919,#101010);border-color:#3b3b3b}
+#today .signal-compact-details{border:0!important;margin:0!important;padding:0!important;background:none!important}
+#today .signal-compact-details>summary.signal-compact-main{display:flex!important;gap:10px!important;align-items:center;min-height:77px;padding:10px 11px!important;text-align:left;background:none!important;border:0!important;color:#f8f8f8}
+#today .signal-compact-teams{width:100px;min-width:100px;justify-content:center;gap:5px;padding-right:8px}
+#today .signal-compact-teams .signal-team-art{width:36px;height:36px;background:transparent;border:0}
+#today .signal-compact-text strong{font-size:15px;line-height:1.25}
+#today .signal-compact-text small{font-size:12px;line-height:1.35;font-weight:500}
+#today .signal-compact-chevron{color:#acacac;font-size:25px;flex:none}
+#today .signal-compact-save{position:absolute;right:10px;top:27px}
+#today .signal-compact-save:empty{display:none}
+#today .signal-compact-pick:has(.signal-compact-save:not(:empty)) .signal-compact-main{padding-right:44px!important}
+#today .signal-compact-pick:has(.signal-compact-save:not(:empty)) .signal-compact-chevron{display:none}
+#today .signal-compact-details[open]>.reference-pick{margin:0 8px 8px}
+#today .signal-board-group h2{font-size:12px;font-weight:750;margin:12px 0 8px}
+.bottom-nav .bottom-nav-inner .signal-center-nav.active .bottom-nav-icon{box-shadow:0 0 15px #e8bd5370}
+@media(max-width:370px){#today .signal-compact-teams{width:83px;min-width:83px;gap:3px}#today .signal-compact-teams .signal-team-art{width:29px;height:29px}#today .signal-compact-text strong{font-size:14px}}
