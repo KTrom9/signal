@@ -42,11 +42,11 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
   raw=json.loads(path.read_text(encoding="utf-8"))
   item=queue.get(ep.get("guid"),{})
   if not raw.get("complete") or not item.get("evaluationComplete"):continue
-  terminal=finish_episode(ep,item,picks,now)
+  terminal=raw.get("model")!="publisher recap" and finish_episode(ep,item,picks,now)
   if not terminal:
    ep["state"]="review_pending"
    # A retry obtains the original evidence again. No long-term text archive.
-   ep["retryAfter"]=item.get("retryAfter") or now.isoformat()
+   ep["retryAfter"]=now.isoformat() if raw.get("model")=="publisher recap" else item.get("retryAfter") or now.isoformat()
    ep["publisherRetryAfter"]=ep["retryAfter"]
   queue[ep["guid"]]=compact_review(item)
   path.unlink()
@@ -54,7 +54,14 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
 
 def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
-  if ep.get("processingComplete") or ep.get("targetedRecoveryRevision")==1:continue
+  if ep.get("processingComplete"):continue
+  if ep.get("largeAudioRecoveryRevision")!=1:
+   errors=" ".join(str(ep.get(k,"")) for k in ("retrievalBlocker","error","publisherError"))
+   if "exceeds bounded size" in errors or "110" in errors or (ep.get("source")=="Sports Gambling Podcast" and "12-18-26" in ep.get("title","")):
+    ep.update(eligible=True,publisherOnly=False,state="queued")
+    for k in ("retryAfter","publisherRetryAfter","publisherBlocked","recapAttempted","error","retrievalBlocker"):ep.pop(k,None)
+   ep["largeAudioRecoveryRevision"]=1
+  if ep.get("targetedRecoveryRevision")==1:continue
   blocker=ep.get("retrievalBlocker","")
   if "20-minute" in blocker and ep.get("audioUrl","").startswith("https://") and ep.get("metadataRelevant",True):
    ep.update(eligible=True,publisherOnly=False,state="queued")
@@ -132,8 +139,9 @@ def process(lane):
     if eligible and time.monotonic()-started<95:
      p.batch_publisher(state,now,max_items=4 if lane=="fresh" else 8,fresh_only=lane=="fresh")
     state=p.load(p.STATE,state)
+    if eligible:p.batch_recaps(state,now,max_items=4 if lane=="fresh" else 8)
     checkpoint()
-    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
+    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and (ep.get("recapAttempted") or (root/(ep["id"]+".json")).exists()) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
     row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
     # Publish text first so audio cannot delay it.
     snapshot=pathlib.Path("snapshot");snapshot.mkdir()

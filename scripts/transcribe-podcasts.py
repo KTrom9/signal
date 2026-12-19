@@ -1,6 +1,7 @@
 """Signal private podcast queue: all three feeds, bounded CPU chunks, durable inventory."""
 import argparse, datetime as dt, email.utils, hashlib, json, os, pathlib, re, tempfile, time
 import urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 UTC=dt.timezone.utc
@@ -13,6 +14,7 @@ FEEDS={
  "Sharp or Square":"https://omny.fm/shows/sharp-or-square/playlists/podcast.rss",
  "Kickoff with Boomer and Valenti":"https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti"}
 REGISTERED={}
+SHOW_NOTES={}
 def configure_registered(rows=None):
  # Existing feeds remain the default. New feeds are data-driven and require explicit enablement.
  if rows is None:
@@ -31,7 +33,7 @@ CHUNK=int(os.environ.get("SIGNAL_AUDIO_CHUNK_SECONDS","1080"))
 OVERLAP=10
 MAX_BYTES=110*1024*1024
 MAX_PUBLISHER_ATTEMPTS=5
-PUBLISHER_HOSTS={"omny.fm","omnycontent.com","amperwave.net","audacy.com","simplecast.com","buzzsprout.com","beehiiv.com","anchor.fm","spotify.com"}
+PUBLISHER_HOSTS={"omny.fm","omnycontent.com","amperwave.net","audacy.com","simplecast.com","buzzsprout.com","beehiiv.com","anchor.fm","spotify.com","sportsgamblingpodcast.com","simplecastcdn.com"}
 BACKFILL_DAYS=60
 
 def in_window(row,now):
@@ -173,6 +175,7 @@ def read_feed(source,url,now,validators=None):
   if (source in ("The Daily Juice","Sharp or Square") or source in REGISTERED) and clip:
    links.append({"url":"https://api.omny.fm/orgs/"+clip.group(1)+"/clips/"+clip.group(2)+"/transcript?format=JSON","type":"application/json"})
   eligible=eligible or bool(links)
+  SHOW_NOTES[key]=item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
   row=dict(transcriptLinks=links,id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority)
   if source in REGISTERED:
    cfg=REGISTERED[source]
@@ -402,6 +405,81 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
  return count
 
+class ArticleText(HTMLParser):
+ def __init__(self):
+  super().__init__();self.blocks=[];self.tag=None;self.buf=[];self.skip=0
+ def handle_starttag(self,tag,attrs):
+  if tag in ("script","style","nav","footer"):self.skip+=1
+  if not self.skip and tag in ("p","li","h1","h2","h3"):
+   self.tag=tag;self.buf=[]
+ def handle_data(self,data):
+  if self.tag and not self.skip:self.buf.append(data)
+ def handle_endtag(self,tag):
+  if tag in ("script","style","nav","footer"):self.skip=max(0,self.skip-1)
+  if tag==self.tag:
+   body=" ".join("".join(self.buf).split())
+   if body:self.blocks.append((tag,body))
+   self.tag=None;self.buf=[]
+
+def article_blocks(raw):
+ parser=ArticleText();parser.feed(raw.decode("utf-8",errors="replace") if isinstance(raw,bytes) else raw)
+ return parser.blocks
+
+def episode_slug(title):
+ return re.sub(r"[^a-z0-9]+","-",re.sub(r"\s*\(Ep\.?\s*\d+\)\s*$","",title.split(" | ")[0],flags=re.I).lower()).strip("-")
+
+def written_recap(row):
+ if row.get("recapAttempted"):return None
+ urls=[]
+ source=row.get("sourceUrl","")
+ host=urllib.parse.urlparse(source).hostname or ""
+ if source.startswith("https://") and any(host==d or host.endswith("."+d) for d in PUBLISHER_HOSTS) and source not in FEEDS.values():urls.append(source)
+ if row.get("source")=="Sports Gambling Podcast":
+  day=row["date"].replace("-","/")
+  url="https://www.sportsgamblingpodcast.com/"+day+"/"+episode_slug(row["title"])+"/"
+  if url not in urls:urls.insert(0,url)
+ for url in urls:
+  try:
+   blocks=article_blocks(read_url(url,4*1024*1024))
+   slug=episode_slug(row["title"])
+   start=next((i for i,(tag,body) in enumerate(blocks) if tag in ("h1","h2") and episode_slug(body.removesuffix(" Recap"))==slug),None)
+   if start is None:continue
+   text=[]
+   for tag,body in blocks[start+1:]:
+    if tag=="h1" or re.match(r"^(?:Related (?:Posts|Articles)|Exclusive SGPN Bonuses|Watch The Sports Gambling Podcast|Leave a Reply)",body,re.I):break
+    if tag in ("p","li") and len(body)>25:text.append(body)
+   if text:return url,[{"start":i,"end":i,"text":body} for i,body in enumerate(text)]
+  except Exception:continue
+ notes=SHOW_NOTES.get(row["id"],"")
+ blocks=article_blocks(notes)
+ text=[body for tag,body in blocks if tag in ("p","li") and len(body)>25] or ([re.sub(r"<[^>]+>"," ",notes)] if notes else [])
+ if text:return source,[{"start":i,"end":i,"text":body} for i,body in enumerate(text)]
+ return None
+
+def save_recap(row,recap):
+ url,segments=recap
+ save(ROOT/(row["id"]+".json"),{**row,"transcribedAt":nowiso(),"model":"publisher recap","transcriptSource":url,"sourceUrl":url,"status":"machine_transcript_unreviewed","complete":True,"segments":segments})
+ row["recapAttempted"]=True
+ row["state"]="transcribed"
+
+def batch_recaps(state,now,max_items=4):
+ rows=[r for r in state["episodes"].values() if r.get("eligible") and not complete(r) and not r.get("recapAttempted") and not (ROOT/(r["id"]+".json")).exists() and in_window(r,now) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
+ rows.sort(key=lambda r:(not (r.get("source")=="Sports Gambling Podcast" and "12-18-26" in r.get("title","")),r.get("lastAttempt",""),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
+ with ThreadPoolExecutor(max_workers=4) as pool:
+  for row,result in zip(rows[:max_items],pool.map(written_recap,rows[:max_items])):
+   row["recapAttempted"]=True
+   if result:save_recap(row,result)
+ save(STATE,state)
+
+def stream_audio_chunk(url,start,limit,ffmpeg,tmp):
+ import subprocess
+ # Stream a single low-bitrate mono segment; never save the full enclosure.
+ chunk=tmp/"segment.mp3"
+ try:
+  subprocess.run([ffmpeg,"-nostdin","-v","error","-y","-ss",str(start),"-i",str(url),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-b:a","32k",str(chunk)],check=True,capture_output=True,timeout=110)
+  return subprocess.run([ffmpeg,"-nostdin","-v","error","-i",str(chunk),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=15).stdout
+ finally:chunk.unlink(missing_ok=True)
+
 def transcribe(row,on_checkpoint=None):
  path=ROOT/(row["id"]+".json")
  old=load(path,{})
@@ -416,14 +494,15 @@ def transcribe(row,on_checkpoint=None):
  deadline=time.monotonic()+8*60
  text=list(old.get("segments",[]))
  with tempfile.TemporaryDirectory() as tmp:
-  audio=pathlib.Path(tmp)/"episode.audio"
-  audio.write_bytes(read_url(row["audioUrl"],MAX_BYTES))
+  # FFmpeg streams and seeks the public enclosure; no full-file download or size rejection.
+  audio=row["audioUrl"]
+  if urllib.parse.urlparse(audio).scheme!="https":raise ValueError("HTTPS required")
   model=None
   # One download/model per run; checkpoint every chunk and stop before runner timeout.
   for _ in range(int(os.environ.get("SIGNAL_AUDIO_MAX_CHUNKS","4"))):
    start=max(0,offset-OVERLAP)
    limit=CHUNK+(offset-start)
-   pcm=subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-nostdin","-v","error","-ss",str(start),"-i",str(audio),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=110).stdout
+   pcm=stream_audio_chunk(audio,start,limit,imageio_ffmpeg.get_ffmpeg_exe(),pathlib.Path(tmp))
    samples=np.frombuffer(pcm,dtype="<f4").copy()
    duration=samples.size/16000
    if not samples.size and offset==0: raise ValueError("Empty audio")

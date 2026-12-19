@@ -267,7 +267,37 @@ def same_game_teaser_declarations(episode,rows):
   out.append(dict(alias=alias,opponentAlias=None,market="same-game teaser",line=line,direction=direction.lower(),teaserTotal=total,quotedPrice=odds,reportedUnits=float(units) if units else None,seconds=int(stamp),quotation=raw[:240],context=" ".join(t for _,t in rows[max(0,i-4):i+2])[:1500],cardEvidence=True))
  return out
 
+def recap_declarations(ep):
+ # Written recaps are third-person evidence, never impersonated as audio.
+ # Use the explicitly named host, forward-looking selection and literal line.
+ out=[]
+ hosts=list(ep.get("registeredHosts",[]))
+ if ep.get("source")=="The Daily Juice":hosts+=["Matt Perrault"]
+ names={name.casefold():name for name in hosts if isinstance(name,str)}
+ for name in list(names.values()):
+  surname=name.split()[-1].casefold()
+  if sum(n.split()[-1].casefold()==surname for n in hosts)==1:names[surname]=name
+ if not names:return []
+ person="|".join(re.escape(n) for n in sorted(names,key=len,reverse=True))
+ cue=rf"\b(?P<person>{person})\s+(?:backs|backed|takes|took|plays|played|picks|picked|bets|bet|is taking|is playing|is going with)\s+(?:the\s+)?"
+ for seg in ep.get("segments",[]):
+  for sentence in re.split(r"(?<=[.!?])\s+",seg["text"]):
+   if re.search(r"\b(?:last (?:week|night)|yesterday|cashed|won|lost|push(?:ed)?|if|might|maybe|would|could|think about|parlay|teaser)\b",sentence,re.I):continue
+   for m in re.finditer(rf"{cue}(?P<team>[A-Za-z][A-Za-z .’'-]{{0,50}}?)\s*(?P<line>[+-]\s*\d+(?:\.5)?)(?![\d.])(?:\s*(?:at\s+)?\(?(?P<price>[+-]\d{{3,4}})\)?)?",sentence,re.I):
+    line=float(m["line"].replace(" ",""))
+    if not 0<abs(line)<=45:continue
+    quote=m.group(0);tail=sentence[m.end():]
+    opposite=re.match(r"\s+against\s+(?:the\s+)?([A-Za-z][A-Za-z .’'-]*?)(?=,|[.!?]|$|\s+and\s+)",tail,re.I)
+    opponent=opposite[1].strip() if opposite else None
+    price=int(m["price"]) if m["price"] and abs(int(m["price"]))>=100 else None
+    out.append(dict(alias=m["team"].strip(),opponentAlias=opponent,market="spreads",direction=None,line=line,quotedPrice=price,reportedUnits=None,seconds=int(seg["start"]),quotation=quote,context=sentence,recapSpeaker=names[m["person"].casefold()]))
+   for m in re.finditer(rf"\b(?P<person>{person})\s+(?:lays|is laying)\s+(?:the\s+)?(?P<line>\d+(?:\.5)?)\s+with\s+(?:the\s+)?(?P<team>[A-Za-z][A-Za-z .’'-]*?)(?=,|[.!?]|$|\s+against\s+)",sentence,re.I):
+    line=-float(m["line"])
+    if 0<abs(line)<=45:out.append(dict(alias=m["team"].strip(),opponentAlias=None,market="spreads",direction=None,line=line,quotedPrice=None,reportedUnits=None,seconds=int(seg["start"]),quotation=m.group(0),context=sentence,recapSpeaker=names[m["person"].casefold()]))
+ return out
+
 def declarations(episode):
+ if episode.get("model")=="publisher recap":return recap_declarations(episode)
  if not completed(episode):return []
  found=[]
  rows=list(sentences(episode.get("segments",[])))
@@ -1150,6 +1180,8 @@ def main(root,transcript_root,queue_path):
    if not candidate_constraint:opts["matchupWindows"]=[]
    if c.get("announcedListEvidence"):
     opts.update(sameDay=True,requirePair=False,allowFuzzy=False)
+   if c.get("recapSpeaker"):
+    opts.update(allowFuzzy=False,localContext=c["context"],pairContext=c["context"],matchupWindows=[c["context"]])
    if c.get("registeredWagerEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
    if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence"):
@@ -1232,7 +1264,7 @@ def main(root,transcript_root,queue_path):
     call["provenance"]+="; matchup-header spread and explicit spoken prediction; speaker and wager unverified"
     call["type"]="Podcast matchup prediction"
    if ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast":
-    speaker=verified_podcast_speaker(ep,c["seconds"])
+    speaker=c.get("recapSpeaker") or verified_podcast_speaker(ep,c["seconds"])
     if speaker:
      call["handicapper"]=speaker;call["provenance"]+="; named publisher speaker verified"
     else:
@@ -1240,6 +1272,10 @@ def main(root,transcript_root,queue_path):
      # show level, without claiming any named host made the selection.
      call["handicapper"]=None
      call["provenance"]+="; podcast-level selection, speaker not independently identified"
+   if ep.get("model")=="publisher recap":
+    call["timestamp"]=None
+    call["handicapper"]=c.get("recapSpeaker")
+    call["provenance"]="Official publisher recap; named selection and independent event match; no inferred odds or audio timestamp"
    duplicate=False
    for old in data.get("history",[])+data.get("pendingPicks",[]):
     canonical=dict(old,team=aliases.get(norm(old.get("team","")),old.get("team")),opponent=aliases.get(norm(old.get("opponent","")),old.get("opponent")))

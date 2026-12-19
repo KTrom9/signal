@@ -32,5 +32,38 @@ class WorkerTests(unittest.TestCase):
   body="<rss><channel>"+"".join("<item><title>"+str(i)+"</title><pubDate>"+email.utils.format_datetime(t)+"</pubDate></item>" for i,t in enumerate(days))+"</channel></rss>"
   rows=p.recent_simplecast_items(io.BytesIO(body.encode()),"2026-10-20")
   self.assertEqual([row.findtext("title") for row in rows],["0","1"])
+ def test_large_audio_requeues_existing_revision(self):
+  ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","error":"Response exceeds bounded size","retryAfter":"later","targetedRecoveryRevision":1}
+  worker.requeue_targeted({"episodes":{"a":ep}}, {})
+  self.assertNotIn("retryAfter",ep);self.assertEqual(ep["state"],"queued")
+ def test_recap_extracts_named_forward_picks(self):
+  p=worker.module("podcast","transcribe-podcasts.py")
+  q=worker.module("publisher","publish-transcript.py")
+  from unittest.mock import patch
+  row={"id":"a","source":"Sports Gambling Podcast","date":"2026-12-19","title":"Sports Gambling Podcast LIVE On VSIN (12-18-26) | SGP Live on VSIN","registeredHosts":["Sean Green","Ryan Kramer"]}
+  html=b"<h1>Sports Gambling Podcast LIVE On VSIN (12-18-26)</h1><p>Sean Green backs the Browns +3 against the Giants, and Ryan Kramer lays the 3 with New York.</p><p>Last week Sean Green took the Bills -4.</p>"
+  with patch.object(p,"read_url",return_value=html):
+   url,segments=p.written_recap(row)
+  self.assertTrue(url.endswith("/sports-gambling-podcast-live-on-vsin-12-18-26/"))
+  calls=q.declarations({**row,"model":"publisher recap","complete":True,"segments":segments})
+  self.assertEqual([(c["recapSpeaker"],c["line"]) for c in calls],[("Sean Green",3),("Ryan Kramer",-3)])
+ def test_recap_cleanup_does_not_complete_episode(self):
+  now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
+  ep={"id":"a","guid":"g","recapAttempted":True}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap"}))
+   worker.checkpoint_after_receipt({"episodes":{"a":ep}},{"g":{"evaluationComplete":True,"autoVerifiedIds":["p"]}},root,[{"id":"p","episodeGuid":"g"}],now)
+   self.assertFalse(ep.get("processingComplete"));self.assertFalse((root/"a.json").exists())
+ def test_stream_compressed_chunk(self):
+  import shutil,subprocess
+  ffmpeg=shutil.which("ffmpeg")
+  if not ffmpeg:self.skipTest("ffmpeg unavailable")
+  p=worker.module("podcast","transcribe-podcasts.py")
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);source=root/"source.wav"
+   subprocess.run([ffmpeg,"-v","error","-f","lavfi","-i","sine=frequency=440:duration=3",str(source)],check=True)
+   pcm=p.stream_audio_chunk(source,1,1,ffmpeg,root)
+   self.assertAlmostEqual(len(pcm)/64000,1,places=1)
+   self.assertFalse((root/"segment.mp3").exists())
 if __name__=="__main__":unittest.main()
 
