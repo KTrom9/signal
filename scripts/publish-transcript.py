@@ -445,8 +445,6 @@ def queue_write(path,queue):
 def retryable(item):
  return bool(
   item.get("scheduleErrors")
-  or (item.get("expectedAnnouncedCount") and item.get("linkedSelectionCount",0)<item["expectedAnnouncedCount"] and not item.get("deferredPublication"))
-  or (item.get("state")=="full_review_required" and not item.get("deferredPublication"))
   or item.get("unresolvedCandidates")
   or item.get("conflictingCandidates")
   or item.get("unresolved")
@@ -1069,9 +1067,12 @@ def main(root,transcript_root,queue_path):
   if not candidates:
    item["evaluationComplete"]=True
    item["linkedSelectionCount"]=previous_count
-   item["state"]="announced_card_reviewed" if item["deferredPublication"] else "full_review_required"
+   item["state"]="announced_card_reviewed" if item["deferredPublication"] else "full_review_complete"
    item["reviewLeadDisposition"]="unresolved_no_explicit_supported_declaration"
-   retry_review(item,prior,now,"source_deferred_or_no_explicit_public_declarations" if item["deferredPublication"] else "no_explicit_declarations")
+   if item["deferredPublication"]:
+    retry_review(item,prior,now,"source_deferred")
+   else:
+    item["recoveryStatus"]="classified"
    completed_at=dt.datetime.now(UTC).isoformat()
    p.record_stage(item,"independent_verification",extraction_completed,"skipped",completed_at,0,reason="no_explicit_candidates")
    p.record_stage(item,"contextual_review",item["lastReviewAttempt"],"completed",completed_at,int((time.monotonic()-review_started)*1000),candidateCount=0)
@@ -1332,9 +1333,9 @@ def main(root,transcript_root,queue_path):
   # Only schedule failures that actually blocked a candidate warrant retry.
   if item.get("scheduleErrors") and not any(c.get("disposition")=="temporarily_blocked" for c in dispositions.values()):
    item["unrelatedScheduleErrors"]=item.pop("scheduleErrors")
-  if (item["deferredPublication"] or (item["linkedSelectionCount"] and not (expected and item["linkedSelectionCount"]<expected))) and not any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors")):
+  if (item["deferredPublication"] or item["linkedSelectionCount"]) and not any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors")):
    item["state"]="announced_card_reviewed";item["reviewedAt"]=now.isoformat()
-  if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("unresolved") or item.get("scheduleErrors") or item["state"]=="full_review_required":
+  if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("unresolved") or item.get("scheduleErrors"):
    reason="source_deferred" if item["deferredPublication"] else "unresolved_evidence" if item.get("unresolvedCandidates") or item.get("conflictingCandidates") or item.get("scheduleErrors") else "coverage_or_context_review_pending"
    retry_review(item,prior,now,reason)
   else:item["recoveryStatus"]="classified"

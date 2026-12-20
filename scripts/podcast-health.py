@@ -38,14 +38,12 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
   for ep in episodes:
    q=queue.get(ep.get("guid"),{});raw=p.load(root/(ep["id"]+".json"),{})
    linked=len({r["id"] for r in picks if r.get("episodeGuid")==ep.get("guid")})
-   expected=q.get("expectedAnnouncedCount") or reviewer.announced_count(ep.get("title",""))
    if ep.get("state")=="metadata_only":issue="metadata-only source; no publisher transcript is available"
    elif ep.get("state")=="metadata_filtered":issue="episode metadata does not identify relevant betting content"
    elif ep.get("state")=="publisher_blocked":issue="publisher transcript retries exhausted; episode retained for reassessment"
    elif ep.get("state")=="audio_deferred":issue="audio is public but outside the bounded transcription fallback"
    elif not (ep.get("processingComplete") or reviewer.completed(raw)):issue="transcript unavailable" if ep.get("state") in ("failed","audio_unavailable") else "transcript pending"
    elif q.get("deferredPublication"):issue="additional selections deferred by source"
-   elif expected is not None and linked<expected:issue="announced selections not fully verified"
    elif q.get("scheduleErrors") or q.get("unresolvedCandidates") or q.get("conflictingCandidates") or q.get("unresolved") or not q.get("evaluationComplete") or q.get("state") not in ("announced_card_reviewed","full_review_complete"):issue="review or verification pending"
    elif linked==0:issue="no verified selections"
    else:issue=None

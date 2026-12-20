@@ -475,8 +475,15 @@ def stream_audio_chunk(url,start,limit,ffmpeg,tmp):
  import subprocess
  # Stream a single low-bitrate mono segment; never save the full enclosure.
  chunk=tmp/"segment.mp3"
+ if str(url).startswith("https://"):
+  req=urllib.request.Request(str(url),headers={"User-Agent":"SignalResearch/1.0","Range":"bytes=0-0"})
+  try:
+   with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:url=res.geturl()
+  except Exception as exc:raise RuntimeError("Audio redirect unavailable: "+type(exc).__name__) from exc
  try:
-  subprocess.run([ffmpeg,"-nostdin","-v","error","-y","-ss",str(start),"-i",str(url),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-b:a","32k",str(chunk)],check=True,capture_output=True,timeout=110)
+  reconnect=["-reconnect","1","-reconnect_streamed","1","-reconnect_delay_max","5"] if str(url).startswith(("http://","https://")) else []
+  result=subprocess.run([ffmpeg,"-nostdin","-v","error",*reconnect,"-y","-ss",str(start),"-i",str(url),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-b:a","32k",str(chunk)],capture_output=True,timeout=110)
+  if result.returncode:raise RuntimeError("Audio extraction failed: "+result.stderr.decode("utf-8",errors="replace").strip()[-700:])
   return subprocess.run([ffmpeg,"-nostdin","-v","error","-i",str(chunk),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=15).stdout
  finally:chunk.unlink(missing_ok=True)
 

@@ -223,11 +223,12 @@ class PipelineTests(unittest.TestCase):
   # A recap with no current declaration must not create selections.
   ep["segments"][1]["text"]="Yesterday we played Alpha first half team total over 55.5."
   self.assertFalse(self.q.declarations(ep))
- def test_incomplete_announced_count_retries(self):
+ def test_incomplete_announced_count_does_not_retry(self):
   q=self.q;now=q.iso("2026-12-18T11:06:00Z")
   item={"date":"2026-12-18","candidateVersion":q.RECOVERY_VERSION,"transcriptVersion":"v","expectedAnnouncedCount":3,"linkedSelectionCount":0,"evaluationComplete":True}
   q.retry_review(item,{},now,"no_explicit_declarations")
-  self.assertTrue(q.needs_review(item,"v",set(),now+q.dt.timedelta(minutes=31)))
+  self.assertNotIn("retryAfter",item)
+  self.assertFalse(q.needs_review(item,"v",set(),now+q.dt.timedelta(minutes=31)))
  def test_first_half_team_total_uses_period_scores(self):
   competitor=self.event["competitions"][0]["competitors"][0]
   competitor["linescores"]=[{"value":28,"period":1},{"value":30,"period":2},{"value":10,"period":3},{"value":32,"period":4}]
@@ -517,10 +518,10 @@ class PipelineTests(unittest.TestCase):
    self.assertEqual(self.q.declarations(dict(ep,segments=[{"start":1,"text":phrase}])),[])
  def test_recovery_terminal_and_bounded_retry(self):
   now=self.q.iso("2026-12-16T18:00:00Z")
-  item={"date":"2026-12-16","state":"full_review_required","explicitCandidates":0,"linkedSelectionCount":0,"candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v"}
+  item={"date":"2026-12-16","state":"full_review_complete","explicitCandidates":0,"linkedSelectionCount":0,"candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v","evaluationComplete":True}
   self.q.retry_review(item,{},now,"no_explicit_declarations")
-  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
-  self.assertTrue(self.q.needs_review(item,"v",set(),now+self.q.dt.timedelta(minutes=31)))
+  self.assertNotIn("retryAfter",item)
+  self.assertFalse(self.q.needs_review(item,"v",set(),now+self.q.dt.timedelta(minutes=31)))
   item["scheduleErrors"]=[{"error":"offline"}]
   self.q.retry_review(item,{},now,"schedule_unavailable")
   self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
@@ -588,8 +589,8 @@ class PipelineTests(unittest.TestCase):
    with patch.object(self.q.dt,"datetime",Clock):
     with redirect_stdout(output):self.q.main(root,t,q)
     self.assertEqual(len(json.loads(q.read_text())),20)
-    self.assertIn('"status": "partial"',output.getvalue())
-    self.assertIn('"pendingReviewEpisodes": 20',output.getvalue())
+    self.assertIn('"status": "eligible_pass_complete"',output.getvalue())
+    self.assertIn('"pendingReviewEpisodes": 0',output.getvalue())
     with patch.object(self.q,"declarations",side_effect=AssertionError("completed review repeated")):
      self.q.main(root,t,q)
  def test_episode_review_retries_and_publishes_verified_subset(self):

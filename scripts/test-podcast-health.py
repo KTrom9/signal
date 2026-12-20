@@ -13,10 +13,10 @@ class HealthTests(unittest.TestCase):
  def tearDown(self):self.temp.cleanup()
  def status(self,q,picks=[]):
   return h.health(self.inv,q,picks,self.now,root=self.root)[0]
- def test_announced_count_and_partial(self):
+ def test_title_count_does_not_gate_published_health(self):
   q={"g":{"evaluationComplete":True,"state":"announced_card_reviewed","expectedAnnouncedCount":3}}
   self.assertEqual(self.status(q)["status"],"pending")
-  self.assertEqual(self.status(q,[{"id":"1","source":self.source,"date":self.ep["date"],"episodeGuid":"g"}])["status"],"partial")
+  self.assertEqual(self.status(q,[{"id":"1","source":self.source,"date":self.ep["date"],"episodeGuid":"g"}])["status"],"published")
   picks=[{"id":str(i),"source":self.source,"date":self.ep["date"],"episodeGuid":"g"} for i in range(3)]
   self.assertEqual(self.status(q,picks)["status"],"published")
  def test_missing_episode(self):

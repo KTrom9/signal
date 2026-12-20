@@ -15,10 +15,26 @@ class WorkerTests(unittest.TestCase):
    saved=worker.checkpoint_after_receipt(state,queue,root,[{"id":"p","episodeGuid":"g"}],now)
    self.assertTrue(verified["processingComplete"]);self.assertFalse((root/"a.json").exists())
    self.assertEqual(set(saved["transcripts"]),{"b"});self.assertNotIn("declarations",queue["g"])
+ def test_keep_complete_transcript_when_review_is_retryable(self):
+  now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
+  ep={"id":"a","guid":"g","state":"transcribed"}
+  queue={"g":{"state":"announced_card_reviewed_unresolved","evaluationComplete":True,"retryAfter":now.isoformat(),"unresolvedCandidates":[{"quotation":"temporary evidence","reason":"no_unique_context_supported_event"}],"reviewLeadCount":1}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d)
+   (root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher transcript","segments":[{"text":"temporary"}]}))
+   saved=worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
+   self.assertTrue((root/"a.json").exists())
+   self.assertIn("a",saved["transcripts"])
+   self.assertEqual(queue["g"]["unresolvedCandidates"][0]["reason"],"no_unique_context_supported_event")
  def test_no_unverified_completion(self):
   ep={"id":"a","guid":"g"}
   self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"autoVerifiedIds":["missing"]},[],dt.datetime.now(dt.timezone.utc)))
-  self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"reviewLeadCount":3},[],dt.datetime.now(dt.timezone.utc)))
+  self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"unresolvedCandidates":[{"quotation":"ambiguous"}]},[],dt.datetime.now(dt.timezone.utc)))
+  self.assertTrue(worker.finish_episode(ep,{"evaluationComplete":True,"expectedAnnouncedCount":5,"reviewLeadCount":3},[],dt.datetime.now(dt.timezone.utc)))
+ def test_compacted_title_count_is_not_a_retry_gate(self):
+  p=worker.module("publisher","publish-transcript.py")
+  item={"expectedAnnouncedCount":5,"linkedSelectionCount":1,"state":"announced_card_reviewed"}
+  self.assertFalse(p.retryable(item))
  def test_requeue_blocked_audio(self):
   ep={"id":"a","guid":"g","eligible":False,"publisherOnly":True,"audioUrl":"https://example.invalid/a","retrievalBlocker":"20-minute explicit-picks fallback","retryAfter":"later"}
   state={"episodes":{"a":ep}};worker.requeue_targeted(state,{})
@@ -54,6 +70,13 @@ class WorkerTests(unittest.TestCase):
    root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap"}))
    worker.checkpoint_after_receipt({"episodes":{"a":ep}},{"g":{"evaluationComplete":True,"autoVerifiedIds":["p"]}},root,[{"id":"p","episodeGuid":"g"}],now)
    self.assertFalse(ep.get("processingComplete"));self.assertFalse((root/"a.json").exists())
+ def test_recovery_revision_requeues_compacted_blocker(self):
+  ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","retryAfter":"later","publisherRetryAfter":"later","targetedRecoveryRevision":1}
+  queue={"g":{"retryAfter":"later","retryReason":"unresolved_evidence","recoveryStatus":"temporarily_blocked"}}
+  worker.requeue_targeted({"episodes":{"a":ep}},queue)
+  self.assertEqual(ep["targetedRecoveryRevision"],2)
+  self.assertNotIn("retryAfter",ep);self.assertNotIn("publisherRetryAfter",ep)
+  self.assertNotIn("retryAfter",queue["g"]);self.assertNotIn("recoveryStatus",queue["g"])
  def test_stream_compressed_chunk(self):
   import shutil,subprocess
   ffmpeg=shutil.which("ffmpeg")
@@ -65,5 +88,18 @@ class WorkerTests(unittest.TestCase):
    pcm=p.stream_audio_chunk(source,1,1,ffmpeg,root)
    self.assertAlmostEqual(len(pcm)/64000,1,places=1)
    self.assertFalse((root/"segment.mp3").exists())
+ def test_stream_resolves_signed_audio_redirect(self):
+  p=worker.module("podcast","transcribe-podcasts.py")
+  from unittest.mock import patch
+  class Response:
+   def __enter__(self):return self
+   def __exit__(self,*args):pass
+   def geturl(self):return "https://cdn.example.invalid/signed.mp3"
+  with tempfile.TemporaryDirectory() as d,patch.object(p.urllib.request,"urlopen",return_value=Response()),patch.object(p.subprocess if hasattr(p,"subprocess") else __import__("subprocess"),"run") as run:
+   run.side_effect=[type("Result",(),{"returncode":0,"stderr":b""})(),type("Result",(),{"stdout":b"\0"*64000})()]
+   (pathlib.Path(d)/"segment.mp3").write_bytes(b"audio")
+   pcm=p.stream_audio_chunk("https://traffic.megaphone.fm/test.mp3",0,1,"ffmpeg",pathlib.Path(d))
+   self.assertEqual(len(pcm),64000)
+   self.assertIn("https://cdn.example.invalid/signed.mp3",run.call_args_list[0].args[0])
 if __name__=="__main__":unittest.main()
 

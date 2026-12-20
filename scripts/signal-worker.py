@@ -13,7 +13,7 @@ def in_lane(ep,now,lane,p):
  return p.in_window(ep,now) and (p.fresh_row(ep,now)==(lane=="fresh"))
 
 def compact_review(item):
- keys=("state","evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","recoveryStatus","blockedReassessmentAfter","blockedReassessmentCount","deferredPublication","transcriptId","transcriptVersion","candidateVersion","contextRevision","registeredPodcastRevision","attributionRevision","autoVerifiedIds","reconciledIds","reviewedAt","processingStages")
+ keys=("state","evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","recoveryStatus","blockedReassessmentAfter","blockedReassessmentCount","deferredPublication","transcriptId","transcriptVersion","candidateVersion","contextRevision","registeredPodcastRevision","attributionRevision","autoVerifiedIds","reconciledIds","reviewedAt","processingStages","scheduleErrors","unresolvedCandidates","conflictingCandidates","unresolved")
  return {k:item[k] for k in keys if k in item}
 
 def finish_episode(ep,item,picks,now):
@@ -23,9 +23,6 @@ def finish_episode(ep,item,picks,now):
  ids=set(item.get("autoVerifiedIds",[]))|set(item.get("reconciledIds",[]))
  if not ids<=linked:return False
  if any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors","blocker")):return False
- expected=item.get("expectedAnnouncedCount")
- if expected and len(linked)<expected:return False
- if not linked and (item.get("reviewLeadCount") or item.get("explicitCandidates")):return False
  if item.get("deferredPublication"):return False
  ep["processingComplete"]=True
  ep["completedAt"]=now.isoformat()
@@ -49,19 +46,19 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
    ep["retryAfter"]=now.isoformat() if raw.get("model")=="publisher recap" else item.get("retryAfter") or now.isoformat()
    ep["publisherRetryAfter"]=ep["retryAfter"]
   queue[ep["guid"]]=compact_review(item)
-  path.unlink()
+  if terminal or raw.get("model")=="publisher recap":path.unlink()
  return {"inventory":state,"reviews":queue,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
 
 def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
   if ep.get("processingComplete"):continue
-  if ep.get("largeAudioRecoveryRevision")!=1:
+  if ep.get("largeAudioRecoveryRevision")!=2:
    errors=" ".join(str(ep.get(k,"")) for k in ("retrievalBlocker","error","publisherError"))
    if "exceeds bounded size" in errors or "110" in errors or (ep.get("source")=="Sports Gambling Podcast" and "12-18-26" in ep.get("title","")):
     ep.update(eligible=True,publisherOnly=False,state="queued")
     for k in ("retryAfter","publisherRetryAfter","publisherBlocked","recapAttempted","error","retrievalBlocker"):ep.pop(k,None)
-   ep["largeAudioRecoveryRevision"]=1
-  if ep.get("targetedRecoveryRevision")==1:continue
+   ep["largeAudioRecoveryRevision"]=2
+  if ep.get("targetedRecoveryRevision")==2:continue
   blocker=ep.get("retrievalBlocker","")
   if "20-minute" in blocker and ep.get("audioUrl","").startswith("https://") and ep.get("metadataRelevant",True):
    ep.update(eligible=True,publisherOnly=False,state="queued")
@@ -71,7 +68,7 @@ def requeue_targeted(state,queue):
    for k in ("retryAfter","publisherRetryAfter"):ep.pop(k,None)
    if review.get("retryReason") in ("unresolved_evidence","coverage_or_context_review_pending","no_explicit_declarations"):
     for k in ("retryAfter","blockedReassessmentAfter","recoveryStatus"):review.pop(k,None)
-  ep["targetedRecoveryRevision"]=1
+  ep["targetedRecoveryRevision"]=2
 
 def process(lane):
  # Isolate all worker files in an ephemeral directory. No Git checkout, commits or archives.
