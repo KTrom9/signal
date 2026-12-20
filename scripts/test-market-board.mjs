@@ -44,7 +44,7 @@ test('consensus counts named people once and excludes conflicting sides',()=>{
 test('filters and expanded state survive refresh, with clear unavailable prices',()=>{
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  const data={pendingPicks:[pick]};
- const ui=board.mount({element,getData:()=>data,getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')});
+ const ui=board.mount({element,getData:()=>data,getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')});
  ui.render();
  assert.match(element.innerHTML,/Buffalo/);
  assert.match(element.innerHTML,/Odds unavailable/);
@@ -71,7 +71,7 @@ test('featured games merge with matching picks without duplicating matchups',()=
  const groups=board.groupGames({pendingPicks:[pick]},games);
  assert.equal(groups.length,2);assert.equal(groups.find(g=>g.sport==='NFL').picks.length,1);assert.equal(groups.find(g=>g.sport==='NBA').picks.length,0);
  const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
- board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>games,getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
+ board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>games,getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
  assert.match(element.innerHTML,/offset="0%" stop-color="#00338d"/);assert.match(element.innerHTML,/offset="50%" stop-color="#11151a"/);assert.match(element.innerHTML,/offset="100%" stop-color="#0b162a"/);
  assert.equal((element.innerHTML.match(/<linearGradient id="market-team-gradient-\d+"/g)||[]).length,1);
  assert.match(element.innerHTML,/MARKET<br>MOVEMENT/);assert.match(element.innerHTML,/Movement history unavailable/);
@@ -118,11 +118,11 @@ test('movement does not draw from a single timestamp or an unlinked event',()=>{
  const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start)),gamePick={...pick,startTime:start};
  const observation={eventId:'e1',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:[{observedAt:new Date(now-60000).toISOString(),line:-3,price:-110},{observedAt:new Date(now-30000).toISOString(),line:-2.5,price:-110}]};
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
- board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[],getObservations:()=>[{...observation,points:observation.points.slice(0,1)}],getSplits:()=>[],today:()=>day}).render();
+ board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[{...quote,start}],getObservations:()=>[{...observation,points:observation.points.slice(0,1)}],getSplits:()=>[],today:()=>day}).render();
  element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
  assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/Movement history unavailable/);
  element.innerHTML='';
- board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[],getObservations:()=>[observation],getSplits:()=>[],today:()=>day}).render();
+ board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[{...quote,start,eventId:'different'}],getObservations:()=>[observation],getSplits:()=>[],today:()=>day}).render();
  element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
  assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/Movement history unavailable/);
 });
@@ -155,7 +155,7 @@ test('two ranking tabs are visible, Signals defaults to unique verified handicap
  const start=pick.startTime,other={...pick,id:'other',sport:'NBA',team:'Boston Celtics',opponent:'Los Angeles Lakers'};
  const data={pendingPicks:[pick,{...pick,id:'same',handicapper:' ALEX '},{...pick,id:'unverified',handicapper:'Unverified',selectionVerified:false},other,{...other,id:'other2',handicapper:'Blair'},{...pick,id:'expired',team:'Detroit Lions',opponent:'Green Bay Packers',startTime:'2026-12-19T05:00:00Z'}],splits:[{tickets:99,handle:99}]};
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
- const ui=board.mount({element,getData:()=>data,getGames:()=>[{sport:'NHL',home:'Detroit Red Wings',away:'Boston Bruins',start}],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>data.splits,today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')});
+ const ui=board.mount({element,getData:()=>data,getGames:()=>[{sport:'NHL',home:'Detroit Red Wings',away:'Boston Bruins',start}],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote,{...quote,eventId:'nba',sport:'NBA',home:'Boston Celtics',away:'Los Angeles Lakers',team:'Boston Celtics'}],getSplits:()=>data.splits,today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')});
  const click=dataset=>element.click({target:{closest:()=>({dataset})}});
  ui.render();
  assert.match(element.innerHTML,/data-market-sort="signals" aria-pressed="true">Signals<.*data-market-sort="movement" aria-pressed="false">Market Movement</);
@@ -241,7 +241,28 @@ test('admin retains started matchup as disabled pregame history through 12h afte
 test('Market owner tiles use shared slip flow without requests on render and non-admin tiles retain old behavior',async()=>{
  await import('../lib/sdna-ui.js');
  const element={innerHTML:'',addEventListener(_,cb){this.click=cb},querySelectorAll(){return []}};
- let admin=true;const clock=Date.parse(pick.startTime)-3600000,ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[{...quote,stale:true}],canViewHistory:()=>admin,getSplits:()=>[],today:()=> '2026-12-19',getNow:()=>clock});
+ let admin=true;const clock=Date.parse(pick.startTime)-3600000,ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],canViewHistory:()=>admin,getSplits:()=>[],today:()=> '2026-12-19',getNow:()=>clock});
  ui.render();assert.match(element.innerHTML,/data-potd-slip="/);assert.match(element.innerHTML,/&quot;eventId&quot;:&quot;e1&quot;/);assert.match(element.innerHTML,/&quot;line&quot;:-3/);assert.match(element.innerHTML,/data-potd-slip-status/);
  admin=false;ui.render();assert.doesNotMatch(element.innerHTML,/data-potd-slip=/);assert.match(element.innerHTML,/data-market-quote=/);
+});
+
+ test('withdrawn or last-seen prices never populate either active Market tab; history remains for the available book matchup',()=>{
+ const clock=Date.parse(pick.startTime)-3600000,element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ const fd={...quote,bookmaker:'fanduel',line:-4.5,stale:true},history={...fd,points:[{observedAt:new Date(clock-7200000).toISOString(),line:-3,price:-110},{observedAt:new Date(clock-3600000).toISOString(),line:-4.5,price:-110}]};
+ let feed=[quote,fd];
+ const ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[{...fd,stale:false}],getEventQuotes:()=>feed,getObservations:()=>[history],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>clock});
+ ui.render();
+ assert.match(element.innerHTML,/Buffalo Bills versus/);
+ assert.match(element.innerHTML,/FanDuel Spread Buffalo Bills · Odds unavailable/);
+ assert.match(element.innerHTML,/market-trend-line" data-book="fanduel"/);
+ assert.doesNotMatch(element.innerHTML,/FanDuel Spread Buffalo Bills -4\.5/);
+ element.click({target:{closest:()=>({dataset:{marketSort:'movement'}})}});
+ assert.match(element.innerHTML,/Buffalo Bills versus/);
+ feed=[{...quote,stale:true},fd];ui.render();
+ assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+ element.click({target:{closest:()=>({dataset:{marketSort:'signals'}})}});
+ assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+ feed=[{...fd,stale:false}];ui.render();
+ assert.match(element.innerHTML,/Buffalo Bills versus/);
+ assert.match(element.innerHTML,/DraftKings Spread Buffalo Bills · Odds unavailable/);
 });
