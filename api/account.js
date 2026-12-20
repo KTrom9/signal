@@ -34,13 +34,21 @@ export default async function handler(req,res){
  if(action==='logout'&&req.method==='POST'){const s=await auth(cfg,c,res);if(s){const rr=await request(cfg,'/auth/v1/logout?scope=local',{token:s.token,method:'POST'});if(!rr.ok&&rr.status!==401)throw Error('Sign-out unavailable')}clearSession(res);return res.status(200).json({signedIn:false})}
  if(action==='potd-link'&&req.method==='POST'){
   const s=await auth(cfg,c,res);if(!s||accountRole(s.user)!=='admin')return res.status(403).json({error:'Administrator test only'});
-  const b=req.body;if(!b||typeof b.id!=='string'||!b.id.length||b.id.length>200||!['draftkings','fanduel'].includes(b.book)||!(b.line===null||Number.isFinite(b.line)))return res.status(400).json({error:'Invalid selection'});
+  const b=req.body;let q;
+  if(b?.eventId!==undefined){
+   const {marketTileQuote}=await import('../lib/potd-link.mjs');
+   const {readMarketSlipQuotes}=await import('./odds.js');
+   q=marketTileQuote(await readMarketSlipQuotes(),b);
+   if(!q)return res.status(409).json({error:'Exact market selection unavailable. Refresh odds and try again.'});
+  }else{
+  if(!b||typeof b.id!=='string'||!b.id.length||b.id.length>200||!['draftkings','fanduel'].includes(b.book)||!(b.line===null||Number.isFinite(b.line)))return res.status(400).json({error:'Invalid selection'});
   const {marketFor}=await import('../lib/market-intelligence.js');
   const rr=await request(cfg,'/rest/v1/signal_published_picks?'+new URLSearchParams({select:'*',id:'eq.'+b.id,result:'eq.pending',limit:'1'}),{token:s.token});
   if(!rr.ok)return res.status(503).json({error:'Published selection unavailable'});
   const [p]=await rr.json(),market=p&&marketFor(p),start=p?.startTime,direction=String(p?.direction||'').toLowerCase();
   if(!p||p.result!=='pending'||!market||!p.team||!p.opponent||!(Date.parse(start)>Date.now())||(market==='h2h'?b.line!==null:!Number.isFinite(p.line)||p.line!==b.line)||(market==='totals'&&!['over','under'].includes(direction)))return res.status(409).json({error:'Exact published selection unavailable'});
-  const q={sport:p.sport,home:p.team,away:p.opponent,start,bookmaker:b.book,market,team:market==='totals'?direction:p.team,line:b.line};
+  q={sport:p.sport,home:p.team,away:p.opponent,start,bookmaker:b.book,market,team:market==='totals'?direction:p.team,line:b.line};
+  }
   try{const {resolvePOTDLink}=await import('../lib/potd-link.mjs');return res.status(200).json(await resolvePOTDLink(q))}
   catch(error){const allowed=['PropLine is not configured','PropLine request limit reached','PropLine unavailable','No exact sportsbook selection found','Verified bet-slip link unavailable','No current exact-line quote'];return res.status(422).json({error:allowed.includes(error.message)?error.message:'Bet-slip lookup unavailable'})}
  }
@@ -58,3 +66,4 @@ export default async function handler(req,res){
  return res.status(405).json({error:'Unsupported action'})
  }catch(error){const stage=['Account unavailable','Auth unavailable','Profile unavailable','Save failed','Sign-out unavailable','Invalid user','Invalid session'].includes(error?.message)?error.message:'Unexpected account error';console.warn('signal_account_request_failed',{action:['login','callback','session','preferences','logout','saved'].includes(action)?action:'unknown',stage});return action==='callback'?redirect(res,'/?account=failed#sources'):res.status(503).json({error:'Account temporarily unavailable'})}
 }
+

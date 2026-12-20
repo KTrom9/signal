@@ -124,3 +124,11 @@ test('POTD shows compact team-accent odds tiles, exact selection, and owner-only
  SignalDNA.render({...opts,pilot:true,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-4,start:startTime}]});assert.match(daily.innerHTML,/data-potd-slip=/);assert.match(daily.innerHTML,/<b>-3<\/b><small>Check odds<\/small>/);assert.doesNotMatch(daily.innerHTML,/<b>-4<\/b>/);
  }finally{globalThis.SignalUIIcons=prior}
 });
+
+
+test('expanded pick uses same exact line controls, not a changed SharpAPI line',()=>{
+ const r={id:'expanded',market:'spread',sport:'NFL',team:'Detroit',opponent:'Chicago',line:-3.5,startTime:new Date(Date.now()+3600000).toISOString()};
+ const html=SignalDNA.pickSlipControls(r,()=>[{bookmaker:'draftkings',line:-4.5,price:100,start:r.startTime}]);
+ assert.equal((html.match(/data-potd-slip=/g)||[]).length,2);assert.match(html,/<b>-3.5<\/b><small>Check odds<\/small>/);assert.doesNotMatch(html,/-4.5/);
+ assert.equal(SignalDNA.pickSlipControls({...r,startTime:new Date(Date.now()-1000).toISOString()},()=>[]),'');
+});

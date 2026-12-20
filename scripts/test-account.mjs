@@ -22,3 +22,14 @@ test('market history rejects anonymous and non-admin requests before reading his
   res=response();await handler({method:'GET',query:{action:'market-history'},headers:{cookie:'__Secure-signal-access=fake'}},res);assert.equal(res.code,403);assert.match(res.headers['Cache-Control'],/private, no-store/);
  }finally{globalThis.fetch=original}
 });
+
+
+test('shared link endpoint rejects anonymous and non-admin requests before provider usage',async()=>{
+ const original=globalThis.fetch;
+ try{
+  const req={method:'POST',query:{action:'potd-link'},headers:{origin:'https://signal.pourcue.com'},body:{eventId:'e1'}};
+  let res=response();await handler(req,res);assert.equal(res.code,403);
+  let calls=0;globalThis.fetch=async(url)=>{calls++;assert.match(String(url),/auth\/v1\/user/);return new Response(JSON.stringify({id:'11111111-1111-4111-8111-111111111111',user_metadata:{signal_role:'admin'}}),{status:200})};
+  res=response();await handler({...req,headers:{...req.headers,cookie:'__Secure-signal-access=fake'}},res);assert.equal(res.code,403);assert.equal(calls,1);
+ }finally{globalThis.fetch=original}
+});

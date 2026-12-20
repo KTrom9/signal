@@ -26,3 +26,11 @@ export async function readInternalMarketHistory(now=Date.now()){
  const prior=await Promise.all(paths.map(read));
  return {observations:[...linked,...internalEventObservations(o,prior,now)]};
 }
+
+
+// Private snapshot lookup for an explicitly requested Market tile; no new collection.
+export async function readMarketSlipQuotes(now=Date.now()){
+ const read=async path=>{const r=await get(path,{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null};
+ const o=await readLatestSnapshot(read,now,marketSlotPath)||await readLatestSnapshot(read,now);
+ return [...visibleEventQuotes(o,now),...visibleQuotes(o,now)];
+}

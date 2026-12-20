@@ -621,6 +621,10 @@ function exactQuote(c){return currentBookQuotes(c).find(q=>q.line===c.line)}
 function currentQuote(c){return currentBookQuotes(c)[0]}
 function sportsbookRows(c){
  if(Date.parse(c.startTime||'')<=Date.now())return '';
+ if(accountUI?.adminId()&&d.dataSource==='supabase'){
+  const controls=globalThis.SignalDNA?.pickSlipControls(c,p=>marketAvailability==='fresh'?currentBookQuotes(p):[]);
+  if(controls)return '<div class="pick-market">'+controls+'</div>';
+ }
  const rows=currentBookQuotes(c),labels={draftkings:'DK',fanduel:'FD'};
  if(!rows.length)return '<div class="pick-market"><span class="signal-odds-pending">Odds pending</span></div>';
  // Compare prices only for matching event, market, selection and line.
@@ -707,8 +711,11 @@ function podcards(){
  person.innerHTML=options.map(([value,label])=>'<option value="'+e(value)+'">'+e(label)+'</option>').join("");person.value=options.some(([value])=>value===choice)?choice:"all";
  const entries=all.filter(({c,ep})=>(todaySport==="all"||c.sport===todaySport)&&(person.value==="all"||person.value==="source:"+c.source||person.value==="person:"+(c.handicapper||c.host||ep.host||"")));$("todaydate").textContent=entries.length+" picks";$("signalTodaySummary").textContent=all.length+" posted "+(all.length===1?"pick":"picks");
  const agreement=verifiedSourceAgreement(d),groups=[["Today",entries.filter(x=>!x.overdue&&x.day===today)],["Later",entries.filter(x=>!x.overdue&&x.day!==today)],["Awaiting results",entries.filter(x=>x.overdue)]];
+ const expanded=new Set([...$("podcards").querySelectorAll("details.signal-compact-details[open] [data-signal-key]")].map(n=>n.dataset.signalKey));
  $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+rows.map(({ep,c})=>compactPick(ep,c,agreement)).join("")+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
+ for(const n of $("podcards").querySelectorAll('details.signal-compact-details [data-signal-key]'))if(expanded.has(n.dataset.signalKey))n.closest('details').open=true;
 }
+$("podcards").addEventListener('click',ev=>{if(accountUI?.adminId())globalThis.SignalDNA?.prepareSlip(ev,$("podcards"))});
 $("todaySports").addEventListener("click",ev=>{const b=ev.target.closest("[data-today-sport]");if(b){todaySport=b.dataset.todaySport;podcards()}});
 $("todayPerson").addEventListener("change",podcards);
 function signalPointMove(c,q){

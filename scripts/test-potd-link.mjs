@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createResolver,selectOutcome,verifiedLink,nativeLink} from '../lib/potd-link.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {createResolver,selectOutcome,verifiedLink,nativeLink,marketTileQuote} from '../lib/potd-link.mjs';
 const now=Date.parse('2026-12-20T14:00:00Z'),start='2026-12-20T18:00:00Z',q={sport:'NFL',home:'Detroit Lions',away:'Chicago Bears',team:'Detroit Lions',market:'spreads',line:-3,price:-110,bookmaker:'draftkings',start};
 const native='0QA123#abc',m={id:'123',native,eventId:'456',price:-115};
 const event={id:'456',sport_key:'football_nfl',home_team:q.home,away_team:q.away,commence_time:start,bookmakers:[{key:'draftkings',markets:[{key:'spreads',outcomes:[{name:q.team,point:-3,price:-115,outcome_id:'123',book_outcome_id:native},{name:q.away,point:3,price:-110,outcome_id:'456',book_outcome_id:'other'}]}]}]};
@@ -13,3 +13,18 @@ test('published selection can match alternate spread by exact side and point wit
 
 test('FanDuel state-board id maps to the returned national market and selection, not to its state prefix',()=>{const fq={...q,bookmaker:'fanduel'},fm={...m,native:'924.12345678:58805',national:'42.999'},fs={book:'fanduel',bet_link:'https://sportsbook.fanduel.com/addToBetslip?marketId=42.999&selectionId=58805',legs:[{...slip.legs[0],book_outcome_id:fm.native,book_market_id:'42.999'}]};assert.equal(nativeLink(fq,fm),fs.bet_link);assert.equal(verifiedLink(fs,fq,fm),fs.bet_link);assert.equal(nativeLink(fq,{...fm,national:'924.12345678'}),null);assert.equal(verifiedLink({...fs,bet_link:fs.bet_link.replace('42.999','42.111')},fq,fm),null);assert.equal(nativeLink(fq,{...fm,national:null}),null);assert.equal(nativeLink(fq,{...fm,native:'wrong'}),null)});
 test('on-demand FanDuel obtains the national id from the exact quote and uses one request',async()=>{let calls=0;const fq={...q,bookmaker:'fanduel'},fo={...event,bookmakers:[{key:'fanduel',markets:[{key:'spreads',outcomes:[{name:q.team,point:q.line,price:-115,outcome_id:'123',book_outcome_id:'924.12345678:58805',book_market_id:'42.999'}]}]}]};const f=createResolver({key:()=> 'fixture',clock:()=>now,fetcher:async()=>{calls++;return {ok:true,json:async()=>[fo]}}});assert.match((await f(fq)).url,/marketId=42.999&selectionId=58805/);assert.equal(calls,1)});
+
+
+test('Market tiles require trusted snapshot event, book, line, side and start; stale pregame quotes may be reverified',()=>{
+ const b={eventId:'e1',sport:q.sport,start,market:q.market,team:q.team,line:q.line,book:q.bookmaker};
+ const row={...q,eventId:'e1',provider:'SharpAPI',stale:true};
+ assert.deepEqual(marketTileQuote([row,row],b,now),{sport:q.sport,home:q.home,away:q.away,start,bookmaker:q.bookmaker,market:q.market,team:q.team,line:q.line});
+ for(const patch of [{line:-4},{team:q.away},{eventId:'e2'},{book:'fanduel'},{start:'2026-12-20T19:00:00Z'}])assert.equal(marketTileQuote([row],{...b,...patch},now),null);
+ assert.equal(marketTileQuote([row],b,Date.parse(start)),null);
+ assert.equal(marketTileQuote([{...row,frozen:true}],b,now),null);
+ assert.equal(marketTileQuote([row,{...row,away:'Other'}],b,now),null);
+});
+test('same exact pick and market quote share the cached verification despite different ordering or displayed price',async()=>{
+ let calls=0;const f=createResolver({key:()=> 'fixture',clock:()=>now,fetcher:async()=>{calls++;return {ok:true,json:async()=>[event]}}});
+ const a=await f(q);const b=await f({...q,home:q.away,away:q.home,price:100});assert.deepEqual(a,b);assert.equal(calls,1);
+});

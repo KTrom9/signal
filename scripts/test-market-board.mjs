@@ -236,3 +236,12 @@ test('admin retains started matchup as disabled pregame history through 12h afte
  admin=false;ui.render();assert.doesNotMatch(element.innerHTML,/class="market-game"/);
  admin=true;time=clock+12*3600000;ui.render();assert.doesNotMatch(element.innerHTML,/class="market-game"/);
 });
+
+
+test('Market owner tiles use shared slip flow without requests on render and non-admin tiles retain old behavior',async()=>{
+ await import('../lib/sdna-ui.js');
+ const element={innerHTML:'',addEventListener(_,cb){this.click=cb},querySelectorAll(){return []}};
+ let admin=true;const clock=Date.parse(pick.startTime)-3600000,ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[{...quote,stale:true}],canViewHistory:()=>admin,getSplits:()=>[],today:()=> '2026-12-19',getNow:()=>clock});
+ ui.render();assert.match(element.innerHTML,/data-potd-slip="/);assert.match(element.innerHTML,/&quot;eventId&quot;:&quot;e1&quot;/);assert.match(element.innerHTML,/&quot;line&quot;:-3/);assert.match(element.innerHTML,/data-potd-slip-status/);
+ admin=false;ui.render();assert.doesNotMatch(element.innerHTML,/data-potd-slip=/);assert.match(element.innerHTML,/data-market-quote=/);
+});
