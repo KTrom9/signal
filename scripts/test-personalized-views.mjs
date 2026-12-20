@@ -31,7 +31,7 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
    {id:'old',source:'Sports Gambling Podcast',selection:'Old pick',gameDate:'2026-12-17',startTime:'2026-12-17T17:00:00Z'}
   ]},
   etDay:()=> '2026-12-18',
-  $:id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id)},
+  $:id=>{if(!nodes.has(id))nodes.set(id,{querySelectorAll(){return []},addEventListener(){}});return nodes.get(id)},
   e:String,pickCard:(_,pick)=>pick.selection,reportedOdds:()=>null,saveSignalButton:()=>"",
   verifiedSourceAgreement:()=>new Map(),
   SignalSourcePreferences:m
@@ -48,3 +48,4 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick B/);
 }
+
