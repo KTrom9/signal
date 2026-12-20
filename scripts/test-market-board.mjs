@@ -151,20 +151,22 @@ test('non-administrators do not receive chart markup',()=>{
  assert.match(element.innerHTML,/market-price-board/);
 });
 
-test('ranking tabs are ordered, Signals defaults to unique verified handicappers, and filters persist',()=>{
+test('two ranking tabs are visible, Signals defaults to unique verified handicappers, and filters persist',()=>{
  const start=pick.startTime,other={...pick,id:'other',sport:'NBA',team:'Boston Celtics',opponent:'Los Angeles Lakers'};
  const data={pendingPicks:[pick,{...pick,id:'same',handicapper:' ALEX '},{...pick,id:'unverified',handicapper:'Unverified',selectionVerified:false},other,{...other,id:'other2',handicapper:'Blair'},{...pick,id:'expired',team:'Detroit Lions',opponent:'Green Bay Packers',startTime:'2026-12-19T05:00:00Z'}],splits:[{tickets:99,handle:99}]};
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  const ui=board.mount({element,getData:()=>data,getGames:()=>[{sport:'NHL',home:'Detroit Red Wings',away:'Boston Bruins',start}],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>data.splits,today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')});
  const click=dataset=>element.click({target:{closest:()=>({dataset})}});
  ui.render();
- assert.match(element.innerHTML,/data-market-sort="signals" aria-pressed="true">Signals<.*data-market-sort="most-bet" aria-pressed="false">Most Bet<.*data-market-sort="movement" aria-pressed="false">Market Movement</);
+ assert.match(element.innerHTML,/data-market-sort="signals" aria-pressed="true">Signals<.*data-market-sort="movement" aria-pressed="false">Market Movement</);
+ assert.doesNotMatch(element.innerHTML,/data-market-sort="most-bet"|>Most Bet</);
+ assert.equal((element.innerHTML.match(/data-market-sort="/g)||[]).length,2);
  assert.ok(element.innerHTML.indexOf('Boston Celtics versus')<element.innerHTML.indexOf('Buffalo Bills versus'));
  assert.match(element.innerHTML,/2 verified handicappers/);assert.match(element.innerHTML,/1 verified handicapper</);
  assert.doesNotMatch(element.innerHTML,/Detroit Lions versus|Detroit Red Wings versus/);
  click({marketSport:'NFL'});assert.doesNotMatch(element.innerHTML,/Boston Celtics versus/);
  click({marketSort:'most-bet'});assert.match(element.innerHTML,/Volume unavailable/);assert.doesNotMatch(element.innerHTML,/class="market-game"/);
- ui.render();assert.match(element.innerHTML,/data-market-sort="most-bet" aria-pressed="true"/);
+ ui.render();assert.match(element.innerHTML,/Volume unavailable/);assert.doesNotMatch(element.innerHTML,/data-market-sort="most-bet"/);
  click({marketSort:'signals'});assert.match(element.innerHTML,/Buffalo Bills versus/);assert.doesNotMatch(element.innerHTML,/Boston Celtics versus/);
  click({marketDay:'2026-12-20'});assert.match(element.innerHTML,/No tracked games/);
 });
