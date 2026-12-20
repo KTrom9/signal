@@ -126,9 +126,18 @@ test('POTD shows compact team-accent odds tiles, exact selection, and owner-only
 });
 
 
-test('expanded pick uses same exact line controls, not a changed SharpAPI line',()=>{
+test('expanded pick falls back to the reported line when changed quote lacks event identity',()=>{
  const r={id:'expanded',market:'spread',sport:'NFL',team:'Detroit',opponent:'Chicago',line:-3.5,startTime:new Date(Date.now()+3600000).toISOString()};
  const html=SignalDNA.pickSlipControls(r,()=>[{bookmaker:'draftkings',line:-4.5,price:100,start:r.startTime}]);
  assert.equal((html.match(/data-potd-slip=/g)||[]).length,2);assert.match(html,/<b>-3.5<\/b><small>Check odds<\/small>/);assert.doesNotMatch(html,/-4.5/);
  assert.equal(SignalDNA.pickSlipControls({...r,startTime:new Date(Date.now()-1000).toISOString()},()=>[]),'');
 });
+
+ test('home pick uses verified current book lines independently and sends the displayed selection for lookup',()=>{
+ const start=new Date(Date.now()+3600000).toISOString(),r={id:'lions',sport:'NFL',team:'Detroit Lions',opponent:'Minnesota Vikings',market:'spread',line:4.5,startTime:start};
+ const q={eventId:'event',sport:r.sport,team:r.team,market:'spreads',start,line:3.5,price:-112,bookmaker:'draftkings'};
+ const html=SignalDNA.pickSlipControls(r,()=>[q,{...q,bookmaker:'fanduel',line:3.5,price:-105}]);
+ assert.match(html,/<b>\+3.5<\/b><small>-112<\/small>/);assert.match(html,/<b>\+3.5<\/b><small>-105<\/small>/);
+ assert.match(html,/&quot;eventId&quot;:&quot;event&quot;/);assert.match(html,/&quot;line&quot;:3.5/);assert.doesNotMatch(html,/<b>\+4.5<\/b>/);
+ assert.equal(r.line,4.5);
+ });
