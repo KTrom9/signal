@@ -35,3 +35,26 @@ export default async function handler(req,res){
  res.setHeader('Cache-Control',failed.length?'no-store':'public, max-age=60, s-maxage=300, stale-while-revalidate=30');
  return res.status(failed.length===results.length?503:200).json({status:failed.length?'partial':'available',games});
 }
+
+// Internal completion lookup for odds retention. Do not invent an end time.
+export async function readMarketCompletions(records,now=Date.now(),fetcher=fetch){
+ const started=records.filter(r=>r.completedAt==null&&Date.parse(r.start)<=now&&Date.parse(r.start)>=now-48*3600000);
+ const pairs=new Map(started.map(r=>[r.sport+'|'+dayAt(new Date(r.start)),[r.sport,dayAt(new Date(r.start))]]));
+ const results=await Promise.allSettled([...pairs.values()].map(async ([sport,day])=>{
+  const path=leagues[sport]||(sport==='MLB'?'baseball/mlb':null);if(!path)return [];
+  const url=new URL('https://site.api.espn.com/apis/site/v2/sports/'+path+'/scoreboard');
+  url.searchParams.set('dates',day.replaceAll('-',''));url.searchParams.set('limit','500');
+  if(sport==='NCAAF')url.searchParams.set('groups','80');
+  if(sport==='NCAAB')url.searchParams.set('groups','50');
+  const response=await fetcher(url,{signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('scoreboard unavailable');
+  const data=await response.json();
+  return (data.events||[]).flatMap(e=>{
+   const c=e.competitions?.[0],teams=c?.competitors;
+   if(c?.status?.type?.completed!==true&&e.status?.type?.completed!==true)return [];
+   if(!Array.isArray(teams)||teams.length!==2||!Number.isFinite(Date.parse(e.date)))return [];
+   const home=teams.find(t=>t.homeAway==='home')?.team?.displayName,away=teams.find(t=>t.homeAway==='away')?.team?.displayName;
+   return home&&away?[{sport,home,away,start:e.date}]:[];
+  });
+ }));
+ return results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+}

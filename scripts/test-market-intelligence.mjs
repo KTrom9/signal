@@ -80,3 +80,38 @@ test('internal chart uses actual observations for all current games, never inven
  assert.equal(dk.points.at(-1).observedAt,later.fetchedAt);
  assert.equal(internalEventObservations(carried,[first,later],Date.parse(row.event_start_time)).length,0);
 });
+
+test('private 48-hour history compacts unchanged observations, retains actual changes and recent samples',async()=>{
+ const {marketSnapshot,advanceMarketHistory,visibleMarketHistory,HISTORY_WINDOW_MS,COMPLETED_HISTORY_MS}=await import('../lib/market-intelligence.js');
+ const start=now+60*3600000;let previous=null;
+ for(let i=0;i<=52;i++){
+  const at=now+i*3600000,changed=i>=30;
+  const snapshot=marketSnapshot({rows:[{...row,event_start_time:new Date(start).toISOString(),timestamp:new Date(at-1000).toISOString(),line:changed?-3.5:-3}],pages:1,previous,now:at});
+  snapshot.marketHistory=advanceMarketHistory(snapshot,previous,[],[],at).records;
+  previous=snapshot;
+ }
+ const at=now+52*3600000,r=visibleMarketHistory(previous,at)[0];
+ assert.ok(r.points.length<20);assert.ok(r.points.length>=3);
+ assert.ok(r.points.every(p=>Date.parse(p.observedAt)>=at-HISTORY_WINDOW_MS));
+ assert.ok(r.points.some(p=>p.line===-3)&&r.points.some(p=>p.line===-3.5));
+ assert.equal(r.points.at(-1).observedAt,new Date(at).toISOString());
+ assert.equal(r.points.at(-2).observedAt,new Date(at-3600000).toISOString());
+ const finalAt=start+3*3600000,empty=marketSnapshot({rows:[],pages:1,now:finalAt});
+ const wrong={sport:r.sport,home:r.home,away:'Detroit Lions',start:r.start};
+ assert.equal(advanceMarketHistory(empty,previous,[],[wrong],finalAt).records[0].completedAt,undefined);
+ const completed=advanceMarketHistory(empty,previous,[],[{sport:r.sport,home:r.home,away:r.away,start:r.start}],finalAt);
+ assert.equal(completed.records[0].completedAt,finalAt);
+ const final={...empty,marketHistory:completed.records};
+ assert.equal(visibleMarketHistory(final,finalAt+COMPLETED_HISTORY_MS-1).length,1);
+ assert.equal(visibleMarketHistory(final,finalAt+COMPLETED_HISTORY_MS).length,0);
+ const expired=advanceMarketHistory(marketSnapshot({rows:[],pages:1,now:finalAt+COMPLETED_HISTORY_MS}),final,[],[],finalAt+COMPLETED_HISTORY_MS);
+ assert.equal(expired.records.length,0);assert.equal(expired.expiredEvents,1);
+});
+
+test('retention status uses only confirmed ESPN finals and groups requests by league/date',async()=>{
+ const {readMarketCompletions}=await import('../api/market-games.js');
+ const started=[{sport:'NFL',start:new Date(now-3600000).toISOString()},{sport:'NFL',start:new Date(now-3600000).toISOString()}];let calls=0;
+ const e={date:started[0].start,competitions:[{status:{type:{completed:true}},competitors:[{homeAway:'home',team:{displayName:'Buffalo Bills'}},{homeAway:'away',team:{displayName:'Chicago Bears'}}]}]};
+ const result=await readMarketCompletions(started,now,async()=>{calls++;return new Response(JSON.stringify({events:[e,{...e,competitions:[{...e.competitions[0],status:{type:{completed:false}}}]}]}))});
+ assert.equal(calls,1);assert.equal(result.length,1);assert.equal(result[0].home,'Buffalo Bills');
+});

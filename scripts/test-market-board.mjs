@@ -223,3 +223,14 @@ test('all sportsbook tiles share the same 48px height and use separate colored b
  assert.match(css,/--book-accent: #49e878/);
  assert.match(css,/--book-accent: #4a9eff/);
 });
+
+test('admin retains started matchup as disabled pregame history through 12h after confirmed final',()=>{
+ const clock=Date.parse(pick.startTime)+4*3600000,now=new Date(clock).toISOString(),day='2026-12-19';
+ const r={...quote,completedAt:clock,points:[{observedAt:new Date(Date.parse(pick.startTime)-7200000).toISOString(),line:-3,price:-110},{observedAt:new Date(Date.parse(pick.startTime)-60000).toISOString(),line:-3,price:-110}]};
+ let admin=true,time=clock;const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ const ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getObservations:()=>[r],canViewHistory:()=>admin,getSplits:()=>[],today:()=>day,getNow:()=>time});
+ ui.render();assert.match(element.innerHTML,/Last recorded pregame odds · no live feed/);assert.match(element.innerHTML,/data-market-quote="[^"]+" disabled/);
+ assert.match(element.innerHTML,/data-market-trend-range="24"[^>]*>1D/);
+ admin=false;ui.render();assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+ admin=true;time=clock+12*3600000;ui.render();assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+});

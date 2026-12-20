@@ -1,5 +1,5 @@
 import {get} from '@vercel/blob';
-import {readLatestSnapshot,snapshotAvailability,visibleQuotes,visibleObservations,marketSlotPath,visibleEventQuotes,priorSlotTimes,MARKET_RETENTION_MS,internalEventObservations} from '../lib/market-intelligence.js';
+import {readLatestSnapshot,snapshotAvailability,visibleQuotes,visibleObservations,marketSlotPath,visibleEventQuotes,priorSlotTimes,MARKET_RETENTION_MS,internalEventObservations,visibleMarketHistory,HISTORY_WINDOW_MS} from '../lib/market-intelligence.js';
 export default async function handler(req,res){
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Cache-Control','public, max-age=60, s-maxage=300, stale-while-revalidate=30');
@@ -20,7 +20,9 @@ export async function readInternalMarketHistory(now=Date.now()){
  const read=async path=>{try{const r=await get(path,{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null}catch{return null}};
  const o=await readLatestSnapshot(read,now,marketSlotPath)||await readLatestSnapshot(read,now);
  if(!o)return {observations:[]};
+ const linked=visibleObservations(o,now).map(r=>({...r,points:r.points.filter(p=>Date.parse(p.observedAt)>=now-HISTORY_WINDOW_MS)})).filter(r=>r.points.length);
+ if(Array.isArray(o.marketHistory))return {observations:[...linked,...visibleMarketHistory(o,now)]};
  const paths=priorSlotTimes(now,24).filter(t=>t>=now-MARKET_RETENTION_MS).map(marketSlotPath).filter(p=>p!==marketSlotPath(Date.parse(o.fetchedAt)));
  const prior=await Promise.all(paths.map(read));
- return {observations:[...visibleObservations(o,now).map(r=>({...r,points:r.points.filter(p=>Date.parse(p.observedAt)>=now-MARKET_RETENTION_MS)})).filter(r=>r.points.length),...internalEventObservations(o,prior,now)]};
+ return {observations:[...linked,...internalEventObservations(o,prior,now)]};
 }

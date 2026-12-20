@@ -1,7 +1,8 @@
 import {put,get,list,del} from '@vercel/blob';
+import {readMarketCompletions} from './market-games.js';
 import {collectProvider} from '../lib/provider-collection.js';
 import {timingSafeEqual} from 'node:crypto';
-import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,LEAGUES,sharpRequest,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot} from '../lib/market-intelligence.js';
+import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,LEAGUES,sharpRequest,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot,advanceMarketHistory,MARKET_RETENTION_MS} from '../lib/market-intelligence.js';
 const opts={access:'private',addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60};
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 async function request(url,key){
@@ -33,7 +34,21 @@ export default async function handler(req,res){
   const latest=previous.find(s=>s?.status==='available'&&s.provider==='SharpAPI')||await readLatestSnapshot(async path=>{const r=await get(path,{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;},now,marketSlotPath);
   const snapshot=marketSnapshot({rows,pages,partial,picks,picksAvailable,previous:latest,now:Date.now()});
   snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
+  const at=Date.parse(snapshot.fetchedAt);
+  let seed=previous.filter(Boolean);
+  if(!Array.isArray(latest?.marketHistory)){
+   const times=priorSlotTimes(now,24).filter(t=>t>=now-MARKET_RETENTION_MS).slice(3);
+   seed.push(...(await Promise.all(times.map(async t=>{try{const r=await get(marketSlotPath(t),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null}catch{return null}}))).filter(Boolean));
+  }
+  const pending=Array.isArray(latest?.marketHistory)?latest.marketHistory:seed.flatMap(s=>s.eventQuotes||[]);
+  const completed=await readMarketCompletions(pending,at);
+  const history=advanceMarketHistory(snapshot,latest,seed,completed,at);
+  snapshot.marketHistory=history.records;
   await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:false});
+  // Earlier immutable copies may contain newly expired games. The new slot already
+  // contains all retained history; remove only older market snapshots.
+  if(history.expiredEvents)try{await cleanupMarketSnapshots(now,path)}catch{console.warn('Signal market history expiry cleanup will retry') }
+
   const {quotes,eventQuotes}=snapshot;
   console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
   return res.status(200).json({status:'saved',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial:snapshot.partial,eventQuoteCount:eventQuotes.length,provider:'SharpAPI',tier:'free'});
@@ -41,11 +56,11 @@ export default async function handler(req,res){
 }
 
 // Called once per day by the central scheduler, independently of provider success.
-export async function cleanupMarketSnapshots(now=Date.now()){
+export async function cleanupMarketSnapshots(now=Date.now(),keepPath=null){
  let cursor,deleted=0;
  do{
   const page=await list({prefix:'odds/sharp/',limit:1000,...(cursor?{cursor}:{})});
-  const paths=expiredMarketPaths(page.blobs,now);
+  const paths=expiredMarketPaths(page.blobs,keepPath?now+MARKET_RETENTION_MS-1:now).filter(p=>p!==keepPath);
   if(paths.length){await del(paths);deleted+=paths.length;}
   cursor=page.hasMore?page.cursor:null;
  }while(cursor);
