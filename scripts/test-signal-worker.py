@@ -15,6 +15,19 @@ class WorkerTests(unittest.TestCase):
    saved=worker.checkpoint_after_receipt(state,queue,root,[{"id":"p","episodeGuid":"g"}],now)
    self.assertTrue(verified["processingComplete"]);self.assertFalse((root/"a.json").exists())
    self.assertEqual(set(saved["transcripts"]),{"b"});self.assertNotIn("declarations",queue["g"])
+ def test_expire_old_cached_text_without_losing_retry_metadata(self):
+  now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
+  state={"episodes":{"a":{"id":"a","guid":"g","state":"transcribed","recapAttempted":True},"b":{"id":"b","guid":"h","processingComplete":True},"c":{"id":"c","guid":"i","state":"partial"}}}
+  queue={"g":{"unresolvedCandidates":[{"reason":"retry"}]}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d)
+   for key,age in (("a",25),("b",1),("c",1)):
+    (root/(key+".json")).write_text(json.dumps({"transcribedAt":(now-dt.timedelta(hours=age)).isoformat(),"segments":[{"text":"temporary"}]}))
+   self.assertEqual(worker.expire_cached_transcripts(state,queue,root,now),2)
+   self.assertEqual({f.stem for f in root.glob("*.json")},{"c"})
+   self.assertEqual(state["episodes"]["a"]["state"],"queued")
+   self.assertEqual(queue["g"]["unresolvedCandidates"][0]["reason"],"retry")
+   self.assertFalse(state["episodes"]["a"].get("processingComplete"))
  def test_keep_complete_transcript_when_review_is_retryable(self):
   now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
   ep={"id":"a","guid":"g","state":"transcribed"}

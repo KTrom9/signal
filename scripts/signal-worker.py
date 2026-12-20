@@ -31,6 +31,28 @@ def finish_episode(ep,item,picks,now):
  item["linkedSelectionCount"]=len(linked)
  return True
 
+def expire_cached_transcripts(state,queue,root,now):
+ """Full audio is ephemeral. Remove verified text immediately; give retryable text one day."""
+ removed=0
+ for path in root.glob("*.json"):
+  ep=state["episodes"].get(path.stem)
+  if not ep or ep.get("processingComplete"):
+   path.unlink();removed+=1;continue
+  raw=json.loads(path.read_text(encoding="utf-8"))
+  stamp=raw.get("transcribedAt") or raw.get("cacheObservedAt")
+  try:
+   created=dt.datetime.fromisoformat(str(stamp).replace("Z","+00:00"))
+   if created.tzinfo is None:raise ValueError("timezone")
+  except (TypeError,ValueError):
+   raw["cacheObservedAt"]=now.isoformat()
+   path.write_text(json.dumps(raw),encoding="utf-8");continue
+  if now-created>=dt.timedelta(hours=24):
+   path.unlink();removed+=1
+   # Keep the episode and unresolved review; retrieval can resume if due.
+   ep["state"]="queued"
+   ep.pop("recapAttempted",None)
+ return removed
+
 def checkpoint_after_receipt(state,queue,root,picks,now):
  """Retain only the metadata of evaluated episodes. Unfinished media stays temporary."""
  for ep in state["episodes"].values():
@@ -128,6 +150,8 @@ def process(lane):
     queue={ep["guid"]:queue[ep["guid"]] for ep in state["episodes"].values() if ep.get("guid") in queue}
     for path in root.glob("*.json"):
      if path.stem not in state["episodes"]:path.unlink()
+    expired=expire_cached_transcripts(state,queue,root,now)
+    if expired:print('Expired temporary transcripts',expired,lane)
     p.save(p.STATE,state);p.save(qpath,queue)
     requeue_targeted(state,queue)
     p.save(p.STATE,state);p.save(qpath,queue)

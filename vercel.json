@@ -28,33 +28,16 @@
     "api/signal-cycle.js": {
       "maxDuration": 300,
       "includeFiles": "{data.json,index.html,scripts/*.py}"
+    },
+    "api/signal-dispatch.js": {
+      "maxDuration": 300,
+      "includeFiles": "{data.json,index.html,scripts/*.py}"
     }
   },
   "schedules": {
-    "signal-market-hourly": {
-      "schedule": "0 * * * *",
-      "path": "/api/collect-odds",
-      "requestMethod": "GET",
-      "timezone": "UTC",
-      "jitter": 15
-    },
-    "signal-fresh-podcasts": {
+    "signal-intelligence-quarter-hour": {
       "schedule": "*/15 * * * *",
-      "path": "/api/signal-cycle?lane=fresh",
-      "requestMethod": "GET",
-      "timezone": "UTC",
-      "jitter": 15
-    },
-    "signal-historical-recovery": {
-      "schedule": "5 * * * *",
-      "path": "/api/signal-cycle?lane=archive",
-      "requestMethod": "GET",
-      "timezone": "UTC",
-      "jitter": 15
-    },
-    "signal-market-peak-half-hour": {
-      "schedule": "30 0-3,17-23 * * *",
-      "path": "/api/collect-odds",
+      "path": "/api/signal-dispatch",
       "requestMethod": "GET",
       "timezone": "UTC",
       "jitter": 15

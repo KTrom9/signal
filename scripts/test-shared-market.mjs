@@ -22,7 +22,7 @@ test('duplicate market rows do not multiply or select conflicting newest data',(
 });
 test('transient storage expiry never includes original archives or current snapshots',async()=>{
  const past=marketSlotPath(now-25*3600000),old=slotPath(now-25*3600000),current=marketSlotPath(now);
- assert.deepEqual(expiredMarketPaths([past,old,current,'odds/sharp/market-v2/other.json'].map(pathname=>({pathname})),now),[past]);
+ assert.deepEqual(expiredMarketPaths([past,old,current,'odds/sharp/market-v2/other.json'].map(pathname=>({pathname})),now),[past,old]);
  const s=marketSnapshot({rows:rows.map(r=>({...r,timestamp:new Date(now-3660000).toISOString()})),pages:1,now:now-3600000});assert.equal(await readLatestSnapshot(async path=>path===marketSlotPath(now-3600000)?s:null,now,marketSlotPath),s);
 });
 test('bounded full-market pagination returns validated partial without additional calls',async()=>{
@@ -64,4 +64,9 @@ test('half-hour market slots stay distinct and readers prefer latest peak snapsh
  assert.equal(await readLatestSnapshot(async path=>path===marketSlotPath(at)?latest:path===marketSlotPath(first)?older:null,at,marketSlotPath),latest);
  assert.equal(await readLatestSnapshot(async path=>path===marketSlotPath(first)?older:null,at,marketSlotPath),older);
  const expired=marketSlotPath(at-25*3600000);assert.deepEqual(expiredMarketPaths([{pathname:expired}],at),[expired]);
+});
+
+test('expiry covers only old market namespaces and preserves all other objects',()=>{
+ const at=Date.parse('2026-12-19T18:45:00Z'),expired=marketSlotPath(at-7*3600000),legacy=slotPath(at-7*3600000),current=marketSlotPath(at),unrelated='podcast/archive.json';
+ assert.deepEqual(expiredMarketPaths([expired,legacy,current,unrelated,'odds/sharp/v1/metadata.json'].map(pathname=>({pathname})),at),[expired,legacy]);
 });

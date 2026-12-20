@@ -14,10 +14,10 @@ test('fails closed on authentication, tier, schema, cursor loop and resource lim
  for(const responses of [[{body:{}}],[{...account,remaining:'2'}],[account,{body:{data:[]}}],[account,page(true,'a'),page(true,'a')],[account,page(false,null,[{}])]])await assert.rejects(collectProvider(fixture(responses)));
  await assert.rejects(collectProvider({...fixture([account,page(true,'a')]),maxPages:1}),/pagination_limit/);
 });
-test('schedule config and reservation keys align across every hour and dispatch window',()=>{
- const config=JSON.parse(readFileSync('vercel.json','utf8')),entries=Object.values(config.schedules).filter(x=>x.path==="/api/collect-odds");
- assert.equal(entries.length,2);assert.deepEqual(entries.map(x=>x.schedule).sort(),['0 * * * *','30 0-3,17-23 * * *']);
+test('one central schedule and distinct market slots fit the free quotas',()=>{
+ const config=JSON.parse(readFileSync('vercel.json','utf8')),entries=Object.values(config.schedules);
+ assert.equal(entries.length,1);assert.equal(entries[0].schedule,'*/15 * * * *');assert.equal(entries[0].path,'/api/signal-dispatch');
  const day=Date.parse('2026-12-17T00:00:00Z'),keys=new Set();
- for(let i=0;i<48;i++){const t=day+i*1800000;if(!allowedSlot(t))continue;for(let j=0;j<=15;j++){assert(allowedSlot(t+j*60000));assert.equal(marketSlotPath(t+j*60000),marketSlotPath(t));}keys.add(marketSlotPath(t));}
- assert.equal(keys.size,35);assert.equal((35+96+24)*31,4805);
+ for(let i=0;i<96;i++){const t=day+i*900000;if(!allowedSlot(t))continue;for(let j=0;j<15;j++){assert(allowedSlot(t+j*60000));assert.equal(marketSlotPath(t+j*60000),marketSlotPath(t));}keys.add(marketSlotPath(t));}
+ assert.equal(keys.size,57);assert.equal(96*31,2976);assert.equal((57+1)*31,1798);
 });

@@ -1,7 +1,7 @@
 import {put,get,list,del} from '@vercel/blob';
 import {collectProvider} from '../lib/provider-collection.js';
 import {timingSafeEqual} from 'node:crypto';
-import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,MARKET_PREFIX,LEAGUES,sharpRequest,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot} from '../lib/market-intelligence.js';
+import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,LEAGUES,sharpRequest,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot} from '../lib/market-intelligence.js';
 const opts={access:'private',addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60};
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 async function request(url,key){
@@ -15,7 +15,7 @@ export default async function handler(req,res){
  if(!process.env.CRON_SECRET||!equal(String(req.headers.authorization||''),'Bearer '+process.env.CRON_SECRET))return res.status(401).json({error:'Unauthorized'});
  if(process.env.SIGNAL_SHARP_COLLECTION_ENABLED!=='true'||process.env.VERCEL_ENV!=='production')return res.status(409).json({status:'paused'});
  if(!process.env.SHARP_API_KEY)return res.status(503).json({error:'SharpAPI not configured'});
- const now=Date.now();
+ const now=Number.isFinite(req.signalScheduledAt)?req.signalScheduledAt:Date.now();
  if(!allowedSlot(now))return res.status(200).json({status:'skipped',reason:'Outside budgeted slot'});
  let picks=[],picksAvailable=true;
  try{picks=await readActivePublishedPicks({url:process.env.SIGNAL_SUPABASE_URL,key:process.env.SIGNAL_SUPABASE_PUBLISHABLE_KEY},now)}
@@ -34,10 +34,21 @@ export default async function handler(req,res){
   const snapshot=marketSnapshot({rows,pages,partial,picks,picksAvailable,previous:latest,now:Date.now()});
   snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
   await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:false});
-  // Prune only new transient market snapshots, never legacy archives or published pick records.
-  if(new Date(now).getUTCHours()===6)try{const expired=await list({prefix:MARKET_PREFIX,limit:1000});const paths=expiredMarketPaths(expired.blobs,now);if(paths.length)await del(paths);}catch{console.warn('Signal market cache cleanup will retry next day')}
   const {quotes,eventQuotes}=snapshot;
   console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
   return res.status(200).json({status:'saved',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial:snapshot.partial,eventQuoteCount:eventQuotes.length,provider:'SharpAPI',tier:'free'});
  }catch(err){console.warn('Signal SharpAPI collection blocked',JSON.stringify({slot:path,reason:String(err.message).slice(0,100)}));return res.status(503).json({status:'unavailable',reason:'Free-tier validation, provider response or storage failed'});}
+}
+
+// Called once per day by the central scheduler, independently of provider success.
+export async function cleanupMarketSnapshots(now=Date.now()){
+ let cursor,deleted=0;
+ do{
+  const page=await list({prefix:'odds/sharp/',limit:1000,...(cursor?{cursor}:{})});
+  const paths=expiredMarketPaths(page.blobs,now);
+  if(paths.length){await del(paths);deleted+=paths.length;}
+  cursor=page.hasMore?page.cursor:null;
+ }while(cursor);
+ console.info('Signal expired market snapshots removed',deleted);
+ return deleted;
 }
