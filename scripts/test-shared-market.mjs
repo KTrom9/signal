@@ -13,7 +13,7 @@ test('shared collection serves no-pick events and linked personality picks',()=>
 });
 test('event prices expire at game start; stale pregame snapshots are clearly marked',()=>{
  const s=marketSnapshot({rows,pages:1,picks:[pick],now});assert.equal(visibleEventQuotes(s,now).length,6);assert.ok(visibleEventQuotes(s,now+2*3600000).every(q=>q.stale));assert.equal(visibleEventQuotes(s,Date.parse(start)).length,0);
- assert.equal(visibleEventQuotes({...s,eventQuotes:s.eventQuotes.map(q=>({...q,start:'2026-12-21T22:00:00Z'}))},now+7*3600000).length,0);
+ assert.equal(visibleEventQuotes({...s,eventQuotes:s.eventQuotes.map(q=>({...q,start:'2026-12-21T22:00:00Z'}))},now+7*3600000).length,6);
 });
 test('duplicate market rows do not multiply or select conflicting newest data',()=>{
  const s=marketSnapshot({rows:[row,row,{...row,timestamp:new Date(now-120000).toISOString(),line:-4}],pages:1,now});
@@ -35,4 +35,25 @@ test('Market renders provider games with no picks or featured schedule',()=>{
  const s=marketSnapshot({rows,pages:1,now}),element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
  globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19'}).render();
  assert.match(element.innerHTML,/Celtics/);assert.match(element.innerHTML,/Bills/);assert.match(element.innerHTML,/0 verified Signals/);assert.match(element.innerHTML,/\+3/);assert.match(element.innerHTML,/O45.5/);
+});
+
+test('unchanged old odds stay available, omitted quotes carry, explicit withdrawals and replacements win',()=>{ 
+ const old=marketSnapshot({rows:[{...row,timestamp:new Date(now-8*3600000).toISOString()},{...row,sportsbook:'fanduel'}],pages:1,picks:[pick],now});
+ assert.equal(old.eventQuotes.length,2);assert.equal(visibleEventQuotes(old,now)[0].stale,false);
+ const later=now+3600000;
+ const merged=marketSnapshot({rows:[{...row,line:-4,timestamp:new Date(later-60000).toISOString()}],pages:1,picks:[pick],previous:old,now:later});
+ assert.equal(merged.eventQuotes.length,2);assert.equal(merged.eventQuotes.find(q=>q.bookmaker==='draftkings').line,-4);assert.equal(merged.diagnostics.carriedQuotes,1);
+ assert.equal(visibleEventQuotes(merged,later).find(q=>q.bookmaker==='fanduel').stale,true);
+ assert.equal(merged.quotes.length,2);
+ const withdrawn=marketSnapshot({rows:[{...row,sportsbook:'fanduel',is_active:false,odds_american:null,line:null,timestamp:new Date(later+60000).toISOString()}],pages:1,picks:[pick],previous:merged,now:later+60000});
+ assert.deepEqual(withdrawn.eventQuotes.map(q=>q.bookmaker),['draftkings']);
+ const next=marketSnapshot({rows:[],pages:1,previous:withdrawn,now:later+2*60000});assert.deepEqual(next.eventQuotes.map(q=>q.bookmaker),['draftkings']);
+ assert.equal(visibleEventQuotes(next,Date.parse(start)).length,0);
+});
+
+test('Market board renders both books rather than only the best quote',()=>{
+ const s=marketSnapshot({rows:rows.slice(0,2),pages:1,now}),element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19'}).render();
+ assert.match(element.innerHTML,/<b>-3<\/b><small>-110<\/small><small class="market-game-book">DK/);
+ assert.match(element.innerHTML,/<b>-2.5<\/b><small>-110<\/small><small class="market-game-book">FD/);
 });
