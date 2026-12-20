@@ -1,10 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {marketSnapshot,visibleEventQuotes,marketSlotPath,slotPath,expiredMarketPaths,readLatestSnapshot,LEAGUES,sharpRequest} from '../lib/market-intelligence.js';
 import {collectProvider} from '../lib/provider-collection.js';
+import '../lib/source-preferences.js';
+import '../lib/handicapper-profiles.js';
 import '../lib/market-board.js';
 const now=Date.parse('2026-12-19T17:00:00Z'),start='2026-12-19T22:00:00Z';
 const row={sportsbook:'draftkings',league:'nfl',event_id:'e1',home_team:'Buffalo Bills',away_team:'Chicago Bears',market_type:'point_spread',selection_type:'home',line:-3,odds_american:-110,is_live:false,is_main_line:true,event_start_time:start,timestamp:new Date(now-60000).toISOString()};
-const pick={id:'p',sport:'NFL',market:'spread',team:'Buffalo Bills',opponent:'Chicago Bears',startTime:start};
+const pick={handicapper:'Alex',sourceUrl:'https://example.com/podcast',attributionVerified:true,selectionVerified:true,id:'p',sport:'NFL',market:'spread',team:'Buffalo Bills',opponent:'Chicago Bears',startTime:start};
 const rows=[row,{...row,sportsbook:'fanduel',line:-2.5},{...row,selection_type:'away',line:3},{...row,market_type:'moneyline',line:null,odds_american:-150},{...row,market_type:'total_points',selection_type:'over',line:45.5},{...row,event_id:'e2',league:'nba',home_team:'Boston Celtics',away_team:'Los Angeles Lakers'}];
 test('shared collection serves no-pick events and linked personality picks',()=>{
  const empty=marketSnapshot({rows,pages:1,now});assert.equal(empty.quotes.length,0);assert.equal(empty.eventQuotes.length,6);assert.equal(empty.diagnostics.marketEvents,2);
@@ -31,10 +33,10 @@ test('bounded full-market pagination returns validated partial without additiona
  const r=await collectProvider({request:async()=>++calls===1?account:page,accountUrl:'account',urlFor:()=>'',maxPages:1,allowPartial:true});
  assert.equal(calls,2);assert.equal(r.partial,true);assert.equal(r.rows.length,6);
 });
-test('Market renders provider games with no picks or featured schedule',()=>{
+test('Signals excludes provider games with no verified picks by default',()=>{
  const s=marketSnapshot({rows,pages:1,now}),element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
- globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19'}).render();
- assert.match(element.innerHTML,/Celtics/);assert.match(element.innerHTML,/Bills/);assert.match(element.innerHTML,/0 verified Signals/);assert.match(element.innerHTML,/\+3/);assert.match(element.innerHTML,/O45.5/);
+ globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>now}).render();
+ assert.match(element.innerHTML,/No tracked games with verified handicapper picks/);assert.doesNotMatch(element.innerHTML,/class="market-game"/);
 });
 
 test('unchanged old odds stay available, omitted quotes carry, explicit withdrawals and replacements win',()=>{ 
@@ -53,7 +55,7 @@ test('unchanged old odds stay available, omitted quotes carry, explicit withdraw
 
 test('Market board renders both books rather than only the best quote',()=>{
  const s=marketSnapshot({rows:rows.slice(0,2),pages:1,now}),element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
- globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19'}).render();
+ globalThis.SignalMarketBoard.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>now}).render();
  assert.match(element.innerHTML,/<b>-3<\/b><small>-110<\/small><small class="market-game-book">DK/);
  assert.match(element.innerHTML,/<b>-2.5<\/b><small>-110<\/small><small class="market-game-book">FD/);
 });

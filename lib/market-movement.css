@@ -85,3 +85,9 @@
 .market-movement .market-trend-line circle { fill: currentColor; stroke: #12171c; }
 .market-movement .market-trend-line circle:last-child { filter: drop-shadow(0 0 4px currentColor); }
 .market-movement-empty { text-align: center; padding: 1rem .25rem; color: #98a2b1; font-size: .78rem; }
+
+/* Three ranking views; retain the Market filter and matchup styling. */
+#market .market-sort { display: flex; gap: 6px; padding: 6px 0; }
+#market .market-sort button { flex: 1; min-width: 0; border: 1px solid #34383d; border-radius: 6px; background: #15181c; color: #c5c7c9; font: inherit; font-size: 12px; padding: 9px 3px; cursor: pointer; }
+#market .market-sort button[aria-pressed="true"] { color: #e8c66a; border-color: #967a40; background: #242018; }
+#market .market-ranking-note { color: #a6a7a9; font-size: 11px; margin: 6px 0; }
