@@ -113,11 +113,14 @@ test('POTD uses independent agreement, opposing picks, evidence-aware history an
  assert.equal(SignalDNA.rankPOTD({entries},today,null,Date.parse('2026-12-19T00:00:00Z')).length,0);
 });
 
-test('POTD pilot renders only for owner with matching fresh odds',()=>{
+test('POTD shows compact team-accent odds tiles, exact selection, and owner-only click',()=>{
  const now=Date.now(),startTime=new Date(now+3600000).toISOString(),today=new Date(startTime).toLocaleDateString('en-CA',{timeZone:'America/Detroit'}),pick={...a,row:{...a.row,id:'pilot',startTime,market:'spread',sport:'NFL'}};
  globalThis.SignalProfiles.collect=data=>data.entries||[];
+ const prior=globalThis.SignalUIIcons;globalThis.SignalUIIcons={team:()=>({color:'#513a83'}),teamBadge:()=>'',avatar:()=>'',book:()=>''};
+ try{
  const daily={innerHTML:''},opts={data:{entries:[pick],history:[]},today,daily,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-3,start:startTime,market:'spreads'}]};
  SignalDNA.render(opts);assert.doesNotMatch(daily.innerHTML,/data-potd-slip=/);
- SignalDNA.render({...opts,pilot:true});assert.match(daily.innerHTML,/FD -110 · Test slip/);assert.match(daily.innerHTML,/data-potd-slip=/);
- SignalDNA.render({...opts,pilot:true,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-4,start:startTime}]});assert.doesNotMatch(daily.innerHTML,/data-potd-slip=/);
+ SignalDNA.render({...opts,pilot:true});assert.match(daily.innerHTML,/--potd-team:#513a83/);assert.match(daily.innerHTML,/data-book="fanduel"/);assert.match(daily.innerHTML,/<b>-3<\/b><small>-110<\/small>/);assert.match(daily.innerHTML,/data-potd-slip=/);assert.doesNotMatch(daily.innerHTML,/View DNA|View sources|historical win rate|Exact-line odds unavailable/);
+ SignalDNA.render({...opts,pilot:true,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-4,start:startTime}]});assert.match(daily.innerHTML,/data-potd-slip=/);assert.match(daily.innerHTML,/<b>-3<\/b><small>Check odds<\/small>/);assert.doesNotMatch(daily.innerHTML,/<b>-4<\/b>/);
+ }finally{globalThis.SignalUIIcons=prior}
 });
