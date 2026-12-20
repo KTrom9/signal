@@ -112,3 +112,12 @@ test('POTD uses independent agreement, opposing picks, evidence-aware history an
  assert.equal(ranked[0].items.length,2);assert.equal(ranked[0].opponents,1);assert.equal(ranked[0].overall.n,12);assert.equal(ranked[0].overall.w,9);assert.equal(ranked[0].best.price,-115);assert.equal(ranked[1].overall.n,0);
  assert.equal(SignalDNA.rankPOTD({entries},today,null,Date.parse('2026-12-19T00:00:00Z')).length,0);
 });
+
+test('POTD pilot renders only for owner with matching fresh odds',()=>{
+ const now=Date.now(),startTime=new Date(now+3600000).toISOString(),today=new Date(startTime).toLocaleDateString('en-CA',{timeZone:'America/Detroit'}),pick={...a,row:{...a.row,id:'pilot',startTime,market:'spread',sport:'NFL'}};
+ globalThis.SignalProfiles.collect=data=>data.entries||[];
+ const daily={innerHTML:''},opts={data:{entries:[pick],history:[]},today,daily,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-3,start:startTime,market:'spreads'}]};
+ SignalDNA.render(opts);assert.doesNotMatch(daily.innerHTML,/data-potd-slip=/);
+ SignalDNA.render({...opts,pilot:true});assert.match(daily.innerHTML,/FD -110 · Test slip/);assert.match(daily.innerHTML,/data-potd-slip=/);
+ SignalDNA.render({...opts,pilot:true,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-4,start:startTime}]});assert.doesNotMatch(daily.innerHTML,/data-potd-slip=/);
+});
