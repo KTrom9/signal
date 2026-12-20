@@ -27,7 +27,7 @@ export default async function handler(req,res){
  catch{return res.status(503).json({status:'unavailable',reason:'Storage unavailable'});}
  try{
   const key=process.env.SHARP_API_KEY,leagues=LEAGUES.join(',');
-  const {rows,pages,partial}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:cursor=>sharpRequest(leagues,'draftkings,fanduel',200,cursor),allowPartial:true});
+  const {rows,pages,partial,pageIssue}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:cursor=>sharpRequest(leagues,'draftkings,fanduel',200,cursor),allowPartial:true});
   const previous=await Promise.all(priorSlotTimes(now).map(async at=>{
    try{const r=await get(marketSlotPath(at),{access:'private'})||await get(slotPath(at),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;}catch{return null;}
   }));
@@ -50,8 +50,10 @@ export default async function handler(req,res){
   if(history.expiredEvents)try{await cleanupMarketSnapshots(now,path)}catch{console.warn('Signal market history expiry cleanup will retry') }
 
   const {quotes,eventQuotes}=snapshot;
-  console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
-  return res.status(200).json({status:'saved',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial:snapshot.partial,eventQuoteCount:eventQuotes.length,provider:'SharpAPI',tier:'free'});
+  const diagnostic={count:quotes.length,...(pageIssue?{pageIssue}:{}),...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,historySeries:snapshot.marketHistory.length,historyPoints:snapshot.marketHistory.reduce((n,r)=>n+r.points.length,0),books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt,lastSuccessfulAt:snapshot.lastSuccessfulAt};
+  if(snapshot.diagnostics.freshQuotes)console.info('Signal market snapshot verified',JSON.stringify(diagnostic));
+  else console.warn('Signal market refresh no new observations',JSON.stringify(diagnostic));
+  return res.status(200).json({status:snapshot.diagnostics.freshQuotes?'saved':'no_new_observations',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial:snapshot.partial,eventQuoteCount:eventQuotes.length,provider:'SharpAPI',tier:'free'});
  }catch(err){console.warn('Signal SharpAPI collection blocked',JSON.stringify({slot:path,reason:String(err.message).slice(0,100)}));return res.status(503).json({status:'unavailable',reason:'Free-tier validation, provider response or storage failed'});}
 }
 

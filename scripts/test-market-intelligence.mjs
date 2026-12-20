@@ -115,3 +115,33 @@ test('retention status uses only confirmed ESPN finals and groups requests by le
  const result=await readMarketCompletions(started,now,async()=>{calls++;return new Response(JSON.stringify({events:[e,{...e,competitions:[{...e.competitions[0],status:{type:{completed:false}}}]}]}))});
  assert.equal(calls,1);assert.equal(result.length,1);assert.equal(result[0].home,'Buffalo Bills');
 });
+
+test('optional provider flags and numeric strings are normalized without rejecting a usable quote',()=>{
+ const {is_live,is_main_line,...optional}=row;
+ const rejected={};
+ const [q]=normalizeSharp([{...optional,odds_american:'-110',line:'-3',sportsbook:'DraftKings'},null,{...row,line:null}],now,true,rejected);
+ assert.equal(q.price,-110);assert.equal(q.line,-3);assert.equal(q.bookmaker,'draftkings');
+ assert.deepEqual(rejected,{invalid_row:1,missing_market_line:1});
+ assert.equal(normalizeSharp([{...row,is_live:'false',is_main_line:'true'}],now).length,1);
+ assert.equal(normalizeSharp([{...row,is_live:'true'}],now).length,0);
+ assert.equal(normalizeSharp([{...row,is_main_line:'false'}],now).length,0);
+});
+test('actual capture time is labelled observed if provider omits timestamp',()=>{
+ const {timestamp,...rest}=row;
+ const [q]=normalizeSharp([rest],now);
+ assert.equal(q.updated,new Date(now).toISOString());
+ assert.equal(q.updatedSource,'observed');
+});
+test('bad rows do not discard usable observations, and zero fresh quotes preserve last successful observation',async()=>{
+ const {marketSnapshot,advanceMarketHistory}=await import('../lib/market-intelligence.js');
+ const initial=marketSnapshot({rows:[row,{...row,odds_american:null}],pages:1,now});
+ assert.equal(initial.diagnostics.freshQuotes,1);assert.equal(initial.diagnostics.rejectionReasons.invalid_american_price,1);
+ initial.marketHistory=advanceMarketHistory(initial,null,[],[],now).records;
+ const next=marketSnapshot({rows:[{...row,odds_american:null}],pages:1,previous:initial,now:now+900000});
+ assert.equal(next.collectionStatus,'no_new_observations');assert.equal(next.lastSuccessfulAt,initial.fetchedAt);
+ assert.equal(next.eventQuotes[0].observedAt,initial.fetchedAt);
+ const recovered=marketSnapshot({rows:[{...row,is_main_line:undefined,is_live:undefined,line:'-3.5',odds_american:'-115'}],pages:1,previous:next,now:now+1800000});
+ assert.equal(recovered.collectionStatus,'updated');assert.equal(recovered.lastSuccessfulAt,recovered.fetchedAt);assert.equal(recovered.eventQuotes[0].line,-3.5);
+ const history=advanceMarketHistory(recovered,initial,[],[],now+1800000);
+ assert.equal(history.records[0].points.length,2);
+});

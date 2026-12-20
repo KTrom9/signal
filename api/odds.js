@@ -10,8 +10,8 @@ export default async function handler(req,res){
  };
  const o=await readLatestSnapshot(read,now,marketSlotPath)||await readLatestSnapshot(read,now);
  const quotes=visibleQuotes(o,now),eventQuotes=visibleEventQuotes(o,now),availability=snapshotAvailability(o,now);
- const status=availability==='fresh'&&(eventQuotes.some(q=>q.stale)||(!quotes.length&&!eventQuotes.length&&(o.quotes.length||o.eventQuotes?.length)))?'stale':availability;
- return res.status(200).json({status,provider:'SharpAPI',fetchedAt:o?.fetchedAt??null,delaySeconds:60,partial:!!o?.partial,collectionEnabled:process.env.SIGNAL_SHARP_COLLECTION_ENABLED==='true',lastSnapshotCount:o?.quotes.length??0,quotes,eventQuotes,observations:[]});
+ const status=o?.collectionStatus==='no_new_observations'?(quotes.length||eventQuotes.length?'stale':'unavailable'):availability==='fresh'&&(eventQuotes.some(q=>q.stale)||(!quotes.length&&!eventQuotes.length&&(o.quotes.length||o.eventQuotes?.length)))?'stale':availability;
+ return res.status(200).json({status,provider:'SharpAPI',fetchedAt:o?.collectionStatus==='no_new_observations'?(o.lastSuccessfulAt??null):(o?.fetchedAt??null),delaySeconds:60,partial:!!o?.partial,collectionEnabled:process.env.SIGNAL_SHARP_COLLECTION_ENABLED==='true',lastSnapshotCount:o?.quotes.length??0,quotes,eventQuotes,observations:[]});
 }
 
 
