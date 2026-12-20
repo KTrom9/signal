@@ -137,3 +137,22 @@
 #market .market-quote-tile:focus-visible { outline: 2px solid var(--book-accent); outline-offset: 1px; }
 #market .market-quote-tile:disabled { opacity: .52; cursor: default; }
 #market .market-quote-stale { position: absolute; right: 3px; bottom: 2px; color: #c3c4c6; font-size: 7px; }
+
+/* Team-first horizontal rows preserve the full width of each quote tile. */
+#market .market-price-board .market-odds-team {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 4px 7px;
+  border: 1px solid #3b4147;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #0006, #000a), var(--market-odds-team-color, #303741);
+  color: #fff;
+  text-align: left;
+  font-size: 12px;
+}
+#market .market-price-board .market-odds-team .signal-team-art { width: 22px; height: 22px; flex: none; }
+#market .market-price-board .market-odds-team b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#market .market-price-board > .market-price-label { text-align: center; padding: 0; white-space: nowrap; }

@@ -194,6 +194,17 @@ test('six outer squares contain twelve independent book tiles, with unavailable 
  const rows=[quote,{...quote,bookmaker:'fanduel',price:-115},opponent,{...quote,market:'h2h',line:null,price:-141}];
  board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>rows,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
  assert.equal((element.innerHTML.match(/class="market-game-price"/g)||[]).length,6);
+ const html=element.innerHTML.slice(element.innerHTML.indexOf('class="market-price-board"'));
+ const headers=[...html.matchAll(/class="market-odds-team"[^>]*>[\s\S]*?<b>(.*?)<\/b><\/span>/g)];
+ assert.equal(headers.length,2);
+ assert.match(headers[0][1],/BUF.*Buffalo Bills/);
+ assert.match(headers[1][1],/CHI.*Chicago Bears/);
+ const first=html.slice(headers[0].index,headers[1].index),second=html.slice(headers[1].index);
+ assert.match(first,/Total · Over/);assert.match(second,/Total · Under/);
+ assert.match(first,/DraftKings Spread Buffalo Bills -3/);
+ assert.match(second,/DraftKings Spread Chicago Bears \+3/);
+ assert.equal((first.match(/class="market-quote-tile"/g)||[]).length,6);
+
  assert.equal((element.innerHTML.match(/class="market-quote-tile"/g)||[]).length,12);
  assert.equal((element.innerHTML.match(/class="market-quote-tile"[^>]+ disabled/g)||[]).length,8);
  assert.match(element.innerHTML,/data-book="draftkings"[^>]+aria-label="DraftKings Moneyline Buffalo Bills -141"/);
