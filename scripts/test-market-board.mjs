@@ -259,10 +259,19 @@ test('Market owner tiles use shared slip flow without requests on render and non
  element.click({target:{closest:()=>({dataset:{marketSort:'movement'}})}});
  assert.match(element.innerHTML,/Buffalo Bills versus/);
  feed=[{...quote,stale:true},fd];ui.render();
- assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+ assert.match(element.innerHTML,/Last recorded odds · not current/);
+ assert.match(element.innerHTML,/data-market-quote="[^"]+" disabled/);
+ assert.doesNotMatch(element.innerHTML,/data-potd-slip=/);
  element.click({target:{closest:()=>({dataset:{marketSort:'signals'}})}});
- assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+ assert.match(element.innerHTML,/Last recorded odds · not current/);
  feed=[{...fd,stale:false}];ui.render();
  assert.match(element.innerHTML,/Buffalo Bills versus/);
  assert.match(element.innerHTML,/DraftKings Spread Buffalo Bills · Odds unavailable/);
+});
+
+test('Market sort, sport, day and graph filters survive a new mount and refresh',()=>{
+ const clock=Date.parse(pick.startTime)-3600000,store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ const create=()=>{const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};const ui=board.mount({element,storage,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>clock});ui.render();return {element,ui,click:dataset=>element.click({target:{closest:()=>({dataset})}})}};
+ const first=create();first.click({marketSport:'NFL'});first.click({marketDay:'2026-12-20'});first.click({marketSort:'movement'});
+ const second=create();second.ui.render();assert.match(second.element.innerHTML,/data-market-sport="NFL" aria-pressed="true"/);assert.match(second.element.innerHTML,/data-market-day="2026-12-20" aria-pressed="true"/);assert.match(second.element.innerHTML,/data-market-sort="movement" aria-pressed="true"/);
 });

@@ -768,13 +768,13 @@ async function refreshOdds(){
  status('Checking odds…');
  try{
   if(location.protocol==='file:')throw Error('Market snapshots are available on the hosted site.');
-  const r=await fetch('/api/odds'),o=await r.json();
+  const r=await fetch('/api/odds',{cache:'no-store'}),o=await r.json();
   if(!r.ok||!Array.isArray(o.quotes))throw Error('Market snapshot unavailable');
   quotes=o.quotes.filter(validCurrentQuote);eventQuotes=Array.isArray(o.eventQuotes)?o.eventQuotes.filter(validMarketQuote):[];pinStamp=o.fetchedAt;const hasPrices=quotes.length>0||eventQuotes.length>0;marketAvailability=o.status==="fresh"&&(o.quotes.length||(o.eventQuotes||[]).length)&&!hasPrices?"stale":o.status;
   if(!pinStamp)status(o.collectionEnabled===false?'Collection paused · unavailable':'Data unavailable');
   else status((marketAvailability==='stale'?'Stale · last successful snapshot':marketAvailability==='fresh'?(hasPrices?'Delayed odds':'No current odds'):'Data unavailable')+' · '+new Date(pinStamp).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET'+(o.partial?' · Partial coverage':''));
   showQuotes();syncMarketHistory();
- }catch(err){quotes=quotes.filter(validCurrentQuote);eventQuotes=eventQuotes.filter(validMarketQuote).map(q=>({...q,stale:true}));marketObservations=[];historyKey=null;historyVersion++;marketAvailability=pinStamp?'stale':'unavailable';status(pinStamp?'Refresh failed · last snapshot '+new Date(pinStamp).toLocaleString('en-US',{timeZone:'America/Detroit'})+' ET':'Data unavailable');showQuotes()}
+ }catch(err){quotes=quotes.filter(validCurrentQuote).map(q=>({...q,stale:true}));eventQuotes=eventQuotes.filter(validMarketQuote).map(q=>({...q,stale:true}));historyKey=null;historyVersion++;marketAvailability=pinStamp?'stale':'unavailable';status(pinStamp?'Refresh failed · last snapshot '+new Date(pinStamp).toLocaleString('en-US',{timeZone:'America/Detroit'})+' ET':'Data unavailable');showQuotes()}
  finally{btn.disabled=false}
 }
 $('refreshodds').onclick=refreshOdds;

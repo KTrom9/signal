@@ -145,3 +145,9 @@ test('bad rows do not discard usable observations, and zero fresh quotes preserv
  const history=advanceMarketHistory(recovered,initial,[],[],now+1800000);
  assert.equal(history.records[0].points.length,2);
 });
+
+test('event time diagnosis distinguishes malformed and started records and keeps valid nested starts',()=>{
+ const reasons={};const future=new Date(now+3600000).toISOString();
+ const q=normalizeSharp([{...row,event_start_time:null,event:{start_time:future}},{...row,event_start_time:'bad'},{...row,event_start_time:new Date(now-1).toISOString()}],now,true,reasons);
+ assert.equal(q.length,1);assert.equal(q[0].start,future);assert.deepEqual(reasons,{missing_or_invalid_event_time:1,started_event:1});
+});

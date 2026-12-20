@@ -72,3 +72,15 @@ test('expiry covers only old market namespaces and preserves all other objects',
  const at=Date.parse('2026-12-19T18:45:00Z'),expired=marketSlotPath(at-7*3600000),legacy=slotPath(at-7*3600000),current=marketSlotPath(at),unrelated='podcast/archive.json';
  assert.deepEqual(expiredMarketPaths([expired,legacy,current,unrelated,'odds/sharp/v1/metadata.json'].map(pathname=>({pathname})),at),[expired,legacy]);
 });
+
+test('collects UTC upcoming dates with independent cursors and the existing total page budget',async()=>{
+ const account={body:{data:{tier:'free',features:['odds'],rate_limit:{requests_per_minute:12}}},remaining:'11'},calls=[];
+ const dateList=['2026-12-19','2026-12-20','2026-12-21'];
+ const result=await collectProvider({accountUrl:'account',dates:dateList,maxPages:4,allowPartial:true,urlFor:(cursor,date)=>sharpRequest('NFL','draftkings,fanduel',200,cursor,date),request:async url=>{
+ if(url==='account')return account;
+ const date=url.searchParams.get('date'),cursor=url.searchParams.get('cursor');calls.push([date,cursor]);
+ return {body:{data:[{...row,event_start_time:date+'T22:00:00Z'}],pagination:{has_more:!cursor&&date===dateList[0],next_cursor:'next'}},remaining:'8'};
+ }});
+ assert.deepEqual(calls,[[dateList[0],null],[dateList[0],'next'],[dateList[1],null],[dateList[2],null]]);
+ assert.equal(result.pages,4);assert.equal(result.rows.length,4);assert.equal(result.partial,undefined);
+});

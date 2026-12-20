@@ -2,7 +2,7 @@ import {put,get,list,del} from '@vercel/blob';
 import {readMarketCompletions} from './market-games.js';
 import {collectProvider} from '../lib/provider-collection.js';
 import {timingSafeEqual} from 'node:crypto';
-import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,LEAGUES,sharpRequest,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot,advanceMarketHistory,MARKET_RETENTION_MS} from '../lib/market-intelligence.js';
+import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,LEAGUES,sharpRequest,marketCollectionDates,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot,advanceMarketHistory,MARKET_RETENTION_MS} from '../lib/market-intelligence.js';
 const opts={access:'private',addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60};
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 async function request(url,key){
@@ -27,7 +27,7 @@ export default async function handler(req,res){
  catch{return res.status(503).json({status:'unavailable',reason:'Storage unavailable'});}
  try{
   const key=process.env.SHARP_API_KEY,leagues=LEAGUES.join(',');
-  const {rows,pages,partial,pageIssue}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:cursor=>sharpRequest(leagues,'draftkings,fanduel',200,cursor),allowPartial:true});
+  const {rows,pages,partial,pageIssue}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:(cursor,date)=>sharpRequest(leagues,'draftkings,fanduel',200,cursor,date),dates:marketCollectionDates(now),allowPartial:true});
   const previous=await Promise.all(priorSlotTimes(now).map(async at=>{
    try{const r=await get(marketSlotPath(at),{access:'private'})||await get(slotPath(at),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;}catch{return null;}
   }));
