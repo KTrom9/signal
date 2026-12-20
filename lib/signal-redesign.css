@@ -371,3 +371,8 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #market .market-quote-tile{text-decoration:none}
 #market .market-slip-status{display:block;padding:4px 12px;color:#e8ddc9;font-size:11px}
 #market .market-slip-status:empty{display:none}
+
+/* Keep upcoming pick sportsbook controls visible outside the expandable details. */
+#today .signal-compact-market{padding:0 10px 9px}
+#today .signal-compact-market .pick-market{margin:0}
+#today .signal-compact-market .potd-tiles{max-width:none;margin:0}
