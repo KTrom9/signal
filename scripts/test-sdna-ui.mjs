@@ -104,3 +104,11 @@ test('DNA compact trend and relationship trays preserve expansion across refresh
  assert.match(root.innerHTML,/data-dna-tray="genomeDetails" open/);
  assert.match(root.innerHTML,/data-dna-tray="trends" open/);
 });
+
+test('POTD uses independent agreement, opposing picks, evidence-aware history and exact prices',()=>{
+ const entries=[a,b,c,d,...Array.from({length:12},(_,j)=>({...a,settled:true,row:{...a.row,scoreUrl:'https://example.org/score',settledDate:'2026-12-17',result:j<9?'Win':'Loss',sport:'NFL',market:'spread'}}))];
+ globalThis.SignalProfiles.collect=data=>data.entries||[];
+ const ranked=SignalDNA.rankPOTD({entries},today,null,now,r=>[{bookmaker:'fanduel',price:-115,line:r.line,start:startTime,market:'spreads'},{bookmaker:'draftkings',price:-105,line:r.line+1,start:startTime,market:'spreads'},{bookmaker:'draftkings',price:100,line:r.line,start:startTime,stale:true}]);
+ assert.equal(ranked[0].items.length,2);assert.equal(ranked[0].opponents,1);assert.equal(ranked[0].overall.n,12);assert.equal(ranked[0].overall.w,9);assert.equal(ranked[0].best.price,-115);assert.equal(ranked[1].overall.n,0);
+ assert.equal(SignalDNA.rankPOTD({entries},today,null,Date.parse('2026-12-19T00:00:00Z')).length,0);
+});
