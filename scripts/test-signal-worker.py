@@ -21,13 +21,39 @@ class WorkerTests(unittest.TestCase):
   queue={"g":{"unresolvedCandidates":[{"reason":"retry"}]}}
   with tempfile.TemporaryDirectory() as d:
    root=pathlib.Path(d)
-   for key,age in (("a",25),("b",1),("c",1)):
+   for key,age in (("a",48),("b",1),("c",47)):
     (root/(key+".json")).write_text(json.dumps({"transcribedAt":(now-dt.timedelta(hours=age)).isoformat(),"segments":[{"text":"temporary"}]}))
    self.assertEqual(worker.expire_cached_transcripts(state,queue,root,now),2)
    self.assertEqual({f.stem for f in root.glob("*.json")},{"c"})
    self.assertEqual(state["episodes"]["a"]["state"],"queued")
    self.assertEqual(queue["g"]["unresolvedCandidates"][0]["reason"],"retry")
    self.assertFalse(state["episodes"]["a"].get("processingComplete"))
+ def test_no_picks_cleanup_and_metadata_retention(self):
+  now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
+  ep={"id":"a","guid":"g","state":"transcribed"}
+  queue={"g":{"evaluationComplete":True,"explicitCandidates":0,"reviewLeadCount":0,"transcriptId":"a","transcriptVersion":"v"}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d)
+   (root/"a.json").write_text(json.dumps({"complete":True,"segments":[{"text":"temporary"}]}))
+   saved=worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
+   self.assertEqual(saved["transcripts"],{})
+   self.assertTrue(ep["processingComplete"])
+   self.assertEqual(queue["g"]["state"],"full_review_complete")
+   self.assertEqual(queue["g"]["transcriptId"],"a")
+   self.assertEqual(queue["g"]["linkedSelectionCount"],0)
+ def test_invalid_timestamp_expires_from_first_observation(self):
+  now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
+  state={"episodes":{"a":{"id":"a","guid":"g","state":"partial","retryAfter":"later"}}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);path=root/"a.json"
+   path.write_text(json.dumps({"transcribedAt":"invalid","segments":[{"text":"temporary"}]}))
+   (root/"orphan.json").write_text("{}")
+   self.assertEqual(worker.expire_cached_transcripts(state,{},root,now),1)
+   self.assertEqual(worker.expire_cached_transcripts(state,{},root,now+dt.timedelta(hours=47)),0)
+   self.assertEqual(json.loads(path.read_text())["cacheObservedAt"],now.isoformat())
+   self.assertEqual(worker.expire_cached_transcripts(state,{},root,now+dt.timedelta(hours=48)),1)
+   self.assertEqual(state["episodes"]["a"]["retryAfter"],"later")
+   self.assertEqual(state["episodes"]["a"]["state"],"queued")
  def test_keep_complete_transcript_when_review_is_retryable(self):
   now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
   ep={"id":"a","guid":"g","state":"transcribed"}

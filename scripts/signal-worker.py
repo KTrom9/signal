@@ -5,6 +5,7 @@ import datetime as dt, importlib.util, json, os, pathlib, shutil, subprocess, sy
 from zoneinfo import ZoneInfo
 
 HERE=pathlib.Path(__file__).resolve().parent
+TRANSCRIPT_TTL=dt.timedelta(hours=48)
 def module(name,filename):
  spec=importlib.util.spec_from_file_location(name,HERE/filename)
  m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -32,21 +33,25 @@ def finish_episode(ep,item,picks,now):
  return True
 
 def expire_cached_transcripts(state,queue,root,now):
- """Full audio is ephemeral. Remove verified text immediately; give retryable text one day."""
+ """Delete terminal and orphan text immediately; expire dormant retry text after 48 hours."""
  removed=0
  for path in root.glob("*.json"):
   ep=state["episodes"].get(path.stem)
   if not ep or ep.get("processingComplete"):
    path.unlink();removed+=1;continue
   raw=json.loads(path.read_text(encoding="utf-8"))
-  stamp=raw.get("transcribedAt") or raw.get("cacheObservedAt")
-  try:
-   created=dt.datetime.fromisoformat(str(stamp).replace("Z","+00:00"))
-   if created.tzinfo is None:raise ValueError("timezone")
-  except (TypeError,ValueError):
+  created=None
+  for stamp in (raw.get("transcribedAt"),raw.get("cacheObservedAt")):
+   try:
+    candidate=dt.datetime.fromisoformat(str(stamp).replace("Z","+00:00"))
+    if candidate.tzinfo is not None and candidate<=now:
+     created=candidate;break
+   except (TypeError,ValueError):pass
+  if created is None:
+   # Persist a stable first-observed time for legacy missing/invalid timestamps.
    raw["cacheObservedAt"]=now.isoformat()
    path.write_text(json.dumps(raw),encoding="utf-8");continue
-  if now-created>=dt.timedelta(hours=24):
+  if now-created>=TRANSCRIPT_TTL:
    path.unlink();removed+=1
    # Keep the episode and unresolved review; retrieval can resume if due.
    ep["state"]="queued"
@@ -126,6 +131,13 @@ def process(lane):
     rpc="rpc/signal_worker_finish" if finish else "rpc/signal_worker_save"
     if not db.get_json(rpc,payload={"p_lane":lane,"p_lease":lease,"p_state":value}):raise RuntimeError("Worker lease expired")
    try:
+    # Purge stale media before any provider calls, including on a discovery failure.
+    # Save the cleanup under the existing lease before doing further work.
+    if any(root.glob("*.json")):
+     expired=expire_cached_transcripts(state,queue,root,now)
+     if expired:print("Expired temporary transcripts",expired,lane)
+     p.save(p.STATE,state)
+     checkpoint()
     # The registry defines scope. X and disabled entries remain disabled.
     p.configure_registered()
     enabled={x["id"] for x in db.get_json("sources",{"select":"id","enabled":"eq.true"})}

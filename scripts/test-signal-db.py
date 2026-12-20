@@ -36,7 +36,7 @@ class DatabaseBridgeTests(unittest.TestCase):
   self.assertEqual(batch["episodes"][0]["published"],False)
   self.assertEqual(batch["candidates"][0]["candidate_key"],"lead:1")
   self.assertEqual(len(batch["cues"]),2)
-  self.assertTrue(batch["processing"][0]["private_ref"].startswith("signal-transcripts:"))
+  self.assertIsNone(batch["processing"][0]["private_ref"])
   self.assertEqual(batch["processing"][0]["inventory"]["processingStages"]["feed_discovery"]["status"],"indexed")
   self.assertEqual(batch["processing"][0]["review"]["processingStages"]["contextual_review"]["status"],"completed")
 if __name__=="__main__":unittest.main()
