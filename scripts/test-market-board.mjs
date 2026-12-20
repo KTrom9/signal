@@ -187,3 +187,28 @@ test('movement ranks actual same-book swings across markets, including no-pick g
  assert.ok(reads>0);admin=false;const before=reads;ui.render();assert.equal(reads,before);
  assert.match(element.innerHTML,/administrators only/);assert.doesNotMatch(element.innerHTML,/class="market-game"|market-movement-series/);
 });
+
+test('six outer squares contain twelve independent book tiles, with unavailable books disabled',()=>{
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return this.tiles||[]}};
+ const opponent={...quote,team:'Chicago Bears',line:3};
+ const rows=[quote,{...quote,bookmaker:'fanduel',price:-115},opponent,{...quote,market:'h2h',line:null,price:-141}];
+ board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>rows,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
+ assert.equal((element.innerHTML.match(/class="market-game-price"/g)||[]).length,6);
+ assert.equal((element.innerHTML.match(/class="market-quote-tile"/g)||[]).length,12);
+ assert.equal((element.innerHTML.match(/class="market-quote-tile"[^>]+ disabled/g)||[]).length,8);
+ assert.match(element.innerHTML,/data-book="draftkings"[^>]+aria-label="DraftKings Moneyline Buffalo Bills -141"/);
+ assert.match(element.innerHTML,/data-book="fanduel"[^>]+aria-label="FanDuel Spread Buffalo Bills -3 at -115"/);
+ const tile=key=>({dataset:{marketQuote:key},setAttribute(name,val){this[name]=val}});
+ const dk=tile('dk'),fd=tile('fd');element.tiles=[dk,fd];
+ element.click({target:{closest:()=>dk}});assert.equal(dk['aria-pressed'],'true');assert.equal(fd['aria-pressed'],'false');
+ element.click({target:{closest:()=>fd}});assert.equal(dk['aria-pressed'],'false');assert.equal(fd['aria-pressed'],'true');
+ element.click({target:{closest:()=>fd}});assert.equal(fd['aria-pressed'],'false');
+});
+
+test('all sportsbook tiles share the same 48px height and use separate colored badges',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const css=await readFile(new URL('../lib/market-movement.css',import.meta.url),'utf8');
+ assert.match(css,/#market \.market-price-board \.market-quote-tile\s*\{[^}]*height: 48px;[^}]*min-height: 48px;/);
+ assert.match(css,/--book-accent: #49e878/);
+ assert.match(css,/--book-accent: #4a9eff/);
+});

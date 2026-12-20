@@ -91,3 +91,49 @@
 #market .market-sort button { flex: 1; min-width: 0; border: 1px solid #34383d; border-radius: 6px; background: #15181c; color: #c5c7c9; font: inherit; font-size: 12px; padding: 9px 3px; cursor: pointer; }
 #market .market-sort button[aria-pressed="true"] { color: #e8c66a; border-color: #967a40; background: #242018; }
 #market .market-ranking-note { color: #a6a7a9; font-size: 11px; margin: 6px 0; }
+
+/* Compact nested sportsbook tiles: equal geometry for ML, spread and total. */
+#market .market-price-board .market-game-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 3px;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  border-radius: 7px;
+}
+#market .market-price-board .market-quote-tile {
+  --book-accent: #49e878;
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 3px 4px;
+  margin: 0;
+  border: 1px solid #326543;
+  border-radius: 5px;
+  background: #142019;
+  color: #f3f5f6;
+  font: inherit;
+  line-height: 1.1;
+  cursor: pointer;
+}
+#market .market-price-board .market-quote-tile[data-book="fanduel"] {
+  --book-accent: #4a9eff;
+  border-color: #305681;
+  background: #141e2d;
+}
+#market .market-quote-values { display: grid; justify-items: center; gap: 2px; min-width: 0; font-variant-numeric: tabular-nums; }
+#market .market-quote-values b { font-size: clamp(12px, 3.4vw, 16px); white-space: nowrap; }
+#market .market-quote-values small { font-size: 10px; color: #c3c4c6; }
+#market .market-quote-tile .signal-book-mark { min-width: 16px; width: 16px; height: 16px; font-size: 8px; border-radius: 3px; }
+#market .market-quote-tile[aria-pressed="true"] { border-color: var(--book-accent); box-shadow: inset 0 0 0 1px var(--book-accent); }
+#market .market-quote-tile:focus-visible { outline: 2px solid var(--book-accent); outline-offset: 1px; }
+#market .market-quote-tile:disabled { opacity: .52; cursor: default; }
+#market .market-quote-stale { position: absolute; right: 3px; bottom: 2px; color: #c3c4c6; font-size: 7px; }
