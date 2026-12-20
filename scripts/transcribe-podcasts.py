@@ -473,19 +473,30 @@ def batch_recaps(state,now,max_items=4):
 
 def stream_audio_chunk(url,start,limit,ffmpeg,tmp):
  import subprocess
- # Stream a single low-bitrate mono segment; never save the full enclosure.
- chunk=tmp/"segment.mp3"
- if str(url).startswith("https://"):
-  req=urllib.request.Request(str(url),headers={"User-Agent":"SignalResearch/1.0","Range":"bytes=0-0"})
+ # Decode directly into bounded PCM; avoid a second encoder/decoder and temp MP3.
+ original=str(url);url=original
+ remote=url.startswith(("http://","https://"))
+ if remote:
+  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0","Range":"bytes=0-0"})
   try:
-   with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:url=res.geturl()
-  except Exception as exc:raise RuntimeError("Audio redirect unavailable: "+type(exc).__name__) from exc
- try:
-  reconnect=["-reconnect","1","-reconnect_streamed","1","-reconnect_delay_max","5"] if str(url).startswith(("http://","https://")) else []
-  result=subprocess.run([ffmpeg,"-nostdin","-v","error",*reconnect,"-y","-ss",str(start),"-i",str(url),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-b:a","32k",str(chunk)],capture_output=True,timeout=110)
-  if result.returncode:raise RuntimeError("Audio extraction failed: "+result.stderr.decode("utf-8",errors="replace").strip()[-700:])
-  return subprocess.run([ffmpeg,"-nostdin","-v","error","-i",str(chunk),"-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=15).stdout
- finally:chunk.unlink(missing_ok=True)
+   with urllib.request.urlopen(req,timeout=12) as res:url=res.geturl()
+  except Exception:
+   # A CDN may reject probe requests while allowing normal media GET.
+   pass
+ errors=[]
+ for attempt in range(2):
+  target=url if attempt==0 else original
+  options=["-user_agent","SignalResearch/1.0","-reconnect","1","-reconnect_streamed","1","-reconnect_delay_max","5"] if remote else []
+  # Input seek is fast; an alternate output seek also works with nonseekable feeds.
+  seek=["-ss",str(start)]
+  args=[ffmpeg,"-nostdin","-v","error",*options,*(seek if attempt==0 else []),"-i",target,*(seek if attempt else []),"-map","0:a:0","-t",str(limit),"-ac","1","-ar","16000","-f","f32le","pipe:1"]
+  try:
+   result=subprocess.run(args,capture_output=True,timeout=110 if attempt==0 else 45)
+   if result.returncode==0 and (result.stdout or start>0):return result.stdout
+   detail=result.stderr.decode("utf-8",errors="replace").strip()[-500:]
+   errors.append(f"exit {result.returncode}: {detail or 'no audio output'}")
+  except subprocess.TimeoutExpired:errors.append("audio decode timed out")
+ raise RuntimeError("Audio extraction failed: "+"; ".join(errors))
 
 def transcribe(row,on_checkpoint=None):
  path=ROOT/(row["id"]+".json")

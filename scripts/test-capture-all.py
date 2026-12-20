@@ -31,3 +31,38 @@ with tempfile.TemporaryDirectory() as tmp:
  receipt=worker.checkpoint_after_receipt(state,raw,transcripts,[{"id":p["id"],"episodeGuid":"fixture-guid"} for p in picks],now)
  assert not receipt["transcripts"],receipt
  print("PASS: schedule outage, raw market, repeat dedupe, receipt cleanup")
+
+# Today's reported wording: use explicitly available context, preserve uncertain
+# picks, and do not mistake thrown interceptions for wagering.
+rows=["The Giants are getting three and a half.","I'm taking the points.","I bet them again at four and a half.","I love Houston.","Kirk threw two picks and was horrible against the Patriots.","I'm taking the worst of the number."]
+case=dict(episode,segments=[dict(start=i*5,end=i*5+4,text=t) for i,t in enumerate(rows)])
+found={c["quotation"]:c for c in pub.discussion_declarations(case,[])}
+assert found[rows[1]]["alias"]=="Giants" and found[rows[1]]["line"]==3.5,found
+assert found[rows[2]]["line"] is None,found # no explicit signed line in previous sentence
+assert found[rows[3]]["alias"]=="Houston",found
+assert rows[4] not in found,found
+assert rows[5] in found and found[rows[5]]["line"] is None,found
+c=found[rows[1]]
+assert pub.reported_call(case,c,"fixture","v1")["id"]==pub.reported_call(case,dict(c,market="pick discussion",line=None,alias=None),"fixture","v1")["id"]
+print("PASS: contextual side and line, unresolved wording retained, stable IDs, interception distinction")
+
+import subprocess, shutil
+from unittest.mock import patch
+audio=module("audio","transcribe-podcasts.py")
+ffmpeg=shutil.which("ffmpeg")
+if ffmpeg:
+ with tempfile.TemporaryDirectory() as tmp:
+  folder=pathlib.Path(tmp);wav=folder/"fixture.wav"
+  subprocess.run([ffmpeg,"-v","error","-f","lavfi","-i","sine=frequency=440:duration=3","-y",str(wav)],check=True)
+  pcm=audio.stream_audio_chunk(wav,1,1,ffmpeg,folder)
+  assert len(pcm)==16000*4,len(pcm)
+  real_run=subprocess.run
+  calls=[]
+  def fail_first(*args,**kwargs):
+   calls.append(args)
+   if len(calls)==1:return subprocess.CompletedProcess(args,1,b"",b"")
+   return real_run(*args,**kwargs)
+  with patch("subprocess.run",side_effect=fail_first):
+   assert len(audio.stream_audio_chunk(wav,1,1,ffmpeg,folder))==16000*4
+  assert len(calls)==2 and list(folder.iterdir())==[wav]
+ print("PASS: direct PCM, retry on empty-error failure, no temporary audio")
