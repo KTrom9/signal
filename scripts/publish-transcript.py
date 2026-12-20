@@ -429,14 +429,15 @@ def discussion_details(quote,previous,aliases):
  # Prefer the named selection immediately after the cue, not its opponent.
  cue=DISCUSSION_CUE.search(quote.replace("’","'"))
  if not cue:return {}
- body=quote[cue.start():]
+ body=quote.replace("’","'")[cue.start():]
  body=re.sub(r"^(?:give me|i(?:'m| am) (?:taking|playing|laying|betting|going with|leaning)|i(?:'ll| will| would) (?:take|play|bet|lay)|i (?:like|love|prefer|lean|predict|pick|bet|played|took)|we(?:'re| are) (?:taking|playing|going with|leaning)|we (?:like|love|lean|pick|predict))\s+(?:the\s+)?","",body,flags=re.I)
+ body=re.sub(r"^(?:(?:he|she|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s+(?:backs|takes|lays|plays|picks|leans on|is taking|is playing)|(?:my|our) (?:best |official )?(?:pick|play|bet|lean|prediction) (?:is|would be))\s+(?:the\s+)?","",body)
  names=sorted(aliases,key=len,reverse=True)
  direct=next((name for name in names if re.match(r"^"+re.escape(name)+r"\b",body,re.I)),None)
  # A capitalized team immediately after a cue is also useful verbatim.
  if not direct:
   m=re.match(r"^([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})(?=\s|[,.!?]|$)",body)
-  if m and m[1] not in {"I","The","We","It","That","This","They","He","She"}:direct=m[1]
+  if m and m[1].split()[0] not in {"I","The","We","It","That","This","They","He","She","My","Our","Over","Under","First","Second"}:direct=m[1]
  frame=spoken(previous)
  # Resolve pronouns/points only when the preceding sentence explicitly names a
  # single side and its spread. Never copy a line from an unrelated matchup.
@@ -446,18 +447,53 @@ def discussion_details(quote,previous,aliases):
   if m:sides.append((name,m[1],float(m[2])))
  reference=bool(re.match(r"^(?:them|it|the points|points|the number)\b",body,re.I))
  if not direct and reference and len(sides)==1:direct=sides[0][0]
- details={"alias":direct} if direct else {}
+ details={"alias":direct,"market":"side"} if direct else {}
  own=spoken(body)
+ if direct and re.match(r"^"+re.escape(direct)+r"\s+(?:on the )?money\s*line\b",own,re.I):details.update(market="moneyline")
+ if direct:
+  prop=re.match(rf"^{re.escape(direct)}\s+(over|under)\s+({NUM})\s+((?:(?:passing|rushing|receiving|reception|longest rush|total)\s+)?(?:yards|points|rebounds|assists|receptions|goals|shots|strikeouts|touchdowns))\b",own,re.I)
+  td=re.match(rf"^{re.escape(direct)}\s+(anytime touchdown|first touchdown|interception)\b",own,re.I)
+  if prop:details.update(market="player prop",player=direct,direction=prop[1].lower(),line=float(prop[2]),propMetric=prop[3].lower())
+  elif td:details.update(market="player prop",player=direct,propMetric=td[1].lower())
+  price=re.search(r"\bat\s+(plus|minus|[+-])\s*(\d{3,4})\b",own,re.I)
+  if price and int(price[2])>=100:details["quotedPrice"]=int(price[2])*(-1 if price[1].lower() in ("minus","-") else 1)
+ if direct and re.match(r"^"+re.escape(direct)+r"\s+(?:and |with )?(?:the )?points\b",own,re.I):details.update(market="spreads")
+ if direct and re.match(r"^"+re.escape(direct)+r"\s+trading\b",own,re.I):details.update(market="prediction market")
  m=re.search(rf"(?<!\w)(getting|catching|receiving|plus|laying|minus|[+-])\s*({NUM})",own,re.I)
- if direct and m and re.match(r"^"+re.escape(direct)+r"\s+(?:(?:are|is)\s+)?(?:getting|catching|receiving|plus|laying|minus|[+-])",own,re.I):
-  details.update(market="spread",line=float(m[2])*(-1 if m[1].lower() in ("laying","minus","-") else 1))
+ if direct and m and re.match(r"^"+re.escape(direct)+r"\s*(?:(?:are|is|at)\s+)?(?:getting|catching|receiving|plus|laying|minus|[+-])",own,re.I) and not re.match(r"\s*%",own[m.end():]):
+  details.update(market="spreads",line=float(m[2])*(-1 if m[1].lower() in ("laying","minus","-") else 1))
  elif direct and reference and len(sides)==1:
   _,sign,line=sides[0]
   amount=re.search(rf"\bat\s+({NUM})",own,re.I)
   if amount:line=float(amount[1])
   if (re.match(r"^(?:the )?points\b",body,re.I) and sign.lower() not in ("laying","minus","-")) or amount:
-   details.update(market="spread",line=line*(-1 if sign.lower() in ("laying","minus","-") else 1))
+   details.update(market="spreads",line=line*(-1 if sign.lower() in ("laying","minus","-") else 1))
+ total=re.match(rf"^(?:the )?(over|under)(?:\s+({NUM}))?(?:\s+(?:on|in|for)\s+)?\s*(?:the )?(first half|second half|first quarter|second quarter|third quarter|fourth quarter|first period|second period|third period)?(?:\s+(?:of|for|in)\s+)?",own,re.I)
+ if total:
+  # The matchup must be stated, not inferred from the current date or odds feed.
+  rest=own[total.end():]
+  pair=re.search(r"([A-Z][A-Za-z0-9 .'-]*?)\s+(?:vs\.?|versus|against|at)\s+([A-Z][A-Za-z0-9 .'-]*?)(?=[,.!?]|$)",rest) or re.search(r"([A-Z][A-Za-z0-9 .'-]*?)\s+(?:vs\.?|versus|against|at)\s+([A-Z][A-Za-z0-9 .'-]*?)(?=[,.!?]|$)",previous)
+  if pair:
+   a,b=(v.strip() for v in pair.groups())
+   details=dict(alias=a,opponentAlias=b,market=(total[3]+" total") if total[3] else "totals",direction=total[1].lower(),line=float(total[2]) if total[2] else None)
  return details
+
+def reported_label(c):
+ # Card titles are derived only from selection fields; quotation is evidence.
+ side=c.get("alias");opp=c.get("opponentAlias");market=c.get("market");line=c.get("line");direction=c.get("direction")
+ if not side:return None
+ if market in ("spreads","spread","puck line","run line"):
+  return f"{side} {line:+g}" if line is not None else f"{side} — spread"
+ if market=="moneyline":return f"{side} moneyline"
+ if market=="player prop" and c.get("propMetric"):
+  return " ".join(str(v) for v in (side,direction.title() if direction else None,f"{line:g}" if line is not None else None,c["propMetric"]) if v is not None)
+ if market=="same-game teaser" and line is not None and c.get("teaserTotal") is not None:return f"{side} {line:+g} & {direction.title()} {c['teaserTotal']:g} (same-game teaser)"
+ if direction in ("over","under"):
+  target=f"{side} vs {opp}" if opp else side
+  period=f" {market}" if market not in ("totals","total") else ""
+  return f"{target}{period} {direction.title()}"+(f" {line:g}" if line is not None else "")
+ if market in ("side","pick discussion",None):return f"{side} — side"
+ return f"{side} — {market}"+(f" {line:g}" if line is not None else "")
 
 def discussion_declarations(ep,structured):
  out=[]
@@ -467,11 +503,17 @@ def discussion_declarations(ep,structured):
   quote=raw.strip()
   if not DISCUSSION_CUE.search(quote.replace("’","'")):continue
   previous=rows[i-1][1] if i and 0<=stamp-rows[i-1][0]<=45 else ""
+  if i>=2 and 0<=stamp-rows[i-2][0]<=45 and re.search(r"\b(?:taking the points|bet them|taking them)\b",previous,re.I):previous=rows[i-2][1]
   details=discussion_details(quote,previous,aliases)
   if not (details or RAW_MARKET.search(quote) or CUE.match(quote) or CONVERSATIONAL_CUE.match(quote) or REGISTERED_WAGER.match(quote) or re.search(r"\b(?:i|we) (?:bet|played|took|pick|predict)\b",quote,re.I)):continue
   if any(norm(c.get("quotation","")) in norm(quote) or norm(quote) in norm(c.get("quotation","")) for c in structured if c.get("quotation")):continue
   candidate=dict(alias=None,opponentAlias=None,market="pick discussion",direction=None,line=None,quotedPrice=None,reportedUnits=None,seconds=max(0,int(stamp)),quotation=quote[:240],context=(previous+" "+quote).strip()[:1500],rawDiscussion=True)
   candidate.update(details)
+  # First-name attribution is accepted only if it uniquely matches a registered publisher host.
+  if ep.get("model")=="publisher recap":
+   hosts=ep.get("registeredHosts",[])
+   matching=[h for h in hosts if re.match(r"^"+re.escape(h)+r"\b",quote,re.I) or re.match(r"^"+re.escape(h.split()[0])+r"\b",quote,re.I)]
+   if len(matching)==1:candidate["recapSpeaker"]=matching[0]
   out.append(candidate)
  return out
 
@@ -479,11 +521,12 @@ def reported_call(ep,c,transcript_id,version):
  quote=c.get("quotation","").strip()
  minute,second=divmod(c["seconds"],60)
  speaker=c.get("recapSpeaker") or verified_podcast_speaker(ep,c["seconds"]) or ep.get("personality")
- market=c.get("market") or "pick discussion"
+ market=c.get("market") or "side"
+ label=reported_label(c)
  # Raw discussion and unmatched structured declarations remain openly labeled.
- identity_market,identity_line,identity_direction=("pick discussion",None,None) if c.get("rawDiscussion") else (market,c.get("line"),c.get("direction"))
+ identity_market,identity_line,identity_direction=("formatted:"+market+":"+norm(c.get("alias")),c.get("line"),c.get("direction")) if c.get("rawDiscussion") else (market,c.get("line"),c.get("direction"))
  key=hashlib.sha256(f"{ep['source']}|{ep['guid']}|{speaker or ''}|{identity_market}|{norm(quote)}|{identity_line}|{identity_direction}".encode()).hexdigest()[:20]
- return {"id":"REP-"+key,"source":ep["source"],"episodeGuid":ep["guid"],"date":ep["date"],"selection":quote,"sport":c.get("explicitSport"),"market":market,"team":c.get("alias"),"opponent":c.get("opponentAlias"),"direction":c.get("direction"),"line":c.get("line"),"quotedPrice":c.get("quotedPrice"),"reportedUnits":c.get("reportedUnits"),"handicapper":speaker,"gameDate":None,"startTime":None,"eventId":None,"scheduleUrl":None,"sourceUrl":ep["sourceUrl"],"timestamp":None if ep.get("model")=="publisher recap" else f"{minute:02}:{second:02}","transcriptId":transcript_id,"transcriptVersion":version,"supportingQuotation":" ".join(quote.split()[:20]),"evidenceStatus":"Reported pick discussion; event or details unverified","provenance":"Source wording preserved; not represented as a verified wager","type":"Reported pick discussion"}
+ return {"id":"REP-"+key,"source":ep["source"],"episodeGuid":ep["guid"],"date":ep["date"],"selection":label,"sport":c.get("explicitSport"),"market":market,"team":None if c.get("player") else c.get("alias"),"player":c.get("player"),"opponent":c.get("opponentAlias"),"direction":c.get("direction"),"line":c.get("line"),"quotedPrice":c.get("quotedPrice"),"reportedUnits":c.get("reportedUnits"),"handicapper":speaker,"gameDate":None,"startTime":None,"eventId":None,"scheduleUrl":None,"sourceUrl":ep["sourceUrl"],"timestamp":None if ep.get("model")=="publisher recap" else f"{minute:02}:{second:02}","transcriptId":transcript_id,"transcriptVersion":version,"supportingQuotation":" ".join(quote.split()[:20]),"evidenceStatus":"Reported selection; event or details unverified","provenance":"Source selection formatted; original quotation preserved","type":"Reported podcast selection"}
 
 def announced_count(title):
  m=re.search(r"\btop\s+(\d+)\s+(?:sports\s+)?(?:betting\s+)?(?:bets|picks|plays)\b",title,re.I)
@@ -495,7 +538,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=17
+RECOVERY_VERSION=18
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -1202,7 +1245,16 @@ def main(root,transcript_root,queue_path):
     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="already_published",selectionIds=[x["id"] for x in evidence]))
     continue
    if c.get("rawDiscussion"):
-    calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
+    if reported_label(c):
+     call=reported_call(ep,c,path.stem,version)
+     calls.append(dict(call,_candidateIndex=idx))
+    else:
+     # No identifiable selection exists yet. Keep the source reference for
+     # contextual recovery; never turn commentary or pronouns into card titles.
+     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="unresolved",reason="selection_target_not_identified"))
+     if re.search(r"\b(?:bet them|bet it|taking (?:the points|them)|playing them|laying it)\b",c["quotation"],re.I):
+      item.setdefault("unresolvedCandidates",[]).append(dict(seconds=c["seconds"],quotation=c["quotation"],reason="selection_target_not_identified",candidateIndex=idx))
+    continue
    reject=candidate_rejection(c)
    context=c.get("context","");quote=c.get("quotation","")
    quote_pos=context.find(quote)

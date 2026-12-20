@@ -8,7 +8,7 @@ db=module("db","signal-db.py")
 worker=module("worker","signal-worker.py")
 now=dt.datetime.now(dt.timezone.utc)
 day=now.astimezone(pub.ET).date().isoformat()
-episode={"id":"fixture","guid":"fixture-guid","date":day,"publishedAt":now.isoformat(),"source":"Sharp or Square","sourceUrl":"https://example.com/episode","title":"Sunday football conversation","complete":True,"model":"publisher transcript","transcribedAt":now.isoformat(),"segments":[{"start":0,"end":10,"text":"Give me Detroit plus 3.5."},{"start":12,"end":18,"text":"I lean under on the first half."},{"start":20,"end":28,"text":"I will take the Chiefs moneyline and a teaser."}]}
+episode={"id":"fixture","guid":"fixture-guid","date":day,"publishedAt":now.isoformat(),"source":"Sharp or Square","sourceUrl":"https://example.com/episode","title":"Sunday football conversation","complete":True,"model":"publisher transcript","transcribedAt":now.isoformat(),"segments":[{"start":0,"end":10,"text":"Give me Detroit plus 3.5."},{"start":12,"end":18,"text":"I lean under 22.5 in the first half of Lions vs Bears."},{"start":20,"end":28,"text":"I will take the Chiefs moneyline and a teaser."}]}
 def unavailable(*args):raise OSError("schedule unavailable")
 pub.schedule=unavailable
 with tempfile.TemporaryDirectory() as tmp:
@@ -38,12 +38,15 @@ rows=["The Giants are getting three and a half.","I'm taking the points.","I bet
 case=dict(episode,segments=[dict(start=i*5,end=i*5+4,text=t) for i,t in enumerate(rows)])
 found={c["quotation"]:c for c in pub.discussion_declarations(case,[])}
 assert found[rows[1]]["alias"]=="Giants" and found[rows[1]]["line"]==3.5,found
-assert found[rows[2]]["line"] is None,found # no explicit signed line in previous sentence
+assert found[rows[2]]["line"]==4.5,found # prior signed line identifies side and sign
 assert found[rows[3]]["alias"]=="Houston",found
 assert rows[4] not in found,found
-assert rows[5] in found and found[rows[5]]["line"] is None,found
+assert rows[5] in found and pub.reported_label(found[rows[5]]) is None,found
 c=found[rows[1]]
-assert pub.reported_call(case,c,"fixture","v1")["id"]==pub.reported_call(case,dict(c,market="pick discussion",line=None,alias=None),"fixture","v1")["id"]
+assert pub.reported_call(case,c,"fixture","v1")["selection"]=="Giants +3.5"
+assert pub.reported_label(found[rows[3]])=="Houston — side"
+assert pub.reported_call(case,c,"fixture","v1")["id"]==pub.reported_call(case,c,"fixture","v2")["id"]
+assert {p["selection"] for p in picks}=={"Detroit +3.5","Lions vs Bears first half total Under 22.5","Chiefs moneyline"},picks
 print("PASS: contextual side and line, unresolved wording retained, stable IDs, interception distinction")
 
 import subprocess, shutil
@@ -66,3 +69,9 @@ if ffmpeg:
    assert len(audio.stream_audio_chunk(wav,1,1,ffmpeg,folder))==16000*4
   assert len(calls)==2 and list(folder.iterdir())==[wav]
  print("PASS: direct PCM, retry on empty-error failure, no temporary audio")
+
+recap=dict(episode,model="publisher recap",registeredHosts=["Sean Green","Ryan Kramer"],segments=[{"start":0,"text":"Sean takes Browns +3, since he likes Shedeur Sanders using his legs."}])
+r=pub.discussion_declarations(recap,[])[0]
+assert pub.reported_label(r)=="Browns +3" and r["recapSpeaker"]=="Sean Green",r
+assert pub.reported_label(dict(alias="New York",market="spreads",line=-3))=="New York -3"
+print("PASS: screenshot regression — named recap spread and speaker; no paragraph title")
