@@ -57,3 +57,11 @@ test('Market board renders both books rather than only the best quote',()=>{
  assert.match(element.innerHTML,/<b>-3<\/b><small>-110<\/small><small class="market-game-book">DK/);
  assert.match(element.innerHTML,/<b>-2.5<\/b><small>-110<\/small><small class="market-game-book">FD/);
 });
+
+test('half-hour market slots stay distinct and readers prefer latest peak snapshot',async()=>{
+ const at=Date.parse('2026-12-19T18:35:00Z'),first=at-1800000,older=marketSnapshot({rows,pages:1,now:first}),latest=marketSnapshot({rows,pages:1,now:at});
+ assert.notEqual(marketSlotPath(at),marketSlotPath(first));
+ assert.equal(await readLatestSnapshot(async path=>path===marketSlotPath(at)?latest:path===marketSlotPath(first)?older:null,at,marketSlotPath),latest);
+ assert.equal(await readLatestSnapshot(async path=>path===marketSlotPath(first)?older:null,at,marketSlotPath),older);
+ const expired=marketSlotPath(at-25*3600000);assert.deepEqual(expiredMarketPaths([{pathname:expired}],at),[expired]);
+});

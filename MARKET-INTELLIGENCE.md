@@ -19,3 +19,8 @@
 - The read API looks back six hourly slots, beyond the previous two half-hour slots. It reports fresh/stale/unavailable and last successful timestamp; stale quotes are not represented as current prices. Older private snapshots remain stored without modification. Browser refresh never invokes the provider.
 - Matching reuses the existing league-specific canonical team identities and aliases; raw exact-name fallback and timestamp tolerance remain conservative, and ambiguous event IDs are rejected. Market grouping preserves the original published IDs and all source attribution while consolidating duplicate display rows; no Supabase schema/data mutation.
 - These changes require a verified first scheduled collection to certify live credentials and provider coverage.
+
+# Peak-hour market refresh
+- Hourly collection stays in place; a second slot runs at :30 during 17:00–03:59 UTC (35 market slots/day; Signal total 4,805 scheduled runs in a 31-day month, excluding legacy Cron Jobs). No changes to fresh or archive podcast schedules.
+- Each successful slot checks for an existing snapshot and conditionally creates one Blob; concurrent executions cannot overwrite a saved snapshot. Daily listing/cleanup at 06 UTC instead of each collection. A simultaneous duplicate dispatch could still reach the provider before the conditional write; the existing free-tier rate-limit reserve remains in effect.
+- Peak half-hour snapshots use a -30 suffix in the transient namespace; hourly and legacy snapshots remain readable. Previous valid pregame quotes carry forward as before.

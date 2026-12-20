@@ -51,7 +51,13 @@
       "requestMethod": "GET",
       "timezone": "UTC",
       "jitter": 15
+    },
+    "signal-market-peak-half-hour": {
+      "schedule": "30 0-3,17-23 * * *",
+      "path": "/api/collect-odds",
+      "requestMethod": "GET",
+      "timezone": "UTC",
+      "jitter": 15
     }
   }
 }
-

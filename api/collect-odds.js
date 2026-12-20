@@ -21,9 +21,9 @@ export default async function handler(req,res){
  try{picks=await readActivePublishedPicks({url:process.env.SIGNAL_SUPABASE_URL,key:process.env.SIGNAL_SUPABASE_PUBLISHABLE_KEY},now)}
  catch{picksAvailable=false;console.warn('Signal published selections unavailable; market collection continues');}
  const path=marketSlotPath(now);
- let reservation;
- try{reservation=await put(path,JSON.stringify({status:'reserved',startedAt:new Date(now).toISOString()}),{...opts,allowOverwrite:false});if(!reservation.etag)throw Error('conditional write unsupported');}
- catch{return res.status(409).json({status:'skipped',reason:'Slot already attempted or storage unavailable'});}
+ // Avoid a second Blob write: precheck and conditionally create the completed snapshot.
+ try{const existing=await get(path,{access:'private'});if(existing?.statusCode===200)return res.status(409).json({status:'skipped',reason:'Slot already attempted'});}
+ catch{return res.status(503).json({status:'unavailable',reason:'Storage unavailable'});}
  try{
   const key=process.env.SHARP_API_KEY,leagues=LEAGUES.join(',');
   const {rows,pages,partial}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:cursor=>sharpRequest(leagues,'draftkings,fanduel',200,cursor),allowPartial:true});
@@ -33,9 +33,9 @@ export default async function handler(req,res){
   const latest=previous.find(s=>s?.status==='available'&&s.provider==='SharpAPI')||await readLatestSnapshot(async path=>{const r=await get(path,{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;},now,marketSlotPath);
   const snapshot=marketSnapshot({rows,pages,partial,picks,picksAvailable,previous:latest,now:Date.now()});
   snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
-  await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:true,ifMatch:reservation.etag});
+  await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:false});
   // Prune only new transient market snapshots, never legacy archives or published pick records.
-  try{const expired=await list({prefix:MARKET_PREFIX,limit:1000});const paths=expiredMarketPaths(expired.blobs,now);if(paths.length)await del(paths);}catch{console.warn('Signal market cache cleanup will retry next hour')}
+  if(new Date(now).getUTCHours()===6)try{const expired=await list({prefix:MARKET_PREFIX,limit:1000});const paths=expiredMarketPaths(expired.blobs,now);if(paths.length)await del(paths);}catch{console.warn('Signal market cache cleanup will retry next day')}
   const {quotes,eventQuotes}=snapshot;
   console.info('Signal market snapshot verified',JSON.stringify({count:quotes.length,...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt}));
   return res.status(200).json({status:'saved',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial:snapshot.partial,eventQuoteCount:eventQuotes.length,provider:'SharpAPI',tier:'free'});
