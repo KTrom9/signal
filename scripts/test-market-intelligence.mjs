@@ -151,3 +151,28 @@ test('event time diagnosis distinguishes malformed and started records and keeps
  const q=normalizeSharp([{...row,event_start_time:null,event:{start_time:future}},{...row,event_start_time:'bad'},{...row,event_start_time:new Date(now-1).toISOString()}],now,true,reasons);
  assert.equal(q.length,1);assert.equal(q[0].start,future);assert.deepEqual(reasons,{missing_or_invalid_event_time:1,started_event:1});
 });
+
+
+test('missing provider event time recovers using exact existing event identity and preserves fresh odds',async()=>{
+ const {marketSnapshot,advanceMarketHistory,visibleEventQuotes}=await import('../lib/market-intelligence.js');
+ const old=marketSnapshot({rows:[row],pages:1,now});
+ const next=marketSnapshot({rows:[{...row,event_start_time:null,line:-4,odds_american:-115}],pages:1,previous:old,now:now+900000});
+ assert.equal(next.diagnostics.recoveredEventTimes,1);
+ assert.equal(next.diagnostics.freshQuotes,1);
+ assert.equal(next.eventQuotes[0].line,-4);
+ assert.equal(next.eventQuotes[0].start,row.event_start_time.replace('Z','.000Z'));
+ assert.equal(visibleEventQuotes(next,now+900000)[0].stale,false);
+ assert.equal(advanceMarketHistory(next,old,[],[],now+900000).records[0].points.length,2);
+ const unknown=marketSnapshot({rows:[{...row,event_id:'different',event_start_time:null}],pages:1,previous:old,now:now+900000});
+ assert.equal(unknown.diagnostics.freshQuotes,0);
+ assert.equal(unknown.diagnostics.rejectionReasons.missing_or_invalid_event_time,1);
+ assert.ok(unknown.unresolvedEventTimeSample.keys.includes('event_start_time'));
+ const started=marketSnapshot({rows:[{...row,event_start_time:new Date(now-1).toISOString()}],pages:1,previous:old,now:now+900000});
+ assert.equal(started.diagnostics.rejectionReasons.started_event,1);
+});
+test('missing event time recovers from verified sibling row but never from another matchup',()=>{
+ const missing={...row,event_start_time:null,sportsbook:'fanduel'};
+ const r=normalizeSharp([missing,row,{...missing,away:'Detroit Lions',away_team:'Detroit Lions'}],now);
+ assert.equal(r.length,2);
+ assert.equal(r[0].bookmaker,'fanduel');
+});

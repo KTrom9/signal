@@ -33,6 +33,8 @@ export default async function handler(req,res){
   }));
   const latest=previous.find(s=>s?.status==='available'&&s.provider==='SharpAPI')||await readLatestSnapshot(async path=>{const r=await get(path,{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;},now,marketSlotPath);
   const snapshot=marketSnapshot({rows,pages,partial,picks,picksAvailable,previous:latest,now:Date.now()});
+  const unresolvedEventTimeSample=snapshot.unresolvedEventTimeSample;delete snapshot.unresolvedEventTimeSample;
+  if(unresolvedEventTimeSample)console.warn('Signal SharpAPI unresolved event time sample',JSON.stringify(unresolvedEventTimeSample));
   snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
   const at=Date.parse(snapshot.fetchedAt);
   let seed=previous.filter(Boolean);
@@ -69,3 +71,4 @@ export async function cleanupMarketSnapshots(now=Date.now(),keepPath=null){
  console.info('Signal expired market snapshots removed',deleted);
  return deleted;
 }
+
