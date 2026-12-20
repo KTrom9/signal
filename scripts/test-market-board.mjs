@@ -246,7 +246,8 @@ test('Market owner tiles use shared slip flow without requests on render and non
  admin=false;ui.render();assert.doesNotMatch(element.innerHTML,/data-potd-slip=/);assert.match(element.innerHTML,/data-market-quote=/);
 });
 
- test('withdrawn or last-seen prices never populate either active Market tab; history remains for the available book matchup',()=>{
+ test('stale records never look current; upcoming exact selections can be rechecked',async()=>{
+ await import('../lib/sdna-ui.js');
  const clock=Date.parse(pick.startTime)-3600000,element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  const fd={...quote,bookmaker:'fanduel',line:-4.5,stale:true},history={...fd,points:[{observedAt:new Date(clock-7200000).toISOString(),line:-3,price:-110},{observedAt:new Date(clock-3600000).toISOString(),line:-4.5,price:-110}]};
  let feed=[quote,fd];
@@ -260,8 +261,9 @@ test('Market owner tiles use shared slip flow without requests on render and non
  assert.match(element.innerHTML,/Buffalo Bills versus/);
  feed=[{...quote,stale:true},fd];ui.render();
  assert.match(element.innerHTML,/Last recorded odds · not current/);
- assert.match(element.innerHTML,/data-market-quote="[^"]+" disabled/);
- assert.doesNotMatch(element.innerHTML,/data-potd-slip=/);
+ assert.match(element.innerHTML,/data-potd-slip=/);
+ assert.match(element.innerHTML,/Last seen/);
+ assert.match(element.innerHTML,/data-potd-slip-status/);
  element.click({target:{closest:()=>({dataset:{marketSort:'signals'}})}});
  assert.match(element.innerHTML,/Last recorded odds · not current/);
  feed=[{...fd,stale:false}];ui.render();
