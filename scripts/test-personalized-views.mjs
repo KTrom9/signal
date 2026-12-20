@@ -32,7 +32,7 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
   ]},
   etDay:()=> '2026-12-18',
   $:id=>{if(!nodes.has(id))nodes.set(id,{querySelectorAll(){return []},addEventListener(){}});return nodes.get(id)},
-  e:String,pickCard:(_,pick)=>pick.selection,reportedOdds:()=>null,saveSignalButton:()=>"",
+  e:String,pickCard:(_,pick)=>pick.selection,reportedOdds:()=>null,saveSignalButton:()=>"",sportsbookRows:()=>"",currentBookQuotes:()=>[],
   verifiedSourceAgreement:()=>new Map(),
   SignalSourcePreferences:m
  });
