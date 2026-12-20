@@ -124,7 +124,7 @@ def pick_payload(p,revision,now,episode_ids):
  "direction":p.get("direction"),"player":p.get("player"),"selection_date":p.get("date"),"game_date":p.get("gameDate"),"start_time":p.get("startTime"),
  "quoted_line":p.get("line"),"quoted_odds":price,"reported_units":stake,"bookmaker":p.get("quotedBookmaker"),"episode_timestamp":p.get("timestamp"),
  "source_url":p.get("sourceUrl"),"schedule_url":p.get("scheduleUrl"),"reasoning":p.get("reason"),"supporting_quotation":p.get("supportingQuotation"),
- "evidence_status":p.get("evidenceStatus"),"verification_status":"explicit_transcript_schedule_match" if p.get("evidenceStatus")=="Explicit transcript declaration; independent schedule match" else "legacy_or_provisional",
+ "evidence_status":p.get("evidenceStatus"),"verification_status":"explicit_transcript_schedule_match" if p.get("evidenceStatus")=="Explicit transcript declaration; independent schedule match" else "reported_unverified" if p.get("id","").startswith("REP-") else "legacy_or_provisional",
  "publication_status":"published","source_revision":revision,"source_as_of":now,"provenance":p.get("provenance"),
  "transcript_id":p.get("transcriptId"),"transcript_version":p.get("transcriptVersion"),
  "first_published_at":p.get("firstPublishedAt") or now}
@@ -236,5 +236,6 @@ def persist(root):
 if __name__=="__main__":
  action,root=sys.argv[1:]
  {"hydrate":hydrate,"persist":persist}[action](root)
+
 
 

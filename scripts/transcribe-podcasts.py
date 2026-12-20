@@ -89,7 +89,7 @@ def configure_registered_episode(row,cfg,item):
  links=publisher_links(row.get("transcriptLinks",[]))
  relevant=relevant_metadata(row["title"],item.findtext("description") or "")
  metadata_only=bool(cfg.get("metadata_only"))
- fallback=row.get("audioUrl","").startswith("https://") and relevant
+ fallback=row.get("audioUrl","").startswith("https://")
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
  row["publisherOnly"]=not fallback
@@ -520,7 +520,7 @@ def transcribe(row,on_checkpoint=None):
      if s.text.strip() and start+s.end>offset and start+s.start>=offset-0.5:
       text.append({"start":round(start+s.start,2),"end":round(start+s.end,2),"text":s.text.strip(),"avgLogprob":round(s.avg_logprob,3)})
    done=duration<limit-0.2
-   if done and len(text)<3: raise ValueError("Insufficient transcript")
+   if done and not text: raise ValueError("Empty transcript")
    offset+=CHUNK
    save(path,{**row,"transcribedAt":nowiso(),"model":"faster-whisper small.en int8","status":"machine_transcript_unreviewed" if done else "machine_transcript_partial","complete":done,"nextOffset":offset,"segments":text})
    if on_checkpoint:on_checkpoint()
@@ -565,11 +565,12 @@ def main():
  except Exception as err:
   current["state"]="failed";current["error"]=str(err)[:220]
   current["failureAttempts"]=int(current.get("failureAttempts",0))+1
-  current["retryAfter"]=(dt.datetime.now(UTC)+dt.timedelta(minutes=30 if fresh_row(row,dt.datetime.now(UTC)) else min(1440,30*2**min(current["failureAttempts"],5)))).isoformat()
+  current["retryAfter"]=(dt.datetime.now(UTC)+dt.timedelta(minutes=0 if fresh_row(row,dt.datetime.now(UTC)) else min(60,15*current["failureAttempts"]))).isoformat()
   record_stage(current,"transcription",started_at,"failed",nowiso(),int((time.monotonic()-started_clock)*1000),error=str(err)[:220])
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
 
 
 

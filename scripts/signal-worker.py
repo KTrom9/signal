@@ -69,7 +69,7 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
   # Show notes are not a complete episode. Zero declarations from a recap
   # must fall through to the original audio, not be recorded as a no-pick result.
   linked=any(x.get("episodeGuid")==ep.get("guid") for x in picks)
-  if raw.get("model")=="publisher recap" and not linked:
+  if raw.get("model")=="publisher recap" and ep.get("audioUrl","").startswith("https://"):
    ep["state"]="review_pending"
    item["state"]="full_review_required"
    item["retryReason"]="recap_missing_selections"
@@ -97,6 +97,11 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
 def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
   if ep.get("processingComplete"):continue
+  if ep.get("captureAllRevision")!=1:
+   if ep.get("audioUrl","").startswith("https://"):
+    ep.update(eligible=True,publisherOnly=False,state="queued")
+    for k in ("retryAfter","publisherRetryAfter","publisherBlocked","retrievalBlocker","error"):ep.pop(k,None)
+   ep["captureAllRevision"]=1
   if ep.get("largeAudioRecoveryRevision")!=3:
    errors=" ".join(str(ep.get(k,"")) for k in ("retrievalBlocker","error","publisherError"))
    if "exceeds bounded size" in errors or "110" in errors or (ep.get("source")=="Sports Gambling Podcast" and "12-18-26" in ep.get("title","")):
@@ -247,4 +252,5 @@ def process(lane):
 if __name__=="__main__":
  if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive"):raise SystemExit("Specify fresh or archive")
  process(sys.argv[1])
+
 
