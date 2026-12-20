@@ -63,18 +63,27 @@ class WorkerTests(unittest.TestCase):
   self.assertTrue(url.endswith("/sports-gambling-podcast-live-on-vsin-12-18-26/"))
   calls=q.declarations({**row,"model":"publisher recap","complete":True,"segments":segments})
   self.assertEqual([(c["recapSpeaker"],c["line"]) for c in calls],[("Sean Green",3),("Ryan Kramer",-3)])
- def test_recap_cleanup_does_not_complete_episode(self):
+ def test_recap_cleanup_completes_after_receipt(self):
   now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
   ep={"id":"a","guid":"g","recapAttempted":True}
   with tempfile.TemporaryDirectory() as d:
    root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap"}))
    worker.checkpoint_after_receipt({"episodes":{"a":ep}},{"g":{"evaluationComplete":True,"autoVerifiedIds":["p"]}},root,[{"id":"p","episodeGuid":"g"}],now)
-   self.assertFalse(ep.get("processingComplete"));self.assertFalse((root/"a.json").exists())
+   self.assertTrue(ep.get("processingComplete"));self.assertFalse((root/"a.json").exists())
+ def test_recap_retained_while_context_is_unresolved(self):
+  now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
+  ep={"id":"a","guid":"g","recapAttempted":True}
+  queue={"g":{"evaluationComplete":True,"unresolvedCandidates":[{"reason":"no_unique_context_supported_event"}],"retryAfter":now.isoformat()}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap"}))
+   worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
+   self.assertFalse(ep.get("processingComplete"));self.assertTrue((root/"a.json").exists())
  def test_recovery_revision_requeues_compacted_blocker(self):
-  ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","retryAfter":"later","publisherRetryAfter":"later","targetedRecoveryRevision":1}
+  ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","retryAfter":"later","publisherRetryAfter":"later","recapAttempted":True,"targetedRecoveryRevision":2}
   queue={"g":{"retryAfter":"later","retryReason":"unresolved_evidence","recoveryStatus":"temporarily_blocked"}}
   worker.requeue_targeted({"episodes":{"a":ep}},queue)
-  self.assertEqual(ep["targetedRecoveryRevision"],2)
+  self.assertEqual(ep["targetedRecoveryRevision"],3)
+  self.assertNotIn("recapAttempted",ep)
   self.assertNotIn("retryAfter",ep);self.assertNotIn("publisherRetryAfter",ep)
   self.assertNotIn("retryAfter",queue["g"]);self.assertNotIn("recoveryStatus",queue["g"])
  def test_stream_compressed_chunk(self):

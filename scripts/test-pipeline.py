@@ -516,6 +516,25 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(self.q.deferred_publication(ep))
   for phrase in ("Vegas and San Jose over six and a half if the goalie starts for our pick of the day.","Vegas and San Jose over six and a half might be for our pick of the day."):
    self.assertEqual(self.q.declarations(dict(ep,segments=[{"start":1,"text":phrase}])),[])
+ def test_recap_uses_nearby_matchup_for_abbreviated_host_pick(self):
+  import tempfile,json
+  now=self.q.iso("2026-12-19T18:00:00Z")
+  class Clock(self.q.dt.datetime):
+   @classmethod
+   def now(cls,tz=None):return now
+  ep={"source":"Sports Gambling Podcast","date":"2026-12-19","guid":"g","publishedAt":"2026-12-19T17:00:00Z","title":"Sports Gambling Podcast LIVE","sourceUrl":"https://example.invalid/episode","model":"publisher recap","transcribedAt":"v","registeredSource":True,"sourcePlatform":"Podcast","registeredHosts":["Sean Green","Ryan Kramer"],"complete":True,"segments":[{"start":0,"text":"Sean Green backs the Browns +3 against the Giants."},{"start":9,"text":"Ryan Kramer lays the 3 with New York."}]}
+  event={"id":"nfl-game","competitions":[{"date":"2026-12-21T18:00:00Z","status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Cleveland Browns","name":"Browns","location":"Cleveland"}},{"team":{"displayName":"New York Giants","name":"Giants","location":"New York"}}]}]}
+  def schedule(sport,day):return ([event],"https://example.invalid/scoreboard") if sport=="NFL" else ([], "https://example.invalid/scoreboard")
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);transcripts=root/"transcripts";transcripts.mkdir()
+   (transcripts/"episode.json").write_text(json.dumps(ep))
+   data={"history":[],"pendingPicks":[],"episodes":[]}
+   (root/"data.json").write_text(json.dumps(data));(root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   with patch.object(self.q.dt,"datetime",Clock),patch.object(self.q,"schedule",schedule):
+    self.q.main(root,transcripts,root/"queue.json")
+   published=json.loads((root/"data.json").read_text())["pendingPicks"]
+   self.assertEqual({x["handicapper"] for x in published},{"Sean Green","Ryan Kramer"})
+   self.assertEqual({x["team"] for x in published},{"Cleveland Browns","New York Giants"})
  def test_recovery_terminal_and_bounded_retry(self):
   now=self.q.iso("2026-12-16T18:00:00Z")
   item={"date":"2026-12-16","state":"full_review_complete","explicitCandidates":0,"linkedSelectionCount":0,"candidateVersion":self.q.RECOVERY_VERSION,"transcriptVersion":"v","evaluationComplete":True}

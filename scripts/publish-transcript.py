@@ -433,7 +433,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=15
+RECOVERY_VERSION=16
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -1182,7 +1182,7 @@ def main(root,transcript_root,queue_path):
    if c.get("announcedListEvidence"):
     opts.update(sameDay=True,requirePair=False,allowFuzzy=False)
    if c.get("recapSpeaker"):
-    opts.update(allowFuzzy=False,localContext=c["context"],pairContext=c["context"],matchupWindows=[c["context"]])
+    opts.update(requirePair=True,allowFuzzy=False,localContext=local,pairContext=pair_context,matchupWindows=[*windows,c["context"]])
    if c.get("registeredWagerEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
    if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence"):
