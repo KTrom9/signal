@@ -13,3 +13,12 @@ test('account is scoped to the Signal project and uses a publishable key',()=>{a
 function response(){return {headers:{},code:null,payload:null,setHeader(k,v){this.headers[k]=v},status(n){this.code=n;return this},json(p){this.payload=p;return this},end(){return this}}}
 test('anonymous writes and cross-origin writes rejected',async()=>{for(const action of ['saved','preferences']){let res=response();await handler({method:'POST',query:{action},headers:{origin:'https://signal.pourcue.com'},body:{}},res);assert.equal(res.code,401);res=response();await handler({method:'POST',query:{action},headers:{origin:'https://example.com'},body:{}},res);assert.equal(res.code,403)}});
 test('saved signal writes use verified session owner, not submitted owner',async()=>{const orig=globalThis.fetch,uid='11111111-1111-4111-8111-111111111111',calls=[];globalThis.fetch=async(url,opts)=>{calls.push({url:String(url),opts});if(String(url).includes('/auth/v1/user'))return new Response(JSON.stringify({id:uid}),{status:200});if(String(url).includes('/signal_published_picks?'))return new Response(JSON.stringify([{id:'pick-1'}]),{status:200});return new Response(null,{status:201})};try{const res=response();await handler({method:'POST',query:{action:'saved'},headers:{origin:'https://signal.pourcue.com',cookie:'__Secure-signal-access=fake'},body:{id:'pick-1',saved:true,user_id:'other'}},res);assert.equal(res.code,200);assert.deepEqual(JSON.parse(calls.at(-1).opts.body),{user_id:uid,selection_id:'pick-1'});assert.equal(calls.at(-1).opts.headers.Authorization,'Bearer fake')}finally{globalThis.fetch=orig}});
+
+test('market history rejects anonymous and non-admin requests before reading history',async()=>{
+ const original=globalThis.fetch;
+ try{
+  let res=response();await handler({method:'GET',query:{action:'market-history'},headers:{}},res);assert.equal(res.code,403);
+  globalThis.fetch=async()=>new Response(JSON.stringify({id:'11111111-1111-4111-8111-111111111111',user_metadata:{signal_role:'admin'}}),{status:200});
+  res=response();await handler({method:'GET',query:{action:'market-history'},headers:{cookie:'__Secure-signal-access=fake'}},res);assert.equal(res.code,403);assert.match(res.headers['Cache-Control'],/private, no-store/);
+ }finally{globalThis.fetch=original}
+});

@@ -68,3 +68,15 @@ test('last successful snapshot survives failed storage read and reservation',asy
  assert.equal(snapshotAvailability({...snapshot,fetchedAt:new Date(now).toISOString()},now),'fresh');
  assert.equal(visibleQuotes(snapshot,now).length,0);
 });
+test('internal chart uses actual observations for all current games, never inventing carried timestamps',async()=>{
+ const {marketSnapshot,internalEventObservations}=await import('../lib/market-intelligence.js');
+ const first=marketSnapshot({rows:[row],pages:1,now});
+ const later=marketSnapshot({rows:[{...row,line:-3.5,timestamp:new Date(now+1800000).toISOString()},{...row,sportsbook:'fanduel',line:-3}],pages:1,now:now+1800000,previous:first});
+ const carried=marketSnapshot({rows:[],pages:0,now:now+3600000,previous:later});
+ const result=internalEventObservations(carried,[first,later],now+3600000);
+ assert.equal(result.length,2);
+ const dk=result.find(q=>q.bookmaker==='draftkings');
+ assert.deepEqual(dk.points.map(p=>p.line),[-3,-3.5]);
+ assert.equal(dk.points.at(-1).observedAt,later.fetchedAt);
+ assert.equal(internalEventObservations(carried,[first,later],Date.parse(row.event_start_time)).length,0);
+});

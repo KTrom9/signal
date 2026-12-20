@@ -80,6 +80,7 @@ test('matchups graph only real linked spread, total, and moneyline observations'
  const quotes=[
   {...quote,start,eventId:'e1',market:'spreads',team:'Buffalo Bills',line:-3,price:-110},
   {...quote,start,eventId:'e1',market:'totals',team:'over',line:45.5,price:-110},
+  {...quote,start,eventId:'e1',market:'spreads',team:'Buffalo Bills',line:-2.5,price:-110,bookmaker:'fanduel'},
   {...quote,start,eventId:'e1',market:'h2h',team:'Buffalo Bills',line:null,price:-115}
  ];
  const points=(line,firstPrice,secondPrice)=>[
@@ -89,25 +90,27 @@ test('matchups graph only real linked spread, total, and moneyline observations'
  const observations=[
   {eventId:'e1',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:points(-2.5,-110,-105)},
   {eventId:'e1',bookmaker:'draftkings',market:'totals',team:'over',start,points:points(44.5,-110,-115)},
+  {eventId:'e1',bookmaker:'fanduel',market:'spreads',team:'Buffalo Bills',start,points:points(-3,-110,-115)},
   {eventId:'e1',bookmaker:'draftkings',market:'h2h',team:'Buffalo Bills',start,points:points(null,-110,-120)},
   {eventId:'other',bookmaker:'draftkings',market:'spreads',team:'Buffalo Bills',start,points:points(-4,-110,-115)}
  ];
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>quotes,getObservations:()=>observations,getSplits:()=>[],today:()=>day}).render();
- assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,3);
+ assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,1);
  const key=board.groupPicks({pendingPicks:[gamePick]})[0].key;
- element.click({target:{closest:()=>({dataset:{marketGame:key}})}});
- assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,3);
  assert.match(element.innerHTML,/Spread · Buffalo Bills/);
- assert.match(element.innerHTML,/Total · Over/);
- assert.match(element.innerHTML,/Moneyline · DK/);
+ assert.match(element.innerHTML,/market-trend-line" data-book="draftkings"/);
+ assert.match(element.innerHTML,/market-trend-line" data-book="fanduel"/);
  assert.match(element.innerHTML,/gaps unestimated/);
- const spreadSvg=element.innerHTML.match(/<svg viewBox="0 0 360 142"[\s\S]*?<\/svg>/)[0];
- assert.match(spreadSvg,/viewBox="0 0 360 142"/);
- assert.match(spreadSvg,/y1="24" x2="342" y2="24"/);
- assert.match(spreadSvg,/<text x="36" y="27" text-anchor="end">-1\.9<\/text>/);
- assert.match(spreadSvg,/<text x="36" y="107" text-anchor="end">-2\.6<\/text>/);
- assert.match(spreadSvg,/<path d="M42\.0 94\.8 H318\.0 V33\.2"/);
+ assert.ok(element.innerHTML.indexOf('market-movement-series')<element.innerHTML.indexOf('market-price-board'));
+ for(const [market,label] of [['totals','Total · Over'],['h2h','Moneyline · Buffalo Bills · Implied probability']]){
+  element.click({target:{closest:()=>({dataset:{marketTrendKey:key,marketTrendMarket:market}})}});
+  assert.match(element.innerHTML,new RegExp(label));
+  assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,1);
+ }
+ element.click({target:{closest:()=>({dataset:{marketTrendKey:key,marketTrendRange:'1'}})}});
+ assert.match(element.innerHTML,/data-market-trend-range="1"[^>]+aria-pressed="true"/);
+
 });
 test('movement does not draw from a single timestamp or an unlinked event',()=>{
  const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start)),gamePick={...pick,startTime:start};
@@ -133,8 +136,15 @@ test('separate event IDs never share a movement series',()=>{
  board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[eventQuote('e1'),eventQuote('e2')],getObservations:()=>observations,getSplits:()=>[],today:()=>day}).render();
  element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
  const charts=element.innerHTML.match(/class="market-movement-series"/g)||[];
- assert.equal(charts.length,2);
+ assert.equal(charts.length,1);
  const chartSvgs=element.innerHTML.match(/<svg viewBox="0 0 360 142"[\s\S]*?<\/svg>/g)||[];
- assert.equal(chartSvgs.length,2);
+ assert.equal(chartSvgs.length,1);
  assert.ok(chartSvgs.every(svg=>/<path d="M[^"]+ H/.test(svg)));
+});
+
+test('non-administrators do not receive chart markup',()=>{
+ const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],canViewHistory:()=>false,today:()=>'2026-12-19'}).render();
+ assert.doesNotMatch(element.innerHTML,/market-movement-series|Recorded movement|Movement history unavailable/);
+ assert.match(element.innerHTML,/market-price-board/);
 });

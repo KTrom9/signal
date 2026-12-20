@@ -73,3 +73,15 @@
   color: #98a2b1;
   font-size: .68rem;
 }
+
+.market-movement { margin: 0; border: 0; border-radius: 0; padding: .85rem; background: #12171c; }
+.market-trend-controls { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 .5rem; }
+.market-trend-controls button { flex: 1; padding: .35rem .2rem; border-radius: 6px; border: 1px solid #38414c; background: transparent; color: #aeb7c4; font: inherit; font-size: .72rem; cursor: pointer; }
+.market-trend-controls button[aria-pressed="true"] { color: #f5d275; border-color: #d4af37; background: #24231c; }
+.market-trend-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .5rem; font-size: .75rem; }
+.market-trend-book[data-book="draftkings"], .market-trend-line[data-book="draftkings"] { color: #49e878; }
+.market-trend-book[data-book="fanduel"], .market-trend-line[data-book="fanduel"] { color: #4a9eff; }
+.market-movement .market-trend-line path { stroke: currentColor; filter: drop-shadow(0 0 3px currentColor); }
+.market-movement .market-trend-line circle { fill: currentColor; stroke: #12171c; }
+.market-movement .market-trend-line circle:last-child { filter: drop-shadow(0 0 4px currentColor); }
+.market-movement-empty { text-align: center; padding: 1rem .25rem; color: #98a2b1; font-size: .78rem; }
