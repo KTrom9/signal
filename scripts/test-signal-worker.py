@@ -102,6 +102,20 @@ class WorkerTests(unittest.TestCase):
   self.assertTrue(url.endswith("/sports-gambling-podcast-live-on-vsin-12-18-26/"))
   calls=q.declarations({**row,"model":"publisher recap","complete":True,"segments":segments})
   self.assertEqual([(c["recapSpeaker"],c["line"]) for c in calls],[("Sean Green",3),("Ryan Kramer",-3)])
+ def test_zero_pick_recap_falls_back_to_audio(self):
+  now=dt.datetime(2026,12,20,tzinfo=dt.timezone.utc)
+  ep={"id":"a","guid":"g","recapAttempted":True,"publisherOnly":True,"audioUrl":"https://example.invalid/a"}
+  queue={"g":{"evaluationComplete":True,"explicitCandidates":0}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap","segments":[{"text":"Picks discussed"}]}))
+   saved=worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
+   self.assertFalse(ep.get("processingComplete"));self.assertTrue(ep["recapAudioRequired"])
+   self.assertFalse(ep["publisherOnly"]);self.assertEqual(ep["state"],"queued")
+   self.assertEqual(queue["g"]["state"],"full_review_required");self.assertEqual(saved["transcripts"],{})
+   (root/"a.json").write_text(json.dumps({"complete":True,"model":"faster-whisper small.en int8"}))
+   queue["g"]={"evaluationComplete":True,"explicitCandidates":0}
+   worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
+   self.assertTrue(ep["processingComplete"]);self.assertNotIn("recapAudioRequired",ep)
  def test_recap_cleanup_completes_after_receipt(self):
   now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
   ep={"id":"a","guid":"g","recapAttempted":True}

@@ -66,7 +66,25 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
   raw=json.loads(path.read_text(encoding="utf-8"))
   item=queue.get(ep.get("guid"),{})
   if not raw.get("complete") or not item.get("evaluationComplete"):continue
+  # Show notes are not a complete episode. Zero declarations from a recap
+  # must fall through to the original audio, not be recorded as a no-pick result.
+  linked=any(x.get("episodeGuid")==ep.get("guid") for x in picks)
+  if raw.get("model")=="publisher recap" and not linked:
+   ep["state"]="review_pending"
+   item["state"]="full_review_required"
+   item["retryReason"]="recap_missing_selections"
+   if ep.get("audioUrl","").startswith("https://"):
+    ep.update(eligible=True,publisherOnly=False,recapAttempted=True,recapAudioRequired=True,state="queued")
+    for key in ("processingComplete","completedAt","retryAfter","publisherRetryAfter"):ep.pop(key,None)
+    # Publication was already persisted. Do not pass show-note segments to
+    # the audio transcriber as a partial audio checkpoint.
+    path.unlink()
+   queue[ep["guid"]]=compact_review(item)
+   continue
   terminal=finish_episode(ep,item,picks,now)
+  if terminal:
+   ep["completionEvidence"]=raw.get("model","unknown")
+   ep.pop("recapAudioRequired",None)
   if not terminal:
    ep["state"]="review_pending"
    # A retry obtains the original evidence again. No long-term text archive.
@@ -175,8 +193,6 @@ def process(lane):
     state=p.load(p.STATE,state)
     if eligible:p.batch_recaps(state,now,max_items=4 if lane=="fresh" else 8)
     checkpoint()
-    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and (ep.get("recapAttempted") or (root/(ep["id"]+".json")).exists()) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
-    row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
     # Publish text first so audio cannot delay it.
     snapshot=pathlib.Path("snapshot");snapshot.mkdir()
     for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
@@ -191,11 +207,9 @@ def process(lane):
     receipt=checkpoint_after_receipt(state,queue,root,data_picks,now)
     p.save(p.STATE,state);p.save(qpath,queue)
     checkpoint()
-    if lane=="archive" and time.monotonic()-started<100:
-     scoring=module("scoring","score-candidates.py")
-     db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
-     checkpoint()
-    audio=[ep for ep in audio if not p.complete(ep) and ep.get("id") not in {r["id"] for r in state["episodes"].values() if (r.get("processingStages",{}).get("publisher_transcript",{}).get("status")=="completed" and r.get("state")=="review_pending")}]
+    # Rebuild after publication: a reviewed recap can now be due for audio
+    # in the same invocation; don't reuse the pre-publication candidate list.
+    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and (ep.get("recapAttempted") or (root/(ep["id"]+".json")).exists()) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat()) and not (ep.get("processingStages",{}).get("publisher_transcript",{}).get("status")=="completed" and ep.get("state")=="review_pending")]
     row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
     if row and time.monotonic()-started<100:
      # Download dependencies only on audio work. The worker uses a private temporary path.
@@ -215,6 +229,10 @@ def process(lane):
      data=publish();state=p.load(p.STATE,state);queue=p.load(qpath,queue)
      receipt=checkpoint_after_receipt(state,queue,root,db.rows("signal_published_picks","id,episodeGuid","id.asc"),now)
      p.save(p.STATE,state);p.save(qpath,queue)
+     checkpoint()
+    if lane=="archive" and time.monotonic()-started<100:
+     scoring=module("scoring","score-candidates.py")
+     db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
      checkpoint()
     if lane=="fresh":
      health=module("health","podcast-health.py");health.p.FEEDS=p.FEEDS;health.p.REGISTERED=p.REGISTERED
