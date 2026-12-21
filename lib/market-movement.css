@@ -81,6 +81,11 @@
 .market-trend-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .5rem; font-size: .75rem; }
 .market-trend-book[data-book="draftkings"], .market-trend-line[data-book="draftkings"] { color: #49e878; }
 .market-trend-book[data-book="fanduel"], .market-trend-line[data-book="fanduel"] { color: #4a9eff; }
+/* Explicit sportsbook strokes outrank the global gold SVG theme. */
+#market .market-movement svg .market-trend-line[data-book="draftkings"] path { stroke: #49e878; filter: drop-shadow(0 0 3px #49e878); }
+#market .market-movement svg .market-trend-line[data-book="fanduel"] path { stroke: #4a9eff; filter: drop-shadow(0 0 3px #4a9eff); }
+#market .market-movement svg .market-trend-line[data-book="draftkings"] circle { fill: #49e878; filter: drop-shadow(0 0 3px #49e878); }
+#market .market-movement svg .market-trend-line[data-book="fanduel"] circle { fill: #4a9eff; filter: drop-shadow(0 0 3px #4a9eff); }
 .market-movement .market-trend-line path { stroke: currentColor; filter: drop-shadow(0 0 3px currentColor); }
 .market-movement .market-trend-line circle { fill: currentColor; stroke: #12171c; }
 .market-movement .market-trend-line circle:last-child { filter: drop-shadow(0 0 4px currentColor); }
@@ -228,7 +233,10 @@
 .signal-book-mark:has(.signal-identity-image.loaded) .signal-identity-fallback{visibility:hidden;}
 #market .market-intel-unavailable{margin:0;padding:10px;color:#a6a7a9;font-size:11px;}
 #market .market-other-books{margin:0;padding:3px 9px 6px;border-top:1px solid #2e3033;}
-#market .market-other-books summary{font-size:11px;color:#d9bd79;cursor:pointer;padding:5px 0;}
+#market .market-other-books summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font-size:11px;color:#d9bd79;cursor:pointer;padding:5px 0;}
+#market .market-other-books summary::-webkit-details-marker{display:none;}
+#market .market-other-books summary::after{flex:none;margin-left:auto;}
 #market .market-other-books .market-price-board{padding:5px 0;}
 #market .market-alternate-empty{min-height:48px;}
 #market .market-price-board .market-quote-tile:not([data-book]){--book-accent:#aaa;}
+
