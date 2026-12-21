@@ -103,13 +103,11 @@ test('matchups graph only real linked spread, total, and moneyline observations'
  assert.match(element.innerHTML,/Spread · Buffalo Bills/);
  assert.match(element.innerHTML,/market-trend-line" data-book="draftkings"/);
  assert.match(element.innerHTML,/market-trend-line" data-book="fanduel"/);
- assert.match(element.innerHTML,/gaps unestimated/);
+ assert.match(element.innerHTML,/Odds movement uses a separate scale/);
  assert.ok(element.innerHTML.indexOf('market-movement-series')<element.innerHTML.indexOf('market-price-board'));
- for(const [market,label] of [['totals','Total · Over'],['h2h','Moneyline · Buffalo Bills · Implied probability']]){
-  element.click({target:{closest:()=>({dataset:{marketTrendKey:key,marketTrendMarket:market}})}});
-  assert.match(element.innerHTML,new RegExp(label));
-  assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,1);
- }
+ assert.match(element.innerHTML,/Total · Over/);
+ assert.match(element.innerHTML,/Moneyline · Buffalo Bills · Implied probability/);
+ assert.doesNotMatch(element.innerHTML,/data-market-trend-market=/);
  element.click({target:{closest:()=>({dataset:{marketTrendKey:key,marketTrendRange:'1'}})}});
  assert.match(element.innerHTML,/data-market-trend-range="1"[^>]+aria-pressed="true"/);
 
@@ -137,17 +135,17 @@ test('separate event IDs never share a movement series',()=>{
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[eventQuote('e1'),eventQuote('e2')],getObservations:()=>observations,getSplits:()=>[],today:()=>day}).render();
  element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
- const charts=element.innerHTML.match(/class="market-movement-series"/g)||[];
+ const charts=element.innerHTML.match(/class="market-compact-panel market-movement-series"/g)||[];
  assert.equal(charts.length,1);
- const chartSvgs=element.innerHTML.match(/<svg viewBox="0 0 360 142"[\s\S]*?<\/svg>/g)||[];
+ const chartSvgs=(element.innerHTML.match(/<svg viewBox="0 0 360 77"[\s\S]*?<\/svg>/g)||[]).filter(s=>s.includes("market-trend-line"));
  assert.equal(chartSvgs.length,1);
- assert.ok(chartSvgs.every(svg=>/<path d="M[^"]+ H/.test(svg)));
+ assert.ok(chartSvgs.every(svg=>/<path d="M[^"]+ L/.test(svg)));
 });
 
-test('non-administrators do not receive chart markup',()=>{
+test('non-administrators see split panels but no private historical observations',()=>{
  const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
  board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],canViewHistory:()=>false,today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
- assert.doesNotMatch(element.innerHTML,/market-movement-series|Recorded movement|Movement history unavailable/);
+ assert.doesNotMatch(element.innerHTML,/market-movement-series|market-trend-line/);assert.equal((element.innerHTML.match(/class="market-compact-panel"/g)||[]).length,3);
  assert.match(element.innerHTML,/market-price-board/);
 });
 
@@ -300,4 +298,16 @@ test('verified scheduled podcast picks without a named person get one Market car
  assert.match(element.innerHTML,/Buffalo Bills versus/);
  assert.doesNotMatch(element.innerHTML,/1 verified handicapper/);
  assert.equal((element.innerHTML.match(/class="market-game"/g)||[]).length,1);
+});
+
+test('the compact spread chart overlays actual bet and money percentages with actual DK and FD history',()=>{
+ const now=Date.parse('2026-12-19T17:00:00Z'),game={sport:'NFL',home:'Buffalo Bills',away:'Chicago Bears',start:pick.startTime},fd={...quote,bookmaker:'fanduel',line:-2.5};
+ const split=[{...game,markets:{spread:[{side:'home',bets:59.6,money:39.7},{side:'away',bets:40.4,money:60.3}]}}];
+ const observations=[quote,fd].map(q=>({...q,points:[{observedAt:new Date(now-120000).toISOString(),line:q.line-0.5,price:-110},{observedAt:new Date(now-60000).toISOString(),line:q.line,price:-110}]}));
+ const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[game],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote,fd],getObservations:()=>observations,getSplits:()=>[],getGameSplits:()=>split,today:()=> '2026-12-19',getNow:()=>now}).render();
+ const svg=(element.innerHTML.match(/<svg viewBox="0 0 360 77"[\s\S]*?<\/svg>/g)||[]).find(s=>s.includes('59.6%'));
+ assert.ok(svg);assert.match(svg,/39.7%/);assert.match(svg,/40.4%/);assert.match(svg,/60.3%/);assert.match(svg,/market-trend-line" data-book="draftkings"/);assert.match(svg,/market-trend-line" data-book="fanduel"/);
+ assert.equal((element.innerHTML.match(/class="market-compact-panel(?: market-movement-series)?"/g)||[]).length,3);
+ assert.ok(element.innerHTML.indexOf('market-compact-panel')<element.innerHTML.indexOf('market-price-board'));
 });

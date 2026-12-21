@@ -169,3 +169,24 @@
 #market .market-split-labels {display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#d7dbe2;line-height:1.2;}
 #market .market-split-labels b {color:#fff;}
 #market .market-compact small {font-size:9px;color:#9fa8b5;}
+
+/* Three stacked market charts, matching the approved compact card. */
+#market .market-movement.market-compact{padding:10px 12px;background:#1b1b1b;}
+#market .market-compact .market-compact-panel{padding:9px 0 7px;border:0;margin:0;background:transparent;}
+#market .market-compact .market-intel-title{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#f7f7f7;margin-bottom:5px;}
+#market .market-compact .market-intel-title span{color:#d9bd82;font-weight:600;font-variant-numeric:tabular-nums;}
+#market .market-compact .market-intel-legend{display:flex;gap:10px;justify-content:flex-end;align-items:center;font-size:10px;color:#bbb;}
+#market .market-compact svg{display:block;max-height:none;width:100%;height:auto;margin:0;overflow:visible;}
+#market .market-compact svg .market-split-bg{opacity:.84;}
+#market .market-compact svg .market-trend-line path{stroke-width:1.6;filter:drop-shadow(0 0 3px currentColor);}
+#market .market-compact svg .market-intel-percent text{fill:white;font-weight:700;font-size:11px;paint-order:stroke;stroke:#1118;stroke-width:1px;}
+#market .market-compact svg .market-intel-bet-label{fill:#b9b9b9;font-size:9px;}
+#market .market-intel-sides{display:flex;justify-content:space-between;padding-left:15%;font-size:10px;color:#b9b9b9;gap:8px;}
+#market .market-compact .market-trend-legend{display:flex;gap:12px;font-size:9px;margin:3px 0 0 15%;}
+#market .market-compact-panel>small{display:block;margin:3px 0 0 15%;font-size:9px;}
+#market .market-compact .market-trend-controls{margin:4px 0;}
+/* Keep the header compact and avoid the centered label covering long team names. */
+#market .market-matchup{min-height:66px;padding-top:19px;padding-bottom:5px;}
+#market .market-match-team{min-width:0;}
+#market .market-match-team .market-match-identity b{white-space:normal;overflow-wrap:anywhere;line-height:1.12;}
+#market .market-match-team .market-match-spread{font-size:19px;}
