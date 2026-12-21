@@ -15,6 +15,14 @@ test('league logos are shared across sport filters with a readable fallback',()=
  }
  assert.equal(ui.league('unknown'),'');
 });
+test('NCAAB Texas State and Western Michigan resolve ESPN team artwork',()=>{
+ const u=globalThis.SignalUIIcons;
+ assert.equal(u.team('NCAAB','Texas State Bobcats').id,'326');
+ assert.equal(u.team('NCAAB','Texas State').id,'326');
+ assert.equal(u.team('NCAAB','Western Michigan Broncos').id,'2711');
+ assert.match(u.teamBadge('NCAAB','Texas State Bobcats'),/teamlogos\/ncaa\/500\/326\.png/);
+ assert.match(u.teamBadge('NCAAB','Western Michigan Broncos'),/teamlogos\/ncaa\/500\/2711\.png/);
+});
 test('use only channel artwork with HTTPS and retain a real thumbnail fallback',()=>{
  const channel='<rss><channel><itunes:image href="https://example.com/show.jpg?a=1&amp;b=2"/><item id="1"><itunes:image href="https://example.com/episode.jpg"/><title>Latest</title><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>';
  assert.equal(feedArtwork(channel),'https://example.com/show.jpg?a=1&b=2');assert.equal(latestItem(channel).title,'Latest');assert.equal(feedArtwork('<channel><image><url>https://example.com/fallback.png</url></image></channel>'),'https://example.com/fallback.png');
