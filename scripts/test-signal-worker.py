@@ -241,6 +241,19 @@ class WorkerTests(unittest.TestCase):
   self.assertEqual(q.context_pass(ep,[])[0]["line"],-3)
   self.assertTrue(q.explicit_side({"alias":"Lions","quotation":"Give me the Lions."}))
   self.assertFalse(q.explicit_side({"alias":"Lions","quotation":"I love the Lions defense."}))
+ def test_player_prop_requires_one_schedule_match_with_context(self):
+  q=worker.module("publisher","publish-transcript.py")
+  c=dict(player="Ramondre Stevenson",alias="Ramondre Stevenson",market="player prop",propMetric="rushing yards",line=51.5,direction="over")
+  teams=[{"team":{"name":"Patriots","displayName":"New England Patriots","id":"17"},"leaders":[{"leaders":[{"athlete":{"displayName":"Rhamondre Stevenson"},"team":{"id":"17"}}]}]},{"team":{"name":"Chiefs","displayName":"Kansas City Chiefs"}}]
+  e={"id":"1","date":"2026-12-22T01:15Z","competitions":[{"competitors":teams,"status":{"type":{"state":"pre"}}}]}
+  events=[("NFL",e,"schedule")]
+  rows=[(5,"The Chiefs play the Patriots."),(30,"Let's talk about Ramondre Stevenson."),(400,"Ramondre Stevenson over 51.5 rushing yards.")]
+  pub=q.iso("2026-12-21T10:00Z")
+  game=q.prop_match(c,events,rows,pub)
+  self.assertEqual((game["team"],game["selection"],game["gameDate"]),("New England Patriots","Rhamondre Stevenson Over 51.5 rushing yards","2026-12-21"))
+  self.assertIsNone(q.prop_match(c,events,rows[1:],pub))
+  self.assertIsNone(q.prop_match(c,events+[("NFL",dict(e,id="2"),"schedule")],rows,pub))
+  self.assertIsNone(q.prop_match(c,events,rows,pub-dt.timedelta(days=1)))
  def test_schedule_recovery_in_place(self):
   from unittest.mock import patch
   q=worker.module("publisher","publish-transcript.py")

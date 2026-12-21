@@ -1050,6 +1050,37 @@ def contextual_pair(candidate,team,other):
  # separately spoken matchup in a bounded, nearby sentence window.
  return any(alias_in_text(team,window,3) and alias_in_text(other,window,3) for window in candidate.get("matchupWindows",[]))
 
+def prop_match(c,events,rows,published):
+ # Use the same schedule payload as team picks. A recap may repeat the
+ # player's name several minutes after the original matchup discussion.
+ name=c.get("player") or ""
+ if len(name.split())<2:return None
+ target=day_hint(c,published) or published.astimezone(ET).date()
+ mentions=[stamp for stamp,line in rows if norm(name) in norm(line)]
+ context=" ".join(line for stamp,line in rows if any(abs(stamp-t)<=60 for t in mentions))
+ matches={}
+ for sport,event,url in events:
+  if c.get("explicitSport") and sport!=c["explicitSport"]:continue
+  for comp in event.get("competitions",[]):
+   teams=comp.get("competitors",[])
+   when=comp.get("date") or event.get("date")
+   if len(teams)!=2 or not when or not event.get("id"):continue
+   start=iso(when)
+   if start<=published or start.astimezone(ET).date()!=target:continue
+   if comp.get("status",event.get("status",{})).get("type",{}).get("state") not in ("pre","in","post"):continue
+   for i,side in enumerate(teams):
+    team=side.get("team",{});other=teams[1-i].get("team",{})
+    for group in side.get("leaders") or []:
+     for leader in group.get("leaders") or []:
+      athlete=(leader.get("athlete") or {}).get("displayName") or ""
+      if not athlete or not team.get("displayName") or not other.get("displayName"):continue
+      if (leader.get("team") or {}).get("id") not in (None,team.get("id")):continue
+      # Omny sometimes drops the silent h in Rhamondre.
+      if norm(athlete)!=norm(name) and (norm(name),norm(athlete))!=("ramondrestevenson","rhamondrestevenson"):continue
+      if not (alias_in_text(team,context) or alias_in_text(other,context)):continue
+      matches[sport,event["id"],team["displayName"]]=dict(eventId=str(event["id"]),sport=sport,team=team["displayName"],opponent=other["displayName"],gameDate=target.isoformat(),startTime=start.isoformat(),scheduleUrl=url,player=athlete,selection=reported_label(dict(c,alias=athlete)),evidenceStatus="Explicit transcript declaration; independent schedule match",verificationStatus="explicit_transcript_schedule_match")
+ return next(iter(matches.values())) if len(matches)==1 else None
+
 def match(candidate,events,now,published):
  matches=[]
  for sport,e,url in events:
@@ -1276,7 +1307,7 @@ def main(root,transcript_root,queue_path):
   pub=iso(ep["publishedAt"])
   events=[];failures=[];event_keys=set();coverage={}
   verification_started=time.monotonic()
-  for sport in sports if any(not c.get("rawDiscussion") for c in candidates) else []:
+  for sport in sports if any(not c.get("rawDiscussion") or c.get("market")=="player prop" for c in candidates) else []:
    days=(4 if preview else 1) if ep["source"]=="The Daily Juice" else (1 if focused_list else 8)
    # A local evening event may be indexed under the following UTC date.
    # match() still requires the exact Eastern day and unique event.
@@ -1320,6 +1351,13 @@ def main(root,transcript_root,queue_path):
     item["existingMatches"]=item.get("existingMatches",0)+1
     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="already_published",selectionIds=[x["id"] for x in evidence]))
     continue
+   if c.get("market")=="player prop" and c.get("propMetric") and c.get("player"):
+    call=reported_call(ep,c,path.stem,version)
+    game=prop_match(c,events,transcript_rows,pub)
+    if game:call.update(game)
+    elif any(not c.get("explicitSport") or f["sport"]==c["explicitSport"] for f in failures):
+     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="independent_schedule_unavailable",seconds=c["seconds"]))
+    calls.append(dict(call,_candidateIndex=idx));continue
    if c.get("rawDiscussion"):
     if c.get("market")=="side" and c.get("line") is None:
      item.setdefault("candidateDispositions",[]).append(dict(c,disposition="discussion_only",reason="market_not_reported"))
@@ -1527,9 +1565,9 @@ def main(root,transcript_root,queue_path):
   # Keep internal candidate indexes out of production records.
   for call in calls:
    idx=call.pop("_candidateIndex")
-   item.setdefault("candidateDispositions",[]).append(dict(candidates[idx],candidateIndex=idx,disposition="published_reported" if call["id"].startswith("REP-") else "verified",selectionIds=[call["id"]]))
+   item.setdefault("candidateDispositions",[]).append(dict(candidates[idx],candidateIndex=idx,disposition="published_reported" if not call.get("eventId") else "verified",selectionIds=[call["id"]]))
   verification_completed=dt.datetime.now(UTC).isoformat()
-  p.record_stage(item,"independent_verification",now.isoformat(),"completed" if item.get("evaluationComplete") else "partial",verification_completed,int((time.monotonic()-verification_started)*1000),verifiedSelectionCount=sum(not c["id"].startswith("REP-") for c in calls),reportedSelectionCount=sum(c["id"].startswith("REP-") for c in calls),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
+  p.record_stage(item,"independent_verification",now.isoformat(),"completed" if item.get("evaluationComplete") else "partial",verification_completed,int((time.monotonic()-verification_started)*1000),verifiedSelectionCount=sum(bool(c.get("eventId")) for c in calls),reportedSelectionCount=sum(not c.get("eventId") for c in calls),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
   publication_started=time.monotonic()
   upgraded=False
   for call in list(calls):
@@ -1538,6 +1576,7 @@ def main(root,transcript_root,queue_path):
    if len(previous)!=1:continue
    old=previous[0]
    for key in ("eventId","sport","team","opponent","selection","gameDate","startTime","scheduleUrl","evidenceStatus"):old[key]=call.get(key)
+   if call.get("player"):old["player"]=call["player"]
    old["recoveredMatch"]=True
    old["verificationStatus"]="explicit_transcript_schedule_match"
    calls.remove(call);upgraded=True

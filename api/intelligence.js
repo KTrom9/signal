@@ -14,9 +14,14 @@ export async function readPages(table, query, {url,key,fetcher=fetch,pageSize=25
  }
  throw Error('Database pagination limit reached');
 }
-export function buildIntelligence(picks,sources,episodes){
+export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date())){
  const history=[],pendingPicks=[];
  for(const row of picks){
+  // Keep the worker's full reconciliation inventory out of the public board.
+  if(row.result==='pending'){
+   if(/^(side|pick discussion)$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||''))continue;
+   if(!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''))&&row.date&&row.date!==today)continue;
+  }
   const p={...row,result:row.result[0].toUpperCase()+row.result.slice(1)};
   if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
   if(row.result==='pending')pendingPicks.push({...p,result:undefined,status:'pending'});

@@ -676,6 +676,8 @@ function activePickEntries(data, today, now){
   if(seen.has(key))continue;seen.add(key);
   const ep=[...(data.episodes||[]),...(data.episodeArchive||[])].find(p=>p.source===c.source&&(c.episodeGuid?p.guid===c.episodeGuid:p.date===c.date))||{source:c.source,date:c.date,url:c.sourceUrl};
   const time=Date.parse(c.startTime||""),hasTime=Number.isFinite(time),day=hasTime?new Intl.DateTimeFormat("en-CA",{timeZone:"America/Detroit",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(time)):c.gameDate||"9999-12-31";
+  if(/^(side|pick discussion)$/i.test(c.market||"")||/—\s*side$/i.test(c.selection))continue;
+  if(day==="9999-12-31"&&c.date!==today)continue;
   const overdue=hasTime?time<=now:day<today;
   entries.push({ep,c,day,time:hasTime?time:Infinity,overdue});
  }
@@ -712,9 +714,9 @@ function podcards(){
  const person=$("todayPerson"),choice=person.value||"all",sources=[...new Set(all.map(({c})=>c.source).filter(Boolean))].sort(),people=[...new Set(all.map(({c,ep})=>c.handicapper||c.host||ep.host).filter(Boolean))].sort(),options=[["all","All podcasts & people"],...sources.map(v=>["source:"+v,"Podcast: "+v]),...people.map(v=>["person:"+v,"Person: "+v])];
  person.innerHTML=options.map(([value,label])=>'<option value="'+e(value)+'">'+e(label)+'</option>').join("");person.value=options.some(([value])=>value===choice)?choice:"all";
  const entries=all.filter(({c,ep})=>(todaySport==="all"||c.sport===todaySport)&&(person.value==="all"||person.value==="source:"+c.source||person.value==="person:"+(c.handicapper||c.host||ep.host||"")));$("todaydate").textContent=entries.length+" picks";$("signalTodaySummary").textContent=all.length+" posted "+(all.length===1?"pick":"picks");
- const agreement=verifiedSourceAgreement(d),groups=[["Today",entries.filter(x=>!x.overdue&&x.day===today)],["Later",entries.filter(x=>!x.overdue&&x.day!==today&&x.day!=="9999-12-31")],["Awaiting results",entries.filter(x=>x.overdue)],["Unscheduled reports",entries.filter(x=>x.day==="9999-12-31")]];
+ const agreement=verifiedSourceAgreement(d),groups=[["Today",entries.filter(x=>!x.overdue&&x.day===today)],["Later",entries.filter(x=>!x.overdue&&x.day!==today&&x.day!=="9999-12-31")],["Awaiting results",entries.filter(x=>x.overdue)],["Reported today",entries.filter(x=>x.day==="9999-12-31")]];
  const expanded=new Set([...$("podcards").querySelectorAll("details.signal-compact-details[open] [data-signal-key]")].map(n=>n.dataset.signalKey));
- $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>label==="Unscheduled reports"?'<details class="signal-board-group"><summary>'+e(label)+' · '+rows.length+'</summary><div class="reference-picks">'+rows.map(({ep,c})=>compactPick(ep,c,agreement)).join("")+'</div></details>':'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+rows.map(({ep,c})=>compactPick(ep,c,agreement)).join("")+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
+ $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+rows.map(({ep,c})=>compactPick(ep,c,agreement)).join("")+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
  for(const n of $("podcards").querySelectorAll('details.signal-compact-details [data-signal-key]'))if(expanded.has(n.dataset.signalKey))n.closest('details').open=true;
 }
 $("podcards").addEventListener('click',ev=>{if(accountUI?.adminId())globalThis.SignalDNA?.prepareSlip(ev,$("podcards"))});
