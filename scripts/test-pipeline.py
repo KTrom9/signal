@@ -212,6 +212,13 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(len(self.q.declarations(ep)),1)
   self.assertFalse(self.q.completed(dict(ep,complete=False)))
   self.assertFalse(self.q.completed(dict(ep,status="machine_transcript_partial")))
+ def test_partial_transcript_reviews_stable_segments_before_audio_finishes(self):
+  ep={"status":"machine_transcript_partial","complete":False,"nextOffset":90,"transcribedAt":"v1","segments":[{"start":10,"end":15,"text":"Give me the Bills plus three."},{"start":78,"end":88,"text":"I am thinking about the Chiefs"}]}
+  self.assertTrue(self.q.reviewable(ep))
+  normalized=self.q.normalize_episode(ep)
+  self.assertEqual([x["text"] for x in normalized["segments"]],["Give me the Bills plus three."])
+  self.assertEqual(self.q.declarations(normalized)[0]["line"],3)
+  self.assertFalse(self.q.completed(normalized))
  def test_no_fractional_prefix_or_pronoun(self):
   ep={"complete":True,"segments":[{"start":1,"text":"Give me the Bills minus 3.5 unrelated words."},{"start":5,"text":"I will bet them at plus 2.5 as well."}]}
   self.assertEqual(self.q.declarations(ep),[])

@@ -10,7 +10,7 @@ This is 4,092 configured schedule starts in a 31-day month across Signal's three
 
 ## Processing
 1. Discover relevant enabled RSS episodes from the last 7 days and reuse conditional HTTP validators. Older historical selections and results remain in Supabase but are not reprocessed.
-2. Retrieve a publisher transcript first; otherwise transcribe public audio temporarily using CPU Whisper. A partial transcript can be checkpointed and resumed. Audio is always ephemeral.
+2. Retrieve a publisher transcript first; otherwise transcribe public audio temporarily using CPU Whisper. Stable partial chunks are reviewed and can publish explicit selections immediately; the newest 10-second overlap is withheld until resumed transcription confirms it. Audio is always ephemeral.
 3. Extract explicit selections with independent event verification; preserve reported terms and use show-level attribution when a named speaker cannot be verified.
 4. Write through the signed Vercel identity bridge to the existing Supabase ingestion RPC. Verify the receipt against the published view, compact review metadata, and remove complete transcript text. Partial or incomplete review evidence is temporary.
 5. The application reads the published database view. Publication quotes have their actual capture timestamp and are unavailable when no valid match exists.
