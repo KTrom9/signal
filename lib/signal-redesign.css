@@ -376,3 +376,13 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today .signal-compact-market{padding:0 10px 9px}
 #today .signal-compact-market .pick-market{margin:0}
 #today .signal-compact-market .potd-tiles{max-width:none;margin:0}
+
+.potd-retained-result,.potd-record{margin-top:8px;font-size:12px;color:#e8c66a;text-align:center;}
+.potd-retained-result{font-weight:750;}
+[data-potd-outcome="win"]{color:#66cf8b;}
+[data-potd-outcome="loss"]{color:#e98282;}
+.potd-archive{margin:8px 0 12px;padding:10px 12px;border:1px solid #6b5834;border-radius:10px;background:#161513;}
+.potd-archive summary{cursor:pointer;color:#e8c66a;font-weight:700;}
+.potd-archive summary span{float:right;font-size:12px;color:#b8b4ac;}
+.potd-archive-row{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid #403a30;padding:9px 0;font-size:12px;}
+.potd-archive-row span{color:#aaa;}

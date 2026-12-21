@@ -218,3 +218,17 @@
 #market .market-price-board .market-quote-tile .signal-book-mark{position:absolute;right:1px;bottom:1px;min-width:13px;width:13px;height:13px;font-size:7px;border-radius:3px;}
 #market .market-price-board .market-quote-stale{right:2px;top:1px;bottom:auto;font-size:7px;}
 #market .market-game-footer{font-size:10px;padding:0 9px 7px;}
+
+#market .market-price-board .market-odds-team{gap:3px;}
+#market .market-price-board .market-odds-team .signal-team-art{width:22px;height:22px;border:0;background:transparent;}
+#market .market-price-board .market-odds-team .signal-team-art .signal-identity-image{padding:0;filter:none;}
+#market .market-price-board .market-quote-tile .signal-book-mark{width:15px;height:15px;}
+.signal-book-mark{position:relative;overflow:hidden;}
+.signal-book-mark .signal-identity-image{object-fit:cover;border-radius:inherit;}
+.signal-book-mark:has(.signal-identity-image.loaded) .signal-identity-fallback{visibility:hidden;}
+#market .market-intel-unavailable{margin:0;padding:10px;color:#a6a7a9;font-size:11px;}
+#market .market-other-books{margin:0;padding:3px 9px 6px;border-top:1px solid #2e3033;}
+#market .market-other-books summary{font-size:11px;color:#d9bd79;cursor:pointer;padding:5px 0;}
+#market .market-other-books .market-price-board{padding:5px 0;}
+#market .market-alternate-empty{min-height:48px;}
+#market .market-price-board .market-quote-tile:not([data-book]){--book-accent:#aaa;}

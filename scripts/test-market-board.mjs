@@ -38,7 +38,7 @@ test('compact matchup headers omit duplicate spread and book numbers; open and c
  assert.equal((element.innerHTML.match(/aria-expanded="true"/g)||[]).length,2);
  assert.match(element.innerHTML,/DraftKings Spread Buffalo Bills -3/);
  assert.match(element.innerHTML,/FanDuel Spread Chicago Bears \+3/);
- assert.match(element.innerHTML,/market-compact-panel/);
+ assert.match(element.innerHTML,/market-intel-unavailable/);assert.doesNotMatch(element.innerHTML,/market-compact-panel/);
  element.click({target:{closest:()=>({dataset:{marketCollapseAll:''}})}});
  ui.render();
  assert.equal((element.innerHTML.match(/aria-expanded="false"/g)||[]).length,2);
@@ -90,7 +90,7 @@ test('featured games merge with matching picks without duplicating matchups',()=
  board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>games,getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
  assert.match(element.innerHTML,/--market-odds-team-color:#00338d/);assert.match(element.innerHTML,/--market-odds-team-color:#0b162a/);
  assert.equal((element.innerHTML.match(/class="market-price-board"/g)||[]).length,2);
- openCards(element);assert.match(element.innerHTML,/Movement history unavailable/);
+ openCards(element);assert.match(element.innerHTML,/movement history unavailable/i);
 });
 test('matchups graph only real linked spread, total, and moneyline observations',()=>{
  const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start));
@@ -135,11 +135,11 @@ test('movement does not draw from a single timestamp or an unlinked event',()=>{
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[{...quote,start}],getObservations:()=>[{...observation,points:observation.points.slice(0,1)}],getSplits:()=>[],today:()=>day}).render();
  element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
- assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/Movement history unavailable/);
+ assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/movement history unavailable/i);
  element.innerHTML='';
  board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>[{...quote,start,eventId:'different'}],getObservations:()=>[observation],getSplits:()=>[],today:()=>day}).render();
  element.click({target:{closest:()=>({dataset:{marketGame:board.groupPicks({pendingPicks:[gamePick]})[0].key}})}});
- assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/Movement history unavailable/);
+ assert.doesNotMatch(element.innerHTML,/market-movement-series/);assert.match(element.innerHTML,/movement history unavailable/i);
 });
 test('separate event IDs never share a movement series',()=>{
  const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start)),gamePick={...pick,startTime:start};
@@ -163,7 +163,7 @@ test('non-administrators see split panels but no private historical observations
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],canViewHistory:()=>false,today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
  openCards(element);
- assert.doesNotMatch(element.innerHTML,/market-movement-series|market-trend-line/);assert.equal((element.innerHTML.match(/class="market-compact-panel"/g)||[]).length,3);
+ assert.doesNotMatch(element.innerHTML,/market-movement-series|market-trend-line/);assert.equal((element.innerHTML.match(/class="market-intel-unavailable"/g)||[]).length,1);assert.doesNotMatch(element.innerHTML,/market-compact-panel/);
  assert.match(element.innerHTML,/market-price-board/);
 });
 
@@ -217,7 +217,7 @@ test('six lead quotes show best available lines and expand to other real quotes'
  assert.deepEqual(headers.map(m=>m[1]),['BUF','CHI']);
  assert.match(element.innerHTML,/Total over · Odds unavailable/);assert.match(element.innerHTML,/Total under · Odds unavailable/);
  openCards(element);
- assert.equal((element.innerHTML.match(/class="market-quote-tile"/g)||[]).length,7);
+ assert.equal((element.innerHTML.match(/class="market-quote-tile"/g)||[]).length,7);assert.match(element.innerHTML,/<details class="market-other-books">/);assert.equal((element.innerHTML.split('<details class="market-other-books">')[0].match(/class="market-quote-tile"/g)||[]).length,6);
  assert.match(element.innerHTML,/FanDuel Spread Buffalo Bills -3 at -115/);
  assert.ok(element.innerHTML.indexOf('DraftKings Spread Buffalo Bills -3')<element.innerHTML.indexOf('FanDuel Spread Buffalo Bills -3'));
  const tile=key=>({dataset:{marketQuote:key},setAttribute(name,val){this[name]=val}});
@@ -293,7 +293,7 @@ test('featured games show actual DraftKings splits without requiring a handicapp
  board.mount({element,getData:()=>({}),getGames:()=>[game],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],getGameSplits:()=>splits,today:()=>'2026-12-19',getNow:()=>now}).render();
  openCards(element);
  assert.match(element.innerHTML,/60.0%/);assert.match(element.innerHTML,/40.0%/);assert.match(element.innerHTML,/market-split-bg/);
- assert.match(element.innerHTML,/DK splits unavailable/);assert.doesNotMatch(element.innerHTML,/Featured matchup/);
+ assert.doesNotMatch(element.innerHTML,/Featured matchup/);assert.equal((element.innerHTML.match(/class="market-compact-panel"/g)||[]).length,1);
  assert.equal((element.innerHTML.match(/class="market-quote-tile"/g)||[]).length,6);
 });
 test('PropLine collection is sport-wide, preserves previous data on failure, and never calls provider without key',async()=>{
@@ -325,6 +325,17 @@ test('the compact spread chart overlays actual bet and money percentages with ac
  openCards(element);
  const svg=(element.innerHTML.match(/<svg viewBox="0 0 360 77"[\s\S]*?<\/svg>/g)||[]).find(s=>s.includes('59.6%'));
  assert.ok(svg);assert.match(svg,/39.7%/);assert.match(svg,/40.4%/);assert.match(svg,/60.3%/);assert.match(svg,/market-trend-line" data-book="draftkings"/);assert.match(svg,/market-trend-line" data-book="fanduel"/);
- assert.equal((element.innerHTML.match(/class="market-compact-panel(?: market-movement-series)?"/g)||[]).length,3);
+ assert.equal((element.innerHTML.match(/class="market-compact-panel(?: market-movement-series)?"/g)||[]).length,1);
  assert.ok(element.innerHTML.indexOf('market-price-board')<element.innerHTML.indexOf('market-compact-panel'));
+});
+
+test('market team rows use existing ESPN short names and logo metadata instead of arbitrary initials',async()=>{
+ const {featuredGames}=await import('../api/market-games.js');
+ const start=pick.startTime;
+ const events=[{date:start,competitions:[{broadcasts:[{market:'national',names:['ESPN']}],competitors:[{homeAway:'home',team:{id:'2390',displayName:'Miami Hurricanes',shortDisplayName:'Miami',logo:'https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png'}},{homeAway:'away',team:{id:'2908',displayName:'South Carolina Upstate Spartans',shortDisplayName:'USC Upstate'}}]}]}];
+ const games=featuredGames('NCAAB',events,['2026-12-19']);
+ assert.equal(games[0].homeArt.short,'Miami');assert.match(games[0].awayArt.logo,/2908\.png$/);
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({}),getGames:()=>games,getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
+ assert.match(element.innerHTML,/<b>Miami<\/b>/);assert.match(element.innerHTML,/<b>USC Upstate<\/b>/);assert.match(element.innerHTML,/teamlogos\/ncaa\/500\/2908\.png/);assert.doesNotMatch(element.innerHTML,/<b>MH<\/b>/);
 });

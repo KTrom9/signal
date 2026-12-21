@@ -13,7 +13,8 @@ export function featuredGames(sport,events,days){
   const ranked=/^NCAA/.test(sport)&&teams.some(t=>Number.isInteger(t.curatedRank?.current)&&t.curatedRank.current>=1&&t.curatedRank.current<=25);
   if(!home||!away||(!national&&!ranked))return [];
   const color=team=>/^[0-9a-f]{6}$/i.test(team?.color||'')?'#'+team.color:null;
-  return [{sport,home,away,start,homeColor:color(homeTeam),awayColor:color(awayTeam)}];
+  const art=team=>{const logo=team?.logo||(/^NCAA/.test(sport)&&/^\d+$/.test(team?.id||'')?'https://a.espncdn.com/i/teamlogos/ncaa/500/'+team.id+'.png':null),short=team?.shortDisplayName||team?.abbreviation;return {logo:typeof logo==='string'&&/^https:\/\/a\.espncdn\.com\/i\/teamlogos\/[a-z]+\/500(?:-dark)?\/[a-z0-9-]+\.png$/i.test(logo)?logo:null,short:typeof short==='string'?short:null}};
+  return [{sport,home,away,start,homeColor:color(homeTeam),awayColor:color(awayTeam),homeArt:art(homeTeam),awayArt:art(awayTeam)}];
  });
 }
 export default async function handler(req,res){
