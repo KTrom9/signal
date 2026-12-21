@@ -33,10 +33,10 @@ test('bounded full-market pagination returns validated partial without additiona
  const r=await collectProvider({request:async()=>++calls===1?account:page,accountUrl:'account',urlFor:()=>'',maxPages:1,allowPartial:true});
  assert.equal(calls,2);assert.equal(r.partial,true);assert.equal(r.rows.length,6);
 });
-test('Signals excludes provider games with no verified picks by default',()=>{
+test('Market excludes provider games without verified picks or featured status',()=>{
  const s=marketSnapshot({rows,pages:1,now}),element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
  globalThis.SignalMarketBoard.mount({element,getData:()=>({}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>now}).render();
- assert.match(element.innerHTML,/No tracked games with verified handicapper picks/);assert.doesNotMatch(element.innerHTML,/class="market-game"/);
+ assert.match(element.innerHTML,/No matchups available/);assert.doesNotMatch(element.innerHTML,/class="market-game"/);
 });
 
 test('unchanged old odds stay available, omitted quotes carry, explicit withdrawals and replacements win',()=>{ 
