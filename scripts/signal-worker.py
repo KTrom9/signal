@@ -14,7 +14,7 @@ def in_lane(ep,now,lane,p):
  return p.in_window(ep,now) and (p.fresh_row(ep,now)==(lane=="fresh"))
 
 def compact_review(item):
- keys=("state","evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","recoveryStatus","blockedReassessmentAfter","blockedReassessmentCount","deferredPublication","transcriptId","transcriptVersion","candidateVersion","contextRevision","registeredPodcastRevision","attributionRevision","autoVerifiedIds","reconciledIds","reviewedAt","processingStages","scheduleErrors","unresolvedCandidates","conflictingCandidates","unresolved")
+ keys=("state","evaluationComplete","expectedAnnouncedCount","linkedSelectionCount","explicitCandidates","candidateOutcomeCounts","reviewLeadCount","reviewAttempts","lastReviewAttempt","retryAfter","retryReason","recoveryStatus","blockedReassessmentAfter","blockedReassessmentCount","deferredPublication","transcriptId","transcriptVersion","candidateVersion","contextRevision","registeredPodcastRevision","attributionRevision","autoVerifiedIds","reconciledIds","reviewedAt","processingStages","scheduleErrors","unresolvedCandidates","conflictingCandidates","unresolved")
  return {k:item[k] for k in keys if k in item}
 
 def finish_episode(ep,item,picks,now):
@@ -94,8 +94,14 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
   if terminal:path.unlink()
  return {"inventory":state,"reviews":queue,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
 
+REPAIR_EPISODES={"84e15231fe8cb058438de468","8eb743c5606fd6188caed2e6","6573b548c2f87839e580f9da"}
+
 def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
+  if ep.get("id") in REPAIR_EPISODES and ep.get("marketRepairRevision")!=1:
+   ep.update(marketRepairRevision=1,eligible=True,publisherOnly=False,state="queued")
+   for k in ("processingComplete","completedAt","retryAfter","publisherRetryAfter","publisherBlocked","error","retrievalBlocker"):ep.pop(k,None)
+   queue.pop(ep.get("guid"),None)
   if ep.get("processingComplete"):continue
   if ep.get("captureAllRevision")!=1:
    if ep.get("audioUrl","").startswith("https://"):
@@ -178,7 +184,7 @@ def process(lane):
     state["episodes"]={key:ep for key,ep in state["episodes"].items() if in_lane(ep,now,lane,p) and ep.get("source") in p.FEEDS}
     completed={row["episode_id"] for row in db.rows("episode_processing","episode_id,worker_completed_at","episode_id.asc") if row.get("worker_completed_at")}
     for eid,ep in state["episodes"].items():
-     if eid in completed:
+     if eid in completed and not (ep.get("marketRepairRevision")==1 and not ep.get("processingComplete")):
       ep["processingComplete"]=True
       ep["state"]="transcribed"
     # Keep resolved metadata. Historical rows rotate out automatically at the 60-day horizon.
@@ -252,5 +258,6 @@ def process(lane):
 if __name__=="__main__":
  if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive"):raise SystemExit("Specify fresh or archive")
  process(sys.argv[1])
+
 
 

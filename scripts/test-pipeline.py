@@ -254,7 +254,7 @@ class PipelineTests(unittest.TestCase):
    {"start":84,"text":"And Justin Herbert going over 225 passing yards."},
    {"start":90,"text":"My name is Matt."}]}
   rows=[x for x in self.q.declarations(ep) if x.get("cardEvidence")]
-  self.assertEqual([(x["alias"],x["market"],x["line"]) for x in rows],[("Chargers","spreads",11)])
+  self.assertEqual([(x["alias"],x["market"],x["line"]) for x in rows],[("Chargers","spreads",11),("Justin Herbert","player prop",225)])
  def test_boomer_matchup_predictions(self):
   ep={"source":"Kickoff with Boomer and Valenti","title":"NFL Week 10 Picks","complete":True,"segments":[{"start":10,"text":"Lions lay in two and a half against the Pats. I'll take the Lions. Give me the Lions."},{"start":90,"text":"Chiefs lay in three and a half at Atlanta. Give me Atlanta."},{"start":150,"text":"Bills laying seven and a half against the Jets. I'll take the Bills. I'll take the jets."},{"start":200,"text":"Seattle lay in six and a half at the Raiders. I'll take Seattle if the quarterback plays."}]}
   rows=self.q.boomer_declarations(ep)
@@ -640,7 +640,7 @@ class PipelineTests(unittest.TestCase):
    self.q.main(root,t,q)
    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
 
- def test_daily_juice_mixed_card_publishes_only_verified_full_game_spread(self):
+ def test_daily_juice_mixed_card_preserves_explicit_prop_and_verified_spread(self):
   import tempfile,json
   from unittest.mock import patch
   now=self.q.iso("2026-12-18T18:00:00Z")
@@ -670,14 +670,15 @@ class PipelineTests(unittest.TestCase):
    with patch.object(self.q.dt,"datetime",Clock),patch.object(self.q,"schedule",schedule):
     self.q.main(root,transcripts,queue)
     picks=json.loads((root/"data.json").read_text())["pendingPicks"]
-    self.assertEqual(len(picks),1)
+    self.assertEqual(len(picks),2)
     self.assertEqual((picks[0]["team"],picks[0]["opponent"],picks[0]["market"],picks[0]["line"]),("Los Angeles Chargers","San Francisco 49ers","spreads",11))
     self.assertIsNone(picks[0]["quotedPrice"])
     review=json.loads(queue.read_text())["daily-juice-acceptance"]
-    self.assertEqual(review["linkedSelectionCount"],1)
+    self.assertEqual(review["linkedSelectionCount"],2)
+    self.assertTrue(any(x.get("player")=="Justin Herbert" and x.get("line")==225 for x in picks))
     self.assertGreaterEqual(review["duplicateCandidateCount"],1)
     self.q.main(root,transcripts,queue)
-    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),2)
 
 class RegisteredPodcastTests(unittest.TestCase):
  def test_registered_feed_config_and_metadata(self):
@@ -736,6 +737,7 @@ class RegisteredPodcastTests(unittest.TestCase):
   self.assertEqual(q.verified_podcast_speaker(ep,200),"Test Host")
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),200))
 if __name__=="__main__":unittest.main()
+
 
 
 

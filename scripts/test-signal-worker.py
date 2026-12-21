@@ -158,10 +158,41 @@ class WorkerTests(unittest.TestCase):
    def __exit__(self,*args):pass
    def geturl(self):return "https://cdn.example.invalid/signed.mp3"
   with tempfile.TemporaryDirectory() as d,patch.object(p.urllib.request,"urlopen",return_value=Response()),patch.object(p.subprocess if hasattr(p,"subprocess") else __import__("subprocess"),"run") as run:
-   run.side_effect=[type("Result",(),{"returncode":0,"stderr":b""})(),type("Result",(),{"stdout":b"\0"*64000})()]
+   run.return_value=type("Result",(),{"returncode":0,"stderr":b"","stdout":b"\0"*64000})()
    (pathlib.Path(d)/"segment.mp3").write_bytes(b"audio")
    pcm=p.stream_audio_chunk("https://traffic.megaphone.fm/test.mp3",0,1,"ffmpeg",pathlib.Path(d))
    self.assertEqual(len(pcm),64000)
    self.assertIn("https://cdn.example.invalid/signed.mp3",run.call_args_list[0].args[0])
+ def test_mixed_closing_card_keeps_props_teaser_and_moneyline(self):
+  q=worker.module("publisher","publish-transcript.py")
+  ep={"source":"The Daily Juice","complete":True,"segments":[
+   {"start":1,"text":"Let's go Boston on the money line."},
+   {"start":2,"text":"Then we're going with Alex Smith, over 51.5 rushing yards."},
+   {"start":3,"text":"I'll bet the yes on Chris Jones to throw an interception."},
+   {"start":4,"text":"I'll do a same game teaser. Chiefs minus four and a half and the under at 42 and a half for minus 125."}]}
+  picks=q.declarations(ep)
+  self.assertEqual({(c["market"],c.get("player"),c.get("line")) for c in picks},{("moneyline",None,None),("player prop","Alex Smith",51.5),("player prop","Chris Jones",None),("same-game teaser",None,-4.5)})
+  teaser=next(c for c in picks if c["market"]=="same-game teaser")
+  self.assertEqual((teaser["teaserTotal"],teaser["quotedPrice"]),(42.5,-125))
+  self.assertNotEqual(q.semantic({"market":"player prop","player":"Alex Smith","line":51.5}),q.semantic({"market":"player prop","player":"Chris Jones","line":51.5}))
+ def test_first_half_moneyline_is_not_full_game(self):
+  q=worker.module("publisher","publish-transcript.py")
+  picks=q.declarations({"complete":True,"segments":[{"start":1,"text":"Give me Arizona State first half money line."},{"start":2,"text":"I'll take the Sun Devils to win the first half."}]})
+  self.assertEqual({(c["alias"],c["market"]) for c in picks},{("Arizona State","first-half moneyline"),("Sun Devils","first-half moneyline")})
+ def test_decoder_crash_falls_back_without_repeat(self):
+  from unittest.mock import patch
+  p=worker.module("podcast","transcribe-podcasts.py")
+  with tempfile.TemporaryDirectory() as d,patch("subprocess.run",return_value=type("Result",(),{"returncode":-11,"stdout":b"","stderr":b""})()) as run,patch.object(p,"decode_audio_pyav",return_value=b"\0"*64000) as fallback:
+   self.assertEqual(len(p.stream_audio_chunk("test.mp3",0,1,"ffmpeg",pathlib.Path(d))),64000)
+   run.assert_called_once();fallback.assert_called_once()
+ def test_repair_reopens_completed_episode_once(self):
+  ep={"id":"84e15231fe8cb058438de468","guid":"g","processingComplete":True,"state":"transcribed","eligible":True}
+  state={"episodes":{ep["id"]:ep}};queue={"g":{"evaluationComplete":True}}
+  worker.requeue_targeted(state,queue)
+  self.assertFalse(ep.get("processingComplete"));self.assertEqual(ep["state"],"queued");self.assertNotIn("g",queue)
+  ep["processingComplete"]=True
+  worker.requeue_targeted(state,queue)
+  self.assertTrue(ep["processingComplete"])
 if __name__=="__main__":unittest.main()
+
 

@@ -66,7 +66,9 @@ def sentences(segments):
   raw=str(seg.get("text","")).strip()
   m=re.match(r"^(Speaker\s+\d+):\s*",raw,re.I)
   sp=m.group(1).lower() if m else seg.get("speaker")
-  if buf and sp!=speaker:buf=""
+  if buf and sp!=speaker:
+   yield start,buf.strip()
+   buf=""
   if not buf:start=seg.get("start",0)
   speaker=sp
   if m:raw=raw[m.end():]
@@ -294,6 +296,37 @@ def recap_declarations(ep):
     if 0<abs(line)<=45:out.append(dict(alias=m["team"].strip(),opponentAlias=None,market="spreads",direction=None,line=line,quotedPrice=None,reportedUnits=None,seconds=int(seg["start"]),quotation=m.group(0),context=sentence,recapSpeaker=names[m["person"].casefold()]))
  return out
 
+def special_market_declarations(ep,rows):
+ # Literal market phrases from explicit declarations, including mixed-market closing cards.
+ out=[]
+ def add(stamp,quote,context,**fields):
+  out.append(dict(alias=None,opponentAlias=None,market=None,direction=None,line=None,quotedPrice=None,reportedUnits=None,seconds=int(stamp),quotation=quote[:240],context=context[:1500]) | fields)
+ for i,(stamp,raw) in enumerate(rows):
+  q=spoken(raw)
+  local=" ".join(t for _,t in rows[max(0,i-4):i+3])
+  direct=re.search(r"\b(?:give me|let's (?:go|take)|(?:then )?we(?:'re| are) going with|i(?:'ll| will) take|i(?:'m| am) (?:taking|playing))\s+(?:the\s+)?",q,re.I)
+  if direct and not re.search(r"\b(?:if|unless|maybe|might|would|could|not taking|scratch that)\b",q,re.I):
+   body=q[direct.end():]
+   m=re.match(rf"({TEAM})\s*,?\s+(over|under)\s+({NUM})\s+((?:(?:passing|rushing|receiving|reception|longest rush|total)\s+)?(?:yards|points|rebounds|assists|receptions|goals|shots|strikeouts|touchdowns))\b",body,re.I)
+   if m:
+    player=re.sub(r"\s+(?:going|getting)$","",m[1],flags=re.I)
+    add(stamp,raw,local,alias=player,player=player,market="player prop",direction=m[2].lower(),line=float(m[3]),propMetric=m[4].lower())
+   m=re.match(rf"({TEAM})\s+(?:(?:to win the )?first[- ]half(?:\s+money\s*line)?|first[- ]half\s+money\s*line)\b",body,re.I)
+   if m and re.search(r"\b(?:to win the first[- ]half|first[- ]half money\s*line)\b",body,re.I):
+    add(stamp,raw,local,alias=m[1],market="first-half moneyline")
+   else:
+    m=re.match(rf"({TEAM})\s+(?:on the )?money\s*line\b",body,re.I)
+    if m:add(stamp,raw,local,alias=m[1],market="moneyline")
+  m=re.search(rf"\b(?:bet|play|take)\s+(?:the\s+yes\s+on\s+)?({TEAM})\s+to throw (?:a pick|an interception)\b",q,re.I)
+  if m and not re.search(r"\b(?:if|unless|maybe|might|would|could|not bet)\b",q,re.I):
+   add(stamp,raw,local,alias=m[1],player=m[1],market="player prop",direction="yes",propMetric="interception")
+  # Explicit same-game teaser: carry both legs and spoken price together.
+  m=re.search(rf"\bsame[- ]game teaser(?: of)?[. :]+(?:the )?({TEAM})\s+({SIGN})\s*({NUM})\s+and\s+(?:the )?(over|under)(?:\s+at)?\s+({NUM})(?:\s+for\s+(minus|plus|[+-])\s*(\d{{3}}))?",spoken(" ".join(t for _,t in rows[i:i+2])),re.I)
+  if m and re.search(r"\bsame[- ]game teaser\b",q,re.I) and not re.search(r"\b(?:if|maybe|might|would|could)\b",q,re.I):
+   alias,sign,line,direction,total,ps,price=m.groups()
+   add(stamp," ".join(t for _,t in rows[i:i+2]),local,alias=alias,market="same-game teaser",line=float(line)*(1 if sign.lower() in ("plus","+") else -1),direction=direction.lower(),teaserTotal=float(total),quotedPrice=int(price)*(1 if ps in ("plus","+") else -1) if price else None)
+ return out
+
 def declarations(episode):
  if episode.get("model")=="publisher recap":return recap_declarations(episode)
  if not completed(episode):return []
@@ -318,6 +351,7 @@ def declarations(episode):
   for market,pat in [
    ("team total",rf"^({TEAM})\s+team total\s+(over|under)\s+({NUM}){TAIL}"),
 
+   ("first-half moneyline",rf"^({TEAM})\s+first[- ]half\s+money\s*line{TAIL}"),
    ("moneyline",rf"^({TEAM})\s+(?:on\s+the\s+)?money\s*line{TAIL}"),
    ("puck line",rf"^({TEAM})\s+(?:on\s+the\s+)?puck line\s+({SIGN})\s*({NUM}){TAIL}"),
    ("run line",rf"^({TEAM})\s+(?:on\s+the\s+)?run line\s+({SIGN})\s*({NUM}){TAIL}"),
@@ -329,7 +363,7 @@ def declarations(episode):
    v=m.groups();alias=v[0].strip();direction=None;opponent=None;line=None
    if market=="totals":opponent=v[1].strip();direction=v[2].lower();line=float(v[3])
    elif market=="team total":direction=v[1].lower();line=float(v[2])
-   elif market!="moneyline":
+   elif market not in ("moneyline","first-half moneyline"):
     sign,n=v[1:3]
     if re.fullmatch(SIGN,v[0],re.I):sign,n,alias=v;alias=alias.strip()
     line=float(n)*(1 if sign.lower() in ("plus","+") else -1)
@@ -373,6 +407,8 @@ def declarations(episode):
  if episode.get("registeredSource") is True and episode.get("sourcePlatform")=="Podcast":
   found.extend(conversational_declarations(episode,rows))
   found.extend(registered_podcast_declarations(episode,rows))
+ for c in special_market_declarations(episode,rows):
+  if not any(candidate_key(c)==candidate_key(x) and c["seconds"]==x["seconds"] for x in found):found.append(c)
  found.extend(announced_list_declarations(episode))
  return found
 # A named official pick can be phrased as "A and B over X for our pick of the day".
@@ -451,7 +487,7 @@ def discussion_details(quote,previous,aliases):
  own=spoken(body)
  if direct and re.match(r"^"+re.escape(direct)+r"\s+(?:on the )?money\s*line\b",own,re.I):details.update(market="moneyline")
  if direct:
-  prop=re.match(rf"^{re.escape(direct)}\s+(over|under)\s+({NUM})\s+((?:(?:passing|rushing|receiving|reception|longest rush|total)\s+)?(?:yards|points|rebounds|assists|receptions|goals|shots|strikeouts|touchdowns))\b",own,re.I)
+  prop=re.match(rf"^{re.escape(direct)}\s*,?\s+(over|under)\s+({NUM})\s+((?:(?:passing|rushing|receiving|reception|longest rush|total)\s+)?(?:yards|points|rebounds|assists|receptions|goals|shots|strikeouts|touchdowns))\b",own,re.I)
   td=re.match(rf"^{re.escape(direct)}\s+(anytime touchdown|first touchdown|interception)\b",own,re.I)
   if prop:details.update(market="player prop",player=direct,direction=prop[1].lower(),line=float(prop[2]),propMetric=prop[3].lower())
   elif td:details.update(market="player prop",player=direct,propMetric=td[1].lower())
@@ -485,6 +521,7 @@ def reported_label(c):
  if market in ("spreads","spread","puck line","run line"):
   return f"{side} {line:+g}" if line is not None else f"{side} — spread"
  if market=="moneyline":return f"{side} moneyline"
+ if market=="first-half moneyline":return f"{side} first-half moneyline"
  if market=="player prop" and c.get("propMetric"):
   return " ".join(str(v) for v in (side,direction.title() if direction else None,f"{line:g}" if line is not None else None,c["propMetric"]) if v is not None)
  if market=="same-game teaser" and line is not None and c.get("teaserTotal") is not None:return f"{side} {line:+g} & {direction.title()} {c['teaserTotal']:g} (same-game teaser)"
@@ -538,7 +575,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=18
+RECOVERY_VERSION=19
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -1026,9 +1063,9 @@ def match(candidate,events,now,published):
 def semantic(p):
  market=str(p.get("market","")).lower()
  market={"spread":"spreads","total":"totals","h2h":"moneyline"}.get(market,market)
- team,opp=norm(p.get("team","")),norm(p.get("opponent",""))
+ team,opp=norm(p.get("player") or p.get("team") or ""),norm(p.get("opponent") or "")
  if market=="totals":team,opp=sorted((team,opp))
- return (p.get("source"),p.get("gameDate") or p.get("date"),p.get("sport"),team,opp,market,p.get("selection") if market in ("same-game teaser","pick discussion") else p.get("direction"),p.get("line"),p.get("handicapper"))
+ return (p.get("source"),p.get("gameDate") or p.get("date"),p.get("sport"),team,opp,market,p.get("selection") if market in ("same-game teaser","pick discussion","player prop") else p.get("direction"),p.get("line"),p.get("handicapper"))
 def equivalent(a,b):
  ka,kb=semantic(a),semantic(b)
  if ka==kb:return True
@@ -1236,6 +1273,8 @@ def main(root,transcript_root,queue_path):
   transcript_rows=list(sentences(ep.get("segments",[])))
   for idx,c in enumerate(candidates):
    c=dict(c,candidateIndex=idx)
+   if c.get("market")=="moneyline" and re.search(r"\s+first[- ]half$",c.get("alias") or "",re.I):
+    c.update(alias=re.sub(r"\s+first[- ]half$","",c["alias"],flags=re.I),market="first-half moneyline")
    resolved=next((x for x in item["reviewResolutions"] if x.get("alias")==c["alias"] and x.get("seconds")==c["seconds"] and x.get("market")==c["market"] and x.get("line")==c["line"] and x.get("quotation")==c["quotation"]),None)
    evidence=[x for x in data.get("history",[])+data.get("pendingPicks",[]) if same_evidence_record(c,x,path.stem,version) or (resolved and resolved.get("selectionId")==x.get("id"))]
    if evidence:
@@ -1245,16 +1284,22 @@ def main(root,transcript_root,queue_path):
     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="already_published",selectionIds=[x["id"] for x in evidence]))
     continue
    if c.get("rawDiscussion"):
+    if c.get("market")=="side" and c.get("line") is None:
+     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="discussion_only",reason="market_not_reported"))
+     continue
     if reported_label(c):
      call=reported_call(ep,c,path.stem,version)
      calls.append(dict(call,_candidateIndex=idx))
     else:
      # No identifiable selection exists yet. Keep the source reference for
      # contextual recovery; never turn commentary or pronouns into card titles.
-     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="unresolved",reason="selection_target_not_identified"))
-     if re.search(r"\b(?:bet them|bet it|taking (?:the points|them)|playing them|laying it)\b",c["quotation"],re.I):
+     explicit=(CUE.match(c["quotation"]) or REGISTERED_WAGER.match(c["quotation"])) and RAW_MARKET.search(c["quotation"]) and not BLOCK.search(c["quotation"])
+     item.setdefault("candidateDispositions",[]).append(dict(c,disposition="unresolved" if explicit else "discussion_only",reason="selection_target_not_identified"))
+     if explicit:
       item.setdefault("unresolvedCandidates",[]).append(dict(seconds=c["seconds"],quotation=c["quotation"],reason="selection_target_not_identified",candidateIndex=idx))
     continue
+   if c.get("market")=="player prop":
+    calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
    reject=candidate_rejection(c)
    context=c.get("context","");quote=c.get("quotation","")
    quote_pos=context.find(quote)
@@ -1316,6 +1361,8 @@ def main(root,transcript_root,queue_path):
    if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
     result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
    if not result:
+    canonical={x["team"]["displayName"] for sport,event,_ in events if not candidate_constraint or sport in candidate_constraint for comp in event.get("competitions",[]) for x in comp.get("competitors",[]) if x.get("team",{}).get("displayName") and norm(c.get("alias")) in team_aliases(x["team"])}
+    if len(canonical)==1:c["alias"]=next(iter(canonical))
     calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx))
     continue
    # A successfully matched repeat resolves the equivalent unresolved declaration.
@@ -1338,6 +1385,7 @@ def main(root,transcript_root,queue_path):
    elif market in ("totals","team total"):selection=f"{team} {'vs '+opp+' ' if market=='totals' else 'team total '}{direction.title()} {line:g}"
    elif market=="same-game teaser":selection=f"{team} {line:+g} & {direction.title()} {c['teaserTotal']:g} (same-game teaser)"
    elif market=="moneyline":selection=f"{team} moneyline"
+   elif market=="first-half moneyline":selection=f"{team} first-half moneyline"
    else:selection=f"{team} {line:+g}"
    key=hashlib.sha256((f"{ep['source']}|{sport}|{event}|{team}|{market}|{direction}|{line}"+(f"|{c['teaserTotal']}" if market=="same-game teaser" else "")).encode()).hexdigest()[:20]
    # Match legacy abbreviations against the exact independently matched event.
@@ -1395,6 +1443,26 @@ def main(root,transcript_root,queue_path):
      break
    if not duplicate:calls.append(dict(call,_candidateIndex=idx))
    else:item.setdefault("existingMatches",0);item["existingMatches"]+=1
+  # A repeated unresolved quote can describe the very same selection as a
+  # schedule-matched quote. Prefer the complete record, without collapsing
+  # different markets, alternatives, prices, or identified speakers.
+  resolved_calls=[c for c in calls if c.get("eventId")]
+  def same_declaration(a,b):
+   return (a.get("episodeGuid")==b.get("episodeGuid") and a.get("handicapper")==b.get("handicapper")
+    and norm(a.get("team") or a.get("player"))==norm(b.get("team") or b.get("player"))
+    and a.get("market")==b.get("market") and a.get("line")==b.get("line") and a.get("direction")==b.get("direction")
+    and (a.get("market")!="same-game teaser" or a.get("selection")==b.get("selection"))
+    and all(a.get(k) is None or b.get(k) is None or a.get(k)==b.get(k) for k in ("quotedPrice","reportedUnits")))
+  retained=[]
+  for c in calls:
+   matches=[x for x in resolved_calls if not c.get("eventId") and same_declaration(c,x)]
+   if len({x["id"] for x in matches})==1 and matches:
+    match_call=matches[0]
+    for k in ("quotedPrice","reportedUnits"):
+     if match_call.get(k) is None:match_call[k]=c.get(k)
+    item.setdefault("candidateDispositions",[]).append(dict(candidates[c["_candidateIndex"]],candidateIndex=c["_candidateIndex"],disposition="duplicate_declaration",selectionIds=[match_call["id"]]))
+   else:retained.append(c)
+  calls=retained
   # Group only identical selections; distinct lines and named speakers remain independent.
   groups={}
   for call in calls:
@@ -1413,7 +1481,7 @@ def main(root,transcript_root,queue_path):
    idx=call.pop("_candidateIndex")
    item.setdefault("candidateDispositions",[]).append(dict(candidates[idx],candidateIndex=idx,disposition="published_reported" if call["id"].startswith("REP-") else "verified",selectionIds=[call["id"]]))
   verification_completed=dt.datetime.now(UTC).isoformat()
-  p.record_stage(item,"independent_verification",now.isoformat(),"completed" if item.get("evaluationComplete") else "partial",verification_completed,int((time.monotonic()-verification_started)*1000),verifiedSelectionCount=len(calls),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
+  p.record_stage(item,"independent_verification",now.isoformat(),"completed" if item.get("evaluationComplete") else "partial",verification_completed,int((time.monotonic()-verification_started)*1000),verifiedSelectionCount=sum(not c["id"].startswith("REP-") for c in calls),reportedSelectionCount=sum(c["id"].startswith("REP-") for c in calls),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
   publication_started=time.monotonic()
   published=merge(data,ep,calls,now)
   publication_duration=int((time.monotonic()-publication_started)*1000)
@@ -1433,6 +1501,7 @@ def main(root,transcript_root,queue_path):
   for idx,c in enumerate(candidates):
    dispositions.setdefault(idx,dict(c,candidateIndex=idx,disposition="unresolved",reason="no independent unique verification"))
   item["candidateDispositions"]=list(dispositions.values())
+  item["candidateOutcomeCounts"]={d:sum(x.get("disposition")==d for x in dispositions.values()) for d in {x.get("disposition") for x in dispositions.values()}}
   # Only schedule failures that actually blocked a candidate warrant retry.
   if item.get("scheduleErrors") and not any(c.get("disposition")=="temporarily_blocked" for c in dispositions.values()):
    item["unrelatedScheduleErrors"]=item.pop("scheduleErrors")
@@ -1456,6 +1525,7 @@ def main(root,transcript_root,queue_path):
  print("RECOVERY",json.dumps({"status":"partial" if remaining or pending_review else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"pendingReviewEpisodes":pending_review,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 
 

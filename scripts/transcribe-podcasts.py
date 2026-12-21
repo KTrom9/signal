@@ -471,6 +471,32 @@ def batch_recaps(state,now,max_items=4):
    if result:save_recap(row,result)
  save(STATE,state)
 
+def decode_audio_pyav(url,start,limit):
+ # The existing faster-whisper runtime includes PyAV. Feed HTTPS through Python
+ # to bypass a crashing standalone FFmpeg network demuxer; decode only requested PCM.
+ import av
+ import numpy as np
+ import contextlib
+ remote=str(url).startswith(("http://","https://"))
+ req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"}) if remote else None
+ with (urllib.request.urlopen(req,timeout=20) if remote else contextlib.nullcontext(str(url))) as source:
+  with av.open(source,mode="r") as media:
+   resampler=av.AudioResampler(format="flt",layout="mono",rate=16000)
+   lo=int(start*16000);hi=int((start+limit)*16000);pos=0;chunks=[]
+   for frame in media.decode(audio=0):
+    for converted in resampler.resample(frame):
+     a=converted.to_ndarray().reshape(-1)
+     end=pos+len(a)
+     if end>lo and pos<hi:chunks.append(a[max(0,lo-pos):min(len(a),hi-pos)].astype("<f4",copy=False).tobytes())
+     pos=end
+     if pos>=hi:return b"".join(chunks)
+   for converted in resampler.resample(None):
+    a=converted.to_ndarray().reshape(-1)
+    end=pos+len(a)
+    if end>lo and pos<hi:chunks.append(a[max(0,lo-pos):min(len(a),hi-pos)].astype("<f4",copy=False).tobytes())
+    pos=end
+   return b"".join(chunks)
+
 def stream_audio_chunk(url,start,limit,ffmpeg,tmp):
  import subprocess
  # Decode directly into bounded PCM; avoid a second encoder/decoder and temp MP3.
@@ -495,7 +521,13 @@ def stream_audio_chunk(url,start,limit,ffmpeg,tmp):
    if result.returncode==0 and (result.stdout or start>0):return result.stdout
    detail=result.stderr.decode("utf-8",errors="replace").strip()[-500:]
    errors.append(f"exit {result.returncode}: {detail or 'no audio output'}")
+   if result.returncode==-11:break
   except subprocess.TimeoutExpired:errors.append("audio decode timed out")
+ try:
+  pcm=decode_audio_pyav(url,start,limit)
+  if pcm or start>0:return pcm
+  errors.append("PyAV: no audio output")
+ except Exception as exc:errors.append("PyAV: "+str(exc)[:160])
  raise RuntimeError("Audio extraction failed: "+"; ".join(errors))
 
 def transcribe(row,on_checkpoint=None):
@@ -581,6 +613,7 @@ def main():
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
 
 
 
