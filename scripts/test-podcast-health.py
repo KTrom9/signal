@@ -19,6 +19,12 @@ class HealthTests(unittest.TestCase):
   self.assertEqual(self.status(q,[{"id":"1","source":self.source,"date":self.ep["date"],"episodeGuid":"g"}])["status"],"published")
   picks=[{"id":str(i),"source":self.source,"date":self.ep["date"],"episodeGuid":"g"} for i in range(3)]
   self.assertEqual(self.status(q,picks)["status"],"published")
+ def test_recovered_report_keeps_id_and_clears_partial(self):
+  q={"g":{"evaluationComplete":True,"state":"full_review_complete"}}
+  pick={"id":"REP-1","source":self.source,"date":self.ep["date"],"episodeGuid":"g","verificationStatus":"reported_unverified"}
+  self.assertEqual(self.status(q,[pick])["status"],"partial")
+  pick["verificationStatus"]="explicit_transcript_schedule_match"
+  self.assertEqual(self.status(q,[pick])["status"],"published")
  def test_missing_episode(self):
   self.inv["episodes"]={}
   self.assertEqual(self.status({})["status"],"episode_missing")
@@ -29,3 +35,4 @@ class HealthTests(unittest.TestCase):
  def test_deferred_not_counted_complete(self):
   self.assertIn("deferred",self.status({"g":{"deferredPublication":True}})["message"].lower())
 if __name__=="__main__":unittest.main()
+

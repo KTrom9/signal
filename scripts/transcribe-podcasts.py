@@ -259,7 +259,7 @@ def discover(now=None,fresh_only=False):
     continue
    for row in rows:
     prior=state["episodes"].get(row["id"],{})
-    if prior.get("transcriptFingerprint") and row.get("transcriptFingerprint")!=prior.get("transcriptFingerprint"):
+    if prior and row.get("transcriptLinks") and row.get("transcriptLinks")!=prior.get("transcriptLinks"):
      prior={**prior,"publisherAttempts":0}
      prior.pop("publisherReassessments",None)
      prior.pop("publisherBlocked",None)
@@ -341,7 +341,7 @@ def publisher_transcript(row):
    continue
   try:
    segments=published_segments(read_url(url,8*1024*1024))
-   if len(segments)<3 or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in segments):
+   if not segments or not all(s["end"]>=s["start"]>=0 and s["text"].strip() for s in segments):
     errors.append({"host":host,"reason":"Transcript is not sufficiently timestamped or valid"})
     continue
    row["publisherAttemptErrors"]=errors
@@ -394,11 +394,11 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
       status="blocked_retry_exhausted"
      elif attempts==MAX_PUBLISHER_ATTEMPTS-1:
       row["publisherBlocked"]=True
-      row["publisherReassessmentAfter"]=(now+dt.timedelta(hours=24)).isoformat()
+      row["publisherReassessmentAfter"]=(now+dt.timedelta(0)).isoformat()
       row.pop("publisherRetryAfter",None)
       status="reassessment_scheduled"
      else:
-      row["publisherRetryAfter"]=(now+dt.timedelta(minutes=30 if fresh_row(row,now) else 360)).isoformat()
+      row["publisherRetryAfter"]=(now+dt.timedelta(0)).isoformat()
       status="unavailable"
      record_stage(row,"publisher_transcript",attempt_started,status,completed_at,duration_ms,error=row["publisherError"],attempt=attempts)
    save(STATE,state)
@@ -463,13 +463,15 @@ def save_recap(row,recap):
  row["state"]="transcribed"
 
 def batch_recaps(state,now,max_items=4):
+ count=0
  rows=[r for r in state["episodes"].values() if r.get("eligible") and not complete(r) and not r.get("recapAttempted") and not (ROOT/(r["id"]+".json")).exists() and in_window(r,now) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
  rows.sort(key=lambda r:(not (r.get("source")=="Sports Gambling Podcast" and "12-18-26" in r.get("title","")),r.get("lastAttempt",""),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
  with ThreadPoolExecutor(max_workers=4) as pool:
   for row,result in zip(rows[:max_items],pool.map(written_recap,rows[:max_items])):
    row["recapAttempted"]=True
-   if result:save_recap(row,result)
+   if result:save_recap(row,result);count+=1
  save(STATE,state)
+ return count
 
 def decode_audio_pyav(url,start,limit):
  # The existing faster-whisper runtime includes PyAV. Feed HTTPS through Python
@@ -530,10 +532,10 @@ def stream_audio_chunk(url,start,limit,ffmpeg,tmp):
  except Exception as exc:errors.append("PyAV: "+str(exc)[:160])
  raise RuntimeError("Audio extraction failed: "+"; ".join(errors))
 
-def transcribe(row,on_checkpoint=None):
+def transcribe(row,on_checkpoint=None,deadline=None,models=None):
  path=ROOT/(row["id"]+".json")
  old=load(path,{})
- published=publisher_transcript(row)
+ published=publisher_transcript(row) if deadline is None else None
  if published:
   save_publisher(row,published)
   return True
@@ -541,15 +543,18 @@ def transcribe(row,on_checkpoint=None):
  import subprocess,imageio_ffmpeg,numpy as np
  offset=int(old.get("nextOffset",0))
  if offset<0: raise ValueError("Invalid audio checkpoint offset")
- deadline=time.monotonic()+8*60
+ deadline=deadline if deadline is not None else time.monotonic()+8*60
  text=list(old.get("segments",[]))
  with tempfile.TemporaryDirectory() as tmp:
   # FFmpeg streams and seeks the public enclosure; no full-file download or size rejection.
   audio=row["audioUrl"]
   if urllib.parse.urlparse(audio).scheme!="https":raise ValueError("HTTPS required")
-  model=None
+  models={} if models is None else models
+  model=models.get("whisper")
   # One download/model per run; checkpoint every chunk and stop before runner timeout.
-  for _ in range(int(os.environ.get("SIGNAL_AUDIO_MAX_CHUNKS","4"))):
+  estimate=0
+  while time.monotonic()+estimate<deadline:
+   tick=time.monotonic()
    start=max(0,offset-OVERLAP)
    limit=CHUNK+(offset-start)
    pcm=stream_audio_chunk(audio,start,limit,imageio_ffmpeg.get_ffmpeg_exe(),pathlib.Path(tmp))
@@ -558,6 +563,7 @@ def transcribe(row,on_checkpoint=None):
    if not samples.size and offset==0: raise ValueError("Empty audio")
    if duration>offset-start:
     if model is None: model=WhisperModel("small.en",device="cpu",compute_type="int8",cpu_threads=int(os.environ.get("SIGNAL_AUDIO_THREADS","4")))
+    models["whisper"]=model
     segments,_=model.transcribe(samples,language="en",beam_size=3,vad_filter=True,condition_on_previous_text=False)
     for s in segments:
      if s.text.strip() and start+s.end>offset and start+s.start>=offset-0.5:
@@ -569,7 +575,7 @@ def transcribe(row,on_checkpoint=None):
    if on_checkpoint:on_checkpoint()
    print("Saved private transcript",row["id"],"complete",done,"segments",len(text),flush=True)
    if done:return True
-   if time.monotonic()+5*60>deadline:break
+   estimate=(time.monotonic()-tick)*1.1
  return False
 
 def main():
@@ -613,6 +619,7 @@ def main():
   raise
  finally: save(STATE,state)
 if __name__=="__main__":main()
+
 
 
 

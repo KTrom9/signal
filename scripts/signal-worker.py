@@ -24,7 +24,7 @@ def finish_episode(ep,item,picks,now):
  ids=set(item.get("autoVerifiedIds",[]))|set(item.get("reconciledIds",[]))
  if not ids<=linked:return False
  if any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors","blocker")):return False
- if item.get("deferredPublication"):return False
+
  ep["processingComplete"]=True
  ep["completedAt"]=now.isoformat()
  item["state"]="full_review_complete"
@@ -132,8 +132,7 @@ def process(lane):
  os.environ["SIGNAL_WORKER_MODE"]="vercel"
  os.environ["SIGNAL_FRESH_ONLY"]="true" if lane=="fresh" else "false"
  os.environ["SIGNAL_RECOVERY_SECONDS"]="75"
- os.environ["SIGNAL_AUDIO_CHUNK_SECONDS"]="240"
- os.environ["SIGNAL_AUDIO_MAX_CHUNKS"]="2"
+ os.environ["SIGNAL_AUDIO_CHUNK_SECONDS"]="90"
  os.environ["SIGNAL_HTTP_TIMEOUT"]="15"
  os.environ["SIGNAL_AUDIO_THREADS"]="1"
  started=time.monotonic()
@@ -202,17 +201,24 @@ def process(lane):
     if eligible and time.monotonic()-started<95:
      p.batch_publisher(state,now,max_items=4 if lane=="fresh" else 8,fresh_only=lane=="fresh")
     state=p.load(p.STATE,state)
-    if eligible:p.batch_recaps(state,now,max_items=4 if lane=="fresh" else 8)
+    # Persist ready text before any slower recap fetch.
     checkpoint()
     # Publish text first so audio cannot delay it.
     snapshot=pathlib.Path("snapshot");snapshot.mkdir()
     for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
     def publish():
+     os.environ["SIGNAL_RECOVERY_SECONDS"]=str(max(1,min(75,int(started+220-time.monotonic()))))
      db.hydrate(snapshot)
      pub.main(snapshot,root,qpath)
      db.persist(snapshot)
      return p.load(snapshot/"data.json",{})
-    data=publish()
+    published_early=False
+    if eligible and any(p.complete(x) and not x.get("processingComplete") for x in state["episodes"].values()) and any(ep.get("eligible") and not p.complete(ep) and not ep.get("recapAttempted") for ep in state["episodes"].values()):
+     publish();published_early=True
+     state=p.load(p.STATE,state)
+     checkpoint()
+    recaps=p.batch_recaps(state,now,max_items=4 if lane=="fresh" else 8) if eligible else 0
+    if not published_early or recaps:publish()
     state=p.load(p.STATE,state);queue=p.load(qpath,queue)
     data_picks=db.rows("signal_published_picks","id,episodeGuid","id.asc")
     receipt=checkpoint_after_receipt(state,queue,root,data_picks,now)
@@ -222,32 +228,36 @@ def process(lane):
     # in the same invocation; don't reuse the pre-publication candidate list.
     audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and (ep.get("recapAttempted") or (root/(ep["id"]+".json")).exists()) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat()) and not (ep.get("processingStages",{}).get("publisher_transcript",{}).get("status")=="completed" and ep.get("state")=="review_pending")]
     row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
-    if row and time.monotonic()-started<100:
+    if row and time.monotonic()-started<160:
      # Download dependencies only on audio work. The worker uses a private temporary path.
      dep=pathlib.Path(work)/"deps"
      subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","--quiet","--target",str(dep),"faster-whisper==1.2.1","imageio-ffmpeg==0.6.0"],check=True,timeout=60)
      sys.path.insert(0,str(dep))
-     try:
-      row=state["episodes"][row["id"]]
-      row["lastAttempt"]=now.isoformat()
-      done=p.transcribe(row,on_checkpoint=checkpoint);row["state"]="transcribed" if done else "partial"
-      row.pop("retryAfter",None)
-     except Exception as exc:
-      row["state"]="failed";row["retryAfter"]=now.isoformat();row["error"]=str(exc)[:220]
-      print("Audio retry",type(exc).__name__,str(exc)[:220])
-     p.save(p.STATE,state)
-     checkpoint()
-     data=publish();state=p.load(p.STATE,state);queue=p.load(qpath,queue)
-     receipt=checkpoint_after_receipt(state,queue,root,db.rows("signal_published_picks","id,episodeGuid","id.asc"),now)
-     p.save(p.STATE,state);p.save(qpath,queue)
-     checkpoint()
+     models={}
+     while row and time.monotonic()<started+195:
+      audio=[candidate for candidate in audio if candidate["id"]!=row["id"]]
+      try:
+       row=state["episodes"][row["id"]]
+       row["lastAttempt"]=now.isoformat()
+       done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+195,models=models);row.pop("error",None);row["state"]="transcribed" if done else "partial"
+       row.pop("retryAfter",None)
+      except Exception as exc:
+       row["state"]="failed";row["retryAfter"]=now.isoformat();row["error"]=str(exc)[:220]
+       print("Audio retry",type(exc).__name__,str(exc)[:220])
+      p.save(p.STATE,state)
+      checkpoint()
+      publish();state=p.load(p.STATE,state);queue=p.load(qpath,queue)
+      receipt=checkpoint_after_receipt(state,queue,root,db.rows("signal_published_picks","id,episodeGuid","id.asc"),now)
+      p.save(p.STATE,state);p.save(qpath,queue)
+      checkpoint()
+      row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
     if lane=="archive" and time.monotonic()-started<100:
      scoring=module("scoring","score-candidates.py")
      db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
      checkpoint()
     if lane=="fresh":
      health=module("health","podcast-health.py");health.p.FEEDS=p.FEEDS;health.p.REGISTERED=p.REGISTERED
-     for status in health.health(state,queue,db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid","date":"eq."+now.astimezone(ZoneInfo("America/Detroit")).date().isoformat()}),now,root=root):
+     for status in health.health(state,queue,db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid,verificationStatus","date":"eq."+now.astimezone(ZoneInfo("America/Detroit")).date().isoformat()}),now,root=root):
       db.get_json("signal_podcast_health",{"source":"eq."+status["source"]},status,method="PATCH")
     print("Signal worker complete",lane,"episodes",len(state["episodes"]),"temporary transcripts",len(receipt["transcripts"]))
    finally:
@@ -258,6 +268,7 @@ def process(lane):
 if __name__=="__main__":
  if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive"):raise SystemExit("Specify fresh or archive")
  process(sys.argv[1])
+
 
 
 

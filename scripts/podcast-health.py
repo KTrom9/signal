@@ -38,14 +38,18 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
   for ep in episodes:
    q=queue.get(ep.get("guid"),{});raw=p.load(root/(ep["id"]+".json"),{})
    linked=len({r["id"] for r in picks if r.get("episodeGuid")==ep.get("guid")})
-   if ep.get("state")=="metadata_only":issue="metadata-only source; no publisher transcript is available"
+   reported=len({r["id"] for r in picks if r.get("episodeGuid")==ep.get("guid") and (r.get("verificationStatus")=="reported_unverified" or r["id"].startswith("REP-") and not r.get("verificationStatus"))})
+   if ep.get("state")=="failed":issue="processing failed: "+str(ep.get("error") or "retrieval failed")[:150]
+   elif ep.get("state")=="partial":issue="audio transcription in progress"
+   elif ep.get("state")=="metadata_only":issue="metadata-only source; no publisher transcript is available"
    elif ep.get("state")=="metadata_filtered":issue="episode metadata does not identify relevant betting content"
    elif ep.get("state")=="publisher_blocked":issue="publisher transcript retries exhausted; episode retained for reassessment"
    elif ep.get("state")=="audio_deferred":issue="audio is public but outside the bounded transcription fallback"
    elif not (ep.get("processingComplete") or reviewer.completed(raw)):issue="transcript unavailable" if ep.get("state") in ("failed","audio_unavailable") else "transcript pending"
    elif q.get("deferredPublication"):issue="additional selections deferred by source"
    elif q.get("scheduleErrors") or q.get("unresolvedCandidates") or q.get("conflictingCandidates") or q.get("unresolved") or not q.get("evaluationComplete") or q.get("state") not in ("announced_card_reviewed","full_review_complete"):issue="review or verification pending"
-   elif linked==0:issue="no verified selections"
+   elif reported:issue=f"{linked} published, {reported} awaiting independent verification"
+   elif linked==0:issue="review complete, no selections identified"
    else:issue=None
    if issue:issues.append(issue)
   if failed:status="pipeline_error";message="Processing run failed; published selections remain available."
@@ -56,7 +60,7 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
   elif issues:
    status="partial" if count else "pending"
    message="; ".join(dict.fromkeys(issues)).capitalize()+"."
-  else:status="published";message="Today's detected episodes have verified selections."
+  else:status="published";message="Episode review complete."
   if source in p.REGISTERED:
    historical=[ep for ep in inventory.get("episodes",{}).values() if ep.get("source")==source and ep.get("date","")<day and p.in_window(ep,now)]
    if historical:
@@ -74,7 +78,7 @@ def main():
   with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("due="+str(due(inv,queue,now)).lower()+"\nreview_due="+str(review_due(inv,queue,now)).lower()+"\narchived_review_due="+str(review_due(inv,queue,now,fresh_only=False)).lower()+"\n")
  elif sys.argv[1]=="publish":
   day=now.astimezone(ET).date().isoformat()
-  picks=db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid","date":"eq."+day,"limit":1000})
+  picks=db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid,verificationStatus","date":"eq."+day,"limit":1000})
   for row in health(inv,queue,picks,now,os.environ.get("SIGNAL_RUN_FAILED")=="true"):
    result=db.get_json("signal_podcast_health",{"source":"eq."+row["source"]},row,method="PATCH")
    if not isinstance(result,list) or len(result)!=1:raise RuntimeError("Podcast coverage update failed")
@@ -85,4 +89,5 @@ def main():
     db.get_json("signal_retrieval_sources",{"display_name":"eq."+row["source"],"platform":"eq.Podcast"},patch,method="PATCH")
   print("Updated today's podcast coverage for all monitored feeds.")
 if __name__=="__main__":main()
+
 

@@ -115,7 +115,11 @@ CONVERSATIONAL_CUE=re.compile(r"^(?:(?:so|but|and|again)[, ]+)*(?:i(?:'m| am) go
 TOTAL_FIRST_CUE=re.compile(r"^(?:(?:so|and|but)[, ]+)*(?:we(?:'re| are) going|i(?:'m| am) playing|i(?:'m| am) taking|i want to play)\s+(?:the\s+)?(over|under)\s+",re.I)
 TAKE_AGAINST_CUE=re.compile(r"^i(?:'m| am) going to go against the[, ]+quote[, ]+professional money here and take\s+(?:the\s+)?",re.I)
 RECOMMENDATION_BLOCK=re.compile(r"\b(?:not (?:a bet|a play|playing|betting|taking)|pass(?:ing)? on|stay away|too expensive|too much|not going to|no bet|would have|in the contest|contest lines|recap|last season)\b",re.I)
+def retrospective(ep):
+ title=ep.get("title","")
+ return bool(re.search(r"\b(?:recap|reactions?)\b",title,re.I) and not re.search(r"\b(?:preview|picks?|best bets?|tonight|today)\b",title,re.I))
 def conversational_declarations(episode,rows):
+ if retrospective(episode):return []
  # Run only in forward-looking betting episodes. Reaction-only and season
  # futures discussions are not current recommendations.
  title=episode.get("title","")
@@ -438,6 +442,7 @@ def named_pick_declarations(episode,rows):
 # Do not turn generic opinions, projections, conditional bets or recaps into picks.
 REGISTERED_WAGER=re.compile(r"^(?:(?:well|so|but|and|again|regardless|look|okay|now)[, ]+)*(?:i (?:bet|played|took|laid)|i(?:'m| am) (?:on|going to (?:take|play|lay|bet))|i(?:'ll| will) (?:take|play|lay|bet)|(?:my|our) (?:main|official|best) (?:play|bet|pick) is)\s+(?:the\s+)?",re.I)
 def registered_podcast_declarations(episode,rows):
+ if retrospective(episode):return []
  title=episode.get("title","")
  out=[]
  for i,(stamp,original) in enumerate(rows):
@@ -532,6 +537,28 @@ def reported_label(c):
  if market in ("side","pick discussion",None):return f"{side} — side"
  return f"{side} — {market}"+(f" {line:g}" if line is not None else "")
 
+def context_pass(ep,structured):
+ # Recover split or embedded explicit declarations. Never manufacture a number from the title.
+ if ep.get("model")=="publisher recap":return []
+ rows=list(sentences(ep.get("segments",[])));out=[]
+ for i,(stamp,raw) in enumerate(rows):
+  if BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw) or conditional_follow_up(rows,i):continue
+  cue=re.search(r"\b(?:give me|my (?:official )?(?:play|pick|bet) is|i(?:'m| am) (?:taking|playing)|we(?:'re| are) (?:taking|playing))\s+",raw,re.I)
+  if not cue or re.search(r"\b(?:yesterday|last week|last night|he said|she said|never|not)\b",raw[:cue.start()],re.I):continue
+  body=raw[cue.start():]
+  if i+1<len(rows) and 0<=rows[i+1][0]-stamp<=12 and re.match(r"^(?:plus|minus|money ?line|over|under|[+-]\d)",rows[i+1][1],re.I):
+   body=body.rstrip(".!?")+" "+rows[i+1][1]
+  if body==raw:continue
+  for c in declarations({"complete":True,"segments":[{"start":stamp,"text":body}]}):
+   if not any(candidate_key(c)==candidate_key(x) and c["seconds"]==x["seconds"] for x in structured+out):
+    out.append(dict(c,context=" ".join(t for _,t in rows[max(0,i-2):i+3])[:1500]))
+ return out
+
+def explicit_side(c):
+ q=c.get("quotation","").replace("’","'")
+ return bool(c.get("alias") and not BLOCK.search(q) and not RECOMMENDATION_BLOCK.search(q) and
+  re.search(r"\b(?:give me|i(?:'ll| will) take|i(?:'m| am) (?:taking|playing|on)|we(?:'re| are) (?:taking|playing|going with)|(?:my|our) (?:official |best )?(?:pick|play|bet) is)\s+(?:the )?"+re.escape(c["alias"])+r"(?=\s*(?:[.!?,;]|$|here\b|tonight\b|today\b|against\b|to win\b))",q,re.I))
+
 def discussion_declarations(ep,structured):
  out=[]
  rows=list(sentences(ep.get("segments",[])))
@@ -546,6 +573,9 @@ def discussion_declarations(ep,structured):
   if any(norm(c.get("quotation","")) in norm(quote) or norm(quote) in norm(c.get("quotation","")) for c in structured if c.get("quotation")):continue
   candidate=dict(alias=None,opponentAlias=None,market="pick discussion",direction=None,line=None,quotedPrice=None,reportedUnits=None,seconds=max(0,int(stamp)),quotation=quote[:240],context=(previous+" "+quote).strip()[:1500],rawDiscussion=True)
   candidate.update(details)
+  if candidate.get("market")=="side" and explicit_side(candidate) and not conditional_follow_up(rows,i):candidate.pop("rawDiscussion",None)
+  if candidate.get("market") in ("moneyline","spreads","totals","team total") and (candidate["market"]=="moneyline" or candidate.get("line") is not None) and not BLOCK.search(quote) and not RECOMMENDATION_BLOCK.search(quote):
+   candidate.pop("rawDiscussion",None)
   # First-name attribution is accepted only if it uniquely matches a registered publisher host.
   if ep.get("model")=="publisher recap":
    hosts=ep.get("registeredHosts",[])
@@ -575,7 +605,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=19
+RECOVERY_VERSION=20
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -680,7 +710,7 @@ def retry_review(item,prior,now,reason):
  attempts=(int(prior.get("reviewAttempts",0)) if prior.get("candidateVersion")==RECOVERY_VERSION and prior.get("transcriptVersion")==item.get("transcriptVersion") else 0)+1
  item.update(reviewAttempts=attempts,lastReviewAttempt=now.isoformat(),retryReason=reason)
  fresh=item.get("date","")>=(now.astimezone(ET).date()-dt.timedelta(days=1)).isoformat()
- minutes=(30 if fresh else min(1440,30*2**min(attempts-1,6))) if item.get("scheduleErrors") or item.get("deferredPublication") or reason=="no_explicit_declarations" else 0
+ minutes=0
  if retryable(item) and attempts<MAX_RETRIES:
   item["retryAfter"]=(now+dt.timedelta(minutes=minutes)).isoformat()
   item["recoveryStatus"]="temporarily_blocked"
@@ -689,7 +719,7 @@ def retry_review(item,prior,now,reason):
   item.pop("retryAfter",None)
   count=int(item.get("blockedReassessmentCount",prior.get("blockedReassessmentCount",0)))
   item["blockedReassessmentCount"]=count
-  if count<1:item["blockedReassessmentAfter"]=(now+dt.timedelta(hours=24)).isoformat()
+  if count<1:item["blockedReassessmentAfter"]=(now).isoformat()
   else:item.pop("blockedReassessmentAfter",None)
  else:
   item["recoveryStatus"]="classified"
@@ -1119,7 +1149,7 @@ def main(root,transcript_root,queue_path):
  data=json.loads((root/"data.json").read_text(encoding="utf-8"))
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
  changed=False;cache={};evaluated=0;new_count=0;candidate_count=0
- deadline=time.monotonic()+min(600,max(30,int(os.environ.get("SIGNAL_RECOVERY_SECONDS","480"))))
+ deadline=time.monotonic()+min(600,max(1,int(os.environ.get("SIGNAL_RECOVERY_SECONDS","480"))))
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
  inventory_path=pathlib.Path(transcript_root).parent/"inventory.json"
@@ -1175,7 +1205,7 @@ def main(root,transcript_root,queue_path):
   item["autoVerifiedIds"]=[i for i in prior.get("autoVerifiedIds",[]) if i in existing_ids]
   item["reconciledIds"]=[i for i in prior.get("reconciledIds",[]) if i in existing_ids]
   item["expectedAnnouncedCount"]=expected
-  item["deferredPublication"]=False
+  item["deferredPublication"]=deferred_publication(ep)
   item["lastReviewAttempt"]=now.isoformat()
   review_started=time.monotonic()
   p.record_stage(item,"contextual_review",now.isoformat(),"running")
@@ -1199,7 +1229,14 @@ def main(root,transcript_root,queue_path):
   # transcript and an existing stable selection ID.
   item["reviewResolutions"]=[x for x in prior.get("reviewResolutions",[]) if x.get("transcriptVersion")==version and x.get("selectionId") in existing_ids]
   item["declarations"]=declarations(ep)
+  item["declarations"].extend(context_pass(ep,item["declarations"]))
   item["declarations"].extend(discussion_declarations(ep,item["declarations"]))
+  # Keep an explicit unresolved wager eligible even when no parser recognized its target.
+  if ep.get("model")!="publisher recap":
+   for stamp,raw in sentences(ep.get("segments",[])):
+    if not (CUE.match(raw) or REGISTERED_WAGER.match(raw)) or BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
+    if not RAW_MARKET.search(raw) or any(norm(raw).startswith(norm(c.get("quotation",""))) or abs(c["seconds"]-stamp)<1 for c in item["declarations"]):continue
+    item["declarations"].append(dict(alias=None,opponentAlias=None,market="pick discussion",line=None,direction=None,seconds=int(stamp),quotation=raw[:240],rawDiscussion=True))
   item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item
   candidates=item["declarations"]
@@ -1276,7 +1313,7 @@ def main(root,transcript_root,queue_path):
    if c.get("market")=="moneyline" and re.search(r"\s+first[- ]half$",c.get("alias") or "",re.I):
     c.update(alias=re.sub(r"\s+first[- ]half$","",c["alias"],flags=re.I),market="first-half moneyline")
    resolved=next((x for x in item["reviewResolutions"] if x.get("alias")==c["alias"] and x.get("seconds")==c["seconds"] and x.get("market")==c["market"] and x.get("line")==c["line"] and x.get("quotation")==c["quotation"]),None)
-   evidence=[x for x in data.get("history",[])+data.get("pendingPicks",[]) if same_evidence_record(c,x,path.stem,version) or (resolved and resolved.get("selectionId")==x.get("id"))]
+   evidence=[x for x in data.get("history",[])+data.get("pendingPicks",[]) if (x.get("eventId") and same_evidence_record(c,x,path.stem,version)) or (resolved and resolved.get("selectionId")==x.get("id"))]
    if evidence:
     if len(evidence)==1 and reconcile(evidence[0],ep,dict(c,transcriptId=path.stem,transcriptVersion=version)):
      changed=True;item.setdefault("reconciledIds",[]).append(evidence[0]["id"])
@@ -1308,7 +1345,7 @@ def main(root,transcript_root,queue_path):
    if re.search(r"\b(?:heading|head) into halftime\b",context,re.I) and re.search(r"\bcan.t put them in our contest\b",context,re.I):
     reject="in_progress_game_excluded_from_contest"
    if reject:
-    calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
+    item.setdefault("candidateDispositions",[]).append(dict(c,disposition="conditional_or_withdrawn",reason=reject));continue
    ck=candidate_key(c)
    # Deduplicate only identical declarations after resolution; a second
    # declaration with stronger context must have a chance to match.
@@ -1352,7 +1389,9 @@ def main(root,transcript_root,queue_path):
    # For ambiguous candidates all leagues remain required for unique matching.
    relevant=opts.get("sportConstraint") or sports
    relevant_days={target.isoformat(),(target+dt.timedelta(days=1)).isoformat()} if target else None
-   if any(f["sport"] in relevant and (not relevant_days or f["date"] in relevant_days) for f in failures):
+   incomplete=any(f["sport"] in relevant and (not relevant_days or f["date"] in relevant_days) for f in failures)
+   if incomplete:
+    item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="independent_schedule_unavailable",seconds=c["seconds"]))
     calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
    if re.match(r"^it\s+",opts["alias"],re.I) and re.search(r"\blay it\b",c.get("quotation",""),re.I):opts["alias"]=re.sub(r"^it\s+","",opts["alias"],flags=re.I)
    result=match(opts,events,now,pub)
@@ -1361,6 +1400,7 @@ def main(root,transcript_root,queue_path):
    if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
     result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
    if not result:
+    item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="no_unique_event",seconds=c["seconds"]))
     canonical={x["team"]["displayName"] for sport,event,_ in events if not candidate_constraint or sport in candidate_constraint for comp in event.get("competitions",[]) for x in comp.get("competitors",[]) if x.get("team",{}).get("displayName") and norm(c.get("alias")) in team_aliases(x["team"])}
     if len(canonical)==1:c["alias"]=next(iter(canonical))
     calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx))
@@ -1384,6 +1424,7 @@ def main(root,transcript_root,queue_path):
     selection=f"{team} first-half team total {direction.title()} {line:g}"
    elif market in ("totals","team total"):selection=f"{team} {'vs '+opp+' ' if market=='totals' else 'team total '}{direction.title()} {line:g}"
    elif market=="same-game teaser":selection=f"{team} {line:+g} & {direction.title()} {c['teaserTotal']:g} (same-game teaser)"
+   elif market=="side":selection=f"{team} — side"
    elif market=="moneyline":selection=f"{team} moneyline"
    elif market=="first-half moneyline":selection=f"{team} first-half moneyline"
    else:selection=f"{team} {line:+g}"
@@ -1463,6 +1504,13 @@ def main(root,transcript_root,queue_path):
     item.setdefault("candidateDispositions",[]).append(dict(candidates[c["_candidateIndex"]],candidateIndex=c["_candidateIndex"],disposition="duplicate_declaration",selectionIds=[match_call["id"]]))
    else:retained.append(c)
   calls=retained
+  # A side without a line is redundant only for this speaker and this matchup.
+  for c in list(calls):
+   if c["market"]!="side" or not c.get("eventId"):continue
+   stronger=[x for x in calls+data.get("pendingPicks",[]) if x.get("episodeGuid")==guid and x.get("eventId")==c["eventId"] and x.get("team")==c["team"] and x.get("handicapper")==c.get("handicapper") and x.get("market") in ("moneyline","spreads","puck line","run line")]
+   if stronger:
+    calls.remove(c)
+    item.setdefault("candidateDispositions",[]).append(dict(candidateIndex=c["_candidateIndex"],disposition="duplicate_declaration",selectionIds=[stronger[0]["id"]]))
   # Group only identical selections; distinct lines and named speakers remain independent.
   groups={}
   for call in calls:
@@ -1483,7 +1531,17 @@ def main(root,transcript_root,queue_path):
   verification_completed=dt.datetime.now(UTC).isoformat()
   p.record_stage(item,"independent_verification",now.isoformat(),"completed" if item.get("evaluationComplete") else "partial",verification_completed,int((time.monotonic()-verification_started)*1000),verifiedSelectionCount=sum(not c["id"].startswith("REP-") for c in calls),reportedSelectionCount=sum(c["id"].startswith("REP-") for c in calls),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
   publication_started=time.monotonic()
-  published=merge(data,ep,calls,now)
+  upgraded=False
+  for call in list(calls):
+   if not call.get("eventId"):continue
+   previous=[x for x in data.get("pendingPicks",[]) if x.get("episodeGuid")==guid and x["id"].startswith("REP-") and not x.get("eventId") and x.get("market")==call.get("market") and x.get("line")==call.get("line") and x.get("direction")==call.get("direction") and x.get("handicapper")==call.get("handicapper") and x.get("timestamp")==call.get("timestamp") and x.get("supportingQuotation")==call.get("supportingQuotation")]
+   if len(previous)!=1:continue
+   old=previous[0]
+   for key in ("eventId","sport","team","opponent","selection","gameDate","startTime","scheduleUrl","evidenceStatus"):old[key]=call.get(key)
+   old["recoveredMatch"]=True
+   old["verificationStatus"]="explicit_transcript_schedule_match"
+   calls.remove(call);upgraded=True
+  published=merge(data,ep,calls,now) or upgraded
   publication_duration=int((time.monotonic()-publication_started)*1000)
   if published:
    changed=True;item["autoPrepared"]=len(calls);new_count+=len(calls)
@@ -1491,6 +1549,8 @@ def main(root,transcript_root,queue_path):
    item["autoVerifiedIds"]=sorted(set(item["autoVerifiedIds"])|{c["id"] for c in calls if c["id"] in ids})
   item["linkedSelectionCount"]=linked_count(data,guid)
   # Capture unsuccessful declarations as well; lead windows are not selection counts.
+  duplicates={x.get("candidateIndex") for x in item.get("candidateDispositions",[]) if x.get("disposition")=="duplicate_declaration"}
+  item["unresolvedCandidates"]=[x for x in item.get("unresolvedCandidates",[]) if x.get("candidateIndex") not in duplicates]
   for group,label in (("rejectedCandidates","conditional_or_withdrawn"),("unresolvedCandidates","unresolved"),("conflictingCandidates","unresolved")):
    for c in item.get(group,[]):
     idx=c.get("candidateIndex",c.get("_candidateIndex"))
@@ -1525,6 +1585,7 @@ def main(root,transcript_root,queue_path):
  print("RECOVERY",json.dumps({"status":"partial" if remaining or pending_review else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"pendingReviewEpisodes":pending_review,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 
 

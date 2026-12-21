@@ -453,7 +453,7 @@ class PipelineTests(unittest.TestCase):
    rows,_=p.read_feed("Metadata Show","https://example.invalid/feed",now)
   self.assertEqual(len(rows),1)
   row=rows[0]
-  self.assertTrue(row["eligible"]);self.assertTrue(row["publisherOnly"])
+  self.assertTrue(row["eligible"]);self.assertFalse(row["publisherOnly"])
   self.assertTrue(row["metadataOnly"]);self.assertTrue(row["publisherTranscriptEligible"])
   self.assertNotIn("retrievalBlocker",row)
  def test_publisher_retry_recovers_and_exhausts_with_one_reassessment(self):
@@ -473,7 +473,7 @@ class PipelineTests(unittest.TestCase):
     failed=state["episodes"]["episode"]
     self.assertEqual(failed["publisherAttempts"],1)
     self.assertTrue(failed["publisherRetryAfter"])
-    p.batch_publisher(state,now+p.dt.timedelta(minutes=31),fetch,max_items=1)
+    p.batch_publisher(state,now+p.dt.timedelta(minutes=15),fetch,max_items=1)
     self.assertTrue(p.complete(state["episodes"]["episode"]))
     self.assertEqual(state["episodes"]["episode"]["publisherAttempts"],0)
    self.assertEqual(len(calls),2)
@@ -543,13 +543,13 @@ class PipelineTests(unittest.TestCase):
   self.assertFalse(self.q.needs_review(item,"v",set(),now+self.q.dt.timedelta(minutes=31)))
   item["scheduleErrors"]=[{"error":"offline"}]
   self.q.retry_review(item,{},now,"schedule_unavailable")
-  self.assertEqual(self.q.iso(item["retryAfter"]),now+self.q.dt.timedelta(minutes=30))
+  self.assertEqual(self.q.iso(item["retryAfter"]),now)
   terminal=dict(item,reviewAttempts=3)
   item.pop("retryAfter")
   self.q.retry_review(item,terminal,now,"still_pending")
   self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
   self.assertNotIn("retryAfter",item)
-  self.assertEqual(self.q.iso(item["blockedReassessmentAfter"]),now+self.q.dt.timedelta(hours=24))
+  self.assertEqual(self.q.iso(item["blockedReassessmentAfter"]),now)
   item["date"]="2026-12-01";item.pop("retryAfter",None)
   self.q.retry_review(item,terminal,now,"historical_limit")
   self.assertEqual(item["recoveryStatus"],"blocked_retry_exhausted")
@@ -737,6 +737,7 @@ class RegisteredPodcastTests(unittest.TestCase):
   self.assertEqual(q.verified_podcast_speaker(ep,200),"Test Host")
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),200))
 if __name__=="__main__":unittest.main()
+
 
 
 

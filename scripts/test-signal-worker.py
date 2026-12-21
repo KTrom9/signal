@@ -2,6 +2,22 @@ import importlib.util, pathlib, tempfile, unittest, datetime as dt, json, io, em
 spec=importlib.util.spec_from_file_location("worker",pathlib.Path(__file__).with_name("signal-worker.py"))
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 class WorkerTests(unittest.TestCase):
+ def test_audio_continues_past_two_chunks_and_resumes(self):
+  from unittest.mock import patch,MagicMock
+  p=worker.module("audio","transcribe-podcasts.py")
+  p.CHUNK=90
+  model=MagicMock();model.transcribe.return_value=([],None)
+  np=MagicMock();np.frombuffer.return_value.copy.return_value.size=16000*100
+  row={"id":"audio","audioUrl":"https://example.org/audio"}
+  with tempfile.TemporaryDirectory() as d,patch.dict("sys.modules",{"numpy":np,"faster_whisper":MagicMock(),"imageio_ffmpeg":MagicMock()}),patch.object(p,"stream_audio_chunk") as stream:
+   p.ROOT=pathlib.Path(d)
+   offsets=[]
+   def saved():offsets.append(p.load(p.ROOT/"audio.json",{})["nextOffset"])
+   with patch.object(p.time,"monotonic",side_effect=lambda:len(offsets)*10):
+    self.assertFalse(p.transcribe(row,saved,deadline=35,models={"whisper":model}))
+    self.assertEqual(offsets,[90,180,270])
+    self.assertFalse(p.transcribe(row,saved,deadline=40,models={"whisper":model}))
+    self.assertEqual(stream.call_args.args[1],270-p.OVERLAP)
  def test_cleanup_verified_and_keep_partial(self):
   now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
   verified={"id":"a","guid":"g","state":"transcribed"}
@@ -213,6 +229,39 @@ class WorkerTests(unittest.TestCase):
   ep["processingComplete"]=True
   worker.requeue_targeted(state,queue)
   self.assertTrue(ep["processingComplete"])
+ def test_valid_short_transcript(self):
+  from unittest.mock import patch
+  p=worker.module("podcast","transcribe-podcasts.py")
+  row={"transcriptLinks":[{"url":"https://omny.fm/transcript"}]}
+  with patch.object(p,"read_url",return_value=b"WEBVTT\n\n00:00:01.000 --> 00:00:05.000\nGive me the Chiefs minus three.\n"):
+   self.assertEqual(len(p.publisher_transcript(row)[1]),1)
+ def test_context_and_side(self):
+  q=worker.module("publisher","publish-transcript.py")
+  ep={"complete":True,"source":"The Daily Juice","segments":[{"start":1,"text":"Give me the Lions."},{"start":3,"text":"Minus three."}]}
+  self.assertEqual(q.context_pass(ep,[])[0]["line"],-3)
+  self.assertTrue(q.explicit_side({"alias":"Lions","quotation":"Give me the Lions."}))
+  self.assertFalse(q.explicit_side({"alias":"Lions","quotation":"I love the Lions defense."}))
+ def test_schedule_recovery_in_place(self):
+  from unittest.mock import patch
+  q=worker.module("publisher","publish-transcript.py")
+  db=worker.module("db","signal-db.py")
+  stamp=dt.datetime.now(dt.timezone.utc)-dt.timedelta(minutes=5)
+  ep={"source":"The Daily Juice","title":"NFL Picks","guid":"g","date":stamp.astimezone(q.ET).date().isoformat(),"publishedAt":stamp.isoformat(),"sourceUrl":"https://example.invalid/ep","transcribedAt":"v","complete":True,"segments":[{"start":1,"text":"Give me the Lions minus three against Chicago."}]}
+  event={"id":"1","date":(stamp+dt.timedelta(minutes=1)).isoformat(),"competitions":[{"status":{"type":{"state":"pre"}},"competitors":[{"team":{"name":"Lions","displayName":"Detroit Lions"}},{"team":{"name":"Bears","location":"Chicago","displayName":"Chicago Bears"}}]}]}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);t=root/"transcripts";t.mkdir()
+   (t/"ep.json").write_text(json.dumps(ep))
+   seed=json.dumps({"history":[],"episodes":[],"pendingPicks":[]})
+   (root/"data.json").write_text(seed);(root/"index.html").write_text("const SEED="+seed+"; let d=SEED")
+   with patch.object(q,"schedule",side_effect=RuntimeError("offline")):q.main(root,t,root/"queue.json")
+   before=json.loads((root/"data.json").read_text());pid=before["pendingPicks"][0]["id"]
+   self.assertTrue(pid.startswith("REP-"));self.assertTrue(json.loads((root/"queue.json").read_text())["g"]["retryAfter"])
+   with patch.object(q,"schedule",lambda sport,day:([event] if sport=="NFL" else [],"https://example.invalid/schedule")):q.main(root,t,root/"queue.json")
+   after=json.loads((root/"data.json").read_text())
+   self.assertEqual([(x["id"],x.get("eventId")) for x in after["pendingPicks"]],[(pid,"1")])
+   self.assertEqual(len(db.delta(after,{"baseline":db.history_state(before),"db":{pid:"pending"}})),1)
+
 if __name__=="__main__":unittest.main()
+
 
 

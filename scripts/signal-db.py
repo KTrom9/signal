@@ -88,7 +88,7 @@ def delta(data,baseline):
  for pid,value in history_state(data).items():
   before=baseline["baseline"].get(pid)
   db_result=baseline["db"].get(pid)
-  if before is None or (db_result=="pending" and value["result"] in ("win","loss","push","void")):
+  if before is None or (db_result=="pending" and value["record"].get("recoveredMatch") and not before["record"].get("eventId")) or (db_result=="pending" and value["result"] in ("win","loss","push","void")):
    items.append(value["record"])
  return items
 
@@ -236,6 +236,7 @@ def persist(root):
 if __name__=="__main__":
  action,root=sys.argv[1:]
  {"hydrate":hydrate,"persist":persist}[action](root)
+
 
 
 
