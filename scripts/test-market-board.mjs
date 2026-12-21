@@ -299,3 +299,12 @@ test('PropLine collection is sport-wide, preserves previous data on failure, and
  const kept=await collectMarketSplits({key:'fixture',leagues:['NFL'],previous:result,now,fetcher:async()=>({ok:false,status:503})});
  assert.deepEqual(kept,result);
 });
+
+test('verified scheduled podcast picks without a named person get a Market card and correct source label',()=>{
+ const pending={...pick,id:'source-only',handicapper:null,source:'Big Bets On Campus',attributionVerified:false,selectionVerified:false,verificationStatus:'explicit_transcript_schedule_match'};
+ const element={innerHTML:'',addEventListener(){},querySelectorAll(){return []}};
+ board.mount({element,getData:()=>({pendingPicks:[pending,{...pending,id:'duplicate' }]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=> '2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
+ assert.match(element.innerHTML,/1 verified source/);
+ assert.doesNotMatch(element.innerHTML,/1 verified handicapper/);
+ assert.equal((element.innerHTML.match(/class="market-game"/g)||[]).length,1);
+});
