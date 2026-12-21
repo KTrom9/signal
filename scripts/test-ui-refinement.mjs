@@ -23,7 +23,11 @@ test('use only channel artwork with HTTPS and retain a real thumbnail fallback',
 });
 test('affected shows expose official feed artwork',async()=>{
  const original=globalThis.fetch,requests=[];
- globalThis.fetch=async url=>{requests.push(url);return new Response('<rss><channel><itunes:image href="https://example.com/show.jpg"/><item><title>Episode</title><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>')};
+ globalThis.fetch=async url=>{
+  requests.push(url);
+  if(String(url).includes('/rest/v1/signal_retrieval_sources'))return Response.json([{display_name:'Sports Gambling Podcast',feed_url:'https://feeds.simplecast.com/MqvHchJZ'},{display_name:'Big Bets On Campus',feed_url:'https://example.com/big-bets.xml'}]);
+  return new Response('<rss><channel><itunes:image href="https://example.com/show.jpg"/><item><title>Episode</title><pubDate>Wed, 16 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>');
+ };
  try{let body;const res={setHeader(){},status(){return this},json(value){body=value;return this}};await feedHandler({method:'GET'},res);
   for(const name of ['Sports Gambling Podcast','Big Bets On Campus'])assert.equal(body.feeds.find(f=>f.source===name)?.artwork,'https://example.com/show.jpg');
   assert.ok(requests.includes('https://feeds.simplecast.com/MqvHchJZ'));
