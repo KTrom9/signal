@@ -626,11 +626,14 @@ function sportsbookRows(c){
   if(controls)return '<div class="pick-market">'+controls+'</div>';
  }
  const rows=currentBookQuotes(c),labels={draftkings:'DK',fanduel:'FD'};
- if(!rows.length)return '<div class="pick-market"><span class="signal-odds-pending">Odds pending</span></div>';
+ if(!rows.length){
+  const label=/teaser|parlay/i.test(c.market||'')?'Combined odds unavailable':/prop/i.test(c.market||'')?'Prop odds unavailable':/first.half/i.test(c.market||'')?'First-half odds unavailable':'Odds unavailable';
+  return '<div class="pick-market"><span class="signal-odds-pending">'+label+'</span></div>';
+ }
  // Compare prices only for matching event, market, selection and line.
  const comparable=rows.filter(q=>q.line===c.line);
  const best=comparable.length>1?Math.max(...comparable.map(q=>q.price)):null;
- return '<div class="pick-market"><div class="signal-odds-pills">'+rows.map(q=>'<span class="signal-odds-pill '+(best!==null&&q.line===c.line&&q.price===best?'best':'')+'">'+(globalThis.SignalUIIcons?.book(q.bookmaker)||e(labels[q.bookmaker]))+' '+e(q.line==null?'':line(q.line)+' · ')+e(line(q.price))+(q.stale?' <small>Last seen</small>':'')+(best!==null&&q.line===c.line&&q.price===best?' <small>Best price</small>':'')+'</span>').join('')+'</div><small class="signal-odds-time">Delayed odds · '+e(new Date(Math.min(...rows.map(q=>Date.parse(q.updated)))).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' ET · <a href="https://sharpapi.io" target="_blank" rel="noopener">SharpAPI</a></small></div>';
+ return '<div class="pick-market"><div class="signal-odds-pills">'+rows.map(q=>'<span class="signal-odds-pill '+(best!==null&&q.line===c.line&&q.price===best?'best':'')+'">'+(globalThis.SignalUIIcons?.book(q.bookmaker)||e(labels[q.bookmaker]))+' '+e(q.line==null?'':(q.market==='player_prop'?String(q.line):line(q.line))+' · ')+e(line(q.price))+(q.stale?' <small>Last seen</small>':'')+(best!==null&&q.line===c.line&&q.price===best?' <small>Best price</small>':'')+'</span>').join('')+'</div><small class="signal-odds-time">Delayed odds · '+e(new Date(Math.min(...rows.map(q=>Date.parse(q.updated)))).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' ET · <a href="https://sharpapi.io" target="_blank" rel="noopener">SharpAPI</a></small></div>';
 }
 function podResults(rows){const root=$('podresults');root.innerHTML=d.sources.map(s=>{const hist=rows.filter(x=>x.source===s.name),m=metrics(hist);return `<div class="split"><div class="row"><b class="signal-inline-identity">${globalThis.SignalUIIcons?.sourceBadge(s.name,"signal-inline-avatar")||""}${e(s.name)}</b><strong>${m.n?record(m):'Unrated'}</strong></div><div class="row"><small>${m.n} graded selections${m.w+m.l?' · '+m.rate.toFixed(1)+'% win rate':''}${m.pending?' · '+m.pending+' pending':''}</small><b class="${m.n?color(m.roi):'muted'}">${m.n?plus(m.roi)+'% simulated ROI':'No graded data'}</b></div><button class="btn sourcefilter" data-source="${e(s.name)}">View results ›</button></div>`}).join('');root.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{$('trackSource').value=b.dataset.source;$('archiveSource').value='all';stats()})}
 

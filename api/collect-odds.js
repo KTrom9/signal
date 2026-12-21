@@ -1,7 +1,7 @@
 import {put,get,list,del} from '@vercel/blob';
 import {collectMarketSplits} from '../lib/market-splits.js';
 import {readMarketCompletions} from './market-games.js';
-import {collectProvider} from '../lib/provider-collection.js';
+import {collectPicks} from '../lib/market-intelligence.js';
 import {timingSafeEqual} from 'node:crypto';
 import {readActivePublishedPicks,allowedSlot,slotPath,marketSlotPath,LEAGUES,sharpRequest,marketCollectionDates,marketSnapshot,priorSlotTimes,privateComparisons,expiredMarketPaths,readLatestSnapshot,advanceMarketHistory,MARKET_RETENTION_MS} from '../lib/market-intelligence.js';
 const opts={access:'private',addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60};
@@ -28,12 +28,12 @@ export default async function handler(req,res){
  catch{return res.status(503).json({status:'unavailable',reason:'Storage unavailable'});}
  try{
   const key=process.env.SHARP_API_KEY,leagues=LEAGUES.join(',');
-  const {rows,pages,partial,pageIssue}=await collectProvider({request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:(cursor,date)=>sharpRequest(leagues,'draftkings,fanduel',200,cursor,date),dates:marketCollectionDates(now),allowPartial:true});
   const previous=await Promise.all(priorSlotTimes(now).map(async at=>{
    try{const r=await get(marketSlotPath(at),{access:'private'})||await get(slotPath(at),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;}catch{return null;}
   }));
   const latest=previous.find(s=>s?.status==='available'&&s.provider==='SharpAPI')||await readLatestSnapshot(async path=>{const r=await get(path,{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null;},now,marketSlotPath);
-  const snapshot=marketSnapshot({rows,pages,partial,picks,picksAvailable,previous:latest,now:Date.now()});
+  const {rows,pages,partial,pageIssue,special,priority}=await collectPicks({picks,previous:latest,now,request:u=>request(u,key),accountUrl:'https://api.sharpapi.io/api/v1/account',urlFor:(cursor,date)=>sharpRequest(leagues,'draftkings,fanduel',200,cursor,date),dates:marketCollectionDates(now),allowPartial:true});
+  const snapshot=marketSnapshot({rows,special,pages,partial,picks,picksAvailable,previous:latest,now:Date.now()});
   const unresolvedEventTimeSample=snapshot.unresolvedEventTimeSample;delete snapshot.unresolvedEventTimeSample;
   if(unresolvedEventTimeSample)console.warn('Signal SharpAPI unresolved event time sample',JSON.stringify(unresolvedEventTimeSample));
   snapshot.privateComparisons=privateComparisons(picks,snapshot,previous.filter(Boolean));
@@ -56,7 +56,7 @@ export default async function handler(req,res){
   if(history.expiredEvents)try{await cleanupMarketSnapshots(now,path)}catch{console.warn('Signal market history expiry cleanup will retry') }
 
   const {quotes,eventQuotes}=snapshot;
-  const diagnostic={count:quotes.length,...(pageIssue?{pageIssue}:{}),...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,historySeries:snapshot.marketHistory.length,historyPoints:snapshot.marketHistory.reduce((n,r)=>n+r.points.length,0),books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt,lastSuccessfulAt:snapshot.lastSuccessfulAt};
+  const diagnostic={priority,specialMatched:quotes.filter(q=>q.market==='player_prop'||q.market==='first_half_moneyline').length,count:quotes.length,...(pageIssue?{pageIssue}:{}),...snapshot.diagnostics,privateComparisons:snapshot.privateComparisons.length,historySeries:snapshot.marketHistory.length,historyPoints:snapshot.marketHistory.reduce((n,r)=>n+r.points.length,0),books:[...new Set(eventQuotes.map(q=>q.bookmaker))],fetchedAt:snapshot.fetchedAt,lastSuccessfulAt:snapshot.lastSuccessfulAt};
   if(snapshot.diagnostics.freshQuotes)console.info('Signal market snapshot verified',JSON.stringify(diagnostic));
   else console.warn('Signal market refresh no new observations',JSON.stringify(diagnostic));
   return res.status(200).json({status:snapshot.diagnostics.freshQuotes?'saved':'no_new_observations',count:quotes.length,diagnostics:snapshot.diagnostics,fetchedAt:snapshot.fetchedAt,partial:snapshot.partial,eventQuoteCount:eventQuotes.length,provider:'SharpAPI',tier:'free'});
