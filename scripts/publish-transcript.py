@@ -53,8 +53,21 @@ def norm(s):return re.sub(r"[^a-z0-9]","",str(s).lower())
 def iso(s):return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 def completed(ep):
  return ep.get("complete") is True or ("complete" not in ep and ep.get("status")=="machine_transcript_unreviewed" and bool(ep.get("segments")) and bool(ep.get("transcribedAt")))
+def stable_partial_segments(ep):
+ if ep.get("status")!="machine_transcript_partial":return []
+ try:safe_until=float(ep["nextOffset"])-10
+ except (KeyError,TypeError,ValueError):return []
+ if safe_until<10:return []
+ out=[]
+ for segment in ep.get("segments",[]):
+  try:
+   if float(segment["end"])<=safe_until:out.append(segment)
+  except (KeyError,TypeError,ValueError):continue
+ return out
+def reviewable(ep):return completed(ep) or bool(stable_partial_segments(ep))
 def normalize_episode(ep):
  ep=dict(ep)
+ if not completed(ep):ep["segments"]=stable_partial_segments(ep)
  if completed(ep) and not ep.get("date") and ep.get("publishedAt"):
   ep["date"]=iso(ep["publishedAt"]).astimezone(ET).date().isoformat()
  return ep
@@ -333,7 +346,7 @@ def special_market_declarations(ep,rows):
 
 def declarations(episode):
  if episode.get("model")=="publisher recap":return recap_declarations(episode)
- if not completed(episode):return []
+ if not reviewable(episode):return []
  found=[]
  rows=list(sentences(episode.get("segments",[])))
  for i,(stamp,original) in enumerate(rows):
@@ -1205,7 +1218,7 @@ def main(root,transcript_root,queue_path):
    changed=False
   queue_write(queue_path,queue)
   guid=ep.get("guid")
-  if not guid or not registered_episode(ep) or not completed(ep) or not ep.get("date"):continue
+  if not guid or not registered_episode(ep) or not reviewable(ep) or not ep.get("date"):continue
   # Keep every complete episode in the queue for contextual review, including zero matches.
   version=ep.get("transcribedAt")
   active=review_window(ep["date"],now)
