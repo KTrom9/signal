@@ -65,6 +65,9 @@ test('team asset registry uses reusable league-scoped records and rejects unsafe
  assert.match(ui.teamBadge('NFL','Bills'),/storage\/v1\/object\/public\/team-logos\/nfl\/buf.png/);
  assert.equal(ui.team('NHL','BUF').name,'Buffalo Sabres');
  assert.equal(ui.team('NCAAB','North Texas Mean Green').id,'249');
+ assert.equal(ui.team('NCAAF','Arizona State Sun Devils').id,'9');
+ assert.equal(ui.team('NCAAF','Miami (OH) RedHawks').id,'193');
+ assert.equal(ui.team('NCAAF','Western Michigan Broncos').id,'2711');
  assert.equal(ui.setTeamAssets([{...bills,aliases:[...bills.aliases,'Bears']}]),true);
  assert.equal(ui.team('NFL','Bears'),null);
  ui.setTeamAssets(rows);assert.equal(ui.team('NFL','Bears').name,'Chicago Bears');
