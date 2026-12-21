@@ -63,7 +63,7 @@ test('no full-game controls or empty sportsbook panels for other markets',()=>{
  const html=readFileSync('index.html','utf8');
  const script=html.slice(html.indexOf('function sportsbookRows('),html.indexOf('function podResults('));
  for(const p of [prop,half,{...game,market:'same-game teaser'}]){
-  const markup=runInNewContext(script+';sportsbookRows(p)',{p,SignalDNA:globalThis.SignalDNA,currentBookQuotes:()=>[],accountUI:{adminId:()=>true},d:{dataSource:'supabase'}});
+  const markup=runInNewContext(script+';sportsbookRows(p)',{p,e:String,SignalDNA:globalThis.SignalDNA,currentBookQuotes:()=>[],accountUI:{adminId:()=>true},d:{dataSource:'supabase'}});
   assert.equal((markup.match(/data-book=/g)||[]).length,2);assert.match(markup,/Check odds/);assert.doesNotMatch(markup,/pending<|data-potd-slip/);
  }
 });
