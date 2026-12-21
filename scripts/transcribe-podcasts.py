@@ -15,18 +15,21 @@ FEEDS={
  "Kickoff with Boomer and Valenti":"https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti"}
 REGISTERED={}
 SHOW_NOTES={}
-def configure_registered(rows=None):
- # Existing feeds remain the default. New feeds are data-driven and require explicit enablement.
+def configure_registered(rows=None,authoritative=False):
+ # Local tools retain their small defaults; production workers can replace them
+ # with the database registry so disabled feeds cannot leak through.
  if rows is None:
   if not (os.environ.get("SIGNAL_SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SIGNAL_WORKER_OIDC_TOKEN")):return
   import importlib.util
   spec=importlib.util.spec_from_file_location("signal_db",pathlib.Path(__file__).with_name("signal-db.py"))
   db=importlib.util.module_from_spec(spec);spec.loader.exec_module(db)
   rows=db.get_json("signal_retrieval_sources",{"select":"id,display_name,feed_url,config","platform":"eq.Podcast","enabled":"eq.true","limit":50})
+ if authoritative:
+  FEEDS.clear();REGISTERED.clear()
  for row in rows:
   name,url=row.get("display_name"),row.get("feed_url")
-  if not isinstance(name,str) or not name.strip() or not isinstance(url,str) or urllib.parse.urlparse(url).scheme!="https" or name in FEEDS:continue
-  FEEDS[name]=url;REGISTERED[name]=row.get("config") or {}
+  if not isinstance(name,str) or not name.strip() or not isinstance(url,str) or urllib.parse.urlparse(url).scheme!="https":continue
+  FEEDS[name]=url;REGISTERED[name]=row.get("config") if isinstance(row.get("config"),dict) else {}
 def relevant_metadata(title,description):
  return bool(re.search(r"\b(?:best bets?|picks?|predictions?|wagers?|betting (?:preview|card|lines?|odds)|sports betting|point spreads?|moneylines?|player props?|college football|college basketball|NFL|NBA|NHL|MLB|NCAAF|NCAAB)\b",title+" "+description,re.I)) and not bool(re.search(r"\b(?:casino|lottery|scratch.off|craps|slots|fantasy|best ball|dynasty)\b",title,re.I))
 CHUNK=int(os.environ.get("SIGNAL_AUDIO_CHUNK_SECONDS","1080"))
@@ -34,7 +37,7 @@ OVERLAP=10
 MAX_BYTES=110*1024*1024
 MAX_PUBLISHER_ATTEMPTS=5
 PUBLISHER_HOSTS={"omny.fm","omnycontent.com","amperwave.net","audacy.com","simplecast.com","buzzsprout.com","beehiiv.com","anchor.fm","spotify.com","sportsgamblingpodcast.com","simplecastcdn.com"}
-BACKFILL_DAYS=60
+BACKFILL_DAYS=7
 
 def in_window(row,now):
  day=now.astimezone(ET_ZONE).date()
@@ -89,7 +92,7 @@ def configure_registered_episode(row,cfg,item):
  links=publisher_links(row.get("transcriptLinks",[]))
  relevant=relevant_metadata(row["title"],item.findtext("description") or "")
  metadata_only=bool(cfg.get("metadata_only"))
- fallback=row.get("audioUrl","").startswith("https://")
+ fallback=bool(row.get("audioUrl","").startswith("https://") and relevant)
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
  row["publisherOnly"]=not fallback
@@ -100,7 +103,7 @@ def configure_registered_episode(row,cfg,item):
   row["retrievalBlocker"]="Metadata-only source; no supported publisher transcript is available."
  elif not relevant:
   row["retrievalBlocker"]="Episode metadata does not identify relevant betting content."
- elif row.get("audioUrl","").startswith("https://"):
+ elif fallback:
   row.pop("retrievalBlocker",None)
  else:
   row["retrievalBlocker"]="No supported publisher transcript or public audio URL."

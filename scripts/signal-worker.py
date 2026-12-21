@@ -95,6 +95,17 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
  return {"inventory":state,"reviews":queue,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
 
 REPAIR_EPISODES={"84e15231fe8cb058438de468","8eb743c5606fd6188caed2e6","6573b548c2f87839e580f9da"}
+MAX_AUDIO_ATTEMPTS=3
+
+def record_audio_failure(row,error,now):
+ row["failureAttempts"]=int(row.get("failureAttempts",0))+1
+ row["state"]="failed";row["error"]=str(error)[:220]
+ if row["failureAttempts"]>=MAX_AUDIO_ATTEMPTS:
+  row.update(eligible=False,state="audio_unavailable",retrievalBlocker="Audio retrieval failed after bounded retry attempts.")
+  for key in ("retryAfter","publisherRetryAfter"):row.pop(key,None)
+  return True
+ row["retryAfter"]=now.isoformat()
+ return False
 
 def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
@@ -104,13 +115,13 @@ def requeue_targeted(state,queue):
    queue.pop(ep.get("guid"),None)
   if ep.get("processingComplete"):continue
   if ep.get("captureAllRevision")!=1:
-   if ep.get("audioUrl","").startswith("https://"):
+   if ep.get("audioUrl","").startswith("https://") and ep.get("metadataRelevant") is not False:
     ep.update(eligible=True,publisherOnly=False,state="queued")
     for k in ("retryAfter","publisherRetryAfter","publisherBlocked","retrievalBlocker","error"):ep.pop(k,None)
    ep["captureAllRevision"]=1
   if ep.get("largeAudioRecoveryRevision")!=3:
    errors=" ".join(str(ep.get(k,"")) for k in ("retrievalBlocker","error","publisherError"))
-   if "exceeds bounded size" in errors or "110" in errors or (ep.get("source")=="Sports Gambling Podcast" and "12-18-26" in ep.get("title","")):
+   if ep.get("metadataRelevant") is not False and ("exceeds bounded size" in errors or "110" in errors or (ep.get("source")=="Sports Gambling Podcast" and "12-18-26" in ep.get("title",""))):
     ep.update(eligible=True,publisherOnly=False,state="queued")
     for k in ("retryAfter","publisherRetryAfter","publisherBlocked","recapAttempted","error","retrievalBlocker"):ep.pop(k,None)
    ep["largeAudioRecoveryRevision"]=3
@@ -166,13 +177,11 @@ def process(lane):
      if expired:print("Expired temporary transcripts",expired,lane)
      p.save(p.STATE,state)
      checkpoint()
-    # The registry defines scope. X and disabled entries remain disabled.
-    p.configure_registered()
-    enabled={x["id"] for x in db.get_json("sources",{"select":"id","enabled":"eq.true"})}
-    if "Sports Gambling Podcast" in enabled:
-     p.FEEDS.setdefault("Sports Gambling Podcast","https://feeds.simplecast.com/MqvHchJZ")
-     p.REGISTERED.setdefault("Sports Gambling Podcast",{"personalities":["Sean Green","Ryan Kramer"]})
-    p.FEEDS={k:v for k,v in p.FEEDS.items() if k in enabled}
+    # Podcast discovery and all backlog work share one authoritative registry.
+    podcast_sources=db.get_json("signal_retrieval_sources",{"select":"id,display_name,feed_url,config","platform":"eq.Podcast","enabled":"eq.true","limit":100})
+    if not isinstance(podcast_sources,list) or not podcast_sources:raise RuntimeError("Active podcast registry is empty")
+    p.configure_registered(podcast_sources,authoritative=True)
+    if not p.FEEDS:raise RuntimeError("Active podcast registry has no valid feeds")
     if lane=="archive":
      # Refresh the historical feed inventory so an episode moving out of
      # the fresh lane is not lost to a conditional 304 response.
@@ -186,7 +195,7 @@ def process(lane):
      if eid in completed and not (ep.get("marketRepairRevision")==1 and not ep.get("processingComplete")):
       ep["processingComplete"]=True
       ep["state"]="transcribed"
-    # Keep resolved metadata. Historical rows rotate out automatically at the 60-day horizon.
+    # Keep verified history in Supabase; only recent actionable inventory stays in the worker.
     queue={ep["guid"]:queue[ep["guid"]] for ep in state["episodes"].values() if ep.get("guid") in queue}
     for path in root.glob("*.json"):
      if path.stem not in state["episodes"]:path.unlink()
@@ -242,7 +251,7 @@ def process(lane):
        done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+195,models=models);row.pop("error",None);row["state"]="transcribed" if done else "partial"
        row.pop("retryAfter",None)
       except Exception as exc:
-       row["state"]="failed";row["retryAfter"]=now.isoformat();row["error"]=str(exc)[:220]
+       record_audio_failure(row,exc,now)
        print("Audio retry",type(exc).__name__,str(exc)[:220])
       p.save(p.STATE,state)
       checkpoint()

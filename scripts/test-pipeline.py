@@ -46,7 +46,7 @@ class PipelineTests(unittest.TestCase):
   self.assertTrue(p.dedicated_picks_title("NFL Week 10 Picks: Lions-Patriots"))
   self.assertTrue(p.dedicated_picks_title("Picks and Preview for Week 8"))
   self.assertFalse(p.dedicated_picks_title("Midseason Awards & Super Bowl Picks"))
-  dedicated={"source":"Kickoff with Boomer and Valenti","date":"2026-10-30","publishedAt":"2026-10-30T15:00:00+00:00","priority":0}
+  dedicated={"source":"Kickoff with Boomer and Valenti","date":"2026-12-10","publishedAt":"2026-12-10T15:00:00+00:00","priority":0}
   discussion=dict(dedicated,date="2026-12-11",publishedAt="2026-12-11T15:00:00+00:00",priority=1)
   fresh=dict(discussion,date="2026-12-15",publishedAt="2026-12-15T15:00:00+00:00")
   state={"lastAttempt":{}}
@@ -115,10 +115,10 @@ class PipelineTests(unittest.TestCase):
   ])
   self.assertTrue(all(x["announcedListEvidence"] for x in rows))
 
- def test_60_day_cutoff_and_retention(self):
+ def test_bounded_recovery_cutoff_and_historical_retention(self):
   now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
-  old={"source":"The Daily Juice","date":"2026-10-16","publishedAt":"2026-10-16T06:00:00+00:00"}
-  edge=dict(old,date="2026-10-17",publishedAt="2026-10-17T06:00:00+00:00")
+  old={"source":"The Daily Juice","date":"2026-12-08","publishedAt":"2026-12-08T06:00:00+00:00"}
+  edge=dict(old,date="2026-12-09",publishedAt="2026-12-09T06:00:00+00:00")
   self.assertFalse(p.in_window(old,now))
   self.assertTrue(p.in_window(edge,now))
   self.assertIs(p.choose_next([old,edge],{"lastAttempt":{}},now,lambda r:False),edge)
@@ -453,7 +453,7 @@ class PipelineTests(unittest.TestCase):
    rows,_=p.read_feed("Metadata Show","https://example.invalid/feed",now)
   self.assertEqual(len(rows),1)
   row=rows[0]
-  self.assertTrue(row["eligible"]);self.assertFalse(row["publisherOnly"])
+  self.assertTrue(row["eligible"]);self.assertTrue(row["publisherOnly"])
   self.assertTrue(row["metadataOnly"]);self.assertTrue(row["publisherTranscriptEligible"])
   self.assertNotIn("retrievalBlocker",row)
  def test_publisher_retry_recovers_and_exhausts_with_one_reassessment(self):
@@ -689,6 +689,14 @@ class RegisteredPodcastTests(unittest.TestCase):
    self.assertTrue(p.relevant_metadata("NFL Best Bets",""))
    self.assertFalse(p.relevant_metadata("Casino slots","sports betting discussion"))
    self.assertFalse(p.relevant_metadata("Interview about investing",""))
+  finally:
+   p.FEEDS.clear();p.FEEDS.update(old);p.REGISTERED.clear();p.REGISTERED.update(prior)
+ def test_authoritative_registry_removes_disabled_builtin_feeds(self):
+  old=dict(p.FEEDS);prior=dict(p.REGISTERED)
+  try:
+   p.configure_registered([{"display_name":"Active Show","feed_url":"https://example.invalid/active.rss","config":{"personalities":["Active Host"]}}],authoritative=True)
+   self.assertEqual(p.FEEDS,{"Active Show":"https://example.invalid/active.rss"})
+   self.assertEqual(p.REGISTERED,{"Active Show":{"personalities":["Active Host"]}})
   finally:
    p.FEEDS.clear();p.FEEDS.update(old);p.REGISTERED.clear();p.REGISTERED.update(prior)
  def test_registered_show_replays_and_publishes_without_inventing_speaker(self):

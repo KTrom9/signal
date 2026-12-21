@@ -17,8 +17,8 @@ def url_identity(url):
  return re.sub(r"[^a-z0-9]","",re.sub(r"\bamp\b","",path))
 
 def report(inventory,queue,data,today):
- cutoff=today-dt.timedelta(days=59)
- dates=[(cutoff+dt.timedelta(days=i)).isoformat() for i in range(60)]
+ cutoff=today-dt.timedelta(days=6)
+ dates=[(cutoff+dt.timedelta(days=i)).isoformat() for i in range(7)]
  counts={d:0 for d in dates};sources={};episodes=[]
  records=data.get("history",[])+data.get("pendingPicks",[])
  by_guid={}

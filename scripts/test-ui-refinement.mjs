@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import feedHandler,{feedArtwork,latestItem} from '../api/podcast-feeds.js';import '../lib/ui-icons.js';import '../lib/account-ui.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import feedHandler,{activeFeeds,feedArtwork,latestItem} from '../api/podcast-feeds.js';import '../lib/ui-icons.js';import '../lib/account-ui.js';
 test('league-scoped identity, no ambiguous cross-league or combined matchup guesses',()=>{
  const ui=globalThis.SignalUIIcons;
  assert.equal(ui.team('NFL','BUF').name,'Buffalo Bills');assert.equal(ui.team('NBA','WAS').name,'Washington Wizards');assert.equal(ui.team('NHL','MTL').name,'Montreal Canadiens');assert.equal(ui.team('MLB','DET').name,'Detroit Tigers');assert.equal(ui.team('NCAAF','North Texas Mean Green').id,'249');
@@ -28,6 +28,12 @@ test('affected shows expose official feed artwork',async()=>{
   for(const name of ['Sports Gambling Podcast','Big Bets On Campus'])assert.equal(body.feeds.find(f=>f.source===name)?.artwork,'https://example.com/show.jpg');
   assert.ok(requests.includes('https://feeds.simplecast.com/MqvHchJZ'));
  }finally{globalThis.fetch=original}
+});
+test('feed monitoring uses only enabled registry sources',async()=>{
+ const requests=[];
+ const rows=await activeFeeds(async url=>{requests.push(String(url));return Response.json([{display_name:'Active Show',feed_url:'https://example.com/active.xml'},{display_name:'Bad URL',feed_url:'http://example.com/feed'}])},{SIGNAL_SUPABASE_URL:'https://example.supabase.co',SIGNAL_SUPABASE_PUBLISHABLE_KEY:'publishable'});
+ assert.deepEqual(rows,[{source:'Active Show',url:'https://example.com/active.xml'}]);
+ assert.match(requests[0],/platform=eq.Podcast/);assert.match(requests[0],/enabled=eq.true/);
 });
 test('personality portraits fall back to their show artwork and then initials on image error',()=>{
  const handlers={},root={document:{addEventListener:(type,fn)=>{handlers[type]=fn}}};

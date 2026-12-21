@@ -945,7 +945,7 @@ def review_leads(episode):
  return windows
 def review_window(day,now):
  today=now.astimezone(ET).date()
- return (today-dt.timedelta(days=59)).isoformat()<=day<=today.isoformat()
+ return (today-dt.timedelta(days=6)).isoformat()<=day<=today.isoformat()
 def scoreboard_url(sport,day):
  params={"dates":day.strftime("%Y%m%d"),"limit":500}
  if sport=="NCAAF":params["groups"]=80

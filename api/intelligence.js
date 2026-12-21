@@ -54,7 +54,7 @@ export default async function handler(req,res){
   const opts={url,key};
   const [picks,sources,episodes,registered,podcastHealth,affiliations,people,publicationQuotes,identityArtwork,sourceIntelligence]=await Promise.all([
    readPages('signal_published_picks',{select:'*',order:'date.desc.nullslast,id.asc'},opts),
-   readPages('sources',{select:'id,name,sport,url,status,note,enabled',order:'name.asc'},opts),
+   readPages('sources',{select:'id,name,sport,url,status,note,enabled',enabled:'eq.true',order:'name.asc'},opts),
    readPages('episodes',{select:'id,guid,source_id,title,episode_date,published_at,url',published:'eq.true',order:'episode_date.desc.nullslast,id.asc'},opts),
    readPages('signal_retrieval_sources',{select:'id,display_name,platform,handle,profile_url,enabled',enabled:'eq.true',order:'display_name.asc'},opts),
    readPages('signal_podcast_health',{select:'source,coverage_date,checked_at,feed_checked_at,status,message,episode_count,selection_count',order:'source.asc'},opts).catch(()=>[]),

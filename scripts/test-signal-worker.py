@@ -107,6 +107,16 @@ class WorkerTests(unittest.TestCase):
   ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","error":"Response exceeds bounded size","retryAfter":"later","targetedRecoveryRevision":1}
   worker.requeue_targeted({"episodes":{"a":ep}}, {})
   self.assertNotIn("retryAfter",ep);self.assertEqual(ep["state"],"queued")
+ def test_recovery_does_not_reenable_filtered_audio(self):
+  ep={"id":"a","guid":"g","eligible":False,"publisherOnly":True,"audioUrl":"https://example.invalid/a","metadataRelevant":False,"state":"metadata_filtered","targetedRecoveryRevision":2}
+  worker.requeue_targeted({"episodes":{"a":ep}}, {})
+  self.assertFalse(ep["eligible"]);self.assertTrue(ep["publisherOnly"]);self.assertEqual(ep["state"],"metadata_filtered")
+ def test_audio_failure_is_retried_only_three_times(self):
+  now=dt.datetime(2026,12,21,tzinfo=dt.timezone.utc);ep={"eligible":True}
+  self.assertFalse(worker.record_audio_failure(ep,RuntimeError("one"),now))
+  self.assertFalse(worker.record_audio_failure(ep,RuntimeError("two"),now))
+  self.assertTrue(worker.record_audio_failure(ep,RuntimeError("three"),now))
+  self.assertFalse(ep["eligible"]);self.assertEqual(ep["state"],"audio_unavailable");self.assertNotIn("retryAfter",ep)
  def test_recap_extracts_named_forward_picks(self):
   p=worker.module("podcast","transcribe-podcasts.py")
   q=worker.module("publisher","publish-transcript.py")
