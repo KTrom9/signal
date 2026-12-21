@@ -80,7 +80,7 @@ test('account profile keeps avatar, provider, counts and saved ownership consist
   await new Promise(setImmediate);const output=textTree(get('mySignalContent'));assert.match(output,/Tester Person/);assert.match(output,/tester@example.com/);assert.match(output,/Google/);assert.match(output,/1 Following personalities/);assert.match(output,/3 Saved Signals/);assert.match(output,/Account information/);assert.match(output,/Manage following/);assert.match(output,/Version 0.2.0/);assert.doesNotMatch(output,/Celtics \+2/);assert.doesNotMatch(output,/Unsaved private item/);assert.doesNotMatch(output,/Reported stake/);
   const headerAvatar=get('signalHeaderAccount').children[0],profileAvatar=get('mySignalContent').children[0].children[0];assert.equal(headerAvatar.children[1].src,'https://example.com/avatar.png');assert.equal(profileAvatar.children[1].src,'https://example.com/avatar.png');assert.match(headerAvatar.children[1].referrerPolicy,/no-referrer/);assert.match(get('mySignalContent').children[2].children[1].children[0].children[1].textContent,/Google/);
   headerAvatar.children[1].onerror();assert.equal(headerAvatar.children[1].hidden,true);assert.equal(headerAvatar.children[0].textContent,'TP');
-  await get('mySignalLogout').onclick();assert.match(textTree(get('mySignalContent')),/Make Signal yours/);assert.equal(get('mySignalLogout').hidden,true);
+  await get('mySignalLogout').onclick();assert.match(textTree(get('mySignalContent')),/Make SignalCue yours/);assert.equal(get('mySignalLogout').hidden,true);
   globalThis.SignalSourcePreferences=priorPreferences;
  }finally{Object.assign(globalThis,original)}
 });

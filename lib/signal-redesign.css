@@ -1,7 +1,7 @@
 /* Shared navigation follows PourCueMobileNav / FlexCue center-tray anatomy; Signal's own artwork and color palette. */
 :root{--signal-redesign-gold:#e6bd5a;--signal-metal:linear-gradient(145deg,#fff0ab 0%,#e8bd53 55%,#b68629 100%);}
 body{background:#060606}
-header .brand img,header .brand small{display:none!important}
+header .brand img{display:block!important;width:176px!important;max-width:100%;height:auto;object-fit:contain}
 header .brand-wordmark{color:var(--signal-redesign-gold)!important;font-size:20px!important;letter-spacing:.02em!important;font-weight:850!important}
 header .top{min-height:60px!important;gap:12px!important}
 header .header-refresh{display:none!important}
@@ -14,7 +14,7 @@ main.wrap{padding-top:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom
 .bottom-nav .bottom-nav-inner .bottom-nav-label{font-size:11px;font-weight:650;white-space:nowrap}
 .bottom-nav .bottom-nav-inner button.active:after{display:none!important;content:none!important}
 .bottom-nav .bottom-nav-inner .signal-center-nav{color:var(--signal-redesign-gold)!important}
-.bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon{display:grid!important;place-items:center;width:52px;height:52px;border:1px solid #f3d67c;border-radius:50%;background:var(--signal-metal);color:#16120b;transform:translateY(-5px);box-shadow:0 0 14px #d4af3740;flex:none}
+.bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon{display:grid!important;place-items:center;width:52px;height:52px;border:1px solid #f3d67c;border-radius:50%;background:#0b0b0b;color:#D6B477;transform:translateY(-5px);box-shadow:0 0 14px #d4af3740;flex:none}
 .bottom-nav .bottom-nav-inner .signal-center-nav .bottom-nav-icon svg{width:32px;height:25px;display:block;fill:currentColor}
 .bottom-nav .bottom-nav-inner .signal-center-nav:after{display:none}
 .bottom-nav .bottom-nav-inner .signal-center-nav.active .bottom-nav-icon{box-shadow:0 0 18px #e8bd5370}
@@ -215,7 +215,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #sdna{max-width:none}
 #sdna #signalDNAContent{max-width:720px;margin-inline:auto}
 
-/* Approved custom navigation icons and original black Signal brand mark. */
+/* Approved custom navigation icons and SignalCue premium emblem. */
 .bottom-nav .bottom-nav-inner button:not(.signal-center-nav) .bottom-nav-icon svg{width:26px;height:26px;stroke-width:2.2}
 .bottom-nav .bottom-nav-inner .signal-center-nav .signal-nav-brand-mark{display:block;width:40px;height:auto;max-width:82%;max-height:32px;object-fit:contain;flex:none;filter:none}
 
@@ -399,3 +399,11 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 .potd-archive summary span{float:right;font-size:12px;color:#b8b4ac;}
 .potd-archive-row{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid #403a30;padding:9px 0;font-size:12px;}
 .potd-archive-row span{color:#aaa;}
+
+/* SignalCue brand artwork: preserve existing chrome and hit targets. */
+.signal-menu-head>div{min-width:0;flex:1}
+.signal-menu-head .signal-menu-brand{width:184px;max-width:100%;height:auto;object-fit:contain}
+.signal-notification-title{display:flex;align-items:center;gap:7px}
+.signal-notification-title img{width:24px;height:24px;object-fit:contain;border-radius:4px}
+#mysignal .signal-account-guest .signal-account-mark{width:220px;max-width:90%;height:auto}
+#mysignal .signal-profile-footer>img{width:116px;height:auto;max-width:65%}
