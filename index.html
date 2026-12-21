@@ -626,14 +626,12 @@ function sportsbookRows(c){
   if(controls)return '<div class="pick-market">'+controls+'</div>';
  }
  const rows=currentBookQuotes(c),labels={draftkings:'DK',fanduel:'FD'};
- if(!rows.length){
-  const label=/teaser|parlay/i.test(c.market||'')?'Combined odds unavailable':/prop/i.test(c.market||'')?'Prop odds unavailable':/first.half/i.test(c.market||'')?'First-half odds unavailable':'Odds unavailable';
-  return '<div class="pick-market"><span class="signal-odds-pending">'+label+'</span></div>';
- }
- // Compare prices only for matching event, market, selection and line.
- const comparable=rows.filter(q=>q.line===c.line);
- const best=comparable.length>1?Math.max(...comparable.map(q=>q.price)):null;
- return '<div class="pick-market"><div class="signal-odds-pills">'+rows.map(q=>'<span class="signal-odds-pill '+(best!==null&&q.line===c.line&&q.price===best?'best':'')+'">'+(globalThis.SignalUIIcons?.book(q.bookmaker)||e(labels[q.bookmaker]))+' '+e(q.line==null?'':(q.market==='player_prop'?String(q.line):line(q.line))+' · ')+e(line(q.price))+(q.stale?' <small>Last seen</small>':'')+(best!==null&&q.line===c.line&&q.price===best?' <small>Best price</small>':'')+'</span>').join('')+'</div><small class="signal-odds-time">Delayed odds · '+e(new Date(Math.min(...rows.map(q=>Date.parse(q.updated)))).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' ET · <a href="https://sharpapi.io" target="_blank" rel="noopener">SharpAPI</a></small></div>';
+ const tiles=['draftkings','fanduel'].map(book=>{
+  const q=rows.find(item=>item.bookmaker===book),name=book==='draftkings'?'DraftKings':'FanDuel';
+  const shown=q?(q.line==null?'ML':q.market==='player_prop'?String(q.line):line(q.line)):'—',price=q?line(q.price):'Check odds';
+  return '<button type="button" class="market-quote-tile" data-book="'+book+'" disabled aria-label="'+name+' · '+e(shown)+' · '+e(price)+'"><span class="market-quote-values"><b>'+e(shown)+'</b><small>'+e(price)+'</small></span>'+(globalThis.SignalUIIcons?.book(book)||'<span class="signal-book-mark '+(book==='fanduel'?'fd':'dk')+'">'+labels[book]+'</span>')+'</button>';
+ }).join('');
+ return '<div class="pick-market"><div class="potd-tiles" data-live-market-quotes>'+tiles+'</div><small class="signal-odds-time">'+(rows.length?'Delayed odds · '+e(new Date(Math.min(...rows.map(q=>Date.parse(q.updated)))).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' ET · <a href="https://sharpapi.io" target="_blank" rel="noopener">SharpAPI</a>':'Live odds not yet published for this market')+'</small></div>';
 }
 function podResults(rows){const root=$('podresults');root.innerHTML=d.sources.map(s=>{const hist=rows.filter(x=>x.source===s.name),m=metrics(hist);return `<div class="split"><div class="row"><b class="signal-inline-identity">${globalThis.SignalUIIcons?.sourceBadge(s.name,"signal-inline-avatar")||""}${e(s.name)}</b><strong>${m.n?record(m):'Unrated'}</strong></div><div class="row"><small>${m.n} graded selections${m.w+m.l?' · '+m.rate.toFixed(1)+'% win rate':''}${m.pending?' · '+m.pending+' pending':''}</small><b class="${m.n?color(m.roi):'muted'}">${m.n?plus(m.roi)+'% simulated ROI':'No graded data'}</b></div><button class="btn sourcefilter" data-source="${e(s.name)}">View results ›</button></div>`}).join('');root.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{$('trackSource').value=b.dataset.source;$('archiveSource').value='all';stats()})}
 
@@ -699,7 +697,7 @@ function groupedSelections(entries,renderRow){
   if(group.length===1)return renderRow(group[0]);
   const c=group[0].c,team=globalThis.SignalUIIcons?.teamBadge(c.sport,c.team)||"",opponent=globalThis.SignalUIIcons?.teamBadge(c.sport,c.opponent)||"";
   const time=new Date(c.startTime).toLocaleString("en-US",{timeZone:"America/Detroit",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";
-  return '<section class="signal-matchup-group"><div class="signal-matchup-heading">'+team+'<div><strong>'+e(c.team)+' vs '+e(c.opponent)+'</strong><small>'+e(c.sport)+' · '+e(time)+'</small></div>'+opponent+'</div><div class="signal-matchup-picks">'+group.map(renderRow).join("")+'</div></section>';
+  return '<section class="signal-matchup-group"><div class="signal-matchup-heading">'+team+'<div><strong>'+e(c.team)+' vs '+e(c.opponent)+'</strong><small>'+e(c.sport)+' · '+e(time)+' · '+group.length+' selections</small></div>'+opponent+'</div><div class="signal-matchup-picks">'+group.map(renderRow).join("")+'</div></section>';
  }).join("");
 }
 let todaySport="all";
@@ -719,7 +717,7 @@ function podcards(){
  const entries=all.filter(({c,ep})=>(todaySport==="all"||c.sport===todaySport)&&(person.value==="all"||person.value==="source:"+c.source||person.value==="person:"+(c.handicapper||c.host||ep.host||"")));$("todaydate").textContent=entries.length+" picks";$("signalTodaySummary").textContent=all.length+" posted "+(all.length===1?"pick":"picks");
  const agreement=verifiedSourceAgreement(d),groups=[["Today",entries.filter(x=>!x.overdue&&x.day===today)],["Later",entries.filter(x=>!x.overdue&&x.day!==today&&x.day!=="9999-12-31")],["Awaiting results",entries.filter(x=>x.overdue)],["Reported today",entries.filter(x=>x.day==="9999-12-31")]];
  const expanded=new Set([...$("podcards").querySelectorAll("details.signal-compact-details[open] [data-signal-key]")].map(n=>n.dataset.signalKey));
- $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+rows.map(({ep,c})=>compactPick(ep,c,agreement)).join("")+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
+ $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+groupedSelections(rows,({ep,c})=>compactPick(ep,c,agreement))+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
  for(const n of $("podcards").querySelectorAll('details.signal-compact-details [data-signal-key]'))if(expanded.has(n.dataset.signalKey))n.closest('details').open=true;
 }
 $("podcards").addEventListener('click',ev=>{if(accountUI?.adminId())globalThis.SignalDNA?.prepareSlip(ev,$("podcards"))});

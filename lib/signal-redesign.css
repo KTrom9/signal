@@ -355,6 +355,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-consensus{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:9px 0 14px;color:#ddd}
 #today #dailySignal .potd-consensus .sdna-avatars{margin:0;display:flex}
 #today .potd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:0 auto}
+#today .potd-tiles>:only-child{grid-column:1/-1}
 #today .potd-tiles .market-quote-tile{--book-accent:#76bf4b;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid #426c35;background:#17271c;border-radius:8px;padding:6px 9px;color:#f5f5f5;text-decoration:none;cursor:pointer;font:inherit}
 #today .potd-tiles .market-quote-tile[data-book="fanduel"]{--book-accent:#4aaff5;border-color:#285f8c;background:#112639}
 #today .potd-tiles .market-quote-values{display:grid;justify-items:center;gap:2px;font-variant-numeric:tabular-nums}
@@ -376,6 +377,16 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today .signal-compact-market{padding:0 10px 9px}
 #today .signal-compact-market .pick-market{margin:0}
 #today .signal-compact-market .potd-tiles{max-width:none;margin:0}
+#today .signal-compact-market:empty{display:none}
+#today .signal-compact-market .signal-odds-time{display:block;margin-top:6px;font-size:10px;color:#8e939b;text-align:center}
+#today .signal-board-group .signal-matchup-group{margin:0;overflow:hidden}
+#today .signal-matchup-picks{gap:0}
+#today .signal-matchup-picks .signal-compact-pick{border:0;border-radius:0;background:none}
+#today .signal-matchup-picks .signal-compact-pick+.signal-compact-pick{border-top:1px solid #303743}
+#today .signal-matchup-picks .signal-compact-main{min-height:68px;padding-block:9px!important}
+#today .signal-matchup-picks .signal-compact-teams{display:none}
+#today .signal-matchup-picks .signal-compact-text strong{font-size:15px}
+#today .signal-matchup-picks .signal-compact-market{padding-left:11px;padding-right:11px}
 
 .potd-retained-result,.potd-record{margin-top:8px;font-size:12px;color:#e8c66a;text-align:center;}
 .potd-retained-result{font-weight:750;}

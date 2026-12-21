@@ -25,9 +25,9 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
  const context=vm.createContext({
   Date:Clock,Intl,Map,Set,Number,String,
   d:{dataSource:'supabase',sources:[{name:'The Daily Juice'},{name:'Sports Gambling Podcast'}],history:[],episodes:[],episodeArchive:[],pendingPicks:[
-   {id:'followed',source:'The Daily Juice',handicapper:'Matt Perrault',selection:'Pick A',gameDate:'2026-12-18',startTime:'2026-12-18T19:00:00Z'},
-   {id:'other',source:'Sports Gambling Podcast',handicapper:'Sean Green',selection:'Pick B',gameDate:'2026-12-19',startTime:'2026-12-19T19:00:00Z'},
-   {id:'started',source:'Sports Gambling Podcast',handicapper:'Ryan Kramer',selection:'Pick C',gameDate:'2026-12-18',startTime:'2026-12-18T17:00:00Z'},
+   {id:'followed',source:'The Daily Juice',handicapper:'Matt Perrault',selection:'Pick A',sport:'NFL',team:'Kansas City Chiefs',opponent:'New England Patriots',gameDate:'2026-12-18',startTime:'2026-12-18T19:00:00Z'},
+   {id:'other',source:'Sports Gambling Podcast',handicapper:'Sean Green',selection:'Pick B',sport:'NFL',team:'Kansas City Chiefs',opponent:'New England Patriots',gameDate:'2026-12-19',startTime:'2026-12-19T19:00:00Z'},
+   {id:'started',source:'Sports Gambling Podcast',handicapper:'Ryan Kramer',selection:'Pick C',sport:'NFL',team:'Kansas City Chiefs',opponent:'New England Patriots',gameDate:'2026-12-18',startTime:'2026-12-18T19:00:00Z'},
    {id:'old',source:'Sports Gambling Podcast',selection:'Old pick',gameDate:'2026-12-17',startTime:'2026-12-17T17:00:00Z'}
   ]},
   etDay:()=> '2026-12-18',
@@ -44,6 +44,7 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
  assert.match(nodes.get('podcards').innerHTML,/Pick B/);
  assert.match(nodes.get('podcards').innerHTML,/Pick C/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Old pick/);
+ assert.match(nodes.get('podcards').innerHTML,/signal-matchup-group/);
  vm.runInContext('personalModes.today="following";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick B/);
