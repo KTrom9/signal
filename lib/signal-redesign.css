@@ -99,12 +99,14 @@ header .brand-wordmark{font-style:normal!important;font-size:23px!important}
 #today #dailySignal .sdna-hero h2{font-size:16px;letter-spacing:.025em;margin-bottom:16px}
 #today #dailySignal .sdna-matchup{gap:34px;margin:12px 0 13px}
 #today #dailySignal .sdna-matchup .signal-team-art{width:64px;height:64px;border:0;background:transparent}
+#today #dailySignal .sdna-matchup .sdna-fallback-team{background:#171717;border:1px solid #4b422e;color:#e7c363;font-size:14px;font-weight:800;border-radius:50%}
 #today #dailySignal .sdna-matchup .signal-team-art img{object-fit:contain}
 #today #dailySignal .sdna-match-name{font-size:21px;line-height:1.2}
 #today #dailySignal .sdna-time{font-size:13px;margin:6px 0 13px}
 #today #dailySignal .sdna-feature-pick{font-size:18px;font-weight:800;margin:5px 0 10px}
 #today #dailySignal .sdna-feature-source{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:#c7c7c7;margin:0 0 10px}
 #today #dailySignal .sdna-feature-source .sdna-avatar{width:28px;height:28px}
+#today #dailySignal .sdna-hero>.potd-tiles,#today #dailySignal .sdna-hero .potd-tiles{max-width:520px;width:100%;margin:14px auto 0}
 #today #dailySignal .sdna-action{margin-top:12px;border-color:#d1ac52;min-height:40px;font-size:15px}
 #today .signal-today-filters{margin:14px 0 10px!important;align-items:center}
 #today .signal-today-filters #todaySports button{font-size:13px;min-height:34px;padding:6px 13px}
