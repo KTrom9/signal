@@ -1,4 +1,5 @@
 import {put,get,list,del} from '@vercel/blob';
+import {collectMarketSplits} from '../lib/market-splits.js';
 import {readMarketCompletions} from './market-games.js';
 import {collectProvider} from '../lib/provider-collection.js';
 import {timingSafeEqual} from 'node:crypto';
@@ -43,7 +44,10 @@ export default async function handler(req,res){
    seed.push(...(await Promise.all(times.map(async t=>{try{const r=await get(marketSlotPath(t),{access:'private'});return r?.statusCode===200?await new Response(r.stream).json():null}catch{return null}}))).filter(Boolean));
   }
   const pending=Array.isArray(latest?.marketHistory)?latest.marketHistory:seed.flatMap(s=>s.eventQuotes||[]);
-  const completed=await readMarketCompletions(pending,at);
+  const previousSplits=latest?.marketSplits||[];
+  const collectSplits=new Date(now).getUTCMinutes()<15;
+  const [completed,splits]=await Promise.all([readMarketCompletions(pending,at),collectSplits?collectMarketSplits({key:process.env.PROPLINE_API_KEY,leagues:[...new Set(snapshot.eventQuotes.map(q=>q.sport))],previous:previousSplits,now:at}).catch(()=>previousSplits):previousSplits]);
+  snapshot.marketSplits=splits.filter(g=>Date.parse(g.start)>at);
   const history=advanceMarketHistory(snapshot,latest,seed,completed,at);
   snapshot.marketHistory=history.records;
   await put(path,JSON.stringify(snapshot),{...opts,allowOverwrite:false});

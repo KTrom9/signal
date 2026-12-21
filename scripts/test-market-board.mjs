@@ -74,7 +74,7 @@ test('featured games merge with matching picks without duplicating matchups',()=
  board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>games,getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')}).render();
  assert.match(element.innerHTML,/offset="0%" stop-color="#00338d"/);assert.match(element.innerHTML,/offset="50%" stop-color="#11151a"/);assert.match(element.innerHTML,/offset="100%" stop-color="#0b162a"/);
  assert.equal((element.innerHTML.match(/<linearGradient id="market-team-gradient-\d+"/g)||[]).length,1);
- assert.match(element.innerHTML,/MARKET<br>MOVEMENT/);assert.match(element.innerHTML,/Movement history unavailable/);
+ assert.match(element.innerHTML,/MARKET<br>INTELLIGENCE/);assert.match(element.innerHTML,/Movement history unavailable/);
 });
 test('matchups graph only real linked spread, total, and moneyline observations',()=>{
  const now=Date.now(),start=new Date(now+3600000).toISOString(),day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start));
@@ -98,7 +98,7 @@ test('matchups graph only real linked spread, total, and moneyline observations'
  ];
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  board.mount({element,getData:()=>({pendingPicks:[gamePick]}),getGames:()=>[],getGamesStatus:()=> 'available',getQuotes:()=>[],getEventQuotes:()=>quotes,getObservations:()=>observations,getSplits:()=>[],today:()=>day}).render();
- assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,1);
+ assert.equal((element.innerHTML.match(/market-movement-series/g)||[]).length,3);
  const key=board.groupPicks({pendingPicks:[gamePick]})[0].key;
  assert.match(element.innerHTML,/Spread · Buffalo Bills/);
  assert.match(element.innerHTML,/market-trend-line" data-book="draftkings"/);
@@ -158,7 +158,7 @@ test('two ranking tabs are visible, Signals defaults to unique verified handicap
  const ui=board.mount({element,getData:()=>data,getGames:()=>[{sport:'NHL',home:'Detroit Red Wings',away:'Boston Bruins',start}],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote,{...quote,eventId:'nba',sport:'NBA',home:'Boston Celtics',away:'Los Angeles Lakers',team:'Boston Celtics'}],getSplits:()=>data.splits,today:()=>'2026-12-19',getNow:()=>Date.parse('2026-12-19T17:00:00Z')});
  const click=dataset=>element.click({target:{closest:()=>({dataset})}});
  ui.render();
- assert.match(element.innerHTML,/data-market-sort="signals" aria-pressed="true">Signals<.*data-market-sort="movement" aria-pressed="false">Market Movement</);
+ assert.match(element.innerHTML,/data-market-sort="signals" aria-pressed="true">Signals<.*data-market-sort="movement" aria-pressed="false">Market Buzz</);
  assert.doesNotMatch(element.innerHTML,/data-market-sort="most-bet"|>Most Bet</);
  assert.equal((element.innerHTML.match(/data-market-sort="/g)||[]).length,2);
  assert.ok(element.innerHTML.indexOf('Boston Celtics versus')<element.innerHTML.indexOf('Buffalo Bills versus'));
@@ -170,7 +170,7 @@ test('two ranking tabs are visible, Signals defaults to unique verified handicap
  click({marketSort:'signals'});assert.match(element.innerHTML,/Buffalo Bills versus/);assert.doesNotMatch(element.innerHTML,/Boston Celtics versus/);
  click({marketDay:'2026-12-20'});assert.match(element.innerHTML,/No tracked games/);
 });
-test('movement ranks actual same-book swings across markets, including no-pick games, and never reads history for non-admins',()=>{
+test('Market Buzz prioritizes handicapper attention and featured games, not movement, and never reads history for non-admins',()=>{
  const now=Date.parse('2026-12-19T17:00:00Z'),start=pick.startTime;
  const nba={...quote,eventId:'nba',sport:'NBA',home:'Boston Celtics',away:'Los Angeles Lakers',team:'over',market:'totals',line:225,price:-110};
  const ml={...quote,eventId:'ml',sport:'NHL',home:'Detroit Red Wings',away:'Boston Bruins',team:'Detroit Red Wings',market:'h2h',line:null,price:-150};
@@ -179,15 +179,15 @@ test('movement ranks actual same-book swings across markets, including no-pick g
  const observations=[record(quote,-3,-2),record(nba,220,225),record(ml,null,null),{...record(nba,100,225),eventId:'unlinked'}];
  const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  let admin=true,reads=0;
- const ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>rows,getObservations:()=>{reads++;return observations},canViewHistory:()=>admin,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>now});
+ const ui=board.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[{sport:'NBA',home:nba.home,away:nba.away,start}],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>rows,getObservations:()=>{reads++;return observations},canViewHistory:()=>admin,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>now});
  ui.render();element.click({target:{closest:()=>({dataset:{marketSort:'movement'}})}});
  const html=element.innerHTML;
- assert.ok(html.indexOf('Boston Bruins versus Detroit Red Wings')<html.indexOf('Los Angeles Lakers versus Boston Celtics'));
- assert.ok(html.indexOf('Los Angeles Lakers versus Boston Celtics')<html.indexOf('Buffalo Bills versus'));
- assert.match(html,/Moneyline 10 pp/);assert.match(html,/Total 5 pts/);assert.match(html,/Spread 1 pts/);
+ assert.ok(html.indexOf('Buffalo Bills versus')<html.indexOf('Los Angeles Lakers versus Boston Celtics'));
+ assert.doesNotMatch(html,/Boston Bruins versus Detroit Red Wings/);
+ assert.match(html,/Featured matchup/);assert.match(html,/1 verified handicapper/);
  assert.match(html,/market-trend-line" data-book="draftkings"/);
  assert.ok(reads>0);admin=false;const before=reads;ui.render();assert.equal(reads,before);
- assert.match(element.innerHTML,/administrators only/);assert.doesNotMatch(element.innerHTML,/class="market-game"|market-movement-series/);
+ assert.match(element.innerHTML,/Featured matchup/);assert.doesNotMatch(element.innerHTML,/market-movement-series/);
 });
 
 test('six outer squares contain twelve independent book tiles, with unavailable books disabled',()=>{
@@ -276,4 +276,26 @@ test('Market sort, sport, day and graph filters survive a new mount and refresh'
  const create=()=>{const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};const ui=board.mount({element,storage,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>clock});ui.render();return {element,ui,click:dataset=>element.click({target:{closest:()=>({dataset})}})}};
  const first=create();first.click({marketSport:'NFL'});first.click({marketDay:'2026-12-20'});first.click({marketSort:'movement'});
  const second=create();second.ui.render();assert.match(second.element.innerHTML,/data-market-sport="NFL" aria-pressed="true"/);assert.match(second.element.innerHTML,/data-market-day="2026-12-20" aria-pressed="true"/);assert.match(second.element.innerHTML,/data-market-sort="movement" aria-pressed="true"/);
+});
+
+test('featured games show actual DraftKings splits without requiring a handicapper pick or history',()=>{
+ const element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
+ const game={sport:'NFL',home:'Buffalo Bills',away:'Chicago Bears',start:pick.startTime};
+ const splits=[{...game,markets:{spread:[{side:'home',bets:60,money:40},{side:'away',bets:40,money:60}]}}];
+ const now=Date.parse('2026-12-19T17:00:00Z');
+ board.mount({element,getData:()=>({}),getGames:()=>[game],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>[quote],getSplits:()=>[],getGameSplits:()=>splits,today:()=>'2026-12-19',getNow:()=>now}).render();
+ element.click({target:{closest:()=>({dataset:{marketSort:'movement'}})}});
+ assert.match(element.innerHTML,/60.0%/);assert.match(element.innerHTML,/40.0%/);assert.match(element.innerHTML,/market-split-bg/);
+ assert.match(element.innerHTML,/DK splits unavailable/);assert.match(element.innerHTML,/Featured matchup/);
+ assert.equal((element.innerHTML.match(/class="market-quote-tile"/g)||[]).length,12);
+});
+test('PropLine collection is sport-wide, preserves previous data on failure, and never calls provider without key',async()=>{
+ const {collectMarketSplits}=await import('../lib/market-splits.js');
+ const now=Date.parse('2026-12-19T17:00:00Z'),calls=[];
+ const fetcher=async u=>{calls.push(String(u));const market=u.searchParams.get('market');return market==='spread'?{ok:true,json:async()=>({games:[{home_team:'Buffalo Bills',away_team:'Chicago Bears',commence_time:pick.startTime,markets:{spread:[{side:'home',bets_pct:60,handle_pct:40},{side:'away',bets_pct:40,handle_pct:60}]}}]})}:{ok:false,status:503}};
+ const result=await collectMarketSplits({key:'fixture',leagues:['NFL'],now,fetcher});
+ assert.equal(calls.length,3);assert.equal(result.length,1);assert.equal(result[0].markets.spread[0].bets,60);
+ assert.deepEqual(await collectMarketSplits({leagues:['NFL'],previous:result,now,fetcher}),result);assert.equal(calls.length,3);
+ const kept=await collectMarketSplits({key:'fixture',leagues:['NFL'],previous:result,now,fetcher:async()=>({ok:false,status:503})});
+ assert.deepEqual(kept,result);
 });
