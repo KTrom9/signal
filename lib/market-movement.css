@@ -190,11 +190,11 @@
 #market .market-tray-actions button{border:0;background:transparent;color:#d9bd79;font:inherit;font-size:12px;padding:6px 2px;cursor:pointer;}
 #market .market-tray-actions button:disabled{opacity:.45;cursor:default;}
 #market .market-game-time{display:flex;align-items:center;gap:8px;}
-#market .market-tray-icon{position:relative;display:inline-block;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;flex:none;}
-#market .market-tray-icon::before,#market .market-tray-icon::after{content:"";position:absolute;top:50%;left:50%;background:currentColor;transform:translate(-50%,-50%);}
-#market .market-tray-icon::before{width:8px;height:1px;}
-#market .market-tray-icon::after{height:8px;width:1px;}
-#market .market-game-toggle[aria-expanded=true] .market-tray-icon::after{display:none;}
+/* Reuse the approved DNA scope reticle with a compact Market footprint. */
+#market .market-tray-icon{width:25px;height:25px;}
+#market .market-tray-icon svg{width:20px;height:20px;}
+#market .market-game-toggle[aria-expanded=true] .market-tray-icon{border-color:#b9904266;background:radial-gradient(circle,#4a371b80,#15130f 73%);box-shadow:0 0 9px #b9904218;}
+#market .market-game-toggle[aria-expanded=true] .market-tray-icon .sdna-toggle-vertical{transform:scaleY(0);opacity:0;}
 #market .market-matchup{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:52px;padding:0;}
 #market .market-match-team,#market .market-match-team:last-child{min-height:52px;padding:8px;align-content:center;}
 #market .market-match-team .market-match-identity{gap:5px;font-size:clamp(11px,3vw,15px);}
