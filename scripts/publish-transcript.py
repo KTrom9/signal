@@ -1446,7 +1446,7 @@ def main(root,transcript_root,queue_path):
   # A repeated unresolved quote can describe the very same selection as a
   # schedule-matched quote. Prefer the complete record, without collapsing
   # different markets, alternatives, prices, or identified speakers.
-  resolved_calls=[c for c in calls if c.get("eventId")]
+  resolved_calls=[c for c in calls if c.get("eventId")]+[c for c in data.get("history",[])+data.get("pendingPicks",[]) if c.get("eventId") and c.get("episodeGuid")==guid]
   def same_declaration(a,b):
    return (a.get("episodeGuid")==b.get("episodeGuid") and a.get("handicapper")==b.get("handicapper")
     and norm(a.get("team") or a.get("player"))==norm(b.get("team") or b.get("player"))
@@ -1459,7 +1459,7 @@ def main(root,transcript_root,queue_path):
    if len({x["id"] for x in matches})==1 and matches:
     match_call=matches[0]
     for k in ("quotedPrice","reportedUnits"):
-     if match_call.get(k) is None:match_call[k]=c.get(k)
+     if "_candidateIndex" in match_call and match_call.get(k) is None:match_call[k]=c.get(k)
     item.setdefault("candidateDispositions",[]).append(dict(candidates[c["_candidateIndex"]],candidateIndex=c["_candidateIndex"],disposition="duplicate_declaration",selectionIds=[match_call["id"]]))
    else:retained.append(c)
   calls=retained

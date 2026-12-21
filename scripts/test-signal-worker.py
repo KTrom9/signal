@@ -175,6 +175,26 @@ class WorkerTests(unittest.TestCase):
   teaser=next(c for c in picks if c["market"]=="same-game teaser")
   self.assertEqual((teaser["teaserTotal"],teaser["quotedPrice"]),(42.5,-125))
   self.assertNotEqual(q.semantic({"market":"player prop","player":"Alex Smith","line":51.5}),q.semantic({"market":"player prop","player":"Chris Jones","line":51.5}))
+ def test_replay_does_not_republish_unmatched_repeat_of_existing_pick(self):
+  from unittest.mock import patch
+  q=worker.module("publisher","publish-transcript.py")
+  now=q.dt.datetime(2026,12,21,12,tzinfo=q.UTC)
+  class Clock(q.dt.datetime):
+   @classmethod
+   def now(cls,tz=None):return now
+  ep={"source":"The Daily Juice","date":"2026-12-21","guid":"g","publishedAt":"2026-12-21T06:00:00Z","transcribedAt":"v1","sourceUrl":"https://example.invalid/episode","title":"NFL best bets","complete":True,"segments":[{"start":1,"text":"Kansas City Chiefs face the New England Patriots."},{"start":10,"text":"I'll do a same game teaser. Chiefs minus four and a half and the under at 42 and a half for minus 125."}]}
+  event={"id":"event","date":"2026-12-22T01:00:00Z","competitions":[{"status":{"type":{"state":"pre"}},"competitors":[{"team":{"displayName":"Kansas City Chiefs","name":"Chiefs"}},{"team":{"displayName":"New England Patriots","name":"Patriots"}}]}]}
+  schedule=lambda sport,day:([event] if sport=="NFL" else [],"https://example.invalid/schedule")
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);t=root/"transcripts";t.mkdir()
+   data={"pendingPicks":[],"history":[],"episodes":[]}
+   (root/"data.json").write_text(json.dumps(data));(root/"index.html").write_text("const SEED="+json.dumps(data)+"; let d=SEED")
+   with patch.object(q.dt,"datetime",Clock),patch.object(q,"schedule",schedule):
+    (t/"g.json").write_text(json.dumps(ep));q.main(root,t,root/"queue.json")
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
+    ep["transcribedAt"]="v2"
+    (t/"g.json").write_text(json.dumps(ep));q.main(root,t,root/"queue.json")
+    self.assertEqual(len(json.loads((root/"data.json").read_text())["pendingPicks"]),1)
  def test_first_half_moneyline_is_not_full_game(self):
   q=worker.module("publisher","publish-transcript.py")
   picks=q.declarations({"complete":True,"segments":[{"start":1,"text":"Give me Arizona State first half money line."},{"start":2,"text":"I'll take the Sun Devils to win the first half."}]})
