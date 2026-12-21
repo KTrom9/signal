@@ -201,3 +201,20 @@
 #market .market-match-team .market-match-identity b{white-space:normal;overflow-wrap:anywhere;line-height:1.15;}
 #market .market-match-team .signal-team-art{width:26px;height:26px;}
 #market .market-versus{position:relative;top:auto;left:auto;transform:none;padding:0;background:transparent;color:#d9bd79;font-size:10px;}
+
+/* Six lead quotes, arranged in two team rows. Other available book quotes
+   appear directly below their lead quote only when the game tray is open. */
+#market .market-price-board{grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:5px;padding:7px 9px 9px;align-items:stretch;}
+#market .market-price-board .market-odds-team{grid-column:auto;justify-content:flex-start;gap:5px;padding:4px 2px;border:0;background:transparent;color:#f4f4f4;cursor:pointer;min-width:0;font:inherit;text-align:left;}
+#market .market-price-board .market-odds-team .signal-team-art{width:24px;height:24px;flex:none;}
+#market .market-price-board .market-odds-team b{font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.15;}
+#market .market-price-board .market-price-label{font-size:10px;color:#b9b9b9;}
+#market .market-price-board .market-game-price{padding:0;border:0;background:transparent;align-content:start;}
+#market .market-price-board .market-quote-tile{display:flex;align-items:center;justify-content:center;min-height:48px;height:48px;padding:3px 12px 5px 3px;border-radius:7px;border:1px solid #31553f;background:#151d18;}
+#market .market-price-board .market-quote-tile[data-book="fanduel"]{border-color:#304d69;background:#151c25;}
+#market .market-price-board .market-quote-tile:not([data-book]){border-color:#373b40;background:#17191b;}
+#market .market-price-board .market-quote-values b{font-size:clamp(12px,3.5vw,16px);color:#c7c8c9;}
+#market .market-price-board .market-quote-values b:only-child,#market .market-price-board .market-quote-values small{color:var(--book-accent,#bbb);font-weight:750;font-size:clamp(12px,3.5vw,16px);}
+#market .market-price-board .market-quote-tile .signal-book-mark{position:absolute;right:1px;bottom:1px;min-width:13px;width:13px;height:13px;font-size:7px;border-radius:3px;}
+#market .market-price-board .market-quote-stale{right:2px;top:1px;bottom:auto;font-size:7px;}
+#market .market-game-footer{font-size:10px;padding:0 9px 7px;}

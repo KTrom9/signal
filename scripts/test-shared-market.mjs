@@ -53,9 +53,11 @@ test('unchanged old odds stay available, omitted quotes carry, explicit withdraw
  assert.equal(visibleEventQuotes(next,Date.parse(start)).length,0);
 });
 
-test('Market board renders both books rather than only the best quote',()=>{
+test('Market board shows best line first and preserves both books on expansion',()=>{
  const s=marketSnapshot({rows:rows.slice(0,2),pages:1,now}),element={innerHTML:'',addEventListener(_,fn){this.click=fn},querySelectorAll(){return []}};
  globalThis.SignalMarketBoard.mount({element,getData:()=>({pendingPicks:[pick]}),getGames:()=>[],getGamesStatus:()=>'available',getQuotes:()=>[],getEventQuotes:()=>s.eventQuotes,getSplits:()=>[],today:()=>'2026-12-19',getNow:()=>now}).render();
+ assert.match(element.innerHTML,/data-book="fanduel"[^>]+aria-label="FanDuel Spread Buffalo Bills -2.5 at -110"/);
+ assert.doesNotMatch(element.innerHTML,/DraftKings Spread Buffalo Bills -3 at -110/);
  element.click({target:{closest:()=>({dataset:{marketGame:globalThis.SignalMarketBoard.groupPicks({pendingPicks:[pick]})[0].key}})}});
  assert.match(element.innerHTML,/data-book="draftkings"[^>]+aria-label="DraftKings Spread Buffalo Bills -3 at -110"/);
  assert.match(element.innerHTML,/data-book="fanduel"[^>]+aria-label="FanDuel Spread Buffalo Bills -2.5 at -110"/);
