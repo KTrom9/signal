@@ -50,3 +50,21 @@ test("database intelligence is refreshed from publication and settlement without
  assert.match(sql,/'timeframes'/i);
  assert.match(sql,/'daily'/i);
 });
+
+test("A show with only show-level picks opens without crediting its hosts",async()=>{
+ await import("../lib/handicapper-profiles.js");
+ await import("../lib/profile-ui.js");
+ const fixture={...data,history:[{source:"Shared Show",result:"Win",date:"2026-12-18",scoreUrl:"https://example.org/score",selection:"Team A"}]};
+ const root={addEventListener(){},querySelector(){return null}};
+ const original=globalThis.document;
+ try{
+  globalThis.document={getElementById:()=>root};
+  const cards=SignalSourcePreferences.cards(fixture);
+  assert.deepEqual(cards.map(c=>c.name),["Shared Show"]);
+  const ui=mountSignalProfiles({getData:()=>fixture,today:()=>"2026-12-19",grade:r=>r.result,getSourceUI:()=>({getPreferences:()=>({followed:[]})})});
+  ui.open(cards[0].id);
+  assert.match(root.innerHTML,/Podcast record/);
+  assert.match(root.innerHTML,/<h1>Shared Show<\/h1>/);
+  assert.doesNotMatch(root.innerHTML,/Simon Hunter/);
+ }finally{globalThis.document=original}
+});
