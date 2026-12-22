@@ -30,7 +30,46 @@ def matching_final(p,events):
    b=[t for t in teams if norm(p["opponent"]) in aliases(t)]
    if len(a)==1 and len(b)==1 and a[0] is not b[0]:found.append((e,c,a[0],b[0]))
  return found[0] if len(found)==1 else None
-def settle(p,events):
+def prop_observation(p,competitor,summary):
+ # ESPN NFL box scores group athlete stats by team and category.
+ # Match the named athlete and exact stat column; never infer a missing stat as zero.
+ if p.get("sport")!="NFL" or not p.get("player") or not isinstance(summary,dict):return None
+ selection=str(p.get("selection","")).lower()
+ direction=str(p.get("direction","")).lower()
+ line=p.get("line")
+ if re.search(r"\binterceptions?\b",selection) and direction in ("yes","no"):
+  category,label="passing","INT"
+  threshold=.5
+  direction="over" if direction=="yes" else "under"
+ elif direction in ("over","under") and isinstance(line,(int,float)) and not isinstance(line,bool):
+  categories={"passing yards":"passing","rushing yards":"rushing","receiving yards":"receiving"}
+  category=next((v for k,v in categories.items() if re.search(r"\b"+k+r"\b",selection)),None)
+  if not category:return None
+  label,threshold="YDS",line
+ else:return None
+ matches=[]
+ team_id=str(competitor.get("team",{}).get("id",""))
+ if not team_id:return None
+ for team in summary.get("boxscore",{}).get("players",[]):
+  if str(team.get("team",{}).get("id",""))!=team_id:continue
+  for group in team.get("statistics",[]):
+   if group.get("name")!=category:continue
+   labels=group.get("labels",[])
+   if label not in labels:continue
+   index=labels.index(label)
+   for row in group.get("athletes",[]):
+    athlete=row.get("athlete",{})
+    if norm(p["player"]) not in {norm(athlete.get(k,"")) for k in ("displayName","fullName")} or row.get("didNotPlay"):continue
+    try:
+     value=float(row["stats"][index])
+     if not -1000<value<10000:continue
+    except (KeyError,IndexError,ValueError,TypeError):continue
+    matches.append(value)
+ if len(matches)!=1:return None
+ observed=matches[0]
+ return observed,(observed-threshold)*(1 if direction=="over" else -1)
+
+def settle(p,events,summary=None):
  match=matching_final(p,events)
  if not match:return None
  e,c,a,b=match
@@ -38,9 +77,13 @@ def settle(p,events):
   score,opp=num(a["score"]),num(b["score"])
   market=str(p.get("market","")).lower()
   direction=str(p.get("direction","")).lower()
-  if market!="first-half team total" and ("first" in market or "half" in market or "quarter" in market or "period" in market or "prop" in market or "regulation" in market):return None
+  if market!="first-half team total" and ("first" in market or "half" in market or "quarter" in market or "period" in market or "regulation" in market):return None
   line=p.get("line")
-  if market in ("spread","spreads","puck line","run line") and isinstance(line,(int,float)) and not isinstance(line,bool):margin=score+line-opp
+  if market=="player prop":
+   prop=prop_observation(p,a,summary)
+   if prop is None:return None
+   observed,margin=prop
+  elif market in ("spread","spreads","puck line","run line") and isinstance(line,(int,float)) and not isinstance(line,bool):margin=score+line-opp
   elif market=="same-game teaser" and isinstance(line,(int,float)) and direction in ("over","under"):
    leg=re.search(r" & (Over|Under) (\d+(?:\.\d+)?) \(same-game teaser\)$",p.get("selection",""))
    if not leg or leg[1].lower()!=direction or line%1==0 or float(leg[2])%1==0:return None
@@ -62,7 +105,7 @@ def settle(p,events):
   else:return None
   result="Win" if margin>0 else "Loss" if margin<0 else "Push"
   candidate={"id":p["id"],"gameDate":p["gameDate"],"score":score,"opponentScore":opp,"result":result,"eventId":e.get("id"),"scoreUrl":next((l["href"] for l in e.get("links",[]) if "href" in l),"https://www.espn.com/"),"status":"independent_score_candidate"}
-  if market in ("total","totals","team total","first-half team total"):candidate["observed"]=observed
+  if market in ("total","totals","team total","first-half team total","player prop"):candidate["observed"]=observed
   return candidate
  except (KeyError,TypeError,ValueError):return None
 def apply_settlements(data,verified):
@@ -94,8 +137,27 @@ def main(path):
  old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
  active_ids={p.get("id") for p in d.get("history",[])+pending}
  result={k:v for k,v in old.get("candidates",{}).items() if k in active_ids}
- errors=[];cache={};deadline=time.monotonic()+120
+ errors=[];cache={};summaries={};deadline=time.monotonic()+120
  today=dt.datetime.now(ET).date().isoformat()
+ def evaluate(p,events,fetch=True):
+  summary=None
+  if p.get("market","").lower()=="player prop":
+   match=matching_final(p,events)
+   if not match:return None
+   event_id=str(match[0].get("id",""))
+   if not event_id:return None
+   if event_id not in summaries and fetch and time.monotonic()+15<=deadline:
+    try:
+     url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[p["sport"]]+"/summary?"+urllib.parse.urlencode({"event":event_id})
+     req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
+     with urllib.request.urlopen(req,timeout=15) as res:
+      raw=res.read(12*1024*1024+1)
+      if len(raw)>12*1024*1024:raise ValueError("summary too large")
+      summaries[event_id]=json.loads(raw)
+    except Exception as ex:
+     errors.append({"event":event_id,"error":str(ex)[:200]});summaries[event_id]=None
+   summary=summaries.get(event_id)
+  return settle(p,events,summary)
  for p in pending:
   if time.monotonic()+15>deadline:break
   if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
@@ -110,7 +172,7 @@ def main(path):
      cache[key]=json.loads(raw).get("events",[])
    except Exception as ex:
     errors.append({"sport":key[0],"date":key[1],"error":str(ex)[:200]});cache[key]=[]
-  candidate=settle(p,cache[key])
+  candidate=evaluate(p,cache[key])
   # A late Eastern game can appear in the following UTC date feed.
   # Never change the pick's original game date or event identity.
   if not candidate:
@@ -128,7 +190,7 @@ def main(path):
    extra=cache[next_key]
    known={str(e.get("id")) for e in cache[key]}
    cache[key]=cache[key]+[e for e in extra if str(e.get("id")) not in known]
-   candidate=settle(p,cache[key])
+   candidate=evaluate(p,cache[key])
   if candidate:
    if candidate["scoreUrl"]=="https://www.espn.com/":candidate["scoreUrl"]=scoreboard_url(*key)
    result[p["id"]]=candidate
@@ -138,8 +200,10 @@ def main(path):
  fresh={}
  for p in pending:
   key=(p.get("sport"),p.get("gameDate"))
-  c=settle(p,cache.get(key,[]))
-  if c:fresh[p["id"]]=result[p["id"]]
+  c=evaluate(p,cache.get(key,[]),fetch=False)
+  if c:
+   if c["scoreUrl"]=="https://www.espn.com/":c["scoreUrl"]=scoreboard_url(*key)
+   result[p["id"]]=c;fresh[p["id"]]=c
  if fresh:
   import importlib.util
   spec=importlib.util.spec_from_file_location("publisher",pathlib.Path(__file__).with_name("publish-transcript.py"))
@@ -148,6 +212,8 @@ def main(path):
   d["asOf"]=dt.datetime.now(dt.timezone.utc).isoformat()
   publisher.write_snapshot(pathlib.Path(path).parent,d)
  print("Score candidates",len(result),"newly settled",len(fresh),"errors",len(errors),flush=True)
+ return len(fresh)
 if __name__=="__main__":main(sys.argv[1])
+
 
 

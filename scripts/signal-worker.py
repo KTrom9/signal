@@ -260,10 +260,6 @@ def process(lane):
       p.save(p.STATE,state);p.save(qpath,queue)
       checkpoint()
       row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
-    if lane=="archive" and time.monotonic()-started<100:
-     scoring=module("scoring","score-candidates.py")
-     db.hydrate(snapshot);scoring.main(snapshot/"data.json");db.persist(snapshot)
-     checkpoint()
     if lane=="fresh":
      health=module("health","podcast-health.py");health.p.FEEDS=p.FEEDS;health.p.REGISTERED=p.REGISTERED
      for status in health.health(state,queue,db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid,verificationStatus","date":"eq."+now.astimezone(ZoneInfo("America/Detroit")).date().isoformat()}),now,root=root):
@@ -274,9 +270,41 @@ def process(lane):
     checkpoint(finish=True)
   finally:os.chdir(old)
 
+def grade_pending():
+ # Separate process and snapshot: no podcast lease, transcript work or shared files.
+ with tempfile.TemporaryDirectory(prefix="signal-grading-") as work:
+  old=os.getcwd();os.chdir(work)
+  try:
+   os.environ["SIGNAL_BASELINE_PATH"]=str(pathlib.Path(work)/"baseline.json")
+   db=module("db","signal-db.py")
+   scoring=module("scoring","score-candidates.py")
+   snapshot=pathlib.Path("snapshot");snapshot.mkdir()
+   for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
+   db.hydrate(snapshot)
+   if scoring.main(snapshot/"data.json"):db.persist(snapshot)
+  finally:os.chdir(old)
+
+def run_lane(lane):
+ # Every existing quarter-hour fresh invocation starts grading first and
+ # immediately starts podcast processing. A separate subprocess isolates cwd/env.
+ if lane!="fresh":return process(lane)
+ grader=None
+ try:
+  grader=subprocess.Popen([sys.executable,str(HERE/"signal-worker.py"),"grade"])
+ except OSError as exc:
+  print("Signal grading launch failed",type(exc).__name__,flush=True)
+ try:
+  process(lane)
+ finally:
+  if grader is not None:
+   code=grader.wait()
+   if code:print("Signal grading retry",code,flush=True)
+
 if __name__=="__main__":
- if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive"):raise SystemExit("Specify fresh or archive")
- process(sys.argv[1])
+ if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive","grade"):raise SystemExit("Specify fresh, archive or grade")
+ if sys.argv[1]=="grade":grade_pending()
+ else:run_lane(sys.argv[1])
+
 
 
 
