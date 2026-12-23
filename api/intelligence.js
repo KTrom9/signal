@@ -15,12 +15,18 @@ export async function readPages(table, query, {url,key,fetcher=fetch,pageSize=25
  throw Error('Database pagination limit reached');
 }
 export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date())){
- const history=[],pendingPicks=[];
+ const history=[],pendingPicks=[],pendingVerification=[];
  for(const row of picks){
-  // Keep the worker's full reconciliation inventory out of the public board.
+  // Separate unverified/side picks into pendingVerification instead of silently dropping them.
   if(row.result==='pending'){
-   if(/^(side|pick discussion)$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||''))continue;
-   if(!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''))&&row.date&&row.date!==today)continue;
+   const isSide=/^(side|pick discussion)$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||'');
+   const isStaleUnmatched=!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''))&&row.date&&row.date!==today;
+   if(isSide||isStaleUnmatched){
+    const p={...row,result:undefined,status:'pending',verificationReason:isSide?'missing_market':'unmatched_schedule'};
+    if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
+    pendingVerification.push(p);
+    continue;
+   }
   }
   const p={...row,result:row.result[0].toUpperCase()+row.result.slice(1)};
   if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
@@ -34,7 +40,7 @@ export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTime
  const current=[],episodeArchive=[],seen=new Set();
  for(const ep of archive){if(seen.has(ep.source))episodeArchive.push(ep);else{seen.add(ep.source);current.push(ep)}}
  const dates=picks.map(p=>p.updatedAt).filter(d=>Number.isFinite(Date.parse(d))).sort();
- return {asOf:dates.at(-1)||new Date(0).toISOString(),dataSource:'supabase',history,pendingPicks,sources,episodes:current,episodeArchive};
+ return {asOf:dates.at(-1)||new Date(0).toISOString(),dataSource:'supabase',history,pendingPicks,pendingVerification,sources,episodes:current,episodeArchive};
 }
 export function mergeRegisteredSources(sources,registered){
  const names=new Set(sources.map(s=>s.name.toLowerCase()));

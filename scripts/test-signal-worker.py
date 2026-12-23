@@ -114,8 +114,12 @@ class WorkerTests(unittest.TestCase):
  def test_audio_failure_is_retried_only_three_times(self):
   now=dt.datetime(2026,12,21,tzinfo=dt.timezone.utc);ep={"eligible":True}
   self.assertFalse(worker.record_audio_failure(ep,RuntimeError("one"),now))
+  self.assertEqual(ep["retryAfter"],(now+dt.timedelta(minutes=15)).isoformat())
   self.assertFalse(worker.record_audio_failure(ep,RuntimeError("two"),now))
-  self.assertTrue(worker.record_audio_failure(ep,RuntimeError("three"),now))
+  self.assertEqual(ep["retryAfter"],(now+dt.timedelta(minutes=30)).isoformat())
+  self.assertFalse(worker.record_audio_failure(ep,RuntimeError("three"),now))
+  self.assertFalse(worker.record_audio_failure(ep,RuntimeError("four"),now))
+  self.assertTrue(worker.record_audio_failure(ep,RuntimeError("five"),now))
   self.assertFalse(ep["eligible"]);self.assertEqual(ep["state"],"audio_unavailable");self.assertNotIn("retryAfter",ep)
  def test_recap_extracts_named_forward_picks(self):
   p=worker.module("podcast","transcribe-podcasts.py")

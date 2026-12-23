@@ -106,8 +106,15 @@ def conditional_follow_up(rows,index):
  return bool(CONDITIONAL.search(following) and not ALTERNATE_LINE_ADJUSTMENT.search(following))
 WORDS={w:i for i,w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
 TENS={w:10*i for i,w in enumerate("zero ten twenty thirty forty fifty sixty seventy eighty ninety".split()) if i>=2}
+WHISPER_TYPOS=(
+ (re.compile(r"\bcooper\s+cup\b",re.I),"Cooper Kupp"),
+ (re.compile(r"\bdevontae\s+smith\b",re.I),"DeVonta Smith"),
+ (re.compile(r"\bt\.?j\.?\s+hackinson\b",re.I),"T.J. Hockenson"),
+ (re.compile(r"\boregon\s+savior\b",re.I),"Oregon State"),
+)
 def spoken(s):
  s=s.replace("’","'").replace("−","-")
+ for pat,rep in WHISPER_TYPOS:s=pat.sub(rep,s)
  def conv(m):
   a=m.group(0).lower().replace("-"," ").split()
   if a[0] in TENS:return str(TENS[a[0]]+(WORDS.get(a[1],0) if len(a)>1 else 0))
@@ -795,7 +802,7 @@ def contest_card_declarations(ep):
 
 def weekend_card_declarations(ep):
  # Narrow initial expansion to explicitly framed forward-looking Daily Juice cards.
- if ep.get("source")!="The Daily Juice" or not re.search(r"\b(?:Saturday|Sunday)\b",ep.get("title",""),re.I):return []
+ if ep.get("source")!="The Daily Juice" or not re.search(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",ep.get("title",""),re.I):return []
  if not re.search(r"\b(?:bets?|picks?|predictions)\b",ep.get("title",""),re.I) or re.search(r"\b(?:reaction|recap)\b",ep.get("title",""),re.I):return []
  segs=ep.get("segments",[])
  if not segs:return []

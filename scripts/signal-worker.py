@@ -95,7 +95,7 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
  return {"inventory":state,"reviews":queue,"transcripts":{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in root.glob("*.json")}}
 
 REPAIR_EPISODES={"84e15231fe8cb058438de468","8eb743c5606fd6188caed2e6","6573b548c2f87839e580f9da"}
-MAX_AUDIO_ATTEMPTS=3
+MAX_AUDIO_ATTEMPTS=5
 
 def record_audio_failure(row,error,now):
  row["failureAttempts"]=int(row.get("failureAttempts",0))+1
@@ -104,7 +104,8 @@ def record_audio_failure(row,error,now):
   row.update(eligible=False,state="audio_unavailable",retrievalBlocker="Audio retrieval failed after bounded retry attempts.")
   for key in ("retryAfter","publisherRetryAfter"):row.pop(key,None)
   return True
- row["retryAfter"]=now.isoformat()
+ backoff_minutes=min(120,15*(2**(row["failureAttempts"]-1)))
+ row["retryAfter"]=(now+dt.timedelta(minutes=backoff_minutes)).isoformat()
  return False
 
 def requeue_targeted(state,queue):
