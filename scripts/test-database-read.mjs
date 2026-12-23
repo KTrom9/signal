@@ -16,12 +16,12 @@ test('Registered sources are merged without replacing existing source identities
  assert.equal(merged.length,2);assert.equal(merged[0].id,'The Daily Juice');assert.deepEqual(merged[1],{id:'person:lucy-burdge',name:'Lucy Burdge',sport:'Multi-sport',url:'https://x.com/LucilleBurdge',status:'Registered public source',note:'',enabled:true,platform:'X',handle:'LucilleBurdge',kind:'person'});
 });
 
-test('All pending picks appear on the main page with verification metadata when applicable',()=>{
+test('Genuine pending bets appear in pendingPicks while discussion-only and duplicate rows stay in pendingVerification',()=>{
  const base={source:'Podcast',episodeGuid:'e',result:'pending',date:'2026-12-21',market:'player prop',selection:'Player over 51.5 rushing yards'};
- const picks=[{...base,id:'prop'},{...base,id:'old',date:'2026-11-01'},{...base,id:'side',market:'side',selection:'Iowa — side'},{...base,id:'later',date:'2026-12-17',gameDate:'2026-12-22'}];
+ const picks=[{...base,id:'prop'},{...base,id:'dup'},{...base,id:'disc',market:'pick discussion',selection:'Some game discussion'},{...base,id:'old',date:'2026-11-01'},{...base,id:'side',market:'side',selection:'Iowa — side'},{...base,id:'later',date:'2026-12-17',gameDate:'2026-12-22'}];
  const data=buildIntelligence(picks,[],[{guid:'e'}],'2026-12-21');
  for(const rows of [data.pendingPicks,data.episodes[0].calls])assert.deepEqual(rows.map(r=>r.id),['prop','old','side','later']);
  assert.equal(data.pendingPicks.find(r=>r.id==='old').verificationReason,'unmatched_schedule');
  assert.equal(data.pendingPicks.find(r=>r.id==='side').verificationReason,'missing_market');
- assert.deepEqual(data.pendingVerification.map(r=>r.id),['old','side']);
+ assert.deepEqual(data.pendingVerification.map(r=>[r.id,r.verificationReason]),[['dup','duplicate'],['disc','discussion_only'],['old','unmatched_schedule'],['side','missing_market']]);
 });

@@ -15,16 +15,23 @@ export async function readPages(table, query, {url,key,fetcher=fetch,pageSize=25
  throw Error('Database pagination limit reached');
 }
 export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date())){
- const history=[],pendingPicks=[],pendingVerification=[];
+ const history=[],pendingPicks=[],pendingVerification=[],seenPending=new Set();
  for(const row of picks){
   const p={...row,result:row.result[0].toUpperCase()+row.result.slice(1)};
   if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
   if(row.result==='pending'){
-   const isSide=/^(side|pick discussion)$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||'');
+   const isDiscussion=/^pick discussion$/i.test(row.market||'');
+   const isSide=/^side$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||'');
    const isStaleUnmatched=!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''))&&row.date&&row.date!==today;
+   const dupKey=[row.source||'',row.gameDate||row.date||'',String(row.market||'').toLowerCase(),String(row.selection||'').trim().toLowerCase(),row.line??'',row.handicapper||''].join('|');
+   const isDuplicate=seenPending.has(dupKey);
    const item={...p,result:undefined,status:'pending'};
-   if(isSide)item.verificationReason='missing_market';
+   if(isDuplicate)item.verificationReason='duplicate';
+   else if(isDiscussion)item.verificationReason='discussion_only';
+   else if(isSide)item.verificationReason='missing_market';
    else if(isStaleUnmatched)item.verificationReason='unmatched_schedule';
+   if(isDuplicate||isDiscussion){pendingVerification.push(item);continue;}
+   seenPending.add(dupKey);
    pendingPicks.push(item);
    if(isSide||isStaleUnmatched)pendingVerification.push(item);
   }
