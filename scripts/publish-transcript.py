@@ -752,9 +752,9 @@ CARD_END=re.compile(r"\b(?:my name is|you guys can follow|every morning|sign up|
 CARD_PREFIX=re.compile(r"^(?:(?:and|so|once again|on a (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|today|for today|coming up here)[, :]+|(?:we(?:'re| are) (?:taking|going with|going|playing|dropping)|we (?:have|got)|we've got|i(?:'m| am) (?:taking|playing)|the)\s+)+",re.I)
 # The publisher sometimes punctuates a single closing card as separate fragments.
 # Recover explicit full-game lines from the original speech, not inferred bets.
-WEEKEND_CARD_FRAME=re.compile(r"\b(?:plays for today|(?:the|our) plays for today|so we(?:'re| are) playing today|our (?:three|four|five|\d+) college football (?:games|plays|bets) are|for our polymarket pick of the day today)\b",re.I)
+WEEKEND_CARD_FRAME=re.compile(r"\b(?:plays for today|(?:the|our) plays for today|so (?:once again[, ]+)?we(?:'re| are) (?:playing|going)(?: today)?|our (?:three|four|five|\d+) college football (?:games|plays|bets) are|for our polymarket pick of the day today)\b",re.I)
 WEEKEND_CARD_STOP=re.compile(r"\b(?:i will talk|i'll talk|we will talk|my name is|you guys can follow|that takes us|a reminder that|a reminder|sign up|promo code|for our discord)\b",re.I)
-CARD_SKIP=re.compile(r"\b(?:hedge|futures?|last season|last week|not a play|sorry|rather|correction|i guess|if|maybe|would|could|first half|second half|quarter|period|teas(?:er|ing|e)|parlay|alternate)\b",re.I)
+CARD_SKIP=re.compile(r"\b(?:hedge|futures?|last season|last week|not a play|sorry|rather|correction|i guess|if|maybe|would|could|first half|second half|quarter|teas(?:er|ing|e)|parlay|alternate)\b",re.I)
 WEEKEND_PREFIX=re.compile(r"^(?:(?:on a (?:Saturday|Sunday)|today|and|so|the|we(?:'re| are) (?:going with|going|playing|taking)|for today)[, ]+)+",re.I)
 # A final contest card is a published prediction, not proof of a personal wager.
 # Only use forward-looking final-bets episodes and explicit signed spreads.
@@ -833,7 +833,7 @@ def weekend_card_declarations(ep):
  signed=rf"(minus|plus|laying|catching|getting|[+-])\s*({NUM})"
  for i,m in enumerate(frags):
   raw=m.group(0).strip(" ,;")
-  if not raw or BLOCK.search(raw) or CARD_SKIP.search(raw):continue
+  if not raw or CARD_SKIP.search(raw):continue
   fragment=WEEKEND_PREFIX.sub("",raw).strip(" .")
   # A repeated qualifier split by ASR punctuation is allowed only when the
   # preceding fragment is exactly a team/opponent pair and the next is a signed line.
@@ -845,6 +845,16 @@ def weekend_card_declarations(ep):
   clean=spoken(fragment)
   clean=re.sub(r"\b(?:catching|getting)\s+(?=\d)","plus ",clean,flags=re.I)
   clean=re.sub(r"\bis laying\s+(?=\d)","laying ",clean,flags=re.I)
+  # Normalize hyphenated matchups like "Vegas-Anaheim over 6.5" -> "Vegas vs Anaheim over 6.5".
+  clean=re.sub(r"^([A-Za-z][A-Za-z .']+)-([A-Za-z][A-Za-z .']+)\s+(over|under)\b",r"\1 vs \2 \3",clean,flags=re.I)
+  # Period-specific totals (e.g., NHL first period under 1.5).
+  period_total=re.match(rf"^({TEAM})'?s?\s+(first|second|third|1st|2nd|3rd)[- ]period\s+(over|under)\s+({NUM})(?:\s+(?:on the road\s+)?(?:at|against|up against)\s+(?:the\s+)?({TEAM}){TAIL})?",clean,re.I)
+  if period_total:
+   alias,per,direction,line,opp=period_total.groups()
+   label={"first":"first","1st":"first","second":"second","2nd":"second","third":"third","3rd":"third"}[per.lower()]
+   results.append({"alias":alias.strip(),"opponentAlias":opp.strip() if opp else None,"market":f"{label}-period total","direction":direction.lower(),"line":float(line),"quotedPrice":None,"reportedUnits":None,"seconds":stamp(start+m.start()),"quotation":raw[:240],"context":card[:1500],"cardEvidence":True,"weekendCardEvidence":True})
+   continue
+  if BLOCK.search(raw):continue
   # An explicitly named matchup can precede its line, e.g. A at B laying 3.5.
   match_pair=re.match(rf"^{pair}\s+{signed}(?=\s*(?:$|[.!?]|points?\b|here\b|today\b|at\b|for\b|on\b))",clean,re.I)
   opponent=None
