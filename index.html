@@ -679,8 +679,7 @@ function activePickEntries(data, today, now){
   if(seen.has(key))continue;seen.add(key);
   const ep=[...(data.episodes||[]),...(data.episodeArchive||[])].find(p=>p.source===c.source&&(c.episodeGuid?p.guid===c.episodeGuid:p.date===c.date))||{source:c.source,date:c.date,url:c.sourceUrl};
   const time=Date.parse(c.startTime||""),hasTime=Number.isFinite(time),day=hasTime?new Intl.DateTimeFormat("en-CA",{timeZone:"America/Detroit",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(time)):c.gameDate||"9999-12-31";
-  if(/^(side|pick discussion)$/i.test(c.market||"")||/—\s*side$/i.test(c.selection))continue;
-  if(day==="9999-12-31"&&c.date!==today)continue;
+  if(/^pick discussion$/i.test(c.market||""))continue;
   const overdue=hasTime?time<=now:day<today;
   entries.push({ep,c,day,time:hasTime?time:Infinity,overdue});
  }
