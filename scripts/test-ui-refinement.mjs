@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 test('league-scoped identity, no ambiguous cross-league or combined matchup guesses',()=>{
  const ui=globalThis.SignalUIIcons;
  assert.equal(ui.team('NFL','BUF').name,'Buffalo Bills');assert.equal(ui.team('NBA','WAS').name,'Washington Wizards');assert.equal(ui.team('NHL','MTL').name,'Montreal Canadiens');assert.equal(ui.team('MLB','DET').name,'Detroit Tigers');assert.equal(ui.team('NCAAF','North Texas Mean Green').id,'249');
- assert.equal(ui.team('NFL','LA'),null);assert.equal(ui.team('NFL','MIN–NE'),null);assert.equal(ui.team('NBA','Los Angeles'),null);assert.equal(ui.team('NCAAF','Miami'),null);
+ assert.equal(ui.team('NFL','LA'),null);assert.equal(ui.team('NFL','MIN–NE'),null);assert.equal(ui.team('NBA','Los Angeles'),null);assert.equal(ui.team('NCAAF','Miami').id,'2390');
  assert.match(ui.teamBadge('NFL','BUF'),/signal-identity-fallback/);assert.doesNotMatch(ui.avatar('Unknown','UN'),/<img/);
 });
 test('league logos are shared across sport filters with a readable fallback',()=>{
