@@ -17,20 +17,17 @@ export async function readPages(table, query, {url,key,fetcher=fetch,pageSize=25
 export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date())){
  const history=[],pendingPicks=[],pendingVerification=[];
  for(const row of picks){
-  // Separate unverified/side picks into pendingVerification instead of silently dropping them.
+  const p={...row,result:row.result[0].toUpperCase()+row.result.slice(1)};
+  if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
   if(row.result==='pending'){
    const isSide=/^(side|pick discussion)$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||'');
    const isStaleUnmatched=!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''))&&row.date&&row.date!==today;
-   if(isSide||isStaleUnmatched){
-    const p={...row,result:undefined,status:'pending',verificationReason:isSide?'missing_market':'unmatched_schedule'};
-    if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
-    pendingVerification.push(p);
-    continue;
-   }
+   const item={...p,result:undefined,status:'pending'};
+   if(isSide)item.verificationReason='missing_market';
+   else if(isStaleUnmatched)item.verificationReason='unmatched_schedule';
+   pendingPicks.push(item);
+   if(isSide||isStaleUnmatched)pendingVerification.push(item);
   }
-  const p={...row,result:row.result[0].toUpperCase()+row.result.slice(1)};
-  if(typeof p.quotedPriceRange==='string'){try{p.quotedPriceRange=JSON.parse(p.quotedPriceRange)}catch{p.quotedPriceRange=null}}
-  if(row.result==='pending')pendingPicks.push({...p,result:undefined,status:'pending'});
   else history.push(p);
  }
  const sourceNames=new Map(sources.map(s=>[s.id,s.name]));
