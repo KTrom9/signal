@@ -351,6 +351,14 @@ def special_market_declarations(ep,rows):
    add(stamp," ".join(t for _,t in rows[i:i+2]),local,alias=alias,market="same-game teaser",line=float(line)*(1 if sign.lower() in ("plus","+") else -1),direction=direction.lower(),teaserTotal=float(total),quotedPrice=int(price)*(1 if ps in ("plus","+") else -1) if price else None)
  return out
 
+PERIOD_TOTAL_RE=re.compile(rf"^({TEAM})(?:'s?)?\s+(first|second|third|1st|2nd|3rd)[- ]period\s+(over|under)\s+({NUM})(?:\s+(?:on the road\s+)?(?:at|against|up against)\s+(?!minus\b|plus\b|[+-]?\d)(?:the\s+)?({TEAM}){TAIL})?",re.I)
+def parse_period_total(clean):
+ m=PERIOD_TOTAL_RE.match(clean)
+ if not m:return None
+ alias,per,direction,line,opp=m.groups()
+ label={"first":"first","1st":"first","second":"second","2nd":"second","third":"third","3rd":"third"}[per.lower()]
+ return m,{"alias":alias.strip(),"opponentAlias":opp.strip() if opp else None,"market":f"{label}-period total","direction":direction.lower(),"line":float(line)}
+
 def declarations(episode):
  if episode.get("model")=="publisher recap":return recap_declarations(episode)
  if not reviewable(episode):return []
@@ -359,7 +367,7 @@ def declarations(episode):
  for i,(stamp,original) in enumerate(rows):
   raw=original.strip().replace("’","'")
   cue=CUE.match(raw)
-  if not cue or BLOCK.search(raw):continue
+  if not cue:continue
   if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
   if conditional_follow_up(rows,i):continue
   context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500]
@@ -370,6 +378,18 @@ def declarations(episode):
    if re.match(r"\d",body):body="laying "+body
   body=re.sub(r"\bhere(?=\s+at\s+(?:plus|minus|[+-]))","",body,flags=re.I)
   body=re.sub(r"\s+"," ",body).strip()
+  pt=parse_period_total(body)
+  if pt:
+   pm_match,pt_data=pt
+   suffix=body[pm_match.end():]
+   pm=re.search(r"\b(?:at\s+)?\(?\s*(minus|plus|[+-])\s*(\d{3,4})\b",suffix,re.I)
+   price=(int(pm[2])*(1 if pm[1].lower() in ("plus","+") else -1)) if pm else None
+   if price is not None and abs(price)<100:price=None
+   um=re.search(r"\bfor\s+(\d+(?:\.\d+)?)\s+units?\b",suffix,re.I)
+   units=float(um[1]) if um else None
+   found.append({**pt_data,"quotedPrice":price,"reportedUnits":units,"seconds":max(0,int(stamp)),"quotation":original[:240],"context":context})
+   continue
+  if BLOCK.search(raw):continue
   # An explicit signed line or direction is mandatory; don't infer puck line sign.
   candidates=[]
   for market,pat in [
@@ -848,11 +868,10 @@ def weekend_card_declarations(ep):
   # Normalize hyphenated matchups like "Vegas-Anaheim over 6.5" -> "Vegas vs Anaheim over 6.5".
   clean=re.sub(r"^([A-Za-z][A-Za-z .']+)-([A-Za-z][A-Za-z .']+)\s+(over|under)\b",r"\1 vs \2 \3",clean,flags=re.I)
   # Period-specific totals (e.g., NHL first period under 1.5).
-  period_total=re.match(rf"^({TEAM})'?s?\s+(first|second|third|1st|2nd|3rd)[- ]period\s+(over|under)\s+({NUM})(?:\s+(?:on the road\s+)?(?:at|against|up against)\s+(?:the\s+)?({TEAM}){TAIL})?",clean,re.I)
-  if period_total:
-   alias,per,direction,line,opp=period_total.groups()
-   label={"first":"first","1st":"first","second":"second","2nd":"second","third":"third","3rd":"third"}[per.lower()]
-   results.append({"alias":alias.strip(),"opponentAlias":opp.strip() if opp else None,"market":f"{label}-period total","direction":direction.lower(),"line":float(line),"quotedPrice":None,"reportedUnits":None,"seconds":stamp(start+m.start()),"quotation":raw[:240],"context":card[:1500],"cardEvidence":True,"weekendCardEvidence":True})
+  pt=parse_period_total(clean)
+  if pt:
+   _,pt_data=pt
+   results.append({**pt_data,"quotedPrice":None,"reportedUnits":None,"seconds":stamp(start+m.start()),"quotation":raw[:240],"context":card[:1500],"cardEvidence":True,"weekendCardEvidence":True})
    continue
   if BLOCK.search(raw):continue
   # An explicitly named matchup can precede its line, e.g. A at B laying 3.5.
