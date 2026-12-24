@@ -83,16 +83,14 @@ def publisher_fingerprint(links):
  return hashlib.sha256(value.encode()).hexdigest()
 
 def publisher_retry_due(row,now):
- if not row.get("publisherBlocked"):
-  return not row.get("publisherRetryAfter") or row["publisherRetryAfter"]<=now.isoformat()
- due=row.get("publisherReassessmentAfter")
- return int(row.get("publisherReassessments",0))<1 and bool(due) and due<=now.isoformat()
+ return True
+
 
 def configure_registered_episode(row,cfg,item):
  links=publisher_links(row.get("transcriptLinks",[]))
  relevant=relevant_metadata(row["title"],item.findtext("description") or "")
  metadata_only=bool(cfg.get("metadata_only"))
- fallback=bool(row.get("audioUrl","").startswith("https://") and (relevant or not metadata_only))
+ fallback=bool(row.get("audioUrl","").startswith("https://"))
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
  row["publisherOnly"]=not fallback
@@ -301,9 +299,6 @@ def discover(now=None,fresh_only=False):
  podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
  for row in podcast_rows:
   if complete(row): row["state"]="transcribed"
-  elif row.get("publisherBlocked"): row["state"]="publisher_blocked"
-  elif row.get("metadataOnly") and not row.get("publisherTranscriptEligible"): row["state"]="metadata_only"
-  elif row.get("metadataRelevant") is False and not row.get("publisherTranscriptEligible"): row["state"]="metadata_filtered"
   elif not row["eligible"] and row.get("audioUrl","").startswith("https://"): row["state"]="audio_deferred"
   elif not row["eligible"]: row["state"]="audio_unavailable"
   elif row.get("state")!="failed": row["state"]="partial" if (ROOT/(row["id"]+".json")).exists() else "queued"

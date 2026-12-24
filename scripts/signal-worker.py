@@ -99,45 +99,30 @@ MAX_AUDIO_ATTEMPTS=5
 
 def record_audio_failure(row,error,now):
  row["failureAttempts"]=int(row.get("failureAttempts",0))+1
- row["state"]="failed";row["error"]=str(error)[:220]
- if row["failureAttempts"]>=MAX_AUDIO_ATTEMPTS:
-  row.update(eligible=False,state="audio_unavailable",retrievalBlocker="Audio retrieval failed after bounded retry attempts.")
-  for key in ("retryAfter","publisherRetryAfter"):row.pop(key,None)
-  return True
- backoff_minutes=min(120,15*(2**(row["failureAttempts"]-1)))
- row["retryAfter"]=(now+dt.timedelta(minutes=backoff_minutes)).isoformat()
+ row["state"]="queued"
+ row["error"]=str(error)[:220]
+ row["eligible"]=bool(row.get("audioUrl","").startswith("https://") or row.get("transcriptLinks"))
+ row.pop("retryAfter",None)
+ row.pop("publisherRetryAfter",None)
  return False
+
 
 def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
-  if ep.get("id") in REPAIR_EPISODES and ep.get("marketRepairRevision")!=1:
-   ep.update(marketRepairRevision=1,eligible=True,publisherOnly=False,state="queued")
-   for k in ("processingComplete","completedAt","retryAfter","publisherRetryAfter","publisherBlocked","error","retrievalBlocker"):ep.pop(k,None)
-   queue.pop(ep.get("guid"),None)
-  if ep.get("processingComplete"):continue
-  if ep.get("captureAllRevision")!=1:
-   if ep.get("audioUrl","").startswith("https://") and ep.get("metadataRelevant") is not False:
-    ep.update(eligible=True,publisherOnly=False,state="queued")
-    for k in ("retryAfter","publisherRetryAfter","publisherBlocked","retrievalBlocker","error"):ep.pop(k,None)
-   ep["captureAllRevision"]=1
-  if ep.get("largeAudioRecoveryRevision")!=3:
-   errors=" ".join(str(ep.get(k,"")) for k in ("retrievalBlocker","error","publisherError"))
-   if ep.get("metadataRelevant") is not False and ("exceeds bounded size" in errors or "110" in errors or (ep.get("source")=="Sports Gambling Podcast" and "12-18-26" in ep.get("title",""))):
-    ep.update(eligible=True,publisherOnly=False,state="queued")
-    for k in ("retryAfter","publisherRetryAfter","publisherBlocked","recapAttempted","error","retrievalBlocker"):ep.pop(k,None)
-   ep["largeAudioRecoveryRevision"]=3
-  if ep.get("targetedRecoveryRevision")==3:continue
-  blocker=ep.get("retrievalBlocker","")
-  if "20-minute" in blocker and ep.get("audioUrl","").startswith("https://") and ep.get("metadataRelevant",True):
-   ep.update(eligible=True,publisherOnly=False,state="queued")
-   ep.pop("retrievalBlocker",None)
+  if ep.get("processingComplete"):
+   continue
+  audio=ep.get("audioUrl","").startswith("https://")
+  if audio or ep.get("transcriptLinks"):
+   ep["eligible"]=True
+   ep["publisherOnly"]=not audio
+  for key in ("retryAfter","publisherRetryAfter","publisherBlocked","retrievalBlocker"):
+   ep.pop(key,None)
   review=queue.get(ep.get("guid"),{})
-  if ep.get("eligible") and not review.get("deferredPublication"):
-   for k in ("retryAfter","publisherRetryAfter"):ep.pop(k,None)
-   if review.get("retryReason") in ("unresolved_evidence","coverage_or_context_review_pending","no_explicit_declarations"):
-    ep.pop("recapAttempted",None)
-    for k in ("retryAfter","blockedReassessmentAfter","recoveryStatus"):review.pop(k,None)
-  ep["targetedRecoveryRevision"]=3
+  for key in ("retryAfter","blockedReassessmentAfter","blockedReassessmentCount"):
+   review.pop(key,None)
+  if review.get("recoveryStatus") in ("blocked_retry_exhausted","temporarily_blocked"):
+   review.pop("recoveryStatus",None)
+
 
 def process(lane):
  # Isolate all worker files in an ephemeral directory. No Git checkout, commits or archives.
@@ -209,7 +194,7 @@ def process(lane):
     eligible=[ep for ep in state["episodes"].values() if ep.get("eligible") and not p.complete(ep) and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
     # Only obtain text for new/due work. Existing partial transcripts are resumed.
     if eligible and time.monotonic()-started<95:
-     p.batch_publisher(state,now,max_items=4 if lane=="fresh" else 8,fresh_only=lane=="fresh")
+     p.batch_publisher(state,now,max_items=len(state["episodes"]),fresh_only=lane=="fresh")
     state=p.load(p.STATE,state)
     # Persist ready text before any slower recap fetch.
     checkpoint()
@@ -227,7 +212,7 @@ def process(lane):
      publish();published_early=True
      state=p.load(p.STATE,state)
      checkpoint()
-    recaps=p.batch_recaps(state,now,max_items=4 if lane=="fresh" else 8) if eligible else 0
+    recaps=p.batch_recaps(state,now,max_items=len(state["episodes"])) if eligible else 0
     if not published_early or recaps:publish()
     state=p.load(p.STATE,state);queue=p.load(qpath,queue)
     data_picks=db.rows("signal_published_picks","id,episodeGuid","id.asc")
@@ -236,7 +221,7 @@ def process(lane):
     checkpoint()
     # Rebuild after publication: a reviewed recap can now be due for audio
     # in the same invocation; don't reuse the pre-publication candidate list.
-    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and (ep.get("recapAttempted") or (root/(ep["id"]+".json")).exists()) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat()) and not (ep.get("processingStages",{}).get("publisher_transcript",{}).get("status")=="completed" and ep.get("state")=="review_pending")]
+    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
     row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
     if row and time.monotonic()-started<160:
      # Download dependencies only on audio work. The worker uses a private temporary path.

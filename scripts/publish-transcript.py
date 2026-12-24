@@ -1246,7 +1246,7 @@ def main(root,transcript_root,queue_path):
  recent=(now.astimezone(ET).date()-dt.timedelta(days=2)).isoformat()
  def rank(pair):
   ep=pair[1];prior=queue.get(ep.get("guid"),{})
-  return (0 if ep.get("date")==today else 1 if ep.get("date","")>=recent else 2, {"The Daily Juice":0,"Sharp or Square":1,"Kickoff with Boomer and Valenti":2}.get(ep.get("source"),3), prior.get("lastReviewAttempt",""), -iso(ep["publishedAt"]).timestamp() if ep.get("publishedAt") else 0)
+  return (0 if ep.get("date")==today else 1 if ep.get("date","")>=recent else 2, prior.get("lastReviewAttempt",""), -iso(ep["publishedAt"]).timestamp() if ep.get("publishedAt") else 0)
  for path,ep in sorted(episodes,key=rank):
   if time.monotonic()>deadline:break
   if changed:
