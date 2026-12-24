@@ -13,6 +13,18 @@ def num(x):
  v=float(x)
  if not (0<=v<10000): raise ValueError("invalid score")
  return v
+def prepare_pending(p):
+ p=dict(p)
+ sport=str(p.get("sport") or "").strip().upper()
+ if sport in LEAGUES:p["sport"]=sport
+ if not p.get("gameDate") and p.get("startTime"):
+  try:
+   p["gameDate"]=dt.datetime.fromisoformat(
+    p["startTime"].replace("Z","+00:00")
+   ).astimezone(ET).date().isoformat()
+  except (ValueError,TypeError,AttributeError):pass
+ return p
+
 def matching_final(p,events):
  found=[]
  for e in events:
@@ -27,7 +39,7 @@ def matching_final(p,events):
    teams=c.get("competitors",[])
    if len(teams)!=2:continue
    a=[t for t in teams if norm(p["team"]) in aliases(t)]
-   b=[t for t in teams if norm(p["opponent"]) in aliases(t)]
+   b=[t for t in teams if norm(p["opponent"]) in aliases(t)] if p.get("opponent") else [t for t in teams if t not in a]
    if len(a)==1 and len(b)==1 and a[0] is not b[0]:found.append((e,c,a[0],b[0]))
  return found[0] if len(found)==1 else None
 def prop_observation(p,competitor,summary):
@@ -77,7 +89,7 @@ def settle(p,events,summary=None):
   score,opp=num(a["score"]),num(b["score"])
   market=str(p.get("market","")).lower()
   direction=str(p.get("direction","")).lower()
-  if market!="first-half team total" and ("first" in market or "half" in market or "quarter" in market or "period" in market or "regulation" in market):return None
+  if market not in ("first-half team total", "first-half moneyline") and ("first" in market or "half" in market or "quarter" in market or "period" in market or "regulation" in market):return None
   line=p.get("line")
   if market=="player prop":
    prop=prop_observation(p,a,summary)
@@ -88,6 +100,18 @@ def settle(p,events,summary=None):
    leg=re.search(r" & (Over|Under) (\d+(?:\.\d+)?) \(same-game teaser\)$",p.get("selection",""))
    if not leg or leg[1].lower()!=direction or line%1==0 or float(leg[2])%1==0:return None
    margin=min(score+line-opp,(score+opp-float(leg[2]))*(1 if direction=="over" else -1))
+  elif market=="first-half moneyline":
+   count={"NBA":2,"NCAAB":1,"NFL":2,"NCAAF":2}.get(p.get("sport"))
+   if not count:return None
+   def half_score(team):
+    periods=team.get("linescores") or []
+    if len(periods)<count:raise ValueError("Missing first-half scores")
+    if any(x.get("period",i+1)!=i+1 for i,x in enumerate(periods[:count])):
+     raise ValueError("Invalid period order")
+    return sum(num(x["value"]) for x in periods[:count])
+   score,opp=half_score(a),half_score(b)
+   if score==opp:return None
+   margin=score-opp
   elif market in ("moneyline","h2h"):
    if score==opp:return None # unknown two-way versus three-way settlement rules
    margin=score-opp
@@ -114,7 +138,7 @@ def apply_settlements(data,verified):
   c=verified.get(p.get("id"))
   if not c:remaining.append(p);continue
   if p["id"] in ids:continue
-  graded=dict(p,score=c["score"],opponentScore=c["opponentScore"],result=c["result"],status="settled",scoreUrl=c["scoreUrl"],eventId=c["eventId"],settledDate=p["gameDate"])
+  graded=dict(p,score=c["score"],opponentScore=c["opponentScore"],result=c["result"],status="settled",scoreUrl=c["scoreUrl"],eventId=c["eventId"],settledDate=c["gameDate"],gameDate=c["gameDate"])
   if "observed" in c:graded["observed"]=c["observed"]
   history.append(graded);ids.add(p["id"])
  data["pendingPicks"]=remaining
@@ -132,7 +156,7 @@ def next_scoreboard_day(day):
  return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
 def main(path):
  d=json.loads(pathlib.Path(path).read_text())
- pending=d.get("pendingPicks",[])
+ pending=sorted((prepare_pending(p) for p in d.get("pendingPicks",[])),key=lambda p:p.get("gameDate") or "",reverse=True)
  oldpath=BASE/"score-candidates.json"
  old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
  active_ids={p.get("id") for p in d.get("history",[])+pending}
@@ -160,7 +184,7 @@ def main(path):
   return settle(p,events,summary)
  for p in pending:
   if time.monotonic()+15>deadline:break
-  if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team") or not p.get("opponent"):continue
+  if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team"):continue
   key=(p["sport"],p["gameDate"])
   if key not in cache:
    url=scoreboard_url(*key)
