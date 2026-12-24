@@ -5,7 +5,7 @@ export function dueTasks(now){
  const d=new Date(now),tasks=['fresh'];
  if(d.getUTCMinutes()<15)tasks.push('archive');
  if(allowedSlot(now))tasks.push('market');
- if(d.getUTCHours()===6&&d.getUTCMinutes()<15)tasks.push('cleanup');
+ tasks.push('cleanup');
  return tasks;
 }
 async function invoke(task,req,now){
