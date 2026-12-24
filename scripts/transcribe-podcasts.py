@@ -92,7 +92,7 @@ def configure_registered_episode(row,cfg,item):
  links=publisher_links(row.get("transcriptLinks",[]))
  relevant=relevant_metadata(row["title"],item.findtext("description") or "")
  metadata_only=bool(cfg.get("metadata_only"))
- fallback=bool(row.get("audioUrl","").startswith("https://") and relevant)
+ fallback=bool(row.get("audioUrl","").startswith("https://") and (relevant or not metadata_only))
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
  row["publisherOnly"]=not fallback
@@ -196,13 +196,21 @@ def feed_alternates():
 def discover_feed(source,primary,now,alternates,validators=None,fetch=read_feed):
  errors=[]
  validators_by_url=dict(validators or {})
- for url in [primary]+[u for u in alternates.get(source,[]) if u!=primary]:
+ combined={}
+ used=None
+ changed=False
+ for url in dict.fromkeys([primary]+alternates.get(source,[])):
   try:
    rows,response_validators=fetch(source,url,now,validators_by_url.get(url,{}))
    if response_validators is not None:validators_by_url[url]=response_validators
-   return rows,url,errors,validators_by_url
+   if used is None:used=url
+   if rows is not None:
+    changed=True
+    for row in rows:
+     combined.setdefault(row["id"],row)
   except Exception as err:errors.append({"host":urllib.parse.urlparse(url).hostname,"reason":str(err)[:160]})
- return [],None,errors,validators_by_url
+ if used is None:return [],None,errors,validators_by_url
+ return list(combined.values()) if changed else None,used,errors,validators_by_url
 
 def complete(row):
  if row.get("processingComplete"):return True

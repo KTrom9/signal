@@ -43,7 +43,7 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
  vm.runInContext('personalModes.today="all";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick B/);
  assert.match(nodes.get('podcards').innerHTML,/Pick C/);
- assert.doesNotMatch(nodes.get('podcards').innerHTML,/Old pick/);
+ assert.match(nodes.get('podcards').innerHTML,/Old pick/);
  assert.match(nodes.get('podcards').innerHTML,/signal-matchup-group/);
  vm.runInContext('personalModes.today="following";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);

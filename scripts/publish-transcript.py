@@ -836,7 +836,7 @@ def weekend_card_declarations(ep):
  def stamp(pos):
   return max(0,int(next((s for start,s in reversed(offsets) if start<=pos),0)))
  end=segs[-1].get("start",0)
- frames=[m for m in WEEKEND_CARD_FRAME.finditer(text) if stamp(m.start())>=end*.6]
+ frames=list(WEEKEND_CARD_FRAME.finditer(text))
  if not frames:return []
  # First complete, explicit late-episode recap; stop at ad/outro/next market discussion.
  frame=frames[-1];start=frame.end()
@@ -1357,7 +1357,7 @@ def main(root,transcript_root,queue_path):
   events=[];failures=[];event_keys=set();coverage={}
   verification_started=time.monotonic()
   for sport in sports if any(not c.get("rawDiscussion") or c.get("market")=="player prop" for c in candidates) else []:
-   days=(4 if preview else 1) if ep["source"]=="The Daily Juice" else (1 if focused_list else 8)
+   days=1 if focused_list else 8
    # A local evening event may be indexed under the following UTC date.
    # match() still requires the exact Eastern day and unique event.
    if ep["source"]=="The Daily Juice":
@@ -1454,7 +1454,7 @@ def main(root,transcript_root,queue_path):
    # Search surrounding discussion, not title alone; bound to windows of at
    # most three contiguous sentences with the actual matchup names.
    windows=[" ".join(s for _,s in transcript_rows[max(0,i-1):i+2]) for i in range(len(transcript_rows))]
-   opts=dict(c,matchupWindows=windows,cardContext=pair_context,pairContext=pair_context,localContext=local,context=c.get("context",""),sameDay=ep["source"]=="The Daily Juice",sportConstraint=candidate_constraint,requireContext=True,allowFuzzy=True,targetDay=target)
+   opts=dict(c,matchupWindows=windows,cardContext=pair_context,pairContext=pair_context,localContext=local,context=c.get("context",""),sameDay=False,sportConstraint=candidate_constraint,requireContext=True,allowFuzzy=True,targetDay=target)
    if not candidate_constraint:opts["matchupWindows"]=[]
    if c.get("announcedListEvidence"):
     opts.update(sameDay=True,requirePair=False,allowFuzzy=False)

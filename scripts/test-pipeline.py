@@ -372,14 +372,34 @@ class PipelineTests(unittest.TestCase):
   self.assertEqual(g.settle(self.pick,[self.event])["result"],"Push")
   self.assertIsNone(g.settle(dict(self.pick,gameDate="2026-12-16"),[self.event]))
 
- def test_discovery_accepts_valid_empty_primary_without_using_alternate(self):
+ def test_discovery_combines_primary_and_supplemental_feeds(self):
   now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  primary="https://example.invalid/primary"
+  alternate="https://example.invalid/alternate"
   calls=[]
   def fetch(source,url,now,validators):
    calls.append(url)
-   return [],{}
-  rows,url,errors,validators=p.discover_feed("The Daily Juice","https://example.invalid/primary",now,{"The Daily Juice":["https://example.invalid/alternate"]},fetch=fetch)
-  self.assertEqual(rows,[]);self.assertTrue(url.endswith("primary"));self.assertEqual(errors,[]);self.assertEqual(len(calls),1)
+   if url==primary:return [{"id":"shared"}],{"etag":"p1"}
+   return [{"id":"shared"},{"id":"supplemental"}],{"etag":"a1"}
+  rows,url,errors,validators=p.discover_feed("The Daily Juice",primary,now,{"The Daily Juice":[alternate]},fetch=fetch)
+  self.assertEqual({r["id"] for r in rows},{"shared","supplemental"})
+  self.assertEqual(len(rows),2)
+  self.assertEqual(calls,[primary,alternate])
+  self.assertEqual(errors,[])
+  self.assertEqual(validators[primary],{"etag":"p1"})
+  self.assertEqual(validators[alternate],{"etag":"a1"})
+
+ def test_discovery_checks_alternate_when_primary_unchanged(self):
+  now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
+  primary="https://example.invalid/primary"
+  alternate="https://example.invalid/alternate"
+  def fetch(source,url,now,validators):
+   if url==primary:return None,{"etag":"p1"}
+   return [{"id":"new-episode"}],{"etag":"a2"}
+  rows,url,errors,validators=p.discover_feed("The Daily Juice",primary,now,{"The Daily Juice":[alternate]},fetch=fetch)
+  self.assertEqual(rows,[{"id":"new-episode"}])
+  self.assertEqual(errors,[])
+
  def test_discovery_uses_alternate_after_primary_failure(self):
   now=p.dt.datetime(2026,12,16,18,0,tzinfo=p.UTC)
   def fetch(source,url,now,validators):
