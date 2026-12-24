@@ -25,6 +25,11 @@ def prepare_pending(p):
   except (ValueError,TypeError,AttributeError):pass
  return p
 
+def team_matches(name, competitor):
+ value=norm(name or "")
+ if not value:return False
+ return value in aliases(competitor)
+
 def matching_final(p,events):
  found=[]
  for e in events:
@@ -35,11 +40,11 @@ def matching_final(p,events):
    try:
     day=dt.datetime.fromisoformat(c.get("date",e.get("date","")).replace("Z","+00:00")).astimezone(ET).date().isoformat()
    except (ValueError,AttributeError):continue
-   if day!=p["gameDate"]:continue
+   if not p.get("eventId") and day!=p.get("gameDate"):continue
    teams=c.get("competitors",[])
    if len(teams)!=2:continue
-   a=[t for t in teams if norm(p["team"]) in aliases(t)]
-   b=[t for t in teams if norm(p["opponent"]) in aliases(t)] if p.get("opponent") else [t for t in teams if t not in a]
+   a=[t for t in teams if team_matches(p.get("team"),t)]
+   b=[t for t in teams if team_matches(p.get("opponent"),t)] if p.get("opponent") else [t for t in teams if t not in a]
    if len(a)==1 and len(b)==1 and a[0] is not b[0]:found.append((e,c,a[0],b[0]))
  return found[0] if len(found)==1 else None
 def prop_observation(p,competitor,summary):
@@ -139,6 +144,8 @@ def apply_settlements(data,verified):
   if not c:remaining.append(p);continue
   if p["id"] in ids:continue
   graded=dict(p,score=c["score"],opponentScore=c["opponentScore"],result=c["result"],status="settled",scoreUrl=c["scoreUrl"],eventId=c["eventId"],settledDate=c["gameDate"],gameDate=c["gameDate"])
+  for field in ("startTime","opponent"):
+   if c.get(field):graded[field]=c[field]
   if "observed" in c:graded["observed"]=c["observed"]
   history.append(graded);ids.add(p["id"])
  data["pendingPicks"]=remaining
@@ -152,16 +159,56 @@ def scoreboard_url(sport,day):
  if sport=="NCAAF":params["groups"]=80
  elif sport=="NCAAB":params["groups"]=50
  return "https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/scoreboard?"+urllib.parse.urlencode(params)
+def recover_event(p, cache):
+ sport=p.get("sport")
+ event_id=str(p.get("eventId") or "")
+ if sport not in LEAGUES or not event_id:
+  return p
+ key=(sport,event_id)
+ if key not in cache:
+  try:
+   url=("https://site.api.espn.com/apis/site/v2/sports/"
+        +LEAGUES[sport]+"/summary?"
+        +urllib.parse.urlencode({"event":event_id}))
+   req=urllib.request.Request(
+    url,headers={"User-Agent":"SignalResearch/1.0"})
+   with urllib.request.urlopen(req,timeout=8) as res:
+    cache[key]=json.loads(res.read())
+  except Exception:
+   cache[key]=None
+ summary=cache[key]
+ if not summary:return p
+ header=summary.get("header",{})
+ if str(header.get("id") or "")!=event_id:
+  return p
+ for comp in header.get("competitions",[]):
+  try:
+   start=dt.datetime.fromisoformat(
+    comp["date"].replace("Z","+00:00"))
+   p["gameDate"]=start.astimezone(ET).date().isoformat()
+   p["startTime"]=start.isoformat()
+   teams=comp.get("competitors",[])
+   matched=[t for t in teams
+            if team_matches(p.get("team"),t)]
+   if len(matched)==1 and len(teams)==2:
+    other=next(t for t in teams if t is not matched[0])
+    p["opponent"]=other.get("team",{}).get(
+     "displayName",p.get("opponent"))
+   break
+  except (KeyError,ValueError,TypeError):
+   continue
+ return p
+
 def next_scoreboard_day(day):
  return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
 def main(path):
  d=json.loads(pathlib.Path(path).read_text())
- pending=sorted((prepare_pending(p) for p in d.get("pendingPicks",[])),key=lambda p:p.get("gameDate") or "",reverse=True)
+ pending=sorted((prepare_pending(p) for p in d.get("pendingPicks",[])),key=lambda p:p.get("gameDate") or "9999-12-31")
  oldpath=BASE/"score-candidates.json"
  old=json.loads(oldpath.read_text()) if oldpath.exists() else {"candidates":{}}
  active_ids={p.get("id") for p in d.get("history",[])+pending}
  result={k:v for k,v in old.get("candidates",{}).items() if k in active_ids}
- errors=[];cache={};summaries={};deadline=time.monotonic()+120
+ errors=[];cache={};summaries={};event_cache={};deadline=time.monotonic()+120
  today=dt.datetime.now(ET).date().isoformat()
  def evaluate(p,events,fetch=True):
   summary=None
@@ -184,6 +231,8 @@ def main(path):
   return settle(p,events,summary)
  for p in pending:
   if time.monotonic()+15>deadline:break
+  if p.get("eventId") and not p.get("gameDate"):
+   p.update(recover_event(p,event_cache))
   if p.get("sport") not in LEAGUES or not p.get("gameDate") or p["gameDate"]>today or not p.get("team"):continue
   key=(p["sport"],p["gameDate"])
   if key not in cache:
@@ -215,6 +264,23 @@ def main(path):
    known={str(e.get("id")) for e in cache[key]}
    cache[key]=cache[key]+[e for e in extra if str(e.get("id")) not in known]
    candidate=evaluate(p,cache[key])
+  if not candidate and p.get("eventId"):
+   previous_date=p.get("gameDate")
+   p.update(recover_event(p,event_cache))
+   recovered_date=p.get("gameDate")
+   if recovered_date and recovered_date!=previous_date and recovered_date<=today:
+    key=(p["sport"],recovered_date)
+    if key not in cache and time.monotonic()+15<=deadline:
+     try:
+      req=urllib.request.Request(
+       scoreboard_url(*key),
+       headers={"User-Agent":"SignalResearch/1.0"})
+      with urllib.request.urlopen(req,timeout=15) as res:
+       cache[key]=json.loads(res.read()).get("events",[])
+     except Exception as ex:
+      errors.append({"event":p["eventId"],"error":str(ex)[:200]})
+      cache[key]=[]
+    candidate=evaluate(p,cache.get(key,[]))
   if candidate:
    if candidate["scoreUrl"]=="https://www.espn.com/":candidate["scoreUrl"]=scoreboard_url(*key)
    result[p["id"]]=candidate
@@ -227,6 +293,8 @@ def main(path):
   c=evaluate(p,cache.get(key,[]),fetch=False)
   if c:
    if c["scoreUrl"]=="https://www.espn.com/":c["scoreUrl"]=scoreboard_url(*key)
+   for field in ("startTime","opponent"):
+    if p.get(field):c[field]=p[field]
    result[p["id"]]=c;fresh[p["id"]]=c
  if fresh:
   import importlib.util
