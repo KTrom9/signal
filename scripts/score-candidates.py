@@ -199,6 +199,132 @@ def recover_event(p, cache):
    continue
  return p
 
+
+def recover_missing_event(p, cache, deadline):
+ sport=str(p.get("sport") or "").upper()
+ if sport not in LEAGUES or not p.get("team"):
+  return p
+
+ if p.get("eventId") and not p.get("gameDate"):
+  return p
+
+ if p.get("eventId") and p.get("gameDate"):
+  return p
+
+ try:
+  anchor=dt.date.fromisoformat(
+   p.get("gameDate") or p.get("date") or ""
+  )
+ except (ValueError,TypeError):
+  return p
+
+ # Use existing ESPN scoreboards.
+ # Never infer the event from publication date alone.
+ if p.get("gameDate"):
+  first=anchor
+  last=anchor
+ else:
+  first=anchor
+  last=anchor+dt.timedelta(days=7)
+
+ key=("recovery",sport,first.isoformat(),last.isoformat())
+
+ if key not in cache:
+  if time.monotonic()+8>deadline:
+   return p
+
+  params={
+   "dates":first.strftime("%Y%m%d")+"-"+last.strftime("%Y%m%d"),
+   "limit":500
+  }
+
+  if sport=="NCAAF":params["groups"]=80
+  elif sport=="NCAAB":params["groups"]=50
+
+  url=(
+   "https://site.api.espn.com/apis/site/v2/sports/"
+   +LEAGUES[sport]+"/scoreboard?"
+   +urllib.parse.urlencode(params)
+  )
+
+  try:
+   req=urllib.request.Request(
+    url,headers={"User-Agent":"SignalResearch/1.0"}
+   )
+   with urllib.request.urlopen(req,timeout=8) as res:
+    cache[key]=json.loads(res.read()).get("events",[])
+  except Exception as exc:
+   print("Event recovery retry",sport,str(exc)[:120])
+   cache[key]=None
+
+ events=cache[key]
+ if events is None:
+  return p
+
+ # Require the actual matchup, not merely a team name
+ # that could belong to several games.
+ if not p.get("opponent"):
+  return p
+
+ matches={}
+
+ for event in events:
+  for comp in event.get("competitions",[]):
+   teams=comp.get("competitors",[])
+   if len(teams)!=2:
+    continue
+
+   selected=[
+    t for t in teams
+    if team_matches(p.get("team"),t)
+   ]
+   opponents=[
+    t for t in teams
+    if team_matches(p.get("opponent"),t)
+   ]
+
+   if len(selected)!=1 or len(opponents)!=1:
+    continue
+   if selected[0] is opponents[0]:
+    continue
+
+   try:
+    start=dt.datetime.fromisoformat(
+     comp.get("date",event.get("date","")).replace("Z","+00:00")
+    )
+    day=start.astimezone(ET).date()
+
+    if day<first or day>last:
+     continue
+
+    eid=str(event.get("id") or "")
+    if not eid:
+     continue
+
+    matches[eid]=(event,start,day)
+
+   except (ValueError,TypeError,AttributeError):
+    continue
+
+ if len(matches)!=1:
+  return p
+
+ eid,(event,start,day)=next(iter(matches.items()))
+
+ p["eventId"]=eid
+ p["gameDate"]=day.isoformat()
+ p["startTime"]=start.isoformat()
+ p["recoveredMatch"]=True
+ p["scheduleUrl"]=next(
+  (link["href"] for link in event.get("links",[])
+   if link.get("href")),
+  scoreboard_url(sport,day.isoformat())
+ )
+
+ print("Recovered event",p.get("id"),eid,p["gameDate"])
+ return p
+
+
 def next_scoreboard_day(day):
  return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
 def main(path):
@@ -210,6 +336,63 @@ def main(path):
  result={k:v for k,v in old.get("candidates",{}).items() if k in active_ids}
  errors=[];cache={};summaries={};event_cache={};deadline=time.monotonic()+120
  today=dt.datetime.now(ET).date().isoformat()
+
+ recovered=0
+ recovery_cache={}
+ recovery_deadline=min(deadline,time.monotonic()+45)
+
+ # Prioritize recent records while rotating older
+ # unresolved records across existing worker runs.
+ unresolved=[
+  p for p in pending
+  if not p.get("eventId") or not p.get("gameDate")
+ ]
+ unresolved.sort(
+  key=lambda p:(p.get("date") or "",str(p.get("id"))),
+  reverse=True
+ )
+
+ if unresolved:
+  slot=int(time.time()//900)
+  offset=(slot*20)%len(unresolved)
+  unresolved=unresolved[offset:]+unresolved[:offset]
+
+ for p in unresolved:
+  if time.monotonic()+8>recovery_deadline:
+   break
+
+  before=(
+   p.get("eventId"),
+   p.get("gameDate"),
+   p.get("startTime")
+  )
+
+  if p.get("eventId"):
+   p.update(recover_event(p,event_cache))
+  else:
+   p.update(
+    recover_missing_event(
+     p,recovery_cache,recovery_deadline
+    )
+   )
+
+  after=(
+   p.get("eventId"),
+   p.get("gameDate"),
+   p.get("startTime")
+  )
+
+  if before!=after and p.get("eventId") and p.get("gameDate"):
+   p["recoveredMatch"]=True
+   recovered+=1
+
+ # Persist recovered future games as well as finals.
+ d["pendingPicks"]=pending
+
+ pending.sort(
+  key=lambda p:p.get("gameDate") or "9999-12-31"
+ )
+
  def evaluate(p,events,fetch=True):
   summary=None
   if p.get("market","").lower()=="player prop":
@@ -296,7 +479,7 @@ def main(path):
    for field in ("startTime","opponent"):
     if p.get(field):c[field]=p[field]
    result[p["id"]]=c;fresh[p["id"]]=c
- if fresh:
+ if fresh or recovered:
   import importlib.util
   spec=importlib.util.spec_from_file_location("publisher",pathlib.Path(__file__).with_name("publish-transcript.py"))
   publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
@@ -304,7 +487,8 @@ def main(path):
   d["asOf"]=dt.datetime.now(dt.timezone.utc).isoformat()
   publisher.write_snapshot(pathlib.Path(path).parent,d)
  print("Score candidates",len(result),"newly settled",len(fresh),"errors",len(errors),flush=True)
- return len(fresh)
+ print('Recovered event associations',recovered,flush=True)
+ return len(fresh)+recovered
 if __name__=="__main__":main(sys.argv[1])
 
 

@@ -88,7 +88,19 @@ def delta(data,baseline):
  for pid,value in history_state(data).items():
   before=baseline["baseline"].get(pid)
   db_result=baseline["db"].get(pid)
-  if before is None or (db_result=="pending" and value["record"].get("recoveredMatch") and not before["record"].get("eventId")) or (db_result=="pending" and value["result"] in ("win","loss","push","void")):
+  record=value["record"]
+  previous=before["record"] if before else {}
+  recovered=(
+   db_result=="pending"
+   and record.get("recoveredMatch")
+   and record.get("eventId")
+   and record.get("gameDate")
+   and any(
+    record.get(k)!=previous.get(k)
+    for k in ("eventId","gameDate","startTime")
+   )
+  )
+  if before is None or recovered or (db_result=="pending" and value["result"] in ("win","loss","push","void")):
    items.append(value["record"])
  return items
 

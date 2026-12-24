@@ -620,6 +620,7 @@ function currentBookQuotes(c){
 function exactQuote(c){return currentBookQuotes(c).find(q=>q.line===c.line)}
 function currentQuote(c){return currentBookQuotes(c)[0]}
 function sportsbookRows(c){
+ if(signalIsSettled(c))return '';
  if(Date.parse(c.startTime||'')<=Date.now())return '';
  if(accountUI?.adminId()&&d.dataSource==='supabase'){
   const controls=globalThis.SignalDNA?.pickSlipControls(c,currentBookQuotes);
@@ -670,9 +671,34 @@ function signalGameDate(c){
  }
  return "Game date pending";
 }
+
+function signalIsSettled(p){
+ const terminal=/^(settled|win|loss|push|void|won|lost|cancelled|canceled)$/i;
+ return [p.status,p.result,p.outcome].some(
+  v=>terminal.test(String(v||"").trim())
+ );
+}
+
+function signalIsPending(p){
+ return !signalIsSettled(p);
+}
+
+function signalLifecycle(p){
+ if(signalIsSettled(p))return "settled";
+ const start=Date.parse(p.startTime||"");
+ if(Number.isFinite(start)){
+  return start>Date.now()?"upcoming":"awaiting";
+ }
+ if(p.gameDate){
+  if(p.gameDate<etDay())return "awaiting";
+  if(p.gameDate>etDay())return "upcoming";
+ }
+ return "unresolved";
+}
+
 function signalCanBet(c){
  const start=Date.parse(c.startTime||"");
- if(c.result||/^(settled|win|loss|push|void)$/i.test(c.status||""))return false;
+ if(signalIsSettled(c))return false;
  if(Number.isFinite(start))return start>Date.now();
  return !!c.gameDate&&c.gameDate>etDay();
 }
@@ -706,7 +732,7 @@ function activePickEntries(data, today, now){
   const ep=[...(data.episodes||[]),...(data.episodeArchive||[])].find(p=>p.source===c.source&&(c.episodeGuid?p.guid===c.episodeGuid:p.date===c.date))||{source:c.source,date:c.date,url:c.sourceUrl};
   const time=Date.parse(c.startTime||""),hasTime=Number.isFinite(time),day=hasTime?new Intl.DateTimeFormat("en-CA",{timeZone:"America/Detroit",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(time)):c.gameDate||"9999-12-31";
   if(/^pick discussion$/i.test(c.market||""))continue;
-  const overdue=day<today;
+  const overdue=signalLifecycle(c)==="awaiting";
   entries.push({ep,c,day,time:hasTime?time:Infinity,overdue});
  }
  return entries.sort((a,b)=>Number(a.overdue)-Number(b.overdue)||a.day.localeCompare(b.day)||(a.time===b.time?0:a.time<b.time?-1:1)||String(a.c.id||a.c.selection).localeCompare(String(b.c.id||b.c.selection)));
@@ -739,9 +765,7 @@ function compactPick(ep,c,agreement){
 function podcards(){
  const today=etDay();$("dailySignalDate").textContent=new Date(today+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});globalThis.SignalDNA?.render({data:d,today,scope:globalThis.SignalSourcePreferences.scope(d,sourceUI.getPreferences(),"following"),allScope:personalScope("today"),daily:$("dailySignal"),dna:$("signalDNAContent"),getQuotes:currentBookQuotes,pilot:!!accountUI?.adminId()});const all=activePickEntries(d,today,Date.now()).filter(({c,day})=>
      personalScope("today").includes(c)&&
-     (day==="9999-12-31"
-       ? (!c.date||c.date>=today)
-       : day>=today)),sports=[...new Set(all.map(({c})=>c.sport).filter(Boolean))].sort();if(todaySport!=="all"&&!sports.includes(todaySport))todaySport="all";
+     signalLifecycle(c)==="upcoming"),sports=[...new Set(all.map(({c})=>c.sport).filter(Boolean))].sort();if(todaySport!=="all"&&!sports.includes(todaySport))todaySport="all";
  const root=$("todaySports");root.innerHTML=['all',...sports].map(v=>'<button type="button" class="'+(todaySport===v?'active':'')+'" aria-pressed="'+(todaySport===v)+'" data-today-sport="'+e(v)+'">'+(v==="all"?"":globalThis.SignalUIIcons?.league(v)||"")+e(v==="all"?"All":v)+'</button>').join("");
  const person=$("todayPerson"),choice=person.value||"all",sources=[...new Set(all.map(({c})=>c.source).filter(Boolean))].sort(),people=[...new Set(all.map(({c,ep})=>c.handicapper||c.host||ep.host).filter(Boolean))].sort(),options=[["all","All podcasts & people"],...sources.map(v=>["source:"+v,"Podcast: "+v]),...people.map(v=>["person:"+v,"Person: "+v])];
  person.innerHTML=options.map(([value,label])=>'<option value="'+e(value)+'">'+e(label)+'</option>').join("");person.value=options.some(([value])=>value===choice)?choice:"all";
