@@ -200,15 +200,31 @@ def recover_event(p, cache):
  return p
 
 
+def spread_from_odds(selected_comp, opp_comp, comp):
+ for odd in comp.get("odds") or []:
+  details=str(odd.get("details") or "").strip()
+  m=re.match(r"^([A-Za-z0-9&.'\-\s]+?)\s+([+-]\d+(?:\.\d+)?)$",details)
+  if m:
+   fav,val=m.group(1).strip(),float(m.group(2))
+   if fav.upper()=="EVEN" or abs(val)>100:continue
+   if team_matches(fav,selected_comp):return val
+   if team_matches(fav,opp_comp):return -val
+  spread=odd.get("spread")
+  if isinstance(spread,(int,float)) and not isinstance(spread,bool) and abs(spread)<=100:
+   if selected_comp.get("homeAway")=="home":return float(spread)
+   if selected_comp.get("homeAway")=="away":return -float(spread)
+ return None
+
+
 def recover_missing_event(p, cache, deadline):
  sport=str(p.get("sport") or "").upper()
- if sport not in LEAGUES or not p.get("team"):
+ if not p.get("team"):
   return p
 
  if p.get("eventId") and not p.get("gameDate"):
   return p
 
- if p.get("eventId") and p.get("gameDate"):
+ if p.get("eventId") and p.get("gameDate") and not (str(p.get("market") or "").lower()=="side" and p.get("line") is None):
   return p
 
  try:
@@ -227,103 +243,108 @@ def recover_missing_event(p, cache, deadline):
   first=anchor
   last=anchor+dt.timedelta(days=7)
 
- key=("recovery",sport,first.isoformat(),last.isoformat())
-
- if key not in cache:
-  if time.monotonic()+8>deadline:
-   return p
-
-  params={
-   "dates":first.strftime("%Y%m%d")+"-"+last.strftime("%Y%m%d"),
-   "limit":500
-  }
-
-  if sport=="NCAAF":params["groups"]=80
-  elif sport=="NCAAB":params["groups"]=50
-
-  url=(
-   "https://site.api.espn.com/apis/site/v2/sports/"
-   +LEAGUES[sport]+"/scoreboard?"
-   +urllib.parse.urlencode(params)
-  )
-
-  try:
-   req=urllib.request.Request(
-    url,headers={"User-Agent":"SignalResearch/1.0"}
-   )
-   with urllib.request.urlopen(req,timeout=8) as res:
-    cache[key]=json.loads(res.read()).get("events",[])
-  except Exception as exc:
-   print("Event recovery retry",sport,str(exc)[:120])
-   cache[key]=None
-
- events=cache[key]
- if events is None:
-  return p
-
- # Require the actual matchup, not merely a team name
- # that could belong to several games.
-
+ sports_to_check=[sport] if sport in LEAGUES else list(LEAGUES.keys())
  matches={}
 
- for event in events:
-  for comp in event.get("competitions",[]):
-   teams=comp.get("competitors",[])
-   if len(teams)!=2:
+ for sp in sports_to_check:
+  key=("recovery",sp,first.isoformat(),last.isoformat())
+
+  if key not in cache:
+   if time.monotonic()+8>deadline:
     continue
 
-   selected=[
-    t for t in teams
-    if team_matches(p.get("team"),t)
-   ]
-   if len(selected)!=1:
-    continue
+   params={
+    "dates":first.strftime("%Y%m%d")+"-"+last.strftime("%Y%m%d"),
+    "limit":500
+   }
 
-   opponents=[
-    t for t in teams
-    if t is not selected[0]
-   ]
+   if sp=="NCAAF":params["groups"]=80
+   elif sp=="NCAAB":params["groups"]=50
 
-   if len(opponents)!=1:
-    continue
-
-   if p.get("opponent") and not team_matches(
-    p.get("opponent"),opponents[0]
-   ):
-    continue
-
-   opponent_team=opponents[0].get("team",{})
-   opponent_name=(
-    opponent_team.get("displayName")
-    or opponent_team.get("name")
-    or opponent_team.get("shortDisplayName")
+   url=(
+    "https://site.api.espn.com/apis/site/v2/sports/"
+    +LEAGUES[sp]+"/scoreboard?"
+    +urllib.parse.urlencode(params)
    )
 
    try:
-    start=dt.datetime.fromisoformat(
-     comp.get("date",event.get("date","")).replace("Z","+00:00")
+    req=urllib.request.Request(
+     url,headers={"User-Agent":"SignalResearch/1.0"}
     )
-    day=start.astimezone(ET).date()
+    with urllib.request.urlopen(req,timeout=8) as res:
+     cache[key]=json.loads(res.read()).get("events",[])
+   except Exception as exc:
+    print("Event recovery retry",sp,str(exc)[:120])
+    cache[key]=None
 
-    if day<first or day>last:
+  events=cache[key]
+  if not events:
+   continue
+
+  # Require the actual matchup, not merely a team name
+  # that could belong to several games.
+  for event in events:
+   for comp in event.get("competitions",[]):
+    teams=comp.get("competitors",[])
+    if len(teams)!=2:
      continue
 
-    eid=str(event.get("id") or "")
-    if not eid:
+    selected=[
+     t for t in teams
+     if team_matches(p.get("team"),t)
+    ]
+    if len(selected)!=1:
      continue
 
-    matches[eid]=(event,start,day,opponent_name)
+    opponents=[
+     t for t in teams
+     if t is not selected[0]
+    ]
 
-   except (ValueError,TypeError,AttributeError):
-    continue
+    if len(opponents)!=1:
+     continue
+
+    if p.get("opponent") and not team_matches(
+     p.get("opponent"),opponents[0]
+    ):
+     continue
+
+    opponent_team=opponents[0].get("team",{})
+    opponent_name=(
+     opponent_team.get("displayName")
+     or opponent_team.get("name")
+     or opponent_team.get("shortDisplayName")
+    )
+
+    try:
+     start=dt.datetime.fromisoformat(
+      comp.get("date",event.get("date","")).replace("Z","+00:00")
+     )
+     day=start.astimezone(ET).date()
+
+     if day<first or day>last:
+      continue
+
+     eid=str(event.get("id") or "")
+     if not eid:
+      continue
+
+     spread=spread_from_odds(selected[0],opponents[0],comp)
+     matches[(sp,eid)]=(event,start,day,opponent_name,sp,eid,spread)
+
+    except (ValueError,TypeError,AttributeError):
+     continue
 
  if len(matches)!=1:
   return p
 
- eid,(event,start,day,opponent_name)=next(iter(matches.items()))
+ event,start,day,opponent_name,matched_sport,eid,spread=next(iter(matches.values()))
 
  if opponent_name and not p.get("opponent"):
   p["opponent"]=opponent_name
+
+ if not p.get("sport"):
+  p["sport"]=matched_sport
 
  p["eventId"]=eid
  p["gameDate"]=day.isoformat()
@@ -332,10 +353,15 @@ def recover_missing_event(p, cache, deadline):
  p["scheduleUrl"]=next(
   (link["href"] for link in event.get("links",[])
    if link.get("href")),
-  scoreboard_url(sport,day.isoformat())
+  scoreboard_url(matched_sport,day.isoformat())
  )
 
- print("Recovered event",p.get("id"),eid,p["gameDate"])
+ if str(p.get("market") or "").lower()=="side" and p.get("line") is None and spread is not None:
+  p["market"]="spreads"
+  p["line"]=spread
+  p["selection"]=f"{p.get('team')} {spread:+g}"
+
+ print("Recovered event",p.get("id"),matched_sport,eid,p["gameDate"])
  return p
 
 
@@ -359,7 +385,7 @@ def main(path):
  # unresolved records across existing worker runs.
  unresolved=[
   p for p in pending
-  if not p.get("eventId") or not p.get("gameDate")
+  if not p.get("eventId") or not p.get("gameDate") or (str(p.get("market") or "").lower()=="side" and p.get("line") is None)
  ]
  unresolved.sort(
   key=lambda p:(p.get("date") or "",str(p.get("id"))),
@@ -378,10 +404,13 @@ def main(path):
   before=(
    p.get("eventId"),
    p.get("gameDate"),
-   p.get("startTime")
+   p.get("startTime"),
+   p.get("sport"),
+   p.get("market"),
+   p.get("line")
   )
 
-  if p.get("eventId"):
+  if p.get("eventId") and not (str(p.get("market") or "").lower()=="side" and p.get("line") is None):
    p.update(recover_event(p,event_cache))
   else:
    p.update(
@@ -393,7 +422,10 @@ def main(path):
   after=(
    p.get("eventId"),
    p.get("gameDate"),
-   p.get("startTime")
+   p.get("startTime"),
+   p.get("sport"),
+   p.get("market"),
+   p.get("line")
   )
 
   if before!=after and p.get("eventId") and p.get("gameDate"):

@@ -97,7 +97,7 @@ def delta(data,baseline):
    and record.get("gameDate")
    and any(
     record.get(k)!=previous.get(k)
-    for k in ("eventId","gameDate","startTime")
+    for k in ("eventId","gameDate","startTime","sport","market","line","selection","opponent")
    )
   )
   if before is None or recovered or (db_result=="pending" and value["result"] in ("win","loss","push","void")):
