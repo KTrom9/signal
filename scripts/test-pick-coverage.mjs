@@ -61,9 +61,25 @@ test('carried odds are stale individually and all-stale feeds stay stale',()=>{
 });
 test('no full-game controls or empty sportsbook panels for other markets',()=>{
  const html=readFileSync('index.html','utf8');
- const script=html.slice(html.indexOf('function sportsbookRows('),html.indexOf('function podResults('));
+
+const lifecycle=[
+ 'signalIsSettled',
+ 'signalIsPending',
+ 'signalLifecycle',
+ 'signalCanBet',
+ 'signalGameDate'
+].map(name=>{
+ const start=html.indexOf('function '+name+'(');
+ assert.ok(start>=0,'Missing function '+name);
+ const rest=html.slice(start);
+ const end=rest.indexOf('\n}');
+ assert.ok(end>=0,'Missing function end '+name);
+ return rest.slice(0,end+2);
+}).join('\n');
+
+const script=html.slice(html.indexOf('function sportsbookRows('),html.indexOf('function podResults('));
  for(const p of [prop,half,{...game,market:'same-game teaser'}]){
-  const markup=runInNewContext(script+';sportsbookRows(p)',{p,e:String,SignalDNA:globalThis.SignalDNA,currentBookQuotes:()=>[],accountUI:{adminId:()=>true},d:{dataSource:'supabase'}});
+  const markup=runInNewContext(lifecycle+script+';sportsbookRows(p)',{p,e:String,SignalDNA:globalThis.SignalDNA,currentBookQuotes:()=>[],accountUI:{adminId:()=>true},d:{dataSource:'supabase'}});
   assert.equal((markup.match(/data-book=/g)||[]).length,2);assert.match(markup,/Open a sportsbook to check live availability/);assert.match(markup,/sportsbook\.draftkings\.com/);assert.match(markup,/sportsbook\.fanduel\.com/);assert.doesNotMatch(markup,/pending<|data-potd-slip/);
  }
 });

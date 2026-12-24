@@ -17,7 +17,23 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
 
 {
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const board=html.slice(html.indexOf('function activePickEntries('),html.indexOf('$("todaySports").addEventListener'));
+
+const lifecycle=[
+ 'signalIsSettled',
+ 'signalIsPending',
+ 'signalLifecycle',
+ 'signalCanBet',
+ 'signalGameDate'
+].map(name=>{
+ const start=html.indexOf('function '+name+'(');
+ assert.ok(start>=0,'Missing function '+name);
+ const rest=html.slice(start);
+ const end=rest.indexOf('\n}');
+ assert.ok(end>=0,'Missing function end '+name);
+ return rest.slice(0,end+2);
+}).join('\n');
+
+const board=html.slice(html.indexOf('function activePickEntries('),html.indexOf('$("todaySports").addEventListener'));
  const modes=html.match(/const personalModes=\{[^;]+\};/)[0];
  const nodes=new Map();
  const fixed=Date.parse('2026-12-18T18:00:00Z');
@@ -36,14 +52,17 @@ assert.equal(JSON.stringify(data),before);assert.equal(data.splits.length,1);ass
   verifiedSourceAgreement:()=>new Map(),
   SignalSourcePreferences:m
  });
- vm.runInContext(modes+'\n'+board+'\nfunction personalScope(page){return SignalSourcePreferences.scope(d,{followed:["feed:daily-juice"]},personalModes[page])}\npodcards();',context);
+ vm.runInContext(modes+'\n'+lifecycle+'\n'+board+'\nfunction personalScope(page){return SignalSourcePreferences.scope(d,{followed:["feed:daily-juice"]},personalModes[page])}\npodcards();',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick B/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick C/);
  vm.runInContext('personalModes.today="all";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick B/);
  assert.match(nodes.get('podcards').innerHTML,/Pick C/);
- assert.match(nodes.get('podcards').innerHTML,/Old pick/);
+ assert.doesNotMatch(nodes.get('podcards').innerHTML,/Old pick/);
+ assert(context.d.pendingPicks.some(p=>p.id==="old"));
+ assert.match(nodes.get('podcards').innerHTML,/Fri, Dec 18, 2:00 PM ET/);
+ assert.match(nodes.get('podcards').innerHTML,/Sat, Dec 19, 2:00 PM ET/);
  assert.match(nodes.get('podcards').innerHTML,/signal-matchup-group/);
  vm.runInContext('personalModes.today="following";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
