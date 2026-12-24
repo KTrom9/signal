@@ -263,8 +263,6 @@ def recover_missing_event(p, cache, deadline):
 
  # Require the actual matchup, not merely a team name
  # that could belong to several games.
- if not p.get("opponent"):
-  return p
 
  matches={}
 
@@ -278,15 +276,28 @@ def recover_missing_event(p, cache, deadline):
     t for t in teams
     if team_matches(p.get("team"),t)
    ]
+   if len(selected)!=1:
+    continue
+
    opponents=[
     t for t in teams
-    if team_matches(p.get("opponent"),t)
+    if t is not selected[0]
    ]
 
-   if len(selected)!=1 or len(opponents)!=1:
+   if len(opponents)!=1:
     continue
-   if selected[0] is opponents[0]:
+
+   if p.get("opponent") and not team_matches(
+    p.get("opponent"),opponents[0]
+   ):
     continue
+
+   opponent_team=opponents[0].get("team",{})
+   opponent_name=(
+    opponent_team.get("displayName")
+    or opponent_team.get("name")
+    or opponent_team.get("shortDisplayName")
+   )
 
    try:
     start=dt.datetime.fromisoformat(
@@ -301,7 +312,7 @@ def recover_missing_event(p, cache, deadline):
     if not eid:
      continue
 
-    matches[eid]=(event,start,day)
+    matches[eid]=(event,start,day,opponent_name)
 
    except (ValueError,TypeError,AttributeError):
     continue
@@ -309,7 +320,10 @@ def recover_missing_event(p, cache, deadline):
  if len(matches)!=1:
   return p
 
- eid,(event,start,day)=next(iter(matches.items()))
+ eid,(event,start,day,opponent_name)=next(iter(matches.items()))
+
+ if opponent_name and not p.get("opponent"):
+  p["opponent"]=opponent_name
 
  p["eventId"]=eid
  p["gameDate"]=day.isoformat()
