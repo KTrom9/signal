@@ -59,7 +59,7 @@ const board=html.slice(html.indexOf('function activePickEntries('),html.indexOf(
  vm.runInContext('personalModes.today="all";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick B/);
  assert.match(nodes.get('podcards').innerHTML,/Pick C/);
- assert.doesNotMatch(nodes.get('podcards').innerHTML,/Old pick/);
+ assert.match(nodes.get('podcards').innerHTML,/Awaiting results[\s\S]*Old pick/);
  assert(context.d.pendingPicks.some(p=>p.id==="old"));
  assert.match(nodes.get('podcards').innerHTML,/Fri, Dec 18, 2:00 PM ET/);
  assert.match(nodes.get('podcards').innerHTML,/Sat, Dec 19, 2:00 PM ET/);
