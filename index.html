@@ -794,14 +794,247 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 
 </style>
+<style id="signal-compact-performance">
+
+/* Compact SignalCue performance dashboard */
+#performance .performance-hero,
+#performance .calendar-card,
+#performance .portfolio-insights {
+ background:#16181d;
+ border:1px solid #303238;
+ border-radius:14px;
+ box-shadow:none;
+ padding:12px;
+}
+
+#performance .performance-hero>.row {
+ padding:0 0 10px;
+ border:0;
+}
+
+#performance .performance-hero h2 {
+ color:#d4af67;
+ font-size:14px;
+ letter-spacing:0;
+ text-transform:none;
+}
+
+#performance .performance-hero>.row>.pill {
+ background:transparent;
+ border:0;
+ color:#a4a7ae;
+ text-transform:none;
+}
+
+#performance #historystats {
+ display:flex!important;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:3px 0 8px;
+}
+
+.portfolio-primary {
+ display:flex;
+ align-items:baseline;
+ flex-wrap:wrap;
+ gap:3px 8px;
+ min-width:0;
+}
+
+.portfolio-net {
+ font-size:clamp(25px,7vw,36px);
+ font-weight:750;
+ letter-spacing:-1px;
+ line-height:1.1;
+ font-variant-numeric:tabular-nums;
+}
+
+.portfolio-roi {
+ font-size:13px;
+ font-weight:650;
+ white-space:nowrap;
+}
+
+.portfolio-primary small {
+ flex-basis:100%;
+ color:#a4a7ae;
+ font-size:10px;
+}
+
+.portfolio-record {
+ text-align:right;
+ flex-shrink:0;
+}
+
+.portfolio-record strong {
+ display:block;
+ font-size:16px;
+ color:#f4f4f5;
+ white-space:nowrap;
+}
+
+.portfolio-record small {
+ color:#a4a7ae;
+ font-size:11px;
+}
+
+#performance #chart {
+ position:relative;
+ margin:2px 0;
+}
+
+#performance #chart svg {
+ display:block;
+ width:100%;
+ height:auto;
+ touch-action:pan-y;
+ cursor:crosshair;
+ user-select:none;
+}
+
+#performance #chart .signal-chart-halo {
+ opacity:.10!important;
+ filter:none!important;
+}
+
+#performance #chart .signal-chart-line {
+ stroke-width:1.8;
+ filter:none!important;
+}
+
+.portfolio-accessible-control {
+ position:absolute!important;
+ width:1px!important;
+ height:1px!important;
+ overflow:hidden!important;
+ clip-path:inset(50%);
+ white-space:nowrap;
+ padding:0!important;
+ margin:0!important;
+}
+
+.portfolio-accessible-control:focus-within {
+ position:static!important;
+ width:auto!important;
+ height:auto!important;
+ clip-path:none;
+ overflow:visible!important;
+}
+
+#performance .signal-reported-metrics {
+ padding-top:8px;
+ margin-top:6px;
+ border-top:1px solid #303238;
+}
+
+#performance .tracking-layout {
+ gap:10px;
+ margin-top:10px;
+}
+
+#performance .cal-header {
+ margin-bottom:8px;
+}
+
+#performance .cal-header h2 {
+ font-size:15px;
+}
+
+#performance .cal-header small {
+ display:none;
+}
+
+#performance .cal-day {
+ border-radius:7px;
+ box-shadow:none;
+}
+
+#performance .cal-day.win {
+ background:#163128;
+ border-color:#25483a;
+}
+
+#performance .cal-day.loss {
+ background:#382126;
+ border-color:#573039;
+}
+
+#performance .cal-day.no-data {
+ background:#101216;
+}
+
+#performance .cal-day.current {
+ outline:1px solid #d4af67;
+ outline-offset:-1px;
+}
+
+#performance .cal-detail:empty {
+ display:none;
+}
+
+#performance .cal-legend {
+ font-size:10px;
+ margin:8px 0 0;
+}
+
+#performance .portfolio-insights-summary {
+ display:flex!important;
+ align-items:center;
+ justify-content:space-between;
+ list-style:none!important;
+ color:#f4f4f5;
+ cursor:pointer;
+ padding:0!important;
+}
+
+#performance .portfolio-insights-summary::before,
+#performance .portfolio-insights-summary::after {
+ content:none!important;
+ display:none!important;
+}
+
+#performance .portfolio-insights-summary::-webkit-details-marker {
+ display:none;
+}
+
+.portfolio-insights-summary svg {
+ color:#d4af67;
+ flex-shrink:0;
+}
+
+.portfolio-insights[open] .portfolio-insights-summary svg {
+ transform:rotate(45deg);
+}
+
+#performance .portfolio-insights .track-insight-grid {
+ gap:6px;
+ margin-top:10px;
+}
+
+#performance .portfolio-insights .track-insight-grid>* {
+ box-shadow:none;
+ background:transparent;
+}
+
+</style>
 </head><body><header><div class="wrap"><div class="top"><button type="button" id="signalMenuButton" class="signal-icon-button" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="signalMenu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><img src="/icons/brand/flat-horizontal.webp" alt="SignalCue Sports Intelligence" width="312" height="72"></div><div class="signal-header-actions"><button type="button" id="signalSearchButton" class="signal-icon-button" aria-label="Search SignalCue" aria-expanded="false" aria-controls="signalSearchPanel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button type="button" id="signalBell" class="signal-icon-button" aria-label="Recent notifications" aria-expanded="false" aria-controls="signalNotifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button type="button" id="signalHeaderAccount" class="btn" aria-label="Open account menu" aria-expanded="false" aria-controls="signalAccountMenu" disabled>Account</button><button id="refresh" class="btn header-refresh" aria-label="Refresh Signal data" title="Refresh Signal data"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-13.66-5.66L3 9m0-5v5h5m-4 4a8 8 0 0 0 13.66 5.66L21 15m0 5v-5h-5"/></svg><span>Refresh</span></button></div></div><div class="signal-searchbar" id="signalSearchPanel" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="signalSearch" type="search" autocomplete="off" placeholder="Search teams, plays, people, podcasts…" aria-label="Search SignalCue" aria-controls="signalSearchResults"></div><div class="signal-header-panel" id="signalNotifications" hidden><h2 class="signal-notification-title"><img src="/icons/brand/flat-icon-borderless-emblem.webp" width="24" height="24" alt="">Recent activity</h2><p class="muted">Recent published picks and settled results.</p><div id="signalNotificationList"></div></div><div class="signal-header-panel" id="signalSearchResults" hidden aria-label="Search results"></div><div class="signal-header-panel signal-account-menu" id="signalAccountMenu" hidden aria-label="Account menu"><div class="signal-account-menu-title">Account</div><small id="signalAccountStatus" role="status">Checking account…</small><button type="button" id="signalAccountButton" class="btn" hidden>Sign in with Google</button></div></div></header><dialog class="signal-menu-tray" id="signalMenu" aria-labelledby="signalMenuTitle"><div class="signal-menu-head"><div id="signalMenuTitle"><img class="signal-menu-brand" src="/icons/brand/premium-horizontal.webp" alt="SignalCue" width="346" height="85"></div><button type="button" class="signal-menu-close" data-menu-close aria-label="Close menu">×</button></div><nav class="signal-menu-nav" aria-label="All pages"><button type="button" data-go="today">Daily Board</button><button type="button" data-go="market">Market</button><button type="button" data-go="history">Recent</button><button type="button" data-go="performance">Signal</button><button type="button" data-go="sources">Sources</button><button type="button" data-go="sdna">DNA</button><button type="button" data-go="mysignal">My SignalCue</button><button type="button" id="signalMenuRefresh">Refresh data</button></nav><details class="signal-menu-info"><summary>Data &amp; methodology</summary><small id="fresh">Snapshot</small><p>Signal · Research and paper tracking only. Historical results and simulated returns are not predictions. No bets are placed by this site.</p></details></dialog><main class="wrap"><div class="hero"><div><h1 id="heading">The Daily Board</h1><p class="muted" id="sub">Upcoming games</p><div id="signalTodaySummary" class="signal-board-summary" hidden></div></div></div><div id="message" role="status" class="notice hidden"></div>
 <section id="today"><div class="signal-results-link signal-today-view" role="group" aria-label="Today view"><button type="button" data-go="today" aria-current="page">Daily Board</button><button type="button" data-go="market">Market</button></div><div class="personal-scope signal-today-controls"><span class="signal-today-date"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><strong id="dailySignalDate"></strong></span><small id="todayCount" class="sr-only"></small><div class="personal-scope-buttons" role="group" aria-label="Your daily board"><button type="button" data-personal-scope="today" data-scope-mode="all" aria-pressed="false">All</button><button type="button" data-personal-scope="today" data-scope-mode="following" aria-pressed="true" class="active">Following</button></div></div><div id="dailySignal"></div><div class="signal-today-filters"><div id="todaySports" class="signal-sport-pills" role="group" aria-label="Filter today by sport"></div><details class="signal-today-person"><summary aria-label="Filter by podcast or personality" title="Filter by source"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#151515"/><circle cx="15" cy="17" r="2" fill="#151515"/></svg></summary><div class="signal-board-filter"><select id="todayPerson" aria-label="Filter by podcast or personality"><option value="all">All podcasts &amp; people</option></select></div></details></div><div class="signal-day-tray"><div class="signal-board-heading"><b>Today &amp; upcoming</b><strong id="todaydate"></strong></div><div id="podcards"></div></div></section>
 <section id="sdna" class="hidden"><div id="signalDNAContent"></div></section><section id="history" class="hidden"><div class="personal-scope"><div class="personal-scope-label"><b>Results view</b><small id="historyCount"></small></div><div class="personal-scope-buttons signal-follow-slider" role="group" aria-label="Results view"><button type="button" data-personal-scope="history" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="history" data-scope-mode="all" aria-pressed="false">All Sources</button></div></div><div id="historySports" class="signal-sport-pills signal-cross-sport-pills" role="group" aria-label="Filter results by sport"></div><div id="historyOverview" class="signal-key-metrics" aria-label="Last seven days results"></div><div id="pastSignals"><div class="past-context"><span>Settled podcast picks · ET</span></div><div class="signal-section-info"><span>Simulated results · 1u risk</span><details class="signal-info"><summary aria-label="About this data">i</summary><p>Paper results use 1u risk at simulated −110. Reported odds and stakes appear only when recovered. Missing results are not counted as pushes.</p></details></div><div id="pastFull"></div><div id="pastAwaiting"></div><div class="sectionhead"><h2>Older signals</h2></div><div id="pastTrays"></div></div></section>
 <section id="performance" class="hidden"><div class="tracking-controls signal-filterbar"><div class="filters signal-performance-filters"><div class="personal-scope signal-performance-scope"><div class="personal-scope-label"><b>Performance view</b><small id="performanceCount"></small></div><div class="personal-scope-buttons" role="group" aria-label="Performance view"><button type="button" data-personal-scope="performance" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="performance" data-scope-mode="all" aria-pressed="false">All</button></div></div><label class="signal-period-filter">Period<select id="trackPeriod"><option value="week">Last 7 days</option><option value="rolling" selected>Last 30 days</option><option value="sixty">Last 60 days</option><option value="quarter">Last 90 days</option><option value="ytd">Year to date</option><option value="all">All recorded</option><option value="month">Calendar month</option></select></label><label>Podcast<select id="trackSource"><option value="all">All podcasts</option></select></label><label>Sport<select id="trackSport"><option value="all">All sports</option></select></label><label>Market<select id="trackMarket"><option value="all">All markets</option></select></label></div></div>
 <div class="signal-section-info signal-performance-meta"><small id="resultwindow"></small><details class="signal-info"><summary aria-label="About this data">i</summary><p>Paper tracking only: 1u risk per graded selection, simulated at −110. This is not actual sportsbook profit. Reported-wager returns require recovered odds and stakes.</p></details><button class="btn" id="trackReset" aria-label="Reset filters">Reset</button></div>
 <div class="card section performance-hero"><div class="row"><div><h2>Paper portfolio</h2></div><span class="pill">Simulated</span></div><div class="period-tabs"><button data-period="week">7D</button><button data-period="rolling">30D</button><button data-period="sixty">60D</button><button data-period="quarter">90D</button><button data-period="ytd">YTD</button><button data-period="all">ALL</button></div><div class="grid" id="historystats"></div><div id="chart"></div><div class="signal-reported-metrics" id="reportedstats" hidden></div></div>
-<div class="tracking-layout section"><div class="card calendar-card"><div class="row cal-header"><div><h2 id="calmonth">Profit calendar</h2><small>Monthly results</small></div><div class="row cal-controls"><button class="btn" id="calprev" aria-label="Previous month">‹</button><button class="btn" id="calnext" aria-label="Next month">›</button><strong id="calnet" aria-label="Simulated monthly net"></strong></div></div><div id="calendar" class="cal-grid"></div><div class="cal-legend"><span><i class="cal-key win"></i> Winning day</span><span><i class="cal-key loss"></i> Losing day</span><span><i class="cal-key even"></i> Flat</span><span><i class="cal-key no-data"></i> No graded data</span></div><div id="caldetail" class="cal-detail" aria-live="polite"></div></div>
-<div class="card"><h2>Performance insights</h2><div id="trackinsights"></div><div class="outcome-head row"><h2>Result breakdown</h2><small id="outcomecount"></small></div><div id="outcomes"></div><details class="signal-info"><summary aria-label="About this data">i</summary><p>Unresolved results are excluded from win rate and simulated returns.</p></details></div></div>
+<div class="tracking-layout section"><div class="card calendar-card"><div class="row cal-header"><div><h2 id="calmonth">Profit calendar</h2><small>Monthly results</small></div><div class="row cal-controls"><button class="btn" id="calprev" aria-label="Previous month">‹</button><button class="btn" id="calnext" aria-label="Next month">›</button><strong id="calnet" aria-label="Simulated monthly net"></strong></div></div><div id="calendar" class="cal-grid"></div><div class="cal-legend"><span><i class="cal-key win"></i> Win</span><span><i class="cal-key loss"></i> Loss</span><span><i class="cal-key even"></i> Flat</span><span><i class="cal-key no-data"></i> No data</span></div><div id="caldetail" class="cal-detail" aria-live="polite"></div></div>
+<details class="card portfolio-insights">
+ <summary class="portfolio-insights-summary">
+ <strong>Performance Insights</strong>
+ <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+ <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/>
+ <path d="M12 1v7 M12 16v7 M1 12h7 M16 12h7" stroke="currentColor" stroke-width="1.4"/>
+ <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+ </svg>
+ </summary>
+ <div id="trackinsights"></div><div class="outcome-head row"><h2>Result breakdown</h2><small id="outcomecount"></small></div><div id="outcomes"></div><details class="signal-info"><summary aria-label="About this data">i</summary><p>Unresolved results are excluded from win rate and simulated returns.</p></details></details></div>
 <div class="tracking-layout section"><div class="card"><div class="row"><h2>Daily profit / loss</h2><small>Units</small></div><div id="dailychart"></div></div><div class="card"><h2>Performance history</h2><div id="historysummary"></div><details class="signal-info"><summary aria-label="About this data">i</summary><p>Independent date ranges respect the selected source, sport and market filters.</p></details></div></div><div class="tracking-layout section"><div class="card"><div class="row"><h2>Closing line value</h2><span class="pill">Data pending</span></div><div class="clvgrid"><div><small>Average CLV</small><strong>—</strong></div><div><small>Beat closing line</small><strong>—</strong></div></div><details class="signal-info"><summary aria-label="About this data">i</summary><p>Closing line value requires verified original and comparable closing odds. Missing data is not zero CLV.</p></details></div><div class="card"><h2>Data coverage</h2><div id="trackcoverage"></div><details class="signal-info"><summary aria-label="About this data">i</summary><p>Small samples do not establish future performance.</p></details></div></div>
 <div class="tracking-layout section"><div class="card"><div class="row"><h2>Drawdown</h2><small>Units below peak</small></div><div id="drawchart"></div></div><div class="card"><h2>Rolling win rate</h2><div id="ratechart"></div><details class="signal-info"><summary aria-label="About this data">i</summary><p>Rolling win rate covers the last 10 graded decision days, excluding pushes.</p></details></div></div>
 <div class="card section"><h2>Podcast performance</h2><div id="podcompare"></div><div id="podresults"></div></div>
@@ -847,7 +1080,15 @@ function stats(){
  const shortDate=(day,year=false)=>new Date(day+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric",...(year?{year:"numeric"}:{})});
  $("resultwindow").textContent=shortDate(start,start.slice(0,4)!==end.slice(0,4))+" – "+shortDate(end,true)+" · ET";
  $("resultwindow").title=start+" – "+end+" ET";
- $("historystats").innerHTML=[statCard("Net P/L",m.n?units(m.u):"—",color(m.u)),statCard("Win rate",m.w+m.l?m.rate.toFixed(1)+"%":"—"),statCard("Record",m.n?record(m):"—"),statCard("ROI",m.n?plus(m.roi)+"%":"—",color(m.roi))].join("");
+ $("historystats").innerHTML=
+ '<div class="portfolio-primary">'+
+ '<strong class="portfolio-net '+color(m.u)+'">'+e(m.n?units(m.u):"—")+'</strong>'+
+ '<span class="portfolio-roi '+color(m.roi)+'">'+e(m.n?plus(m.roi)+"%":"—")+'</span>'+
+ '<small>Net P/L · ROI</small></div>'+
+ '<div class="portfolio-record">'+
+ '<strong>'+e(m.n?record(m):"—")+'</strong>'+
+ '<small>'+e(m.w+m.l?m.rate.toFixed(1)+"% wins":"—")+'</small>'+
+ '</div>';
  $("reportedstats").hidden=!m.reportedCount;$("reportedstats").innerHTML=m.reportedCount?'<small>Reported wagers · '+m.reportedCount+' verified records</small><div class="row"><b class="'+color(m.reportedNet)+'">'+units(m.reportedNet)+'</b><b class="'+color(m.reportedROI)+'">'+plus(m.reportedROI)+'% ROI</b></div>':"";
  renderCalendar(rows);renderInsights(m,series);renderPremium(rows);drawChart("chart",series,"cum","step");drawChart("dailychart",series,"u","bar");drawChart("drawchart",series,"draw","line");drawChart("ratechart",series,"rolling","rate");podResults(rows);renderBreakdown("sportresults",rows,"sport");renderBreakdown("marketresults",rows,"market");renderBreakdown("hostresults",rows,"handicapper");
  $("weekly").innerHTML=group(rows).map(w=>{const t=metrics(rows.filter(x=>x.week===w));return '<tr><td>Week '+e(w)+'</td><td>'+record(t)+'</td><td class="'+color(t.u)+'">'+units(t.u)+'</td><td>'+(t.n?plus(t.roi)+"%":"—")+'</td></tr>'}).join("")||'<tr><td colspan="4">No graded records in this view.</td></tr>';
@@ -866,7 +1107,7 @@ function renderCalendar(rows){
  $("calendar").innerHTML=cells;
  $("calendar").querySelectorAll("[data-calday]").forEach(b=>b.onclick=()=>{selectedDay=b.dataset.calday;renderCalendar(trackingRows())});
  const selected=selectedDay&&selectedDay.startsWith(calendarMonth)&&selectedDay>=start&&selectedDay<=end?selectedDay:null;
- if(!selected){$("caldetail").innerHTML='<small class="reference-calendar-hint">Select a date for details</small>';return}
+ if(!selected){$("caldetail").innerHTML="";return}
  const picks=monthRows.filter(x=>resultDate(x)===selected),t=metrics(picks);
  $("caldetail").innerHTML='<div class="cal-day-summary"><div><small>Date</small><b>'+e(new Date(selected+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}))+'</b></div><div><small>Net P/L</small><b class="'+color(t.u)+'">'+(t.n?units(t.u):"—")+'</b></div><div><small>Record</small><b>'+e(t.n?record(t):"—")+'</b></div><div><small>Win rate</small><b>'+(t.w+t.l?t.rate.toFixed(1)+"%":"—")+'</b></div></div>'+picks.map(x=>'<div class="split"><div class="row"><strong>'+e(x.selection||x.team+" "+line(x.line))+'</strong><b class="'+color(profit(x))+'">'+e(grade(x))+'</b></div><small>'+e(x.source)+' · '+e(x.market)+' · '+(grade(x)==="Pending"?"Pending":units(profit(x)))+'</small></div>').join("")+(!picks.length?'<p class="muted">No selections stored for this date and filter.</p>':"")
 }
@@ -897,17 +1138,99 @@ function attachSignalChartScrubber(root,points,{label,top,bottom,first="Earlier"
  const endpoints=document.createElement("div");endpoints.className="signal-chart-endpoints";const a=document.createElement("span"),b=document.createElement("span");a.textContent=first;b.textContent=last;endpoints.append(a,b);
  const output=document.createElement("output");output.className="signal-chart-readout";output.setAttribute("aria-live","polite");
  const date=document.createElement("span"),value=document.createElement("strong"),detail=document.createElement("small");date.className="signal-chart-date";output.append(date,value,detail);
- name.append(range);panel.append(name,endpoints,output);root.append(panel);
- const stored=root.dataset.signalChartPoint;const select=i=>{const p=points[Math.max(0,Math.min(points.length-1,i))];root.dataset.signalChartPoint=i===points.length-1?"":p.date;range.value=String(Math.max(0,Math.min(points.length-1,i)));range.style.setProperty("--signal-chart-progress",(points.length>1?100*Number(range.value)/(points.length-1):0)+"%");guide.setAttribute("x1",p.x);guide.setAttribute("x2",p.x);dot.setAttribute("visibility",Number.isFinite(p.y)?"visible":"hidden");if(Number.isFinite(p.y)){dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y)}date.textContent=p.date;value.textContent=p.value;detail.textContent=p.detail||"";range.setAttribute("aria-valuetext",[p.date,p.value,p.detail].filter(Boolean).join(", "));};
+ const direct=root.id==="chart";
+ if(direct){
+  root.classList.add("portfolio-touch-chart");
+  panel.classList.add("portfolio-accessible-control");
+  name.append(range);
+  panel.append(name);
+  root.append(panel);
+  svg.setAttribute("tabindex","0");
+  svg.setAttribute("aria-label","Portfolio performance. Tap, drag or use arrow keys to explore dates.");
+ }else{
+  name.append(range);panel.append(name,endpoints,output);root.append(panel);
+ }
+ let tooltip,tooltipBox,tooltipDate,tooltipValue,tooltipDetail;
+ if(direct){
+  const make=(tag,attrs)=>{
+   const el=document.createElementNS(ns,tag);
+   Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+   return el;
+  };
+  tooltip=make("g",{"class":"portfolio-tooltip","pointer-events":"none"});
+  tooltipBox=make("rect",{width:204,height:55,rx:8,fill:"#202126",stroke:"#8f7540"});
+  tooltipDate=make("text",{x:102,y:15,"text-anchor":"middle",fill:"#c8c8cc","font-size":11});
+  tooltipValue=make("text",{x:102,y:32,"text-anchor":"middle",fill:"#e8c66a","font-size":13,"font-weight":700});
+  tooltipDetail=make("text",{x:102,y:46,"text-anchor":"middle",fill:"#b5b8bf","font-size":10});
+  tooltip.append(tooltipBox,tooltipDate,tooltipValue,tooltipDetail);
+  tooltip.setAttribute("visibility","hidden");
+  svg.append(tooltip);
+ }
+ const stored=root.dataset.signalChartPoint;const select=i=>{const p=points[Math.max(0,Math.min(points.length-1,i))];root.dataset.signalChartPoint=i===points.length-1?"":p.date;range.value=String(Math.max(0,Math.min(points.length-1,i)));range.style.setProperty("--signal-chart-progress",(points.length>1?100*Number(range.value)/(points.length-1):0)+"%");guide.setAttribute("x1",p.x);guide.setAttribute("x2",p.x);dot.setAttribute("visibility",Number.isFinite(p.y)?"visible":"hidden");if(Number.isFinite(p.y)){dot.setAttribute("cx",p.x);dot.setAttribute("cy",p.y)}date.textContent=p.date;value.textContent=p.value;detail.textContent=p.detail||"";
+ if(direct&&tooltip){
+  const width=svg.viewBox.baseVal.width||520;
+  const tx=Math.max(4,Math.min(width-208,p.x-102));
+  const ty=Number.isFinite(p.y)&&p.y<top+65
+   ? Math.max(top,bottom-57):top;
+  tooltip.setAttribute("transform","translate("+tx+" "+ty+")");
+  tooltipDate.textContent=p.date;
+  tooltipValue.textContent=p.value;
+  tooltipDetail.textContent=p.detail||"";
+  svg.setAttribute("aria-label",[p.date,p.value,p.detail].filter(Boolean).join(", "));
+ }range.setAttribute("aria-valuetext",[p.date,p.value,p.detail].filter(Boolean).join(", "));};
  range.addEventListener("input",()=>select(Number(range.value)));
- svg.addEventListener("click",event=>{const matrix=svg.getScreenCTM();if(!matrix)return;const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;const x=p.matrixTransform(matrix.inverse()).x;let nearest=0;for(let i=1;i<points.length;i++)if(Math.abs(points[i].x-x)<Math.abs(points[nearest].x-x))nearest=i;select(nearest)});
+ const selectAt=event=>{
+  const matrix=svg.getScreenCTM();
+  if(!matrix)return;
+  const p=svg.createSVGPoint();
+  p.x=event.clientX;p.y=event.clientY;
+  const x=p.matrixTransform(matrix.inverse()).x;
+  let nearest=0;
+  for(let i=1;i<points.length;i++)
+   if(Math.abs(points[i].x-x)<Math.abs(points[nearest].x-x))nearest=i;
+  select(nearest);
+  if(tooltip)tooltip.setAttribute("visibility","visible");
+ };
+ if(direct){
+  let dragging=false;
+  svg.addEventListener("pointerdown",event=>{
+   if(event.button!==0)return;
+   dragging=true;
+   svg.setPointerCapture?.(event.pointerId);
+   selectAt(event);
+  });
+  svg.addEventListener("pointermove",event=>{
+   if(dragging)selectAt(event);
+  });
+  svg.addEventListener("pointerup",event=>{
+   if(dragging)selectAt(event);
+   dragging=false;
+  });
+  svg.addEventListener("pointercancel",()=>{dragging=false});
+  svg.addEventListener("lostpointercapture",()=>{dragging=false});
+  svg.addEventListener("keydown",event=>{
+   let i=Number(range.value);
+   if(event.key==="ArrowLeft")i--;
+   else if(event.key==="ArrowRight")i++;
+   else if(event.key==="Home")i=0;
+   else if(event.key==="End")i=points.length-1;
+   else return;
+   event.preventDefault();
+   select(Math.max(0,Math.min(points.length-1,i)));
+   if(tooltip)tooltip.setAttribute("visibility","visible");
+  });
+ }else{
+  svg.addEventListener("click",selectAt);
+ }
  const restore=stored?points.findIndex(p=>p.date===stored):-1;select(restore>=0?restore:points.length-1);
+ if(direct&&tooltip&&restore>=0)
+  tooltip.setAttribute("visibility","visible");
 }
 
 function drawChart(id,series,key,type){
  const active=series.some(x=>x.n);if(!active){$(id).innerHTML='<p class="muted">No graded data in this period.</p>';return}
  let vals=series.map(x=>x[key]);const isRate=type==="rate",isBar=type==="bar",finite=vals.filter(Number.isFinite);if(!finite.length){$(id).innerHTML='<p class="muted">Not enough graded decisions.</p>';return}
- const W=520,H=230,L=48,R=14,T=14,B=32,plotW=W-L-R,plotH=H-T-B;
+ const W=520,H=id==="chart"?190:230,L=48,R=14,T=14,B=32,plotW=W-L-R,plotH=H-T-B;
  let lo=isRate?0:Math.min(0,...finite),hi=isRate?100:Math.max(0,...finite);if(!isRate){lo-=Math.max(.25,(hi-lo)*.08);hi+=Math.max(.25,(hi-lo)*.08)}
  const x=i=>L+(i+.5)*plotW/series.length,y=v=>T+(hi-v)/(hi-lo)*plotH,base=y(0);
  let svg='<svg class="track-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+e(id==="chart"?"Cumulative profit":id==="dailychart"?"Daily profit and loss":id==="drawchart"?"Drawdown":"Recent win rate")+'">';
