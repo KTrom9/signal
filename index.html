@@ -55,6 +55,154 @@ header .top{height:70px;min-height:0;gap:14px}
 @media(max-width:340px){.top .header-refresh span{display:none}.top .header-refresh{width:41px;padding:8px}.brand{gap:7px}}
 
 .signal-header-actions{display:flex;align-items:center;gap:8px}.signal-header-actions #signalHeaderAccount{white-space:nowrap;border-color:#bda061;color:#f0cf83}.signal-save{margin-top:10px;min-height:36px}.signal-save[aria-pressed=true]{border-color:#e4c278;color:#e4c278}#mySignalContent h2{margin:24px 0 12px}#mySignalContent .split{gap:12px}#mySignalContent .split .btn{flex:none}#mySignalContent .split p{margin:4px 0;overflow-wrap:anywhere}@media(max-width:480px){.signal-header-actions{gap:4px}.signal-header-actions .btn{padding:8px;font-size:12px}.signal-header-actions .header-refresh span{display:none}}
+
+/* Universal Signal game tray */
+.signal-game-tray {
+ width:100%;
+ min-width:0;
+ box-sizing:border-box;
+ border:1px solid #303238;
+ border-radius:14px;
+ background:#14161b;
+ overflow:hidden;
+ color:#f4f4f5;
+}
+
+.game-tray-summary {
+ display:block;
+ padding:14px;
+ cursor:pointer;
+ list-style:none;
+}
+
+.game-tray-summary::-webkit-details-marker {
+ display:none;
+}
+
+.game-tray-matchup {
+ display:grid;
+ grid-template-columns:42px minmax(0,1fr) 42px;
+ align-items:center;
+ gap:10px;
+}
+
+.game-team-logo {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:42px;
+ height:42px;
+}
+
+.game-team-logo img,
+.game-team-logo svg {
+ max-width:42px;
+ max-height:42px;
+ object-fit:contain;
+}
+
+.game-tray-heading {
+ text-align:center;
+ min-width:0;
+}
+
+.game-tray-heading strong {
+ display:block;
+ font-size:15px;
+ font-weight:700;
+ line-height:1.35;
+}
+
+.game-tray-heading small {
+ display:block;
+ color:#a4a7ae;
+ font-size:11px;
+ margin-top:5px;
+}
+
+.game-tray-footer {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-top:1px solid #292c32;
+ margin-top:12px;
+ padding-top:9px;
+ color:#a4a7ae;
+ font-size:12px;
+}
+
+.game-tray-crosshair {
+ display:flex;
+ align-items:center;
+ color:#d4af67;
+ transition:transform .18s ease;
+}
+
+.signal-game-tray[open] .game-tray-crosshair {
+ transform:rotate(45deg);
+}
+
+.game-tray-body {
+ padding:0 14px;
+}
+
+.game-pick-row {
+ border-top:1px solid #292c32;
+ padding:14px 0;
+}
+
+.game-pick-title {
+ display:block;
+ font-size:15px;
+ font-weight:700;
+ margin-bottom:6px;
+}
+
+.game-pick-source {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ color:#b5b8bf;
+ font-size:12px;
+ margin:5px 0;
+}
+
+.game-pick-source > span {
+ flex:1;
+}
+
+.game-pick-books {
+ margin-top:10px;
+}
+
+.game-pick-books [data-book="draftkings"] {
+ background:#183c24;
+}
+
+.game-pick-books [data-book="fanduel"] {
+ background:#12365c;
+}
+
+.game-pick-books a {
+ pointer-events:auto;
+}
+
+.game-final-score {
+ color:#f4f4f5;
+ font-size:13px;
+ font-weight:700;
+ margin-top:7px;
+}
+
+.game-result.win {color:#39d98a;}
+.game-result.loss {color:#f87171;}
+.game-result.push {color:#d4af67;}
+
+.reference-picks > .signal-game-tray,
+.past-card-grid > .signal-game-tray {
+ grid-column:1/-1;
+}
+
 </style><link rel="stylesheet" href="/lib/sources.css"><style>
 /* Signal design system — shared Cue family accent and readable neutral text. */
 :root{--signal-positive:#39D98A;--signal-negative:#F87171;--signal-primary:#fff;--signal-secondary:#c8c8c8;--signal-surface:#111;--signal-border:#343434;--signal-highlight:#e8c66a}
@@ -878,22 +1026,160 @@ function signalConsensusRows(entries,agreement){
  }).join("");
 }
 
-function groupedSelections(entries,renderRow,agreement=new Map()){
- const groups=new Map();
+
+function groupedSelections(entries, renderRow, agreement=new Map()){
+ const games = new Map();
+
  for(const entry of entries){
-  const c=entry.c,team=String(c.team||"").trim(),opponent=String(c.opponent||"").trim(),sport=String(c.sport||"").trim(),start=Date.parse(c.startTime||"");
-  const identity=name=>globalThis.SignalUIIcons?.team(sport,name)?.id||name.toLowerCase().replace(/[^a-z0-9]/g,"");
-  const key=sport&&team&&opponent&&Number.isFinite(start)?JSON.stringify([sport,[identity(team),identity(opponent)].sort(),start]):null;
-  const group=key&&groups.get(key);
-  if(group)group.push(entry);else if(key)groups.set(key,[entry]);else groups.set(Symbol(),[entry]);
+  const c = entry.c;
+  const sport = String(c.sport || "");
+  const team = String(c.team || "").trim();
+  const opponent = String(c.opponent || "").trim();
+  const start = Date.parse(c.startTime || "");
+
+  const identity = name =>
+   globalThis.SignalUIIcons?.team(sport,name)?.id ||
+   name.toLowerCase().replace(/[^a-z0-9]/g,"");
+
+  const day = c.gameDate ||
+   (Number.isFinite(start) ? etDay(new Date(start)) : "");
+
+  const key = c.eventId
+   ? JSON.stringify([sport,String(c.eventId)])
+   : sport && team && opponent && day
+    ? JSON.stringify([
+       sport,
+       [identity(team),identity(opponent)].sort(),
+       Number.isFinite(start) ? start : day
+      ])
+    : "unmatched:" + (c.id || games.size);
+
+  if(!games.has(key)) games.set(key,[]);
+  games.get(key).push(entry);
  }
- return [...groups.values()].map(group=>{
-  if(group.length===1)return renderRow(group[0]);
-  const c=group[0].c,team=globalThis.SignalUIIcons?.teamBadge(c.sport,c.team)||"",opponent=globalThis.SignalUIIcons?.teamBadge(c.sport,c.opponent)||"";
-  const time=new Date(c.startTime).toLocaleString("en-US",{timeZone:"America/Detroit",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";
-  return '<section class="signal-matchup-group"><div class="signal-matchup-heading">'+team+'<div><strong>'+e(c.team)+' vs '+e(c.opponent)+'</strong><small>'+e(c.sport)+' · '+e(time)+' · '+group.length+' selections</small></div>'+opponent+'</div><div class="signal-matchup-picks">'+signalConsensusRows(group,agreement)+'</div></section>';
+
+ return [...games.entries()].map(([key,rows])=>{
+  const c = rows[0].c;
+  const icons = globalThis.SignalUIIcons;
+
+  const team = icons?.teamBadge(c.sport,c.team) || "";
+  const opponent =
+   icons?.teamBadge(c.sport,c.opponent) || "";
+
+  const sources = new Set(rows.map(({ep,c}) =>
+   ep?.source || c.source || "Podcast"
+  ));
+
+  const settled = rows.every(({c}) =>
+   signalLifecycle(c) === "settled"
+  );
+
+  const selections = new Map();
+
+  for(const entry of rows){
+   const pick = entry.c;
+   const selectionKey =
+    signalSelectionKey(pick) || pick.id || Symbol();
+
+   if(!selections.has(selectionKey))
+    selections.set(selectionKey,[]);
+
+   selections.get(selectionKey).push(entry);
+  }
+
+  const crosshair = `
+   <svg viewBox="0 0 24 24" fill="none"
+        width="24" height="24" aria-hidden="true">
+    <circle cx="12" cy="12" r="8"
+      stroke="currentColor" stroke-width="1.4"/>
+    <path d="M12 1v7 M12 16v7 M1 12h7 M16 12h7"
+      stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="12" cy="12" r="1.5"
+      fill="currentColor"/>
+   </svg>`;
+
+  const body = [...selections.values()].map(group=>{
+   const pick = group[0].c;
+
+   const names = group.map(({ep,c})=>{
+    const source = ep?.source || c.source || "Podcast";
+    const host = c.handicapper || c.host || ep?.host;
+
+    return '<div class="game-pick-source">'+
+     '<span>'+e([source,host].filter(Boolean).join(" · "))+
+     '</span>'+
+     (signalLifecycle(c)==="settled"
+      ? '<b class="game-result '+e(grade(c).toLowerCase())+'">'+
+        e(grade(c))+'</b>'
+      : '')+
+     saveSignalButton(c.id)+
+     '</div>';
+   }).join("");
+
+   const books = group
+    .filter(({c})=>signalCanBet(c))
+    .map(({c})=>sportsbookRows(c))
+    .find(Boolean) || "";
+
+   const selection = pick.selection ||
+    [pick.team,pick.market,pick.line]
+     .filter(v=>v!=null).join(" ");
+
+   return '<div class="game-pick-row">'+
+    '<strong class="game-pick-title">'+e(selection)+'</strong>'+
+    names+
+    (books
+     ? '<div class="game-pick-books" data-slip-scope>'+
+       books+'</div>'
+     : '')+
+    '</div>';
+  }).join("");
+
+  // Only display full-game scores as the game header.
+  const scored = rows.map(x=>x.c).find(x=>
+   signalLifecycle(x)==="settled" &&
+   !/half|quarter|period|inning/i.test(x.market||"") &&
+   Number.isFinite(x.score) &&
+   Number.isFinite(x.opponentScore)
+  );
+
+  const score = scored
+   ? '<div class="game-final-score">'+
+     e(scored.team)+' '+e(scored.score)+' — '+
+     e(scored.opponentScore)+' '+e(scored.opponent)+
+     '</div>'
+   : '';
+
+  return '<details class="signal-game-tray" data-game-key="'+
+   e(key)+'">'+
+   '<summary class="game-tray-summary">'+
+    '<div class="game-tray-matchup">'+
+     '<div class="game-team-logo">'+team+'</div>'+
+     '<div class="game-tray-heading">'+
+      '<strong>'+e([c.team,c.opponent].filter(Boolean)
+       .join(" vs ") || c.selection || "Matchup pending")+
+      '</strong>'+
+      '<small>'+e(c.sport||"")+' · '+
+       e(signalGameDate(c))+'</small>'+
+      score+
+     '</div>'+
+     '<div class="game-team-logo">'+opponent+'</div>'+
+    '</div>'+
+    '<div class="game-tray-footer">'+
+     '<span>'+rows.length+
+      (rows.length===1?" bet":" bets")+
+      ' · '+sources.size+
+      (sources.size===1?" source":" sources")+
+      (settled?" · Final":"")+
+     '</span>'+
+     '<span class="game-tray-crosshair">'+crosshair+'</span>'+
+    '</div>'+
+   '</summary>'+
+   '<div class="game-tray-body">'+body+'</div>'+
+  '</details>';
  }).join("");
 }
+
 let todaySport="all";
 function compactPick(ep,c,agreement){
  const scheduled=Number.isFinite(Date.parse(c.startTime||""))||!!c.gameDate;
@@ -912,8 +1198,16 @@ function podcards(){
  person.innerHTML=options.map(([value,label])=>'<option value="'+e(value)+'">'+e(label)+'</option>').join("");person.value=options.some(([value])=>value===choice)?choice:"all";
  const entries=all.filter(({c,ep})=>(todaySport==="all"||c.sport===todaySport)&&(person.value==="all"||person.value==="source:"+c.source||person.value==="person:"+(c.handicapper||c.host||ep.host||"")));$("todaydate").textContent=entries.length+" picks";$("signalTodaySummary").textContent=all.length+" posted "+(all.length===1?"pick":"picks");
  const agreement=verifiedSourceAgreement(d),groups=[["Today",entries.filter(x=>!x.overdue&&x.day===today)],["Later",entries.filter(x=>!x.overdue&&x.day!==today&&x.day!=="9999-12-31")],["Awaiting results",entries.filter(x=>x.overdue)],["Time pending",entries.filter(x=>x.day==="9999-12-31")]];
+
+ const expandedGames = new Set(
+  [...$("podcards").querySelectorAll(".signal-game-tray[open]")]
+   .map(el=>el.dataset.gameKey)
+ );
  const expanded=new Set([...$("podcards").querySelectorAll("details.signal-compact-details[open] [data-signal-key]")].map(n=>n.dataset.signalKey));
  $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+groupedSelections(rows,({ep,c})=>compactPick(ep,c,agreement),agreement)+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
+
+ for(const tray of $("podcards").querySelectorAll(".signal-game-tray"))
+  tray.open = expandedGames.has(tray.dataset.gameKey);
  for(const n of $("podcards").querySelectorAll('details.signal-compact-details [data-signal-key]'))if(expanded.has(n.dataset.signalKey))n.closest('details').open=true;
 }
 $("podcards").addEventListener('click',ev=>{if(accountUI?.adminId())globalThis.SignalDNA?.prepareSlip(ev,$("podcards"))});
