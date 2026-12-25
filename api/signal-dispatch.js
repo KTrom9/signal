@@ -36,9 +36,14 @@ export async function evaluateScheduledPOTD(){
   return {status:503,result:'retry'};
 
  const current=payload.potdHistory.at(-1);
+ const today=new Date().toLocaleDateString('en-CA',{
+  timeZone:'America/New_York'
+ });
  return {
   status:200,
-  result:current?'evaluated':'awaiting_evidence',
+  result:current?.day===today
+   ?'published'
+   :'awaiting_evidence',
   day:current?.day??null,
   selection:current?.row?.selection??null
  };

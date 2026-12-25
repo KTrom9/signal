@@ -143,3 +143,69 @@ test('POTD stores the actual calculated intelligence',()=>{
  assert.ok(result.intelligence.breakdown);
  assert.equal(result.row.id,pick.id);
 });
+
+
+test('POTD ledger retries transient read ETag mismatch',async()=>{
+ let reads=0;
+
+ const out=await readPOTDs({
+  data:{history:[]},
+  now,
+  path:'test.json',
+  publish:false,
+  get:async(path,options)=>{
+   assert.equal(options.useCache,false);
+   if(++reads===1)
+    throw Error('Precondition failed: ETag mismatch.');
+
+   return {
+    statusCode:200,
+    blob:{etag:'v2'},
+    stream:new Response('[]').body
+   };
+  },
+  put:async()=>assert.fail('Read must not write')
+ });
+
+ assert.equal(reads,2);
+ assert.deepEqual(out,[]);
+});
+
+test('POTD retries write conflict and preserves existing history',async()=>{
+ const previous={
+  day:'2026-12-19',
+  row:{...pick,id:'previous'},
+  items:[]
+ };
+
+ let entries=[previous];
+ let writes=0;
+ let version=1;
+
+ const out=await readPOTDs({
+  data:supportedData(pick),
+  market:evidenceFor(pick,now),
+  now,
+  path:'test.json',
+  get:async()=>({
+   statusCode:200,
+   blob:{etag:'v'+version},
+   stream:new Response(JSON.stringify(entries)).body
+  }),
+  put:async(path,body,options)=>{
+   assert.equal(options.ifMatch,'v'+version);
+
+   if(++writes===1){
+    version++;
+    throw Error('Precondition failed: ETag mismatch.');
+   }
+
+   entries=JSON.parse(body);
+  }
+ });
+
+ assert.equal(writes,2);
+ assert.equal(out.length,2);
+ assert.equal(out[0].row.id,'previous');
+ assert.equal(out[1].row.id,'one');
+});
