@@ -209,3 +209,44 @@ test('POTD retries write conflict and preserves existing history',async()=>{
  assert.equal(out[0].row.id,'previous');
  assert.equal(out[1].row.id,'one');
 });
+
+
+test('POTD uses authoritative head ETag for conditional writes',async()=>{
+ const previous={
+  day:'2026-12-19',
+  row:{...pick,id:'previous'},
+  items:[]
+ };
+
+ let saved;
+ let metadataReads=0;
+
+ const out=await readPOTDs({
+  data:supportedData(pick),
+  market:evidenceFor(pick,now),
+  now,
+  path:'test.json',
+
+  head:async()=>{
+   metadataReads++;
+   return {etag:'authoritative-version'};
+  },
+
+  get:async()=>({
+   statusCode:200,
+   blob:{etag:'download-version'},
+   stream:new Response(JSON.stringify([previous])).body
+  }),
+
+  put:async(path,body,options)=>{
+   assert.equal(options.ifMatch,'authoritative-version');
+   assert.equal(options.allowOverwrite,true);
+   saved=JSON.parse(body);
+  }
+ });
+
+ assert.equal(metadataReads,2);
+ assert.equal(saved.length,2);
+ assert.equal(out[0].row.id,'previous');
+ assert.equal(out[1].row.id,'one');
+});
