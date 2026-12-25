@@ -2,23 +2,144 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {choosePOTD,readPOTDs,gradePOTDs} from '../lib/potd-history.mjs';
 const now=Date.parse('2026-12-20T15:00:00Z');
 const pick={id:'one',source:'The Daily Juice',sourceUrl:'https://example.com/picks',selection:'Detroit Lions +4.5',team:'Detroit Lions',opponent:'Minnesota Vikings',sport:'NFL',market:'spread',line:4.5,quotedPrice:-110,startTime:'2026-12-20T21:00:00Z',handicapper:'Matt Perrault',attributionVerified:true,selectionVerified:true};
+
+// Synthetic evidence for lifecycle testing only.
+function evidenceFor(row,clock){
+ const observedAt=new Date(clock-3600000).toISOString();
+ const updatedAt=new Date(clock-60000).toISOString();
+
+ const quote={
+  sport:row.sport,
+  home:row.team,
+  away:row.opponent,
+  start:row.startTime,
+  market:'spreads',
+  team:row.team,
+  line:row.line,
+  price:150,
+  bookmaker:'draftkings'
+ };
+
+ return {
+  quotes:[quote],
+  history:[{
+   ...quote,
+   points:[
+    {observedAt,line:row.line+3,price:-110},
+    {observedAt:updatedAt,line:row.line,price:-110}
+   ]
+  }],
+  splits:[{
+   sport:row.sport,
+   home:row.team,
+   away:row.opponent,
+   start:row.startTime,
+   markets:{
+    spread:[{
+     side:row.team,
+     point:row.line,
+     money:90,
+     bets:40
+    }]
+   }
+  }]
+ };
+}
+
+function supportedData(row){
+ const pendingPicks=Array.from({length:3},(_,i)=>({
+  ...row,
+  gameDate:row.startTime.slice(0,10),
+  date:row.startTime.slice(0,10),
+  id:i===0?row.id:row.id+'-'+i,
+  source:i===0?row.source:'Test source '+i,
+  handicapper:i===0?row.handicapper:'Test person '+i
+ }));
+
+
+ const history=pendingPicks.flatMap((person,i)=>
+  Array.from({length:20},(_,j)=>{
+   const date=new Date(
+    Date.parse(row.startTime)-(j+1)*86400000
+   ).toISOString().slice(0,10);
+
+   return {
+    ...person,
+    id:'historical-'+i+'-'+j,
+    selection:'Detroit Lions +4.5',
+    date,
+    gameDate:date,
+    settledDate:date,
+    startTime:date+'T18:00:00Z',
+    result:j<15?'Win':'Loss',
+    quotedPrice:-110,
+    scoreUrl:'https://example.com/results/'+i+'/'+j,
+    attributionVerified:true,
+    selectionVerified:true
+   };
+  })
+ );
+
+ return {
+  dataSource:'supabase',
+  sources:pendingPicks.map(r=>({
+   name:r.source,
+   sport:r.sport,
+   url:r.sourceUrl
+  })),
+  pendingPicks,
+  history
+ };
+
+}
+
 test('POTD designation freezes original pick, survives start, settlement and day rollover, then archives once a new pick enters',async()=>{
  let entries=null,writes=0;const path='signal/potd/preview.json';
  const get=async p=>{assert.equal(p,path);return entries?{statusCode:200,blob:{etag:'v'+writes},stream:new Response(JSON.stringify(entries)).body}:null};
  const put=async(p,body,opts)=>{assert.equal(p,path);if(entries)assert.equal(opts.ifMatch,'v'+writes);entries=JSON.parse(body);writes++};
- const read=(data,clock)=>readPOTDs({data,now:clock,get,put,path});
- const initial={pendingPicks:[pick],history:[]};
- assert.equal(choosePOTD(initial,now).row.id,'one');
+ const read=(data,clock)=>readPOTDs({
+  data,now:clock,get,put,path,
+  market:data.pendingPicks?.length?
+   evidenceFor(data.pendingPicks[0],clock):{}
+ });
+ const initial=supportedData(pick);
+ assert.equal(choosePOTD(initial,now,evidenceFor(pick,now)).row.id,'one');
  let out=await read(initial,now);assert.equal(out[0].outcome,'upcoming');assert.equal(writes,1);
  out=await read({pendingPicks:[{...pick,id:'other',selection:'different'}]},now+1000);assert.equal(out[0].row.id,'one');assert.equal(writes,1);
  out=await read(initial,Date.parse('2026-12-20T22:00:00Z'));assert.equal(out[0].outcome,'awaiting');
  const settled={...pick,result:'Win'};
  out=await read({pendingPicks:[],history:[settled]},Date.parse('2026-12-21T15:00:00Z'));assert.equal(out[0].outcome,'win');assert.equal(out[0].row.quotedPrice,-110);assert.equal(writes,1);
  const next={...pick,id:'two',startTime:'2026-12-21T21:00:00Z'};
- out=await read({pendingPicks:[next],history:[settled]},Date.parse('2026-12-21T16:00:00Z'));assert.equal(out.length,2);assert.equal(out[1].row.id,'two');assert.equal(writes,2);assert.equal(globalThis.SignalDNA.potdRecord(out),'1–0–0 · 100.0% wins');
+ out=await read({...supportedData(next),history:[...supportedData(next).history,settled]},Date.parse('2026-12-21T16:00:00Z'));assert.equal(out.length,2);assert.equal(out[1].row.id,'two');assert.equal(writes,2);assert.equal(globalThis.SignalDNA.potdRecord(out),'1–0–0 · 100.0% wins');
  assert.match(globalThis.SignalDNA.potdArchive(out),/POTD history/);
 });
 test('no backfilled or invented designation for already-started picks',()=>{
  assert.equal(choosePOTD({pendingPicks:[pick]},Date.parse('2026-12-20T22:00:00Z')),null);
  assert.equal(choosePOTD({history:[{...pick,result:'Win'}]},now),null);
+});
+
+test('POTD does not force a selection without sufficient evidence',()=>{
+ assert.equal(
+  choosePOTD({pendingPicks:[pick],history:[]},now,{}),
+  null
+ );
+});
+
+test('POTD cannot publish before 7 AM Eastern',()=>{
+ const clock=Date.parse('2026-12-20T11:59:00Z');
+ assert.equal(
+  choosePOTD(supportedData(pick),clock,evidenceFor(pick,clock)),
+  null
+ );
+});
+
+test('POTD stores the actual calculated intelligence',()=>{
+ const result=choosePOTD(
+  supportedData(pick),now,evidenceFor(pick,now)
+ );
+ assert.ok(result);
+ assert.ok(result.intelligence.score>=70);
+ assert.ok(result.intelligence.score<=100);
+ assert.ok(result.intelligence.breakdown);
+ assert.equal(result.row.id,pick.id);
 });

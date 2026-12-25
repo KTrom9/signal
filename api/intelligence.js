@@ -56,7 +56,7 @@ export function mergeRegisteredSources(sources,registered){
  }
  return [...sources,...additions];
 }
-export default async function handler(req,res){
+export default async function handler(req,res,{publishPOTD=false}={}){
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  const url=process.env.SIGNAL_SUPABASE_URL,key=process.env.SIGNAL_SUPABASE_PUBLISHABLE_KEY;
  if(!url||!key)return res.status(503).json({error:'Database unavailable'});
@@ -81,7 +81,9 @@ export default async function handler(req,res){
   if(!picks.length||!sources.length)throw Error('Unexpected empty database');
   const data=buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes);
   let potdHistory=null;
-  try{const [{get,put},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);potdHistory=await readPOTDs({data,get,put,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
+  try{const [{get,put},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);const {readPOTDMarket}=await import('../lib/potd-market.mjs');const market=publishPOTD
+   ?await readPOTDMarket()
+   :{};potdHistory=await readPOTDs({data,get,put,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
   return res.status(200).json({...data,potdHistory,podcastHealth,identityArtwork,sourceIntelligence,sourceHosts:affiliations.filter(r=>podcastHealth.some(h=>h.source===r.source_id)).map(r=>({source:r.source_id,name:people.find(p=>p.id===r.handicapper_id)?.name})).filter(r=>r.name)});
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}

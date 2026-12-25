@@ -126,7 +126,7 @@ test('POTD shows compact team-accent odds tiles, exact selection, and owner-only
  const prior=globalThis.SignalUIIcons;globalThis.SignalUIIcons={team:()=>({color:'#513a83'}),teamBadge:()=>'',avatar:()=>'',book:()=>''};
  try{
  const daily={innerHTML:''},opts={data:{entries:[pick],history:[],potdHistory:[{day:today,row:pick.row,items:[pick],outcome:'upcoming'}]},today,daily,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-3,start:startTime,market:'spreads'}]};
- SignalDNA.render(opts);assert.doesNotMatch(daily.innerHTML,/data-potd-slip=/);assert.equal((daily.innerHTML.match(/data-book=/g)||[]).length,2);assert.match(daily.innerHTML,/sportsbook\.fanduel\.com/);assert.doesNotMatch(daily.innerHTML,/<span>VS<\/span>/);
+ SignalDNA.render(opts);assert.doesNotMatch(daily.innerHTML,/data-potd-slip=/);assert.equal((daily.innerHTML.match(/data-book=/g)||[]).length,2);assert.match(daily.innerHTML,/sportsbook\.fanduel\.com/);assert.match(daily.innerHTML,/<span>VS<\/span>/);
  SignalDNA.render({...opts,pilot:true});assert.match(daily.innerHTML,/--potd-team:#513a83/);assert.match(daily.innerHTML,/data-book="fanduel"/);assert.match(daily.innerHTML,/<b>-3<\/b><small>-110<\/small>/);assert.match(daily.innerHTML,/data-potd-slip=/);assert.doesNotMatch(daily.innerHTML,/View DNA|View sources|historical win rate|Exact-line odds unavailable/);
  SignalDNA.render({...opts,pilot:true,getQuotes:()=>[{pickId:'pilot',bookmaker:'fanduel',price:-110,line:-4,start:startTime}]});assert.match(daily.innerHTML,/data-potd-slip=/);assert.match(daily.innerHTML,/<b>-3<\/b><small>Check odds<\/small>/);assert.doesNotMatch(daily.innerHTML,/<b>-4<\/b>/);
  }finally{globalThis.SignalUIIcons=prior}

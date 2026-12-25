@@ -1,0 +1,160 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {marketCandidates} from '../lib/potd-candidates.mjs';
+import {
+ calculateAvailableSignalScore,
+ SIGNAL_WEIGHTS
+} from '../lib/signal-score.mjs';
+
+const now=Date.parse('2026-12-25T15:00:00Z');
+
+const quote={
+ eventId:'test-game',
+ sport:'NFL',
+ home:'Detroit Lions',
+ away:'Minnesota Vikings',
+ team:'Detroit Lions',
+ market:'spreads',
+ line:-3,
+ price:-110,
+ start:'2026-12-25T21:00:00Z'
+};
+
+test('market selection exists without any handicapper',()=>{
+ const result=marketCandidates({quotes:[quote]},now);
+ assert.equal(result.length,1);
+ assert.equal(result[0].row.source,'Signal');
+ assert.equal(result[0].items.length,0);
+});
+
+test('original weights remain unchanged',()=>{
+ assert.deepEqual(SIGNAL_WEIGHTS,{
+  marketMovement:25,
+  lineValue:20,
+  handicapperPerformance:20,
+  handicapperAgreement:20,
+  bettingSplits:10,
+  recentPerformance:5
+ });
+});
+
+test('strong market evidence can qualify independently',()=>{
+ const result=calculateAvailableSignalScore({
+  marketMovement:90,
+  lineValue:85,
+  bettingSplits:80
+ });
+ assert.equal(result.coverage,55);
+ assert.ok(result.score>=85);
+});
+
+test('actual negative evidence lowers the score',()=>{
+ const result=calculateAvailableSignalScore({
+  marketMovement:90,
+  lineValue:85,
+  bettingSplits:80,
+  handicapperAgreement:0
+ });
+ assert.ok(result.score<70);
+});
+
+test('started games cannot become market candidates',()=>{
+ assert.equal(marketCandidates({
+  quotes:[{...quote,start:'2026-12-25T14:00:00Z'}]
+ },now).length,0);
+});
+
+test('duplicate sportsbook selections retain best price',()=>{
+ const result=marketCandidates({
+  quotes:[quote,{...quote,price:105}]
+ },now);
+ assert.equal(result.length,1);
+ assert.equal(result[0].row.quotedPrice,105);
+});
+
+import {
+ choosePOTD,
+ readPOTDs
+} from '../lib/potd-history.mjs';
+
+function strongMarket(){
+ return {
+  quotes:[
+   {...quote,bookmaker:'draftkings',price:150},
+   {...quote,bookmaker:'fanduel',price:-200}
+  ],
+  history:[{
+   ...quote,
+   bookmaker:'draftkings',
+   points:[
+    {
+     observedAt:'2026-12-25T12:00:00Z',
+     line:0,
+     price:-110
+    },
+    {
+     observedAt:'2026-12-25T14:55:00Z',
+     line:-3,
+     price:-110
+    }
+   ]
+  }],
+  splits:[{
+   sport:quote.sport,
+   home:quote.home,
+   away:quote.away,
+   start:quote.start,
+   markets:{
+    spread:[{
+     side:quote.team,
+     point:-3,
+     money:90,
+     bets:40
+    }]
+   }
+  }]
+ };
+}
+
+test('Signal selects POTD with zero handicapper picks',()=>{
+ const result=choosePOTD({
+  pendingPicks:[],
+  history:[]
+ },now,strongMarket());
+
+ assert.ok(result);
+ assert.equal(result.row.source,'Signal');
+ assert.equal(result.row.independentPOTD,true);
+ assert.equal(result.items.length,0);
+ assert.equal(result.intelligence.coverage,55);
+ assert.ok(result.intelligence.score>=70);
+});
+
+test('Independent POTD is persisted in the ledger',async()=>{
+ let stored=null;
+
+ const result=await readPOTDs({
+  data:{pendingPicks:[],history:[]},
+  now,
+  market:strongMarket(),
+  path:'test-potd.json',
+  get:async()=>null,
+  put:async(path,body)=>{
+   stored=JSON.parse(body);
+  }
+ });
+
+ assert.ok(stored);
+ assert.equal(stored.length,1);
+ assert.equal(stored[0].row.source,'Signal');
+ assert.equal(result[0].outcome,'upcoming');
+});
+
+test('Market quote alone cannot force a POTD',()=>{
+ const result=choosePOTD({
+  pendingPicks:[],
+  history:[]
+ },now,{quotes:[quote]});
+
+ assert.equal(result,null);
+});

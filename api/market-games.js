@@ -38,8 +38,8 @@ export default async function handler(req,res){
 }
 
 // Internal completion lookup for odds retention. Do not invent an end time.
-export async function readMarketCompletions(records,now=Date.now(),fetcher=fetch){
- const started=records.filter(r=>r.completedAt==null&&Date.parse(r.start)<=now&&Date.parse(r.start)>=now-48*3600000);
+export async function readMarketCompletions(records,now=Date.now(),fetcher=fetch,{includeScores=false}={}){
+ const started=records.filter(r=>r.completedAt==null&&Date.parse(r.start)<=now&&(includeScores||Date.parse(r.start)>=now-48*3600000));
  const pairs=new Map(started.map(r=>[r.sport+'|'+dayAt(new Date(r.start)),[r.sport,dayAt(new Date(r.start))]]));
  const results=await Promise.allSettled([...pairs.values()].map(async ([sport,day])=>{
   const path=leagues[sport]||(sport==='MLB'?'baseball/mlb':null);if(!path)return [];
@@ -54,7 +54,29 @@ export async function readMarketCompletions(records,now=Date.now(),fetcher=fetch
    if(c?.status?.type?.completed!==true&&e.status?.type?.completed!==true)return [];
    if(!Array.isArray(teams)||teams.length!==2||!Number.isFinite(Date.parse(e.date)))return [];
    const home=teams.find(t=>t.homeAway==='home')?.team?.displayName,away=teams.find(t=>t.homeAway==='away')?.team?.displayName;
-   return home&&away?[{sport,home,away,start:e.date}]:[];
+   if(!home||!away)return [];
+   const game={sport,home,away,start:e.date};
+   if(!includeScores)return [game];
+
+   const status=c?.status?.type||e.status?.type;
+   if(status?.state!=='post'||
+      !String(status?.name||'').startsWith('STATUS_FINAL'))return [];
+
+   const hs=teams.find(t=>t.homeAway==='home')?.score;
+   const as=teams.find(t=>t.homeAway==='away')?.score;
+
+   if(hs==null||as==null||
+      String(hs).trim()===''||String(as).trim()==='')return [];
+
+   const homeScore=Number(hs),awayScore=Number(as);
+   if(!Number.isFinite(homeScore)||!Number.isFinite(awayScore))return [];
+
+   return [{
+    ...game,homeScore,awayScore,
+    espnEventId:e.id,
+    scoreUrl:'https://www.espn.com/'+path.split('/')[0]+
+     '/game/_/gameId/'+e.id
+   }];
   });
  }));
  return results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);

@@ -22,12 +22,45 @@ export async function dispatchDue(now,req,runner=invoke){
  const settled=await Promise.allSettled(tasks.map(task=>Promise.resolve().then(()=>runner(task,req,now))));
  return Object.fromEntries(tasks.map((task,i)=>[task,settled[i].status==='fulfilled'?settled[i].value:{status:503,result:'retry'}]));
 }
+export async function evaluateScheduledPOTD(){
+ const {default:handler}=await import('./intelligence.js');
+ let status=200,payload;
+ const response={
+  setHeader(){},
+  status(n){status=n;return this},
+  json(value){payload=value;return value}
+ };
+ await handler({method:'GET'},response,{publishPOTD:true});
+
+ if(status!==200||!Array.isArray(payload?.potdHistory))
+  return {status:503,result:'retry'};
+
+ const current=payload.potdHistory.at(-1);
+ return {
+  status:200,
+  result:current?'evaluated':'awaiting_evidence',
+  day:current?.day??null,
+  selection:current?.row?.selection??null
+ };
+}
+
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  if(!process.env.CRON_SECRET||!equal(String(req.headers.authorization||''),'Bearer '+process.env.CRON_SECRET))return res.status(401).json({error:'Unauthorized'});
  if(process.env.VERCEL_ENV!=='production')return res.status(409).json({status:'preview_disabled'});
- const results=await dispatchDue(Date.now(),req);
+ const started=Date.now();
+ const results=await dispatchDue(started,req);
+
+ if(Date.now()-started<250000){
+  try{
+   results.potd=await evaluateScheduledPOTD();
+  }catch{
+   results.potd={status:503,result:'retry'};
+  }
+ }else{
+  results.potd={status:200,result:'deferred'};
+ }
  console.info('Signal scheduled dispatch',JSON.stringify(results));
  return res.status(Object.values(results).some(r=>r.status>=500)?503:200).json({status:'complete',tasks:results});
 }

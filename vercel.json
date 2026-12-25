@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --test scripts/test-*.mjs && node scripts/check-release.mjs",
+  "buildCommand": "node --test scripts/test-*.mjs tests/*.test.mjs && node scripts/check-release.mjs",
   "outputDirectory": ".",
   "headers": [
     {
