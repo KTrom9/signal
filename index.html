@@ -1894,6 +1894,34 @@ let quotes=[];let marketObservations=[];let pinStamp=null;let marketAvailability
 function validCurrentQuote(q){return q&&q.provider==='SharpAPI'&&['draftkings','fanduel'].includes(q.bookmaker)&&Number.isFinite(q.price)&&Math.abs(q.price)>=100&&Date.parse(q.start)>Date.now()&&Number.isFinite(Date.parse(q.updated))&&Date.parse(q.updated)<=Date.now()}
 function validMarketQuote(q){return q&&q.provider==='SharpAPI'&&['draftkings','fanduel'].includes(q.bookmaker)&&Number.isFinite(q.price)&&Math.abs(q.price)>=100&&Date.parse(q.start)>Date.now()&&Number.isFinite(Date.parse(q.updated))&&Date.parse(q.updated)<=Date.now()}
 function currentBookQuotes(c){
+ if(c.independentPOTD){
+  const market={
+   moneyline:'h2h',
+   spread:'spreads',
+   total:'totals'
+  }[c.market];
+
+  const side=market==='totals'
+   ?String(c.direction||'').toLowerCase()
+   :c.team;
+
+  if(!market||!c.eventId||!side)return [];
+
+  return ['draftkings','fanduel'].map(book=>
+   eventQuotes.find(q=>
+    validMarketQuote(q)&&
+    !q.stale&&!q.frozen&&
+    q.eventId===c.eventId&&
+    q.sport===c.sport&&
+    q.bookmaker===book&&
+    q.market===market&&
+    String(q.team).toLowerCase()===String(side).toLowerCase()&&
+    Date.parse(q.start)===Date.parse(c.startTime)&&
+    (market==='h2h'?q.line===null:q.line===c.line)
+   )
+  ).filter(Boolean);
+ }
+
  return ['draftkings','fanduel'].map(book=>quotes.find(q=>q.pickId===c.id&&q.bookmaker===book&&validCurrentQuote(q))).filter(Boolean);
 }
 function exactQuote(c){return currentBookQuotes(c).find(q=>q.line===c.line)}
