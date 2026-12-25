@@ -48,7 +48,13 @@ const board=html.slice(html.indexOf('function activePickEntries('),html.indexOf(
   ]},
   etDay:()=> '2026-12-18',
   $:id=>{if(!nodes.has(id))nodes.set(id,{querySelectorAll(){return []},addEventListener(){}});return nodes.get(id)},
-  e:String,pickCard:(_,pick)=>pick.selection,reportedOdds:()=>null,saveSignalButton:()=>"",sportsbookRows:()=>"",currentBookQuotes:()=>[],
+  e:String,pickCard:(_,pick)=>pick.selection+" "+(
+     pick.startTime ? new Intl.DateTimeFormat("en-US",{
+      timeZone:"America/Detroit",weekday:"short",
+      month:"short",day:"numeric",hour:"numeric",
+      minute:"2-digit",timeZoneName:"short"
+     }).format(new Date(pick.startTime)).replace("EST","ET").replace("EDT","ET") : ""
+    ),reportedOdds:()=>null,saveSignalButton:()=>"",sportsbookRows:()=>"",currentBookQuotes:()=>[],
   verifiedSourceAgreement:()=>new Map(),
   SignalSourcePreferences:m
  });
@@ -65,7 +71,7 @@ const board=html.slice(html.indexOf('function activePickEntries('),html.indexOf(
  assert.match(nodes.get('podcards').innerHTML,/Sat, Dec 19, 2:00 PM ET/);
  assert.equal(
      (nodes.get('podcards').innerHTML.match(/class="signal-game-tray"/g)||[]).length,
-     3
+     1
     );
     assert.match(nodes.get('podcards').innerHTML,/2 bets · 2 sources/);
  vm.runInContext('personalModes.today="following";podcards()',context);

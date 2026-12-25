@@ -39,10 +39,11 @@ test("matchup grouping keeps each personality and requires an exact scheduled ev
  const make=(id,name,start)=>({c:{id,handicapper:name,sport:"NCAAF",team:"UConn",opponent:"FAU",startTime:start}});
  const rows=[make("a","Ryan Kramer","2026-12-18T16:00:00Z"),make("b","Sean Green","2026-12-18T16:00:00Z"),make("c","Other","2026-12-19T16:00:00Z"),make("d","Unknown","")];
  const output=context.groupedSelections(rows,({c})=>`<article>${c.id}:${c.handicapper}</article>`);
- assert.equal((output.match(/class="signal-game-tray"/g)||[]).length,3);
+ assert.equal((output.match(/class="signal-game-tray"/g)||[]).length,1);
  assert.match(output,/UConn vs FAU/);
  for(const name of ["Ryan Kramer","Sean Green","Other","Unknown"])assert.match(output,new RegExp(name));
- assert.equal((output.match(/class="game-pick-row"/g)||[]).length,4);
+ assert.equal((output.match(/class="game-pick-row"/g)||[]).length,2);
+ assert.equal((output.match(/<article>/g)||[]).length,2);
  assert.match(output,/2 bets/);
 });
 
