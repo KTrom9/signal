@@ -44,7 +44,14 @@ test('history UI renders actual snapshot, filters on interaction and retains sta
  const data={dataSource:'supabase',history:[historical('1'),historical('2',{source:'Show B',handicapper:'B',sport:'NBA',result:'Loss'})],pendingPicks:[]},daily={innerHTML:''};
  const root={innerHTML:'',querySelectorAll:()=>[]};const options={data,today,scope:{includes:r=>r.source==='Show A'},allScope:null,daily,dna:root};
  SignalDNA.render({...options,data:{...data,dataSource:'fallback'}});assert.match(root.innerHTML,/Waiting for the live database/);
- SignalDNA.render(options);assert.match(root.innerHTML,/50\.0%/);assert.match(root.innerHTML,/data-dna-tray="performance">/);assert.match(root.innerHTML,/data-dna-tray="genome" open/); assert.ok(root.innerHTML.indexOf('data-dna-tray="genome"')<root.innerHTML.indexOf('data-dna-tray="trends"')); assert.ok(root.innerHTML.indexOf('data-dna-tray="genome"')<root.innerHTML.indexOf('data-dna-tray="profile"'));
+ SignalDNA.render(options);
+ assert.match(root.innerHTML,/100\.0%/);
+ assert.match(root.innerHTML,/data-dna-scope="following" class="active" aria-pressed="true"/);
+
+ root.onclick({target:{closest:()=>({dataset:{dnaScope:'all'}})}});
+ assert.match(root.innerHTML,/50\.0%/);
+ assert.match(root.innerHTML,/data-dna-scope="all" class="active" aria-pressed="true"/);
+ assert.match(root.innerHTML,/data-dna-tray="performance">/);assert.match(root.innerHTML,/data-dna-tray="genome" open/); assert.ok(root.innerHTML.indexOf('data-dna-tray="genome"')<root.innerHTML.indexOf('data-dna-tray="trends"')); assert.ok(root.innerHTML.indexOf('data-dna-tray="genome"')<root.innerHTML.indexOf('data-dna-tray="profile"'));
  root.onclick({target:{closest:()=>({dataset:{dnaScope:'following'}})}});assert.match(root.innerHTML,/100\.0%/);assert.match(root.innerHTML,/data-dna-scope="following" class="active" aria-pressed="true"/);
  root.onclick({target:{closest:()=>({dataset:{dnaPeriod:'7'}})}});assert.match(root.innerHTML,/data-dna-period="7" class="active"/);
  root.onclick({target:{closest:()=>({dataset:{dnaRadar:'markets'}})}});assert.match(root.innerHTML,/Bet Type DNA/);

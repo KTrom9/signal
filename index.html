@@ -1342,9 +1342,124 @@ body:has(#performance:not(.hidden))
 
 </style>
 
+
+<style id="signal-unified-trays-v2">
+
+:root {
+    --signal-crosshair-icon:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23191811' stroke='%2351452b'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23d9b55e' stroke-width='1.4'/%3E%3Cpath d='M20 3V13 M20 27V37 M3 20H13 M27 20H37' stroke='%23d9b55e' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='20' r='2.5' fill='%23d9b55e'/%3E%3C/svg%3E");
+}
+
+/* Recent filters */
+
+#history .signal-recent-periods {
+    display:flex;
+    width:100%;
+    gap:0;
+    padding:2px;
+    margin:8px 0;
+    box-sizing:border-box;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+    background:#191919;
+}
+
+#history .signal-recent-periods button {
+    flex:1 1 20%;
+    min-width:0;
+    min-height:34px;
+    border:0;
+    border-radius:999px;
+    background:transparent;
+    color:#b5b5b5;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+#history .signal-recent-periods button.active {
+    background:linear-gradient(
+        110deg,#fff0a6,#dfbd59,#bd922e
+    );
+    color:#15120b;
+}
+
+#history .past-context,
+#history #pastSignals > .signal-section-info,
+#history #pastSignals > .sectionhead {
+    display:none;
+}
+
+/* Unified expandable content trays */
+
+main details.signal-unified-tray > summary {
+    position:relative;
+    list-style:none !important;
+    padding-right:46px !important;
+    min-height:36px;
+    cursor:pointer;
+}
+
+main details.signal-unified-tray
+    > summary::-webkit-details-marker {
+    display:none !important;
+}
+
+main details.signal-unified-tray
+    > summary::marker {
+    content:"";
+}
+
+main details.signal-unified-tray
+    > summary::before {
+    content:none !important;
+}
+
+main details.signal-unified-tray
+    > summary::after {
+    content:"" !important;
+    display:block !important;
+    position:absolute !important;
+    right:8px !important;
+    top:50% !important;
+    width:30px !important;
+    height:30px !important;
+    margin:0 !important;
+    border:0 !important;
+    background:var(--signal-crosshair-icon)
+        center / contain no-repeat !important;
+    transform:translateY(-50%) !important;
+    transition:transform .2s ease;
+    pointer-events:none;
+}
+
+main details.signal-unified-tray[open]
+    > summary::after {
+    transform:translateY(-50%)
+        rotate(45deg) !important;
+}
+
+/* Suppress previous tray indicators. */
+
+main details.signal-unified-tray
+    > summary :is(
+        .past-chevron,
+        .game-tray-crosshair,
+        .signal-old-tray-indicator
+    ) {
+    display:none !important;
+}
+
+</style>
+
 </head><body><header><div class="wrap"><div class="top"><button type="button" id="signalMenuButton" class="signal-icon-button" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="signalMenu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><img src="/icons/brand/flat-horizontal.webp" alt="SignalCue Sports Intelligence" width="312" height="72"></div><div class="signal-header-actions"><button type="button" id="signalSearchButton" class="signal-icon-button" aria-label="Search SignalCue" aria-expanded="false" aria-controls="signalSearchPanel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button type="button" id="signalBell" class="signal-icon-button" aria-label="Recent notifications" aria-expanded="false" aria-controls="signalNotifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button type="button" id="signalHeaderAccount" class="btn" aria-label="Open account menu" aria-expanded="false" aria-controls="signalAccountMenu" disabled>Account</button><button id="refresh" class="btn header-refresh" aria-label="Refresh Signal data" title="Refresh Signal data"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-13.66-5.66L3 9m0-5v5h5m-4 4a8 8 0 0 0 13.66 5.66L21 15m0 5v-5h-5"/></svg><span>Refresh</span></button></div></div><div class="signal-searchbar" id="signalSearchPanel" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="signalSearch" type="search" autocomplete="off" placeholder="Search teams, plays, people, podcasts…" aria-label="Search SignalCue" aria-controls="signalSearchResults"></div><div class="signal-header-panel" id="signalNotifications" hidden><h2 class="signal-notification-title"><img src="/icons/brand/flat-icon-borderless-emblem.webp" width="24" height="24" alt="">Recent activity</h2><p class="muted">Recent published picks and settled results.</p><div id="signalNotificationList"></div></div><div class="signal-header-panel" id="signalSearchResults" hidden aria-label="Search results"></div><div class="signal-header-panel signal-account-menu" id="signalAccountMenu" hidden aria-label="Account menu"><div class="signal-account-menu-title">Account</div><small id="signalAccountStatus" role="status">Checking account…</small><button type="button" id="signalAccountButton" class="btn" hidden>Sign in with Google</button></div></div></header><dialog class="signal-menu-tray" id="signalMenu" aria-labelledby="signalMenuTitle"><div class="signal-menu-head"><div id="signalMenuTitle"><img class="signal-menu-brand" src="/icons/brand/premium-horizontal.webp" alt="SignalCue" width="346" height="85"></div><button type="button" class="signal-menu-close" data-menu-close aria-label="Close menu">×</button></div><nav class="signal-menu-nav" aria-label="All pages"><button type="button" data-go="today">Daily Board</button><button type="button" data-go="market">Market</button><button type="button" data-go="history">Recent</button><button type="button" data-go="performance">Signal</button><button type="button" data-go="sources">Sources</button><button type="button" data-go="sdna">DNA</button><button type="button" data-go="mysignal">My SignalCue</button><button type="button" id="signalMenuRefresh">Refresh data</button></nav><details class="signal-menu-info"><summary>Data &amp; methodology</summary><small id="fresh">Snapshot</small><p>Signal · Research and paper tracking only. Historical results and simulated returns are not predictions. No bets are placed by this site.</p></details></dialog><main class="wrap"><div class="hero"><div><h1 id="heading">The Daily Board</h1><p class="muted" id="sub">Upcoming games</p><div id="signalTodaySummary" class="signal-board-summary" hidden></div></div></div><div id="message" role="status" class="notice hidden"></div>
 <section id="today"><div class="signal-results-link signal-today-view" role="group" aria-label="Today view"><button type="button" data-go="today" aria-current="page">Daily Board</button><button type="button" data-go="market">Market</button></div><div class="personal-scope signal-today-controls"><span class="signal-today-date"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><strong id="dailySignalDate"></strong></span><small id="todayCount" class="sr-only"></small><div class="personal-scope-buttons" role="group" aria-label="Your daily board"><button type="button" data-personal-scope="today" data-scope-mode="all" aria-pressed="false">All</button><button type="button" data-personal-scope="today" data-scope-mode="following" aria-pressed="true" class="active">Following</button></div></div><div id="dailySignal"></div><div class="signal-today-filters"><div id="todaySports" class="signal-sport-pills" role="group" aria-label="Filter today by sport"></div><details class="signal-today-person"><summary aria-label="Filter by podcast or personality" title="Filter by source"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#151515"/><circle cx="15" cy="17" r="2" fill="#151515"/></svg></summary><div class="signal-board-filter"><select id="todayPerson" aria-label="Filter by podcast or personality"><option value="all">All podcasts &amp; people</option></select></div></details></div><div class="signal-day-tray"><div class="signal-board-heading"><b>Today &amp; upcoming</b><strong id="todaydate"></strong></div><div id="podcards"></div></div></section>
-<section id="sdna" class="hidden"><div id="signalDNAContent"></div></section><section id="history" class="hidden"><div class="personal-scope"><div class="personal-scope-label"><b>Results view</b><small id="historyCount"></small></div><div class="personal-scope-buttons signal-follow-slider" role="group" aria-label="Results view"><button type="button" data-personal-scope="history" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="history" data-scope-mode="all" aria-pressed="false">All Sources</button></div></div><div id="historySports" class="signal-sport-pills signal-cross-sport-pills" role="group" aria-label="Filter results by sport"></div><div id="historyOverview" class="signal-key-metrics" aria-label="Last seven days results"></div><div id="pastSignals"><div class="past-context"><span>Settled podcast picks · ET</span></div><div class="signal-section-info"><span>Simulated results · 1u risk</span><details class="signal-info"><summary aria-label="About this data">i</summary><p>Paper results use 1u risk at simulated −110. Reported odds and stakes appear only when recovered. Missing results are not counted as pushes.</p></details></div><div id="pastFull"></div><div id="pastAwaiting"></div><div class="sectionhead"><h2>Older signals</h2></div><div id="pastTrays"></div></div></section>
+<section id="sdna" class="hidden"><div id="signalDNAContent"></div></section><section id="history" class="hidden"><div class="personal-scope"><div class="personal-scope-label"><b>Results view</b><small id="historyCount"></small></div><div class="personal-scope-buttons signal-follow-slider" role="group" aria-label="Results view"><button type="button" data-personal-scope="history" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="history" data-scope-mode="all" aria-pressed="false">All Sources</button></div></div><div id="historyPeriods"
+         class="signal-recent-periods"
+         role="group"
+         aria-label="Results period"></div>
+    <div id="historySports" class="signal-sport-pills signal-cross-sport-pills" role="group" aria-label="Filter results by sport"></div><div id="historyOverview" class="signal-key-metrics" aria-label="Last seven days results"></div><div id="pastSignals"><div class="past-context"><span>Settled podcast picks · ET</span></div><div class="signal-section-info"><span>Simulated results · 1u risk</span><details class="signal-info"><summary aria-label="About this data">i</summary><p>Paper results use 1u risk at simulated −110. Reported odds and stakes appear only when recovered. Missing results are not counted as pushes.</p></details></div><div id="pastFull"></div><div id="pastAwaiting"></div><div class="sectionhead"><h2>Older signals</h2></div><div id="pastTrays"></div></div></section>
 <section id="performance" class="hidden"><div class="tracking-controls signal-filterbar"><div class="filters signal-performance-filters"><div class="personal-scope signal-performance-scope"><div class="personal-scope-label"><b>Performance view</b><small id="performanceCount"></small></div><div class="personal-scope-buttons" role="group" aria-label="Performance view"><button type="button" data-personal-scope="performance" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="performance" data-scope-mode="all" aria-pressed="false">All</button></div></div><label class="signal-period-filter">Period<select id="trackPeriod"><option value="week">Last 7 days</option><option value="rolling" selected>Last 30 days</option><option value="sixty">Last 60 days</option><option value="quarter">Last 90 days</option><option value="ytd">Year to date</option><option value="all">All recorded</option><option value="month">Calendar month</option></select></label><label>Podcast<select id="trackSource"><option value="all">All podcasts</option></select></label><label>Sport<select id="trackSport"><option value="all">All sports</option></select></label><label>Market<select id="trackMarket"><option value="all">All markets</option></select></label></div></div>
 <div class="signal-section-info signal-performance-meta"><small id="resultwindow"></small><details class="signal-info"><summary aria-label="About this data">i</summary><p>Paper tracking only: 1u risk per graded selection, simulated at −110. This is not actual sportsbook profit. Reported-wager returns require recovered odds and stakes.</p></details><button class="btn" id="trackReset" aria-label="Reset filters">Reset</button></div>
 <div class="card section performance-hero"><div class="row"><div><h2>Paper portfolio</h2></div><span class="pill">Simulated</span></div><div class="period-tabs"><button data-period="week">7D</button><button data-period="rolling">30D</button><button data-period="sixty">60D</button><button data-period="quarter">90D</button><button data-period="ytd">YTD</button><button data-period="all">ALL</button></div><div class="grid" id="historystats"></div><div id="chart"></div><div class="signal-reported-metrics" id="reportedstats" hidden></div></div>
@@ -2227,6 +2342,51 @@ function pastGroup(day,rows,title,expanded){
  return '<details class="past-tray" data-past-day="'+e(day)+'" '+(expanded?"open":"")+'><summary>'+head+'<span class="past-chevron" aria-hidden="true">⌄</span></summary>'+cards+'</details>';
 }
 let historySport="all";
+let historyPeriod="week";
+
+function historyPeriodIncludes(day,today){
+    if(!day || day>today)return false;
+
+    switch(historyPeriod){
+        case "day":
+            return day>=shiftedDay(today,-1);
+        case "month":
+            return day>=shiftedDay(today,-29);
+        case "year":
+            return day>=shiftedDay(today,-364);
+        case "older":
+            return day<shiftedDay(today,-364);
+        default:
+            return day>=shiftedDay(today,-6);
+    }
+}
+
+function renderHistoryPeriods(){
+    const options=[
+        ["day","Day"],
+        ["week","Week"],
+        ["month","Month"],
+        ["year","Year"],
+        ["older","Older"]
+    ];
+
+    $("historyPeriods").innerHTML=options.map(
+        ([key,label])=>
+        '<button type="button" data-history-period="'+
+        key+'" aria-pressed="'+
+        (historyPeriod===key)+'" class="'+
+        (historyPeriod===key?"active":"")+'">'+
+        label+'</button>'
+    ).join("");
+}
+
+$("historyPeriods").onclick=ev=>{
+    const b=ev.target.closest("[data-history-period]");
+    if(!b)return;
+    historyPeriod=b.dataset.historyPeriod;
+    renderPastSignals();
+};
+
 function renderPastSignals(){
  const today=etDay(),yesterday=shiftedDay(today,-1),root=$("pastTrays"),previous=new Map([...document.querySelectorAll("#pastSignals details[data-past-day]")].map(el=>[el.dataset.pastDay,el.open]));
  const historyScope=personalScope("history"),
@@ -2244,14 +2404,27 @@ function renderPastSignals(){
  ),
  allHistorical=[...historicalById.values()]
   .filter(x=>resultDate(x)&&resultDate(x)<=today),awaiting=allHistorical.filter(x=>grade(x)==="Pending"&&(Number.isFinite(Date.parse(x.startTime||""))?etDay(new Date(x.startTime)):resultDate(x))<today),scope=allHistorical.filter(x=>grade(x)!=="Pending"),sports=[...new Set([...scope,...awaiting].map(x=>x.sport).filter(Boolean))].sort();if(historySport!=="all"&&!sports.includes(historySport))historySport="all";
- const selected=x=>historySport==="all"||x.sport===historySport,settled=scope.filter(selected),pending=awaiting.filter(selected),recent=metrics(settled.filter(x=>resultDate(x)>=shiftedDay(today,-6)));$("historySports").innerHTML=["all",...sports].map(s=>'<button type="button" data-history-sport="'+e(s)+'" class="'+(historySport===s?"active":"")+'" aria-pressed="'+(historySport===s)+'">'+(s==="all"?"All sports":(globalThis.SignalUIIcons?.league(s)||"")+e(s))+'</button>').join("");
- $("historyOverview").innerHTML=signalKeyMetrics([["7D record",recent.n?record(recent):"—",""],["7D win rate",recent.w+recent.l?recent.rate.toFixed(1)+"%":"—",""],["7D sim. net",recent.n?units(recent.u):"—",color(recent.u)]]);
+ const selected=x=>historySport==="all"||x.sport===historySport,settled=scope.filter(x=>
+        selected(x)&&historyPeriodIncludes(resultDate(x),today)
+    ),pending=awaiting.filter(x=>
+        selected(x)&&historyPeriodIncludes(resultDate(x),today)
+    ),recent=metrics(settled);$("historySports").innerHTML=["all",...sports].map(s=>'<button type="button" data-history-sport="'+e(s)+'" class="'+(historySport===s?"active":"")+'" aria-pressed="'+(historySport===s)+'">'+(s==="all"?"All sports":(globalThis.SignalUIIcons?.league(s)||"")+e(s))+'</button>').join("");
+ renderHistoryPeriods();
+ $("historyOverview").innerHTML=signalKeyMetrics([["Record",recent.n?record(recent):"—",""],["Win rate",recent.w+recent.l?recent.rate.toFixed(1)+"%":"—",""],["Net units",recent.n?units(recent.u):"—",color(recent.u)]]);
  const dayRows=day=>settled.filter(x=>resultDate(x)===day),current=dayRows(today),prior=dayRows(yesterday);
- $("pastFull").innerHTML=(current.length?pastGroup(today,current,"Today · settled",true):"")+(prior.length?pastGroup(yesterday,prior,"Yesterday",true):'<div class="card past-empty"><h3>Yesterday</h3><small>'+e(pastDayLabel(yesterday))+'</small><p class="muted">No settled selections have been recorded for yesterday yet.</p></div>');
+
+ $("pastFull").innerHTML=
+    (current.length?
+        pastGroup(today,current,"Today",false):"")+
+    (prior.length?
+        pastGroup(yesterday,prior,"Yesterday",false):"")+
+    (!settled.length?
+        '<div class="card past-empty"><small>No settled selections in this period.</small></div>':"");
+
  const entries=pending.map(c=>{const ep=[...(d.episodes||[]),...(d.episodeArchive||[])].find(p=>p.source===c.source&&(c.episodeGuid?p.guid===c.episodeGuid:p.date===c.date))||{source:c.source,date:c.date,url:c.sourceUrl};return {ep,c}});
  $("pastAwaiting").innerHTML=entries.length?'<div class="sectionhead"><h2>Earlier picks · awaiting results</h2><small>'+entries.length+' '+(entries.length===1?"selection":"selections")+'</small></div><div class="reference-picks">'+groupedSelections(entries,({ep,c})=>pickCard(ep,c,new Map(),false))+'</div>':"";
  const older=[...new Set(settled.map(resultDate).filter(day=>day<yesterday))].sort((a,b)=>b.localeCompare(a));
- root.innerHTML=older.length?older.map(day=>pastGroup(day,dayRows(day),pastDayLabel(day).split(",")[0],false)).join(""):'<div class="card"><small>No older settled selections recorded.</small></div>';
+ root.innerHTML=older.length?older.map(day=>pastGroup(day,dayRows(day),pastDayLabel(day).split(",")[0],false)).join(""):"";
  document.querySelectorAll("#pastSignals details[data-past-day]").forEach(el=>{if(previous.has(el.dataset.pastDay))el.open=previous.get(el.dataset.pastDay)});
 }
 
@@ -2321,4 +2494,88 @@ function run(){pending=false;observer.disconnect();enhanceSelects();observer.obs
 run();
 })();
 </script>
+
+<script id="signal-unified-trays-runtime">
+(function(){
+    function normalizeTrays(){
+        const root=document.querySelector("main");
+        if(!root)return;
+
+        root.querySelectorAll("details").forEach(tray=>{
+            if(tray.closest(
+                ".signal-info,"+
+                ".signal-today-person,"+
+                ".signal-footer-info,"+
+                ".signal-menu-info,"+
+                ".signal-source-info"
+            ))return;
+
+            const summary=tray.querySelector(
+                ":scope > summary"
+            );
+            if(!summary)return;
+
+            const label=summary.textContent.trim();
+
+            if(/^(i|about this data)$/i.test(label))
+                return;
+
+            tray.classList.add("signal-unified-tray");
+
+            // Replace legacy Show/Hide labels.
+            summary.querySelectorAll("span,small,b")
+                .forEach(el=>{
+                    if(el.children.length===0 &&
+                       /^(show|hide|expand|collapse|⌄|▼|▾|›)$/i
+                           .test(el.textContent.trim())){
+                        el.classList.add(
+                            "signal-old-tray-indicator"
+                        );
+                    }
+                });
+
+            // Remove duplicate trailing crosshair SVGs.
+            const svg=summary.lastElementChild;
+            if(svg && svg.tagName.toLowerCase()==="svg"){
+                const view=svg.getAttribute("viewBox");
+                if(view==="0 0 24 24" ||
+                   view==="0 0 40 40"){
+                    svg.classList.add(
+                        "signal-old-tray-indicator"
+                    );
+                }
+            }
+        });
+    }
+
+    function init(){
+        const root=document.querySelector("main");
+        if(!root)return;
+
+        normalizeTrays();
+
+        let queued=false;
+        new MutationObserver(()=>{
+            if(queued)return;
+            queued=true;
+            requestAnimationFrame(()=>{
+                queued=false;
+                normalizeTrays();
+            });
+        }).observe(root,{
+            childList:true,
+            subtree:true
+        });
+    }
+
+    if(document.readyState==="loading"){
+        document.addEventListener(
+            "DOMContentLoaded",init,{once:true}
+        );
+    }else{
+        init();
+    }
+})();
+</script>
+
 </body></html>
