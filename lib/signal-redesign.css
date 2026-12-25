@@ -721,3 +721,111 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 .potd-intelligence-details[open] {
   margin-top: 10px;
 }
+
+/* Compact POTD performance */
+.potd-performance-card {
+ padding:14px!important;
+ border-radius:16px;
+ background:linear-gradient(145deg,#202022,#111113);
+ border:1px solid #b99a4b30;
+}
+
+.potd-performance-card h3 {
+ margin:0 0 14px!important;
+ color:#d8b76b;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:1.3px;
+}
+
+.potd-performance-stats {
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+ text-align:center;
+ margin-bottom:14px;
+}
+
+.potd-performance-stats b {
+ font-size:23px!important;
+ font-weight:800;
+ font-variant-numeric:tabular-nums;
+}
+
+.potd-performance-stats > div:first-child b {
+ color:#e6c574;
+}
+
+.potd-performance-stats span {
+ font-size:11px;
+ color:#a0a0a5;
+}
+
+.potd-recent-results {
+ display:grid!important;
+ grid-template-columns:repeat(10,minmax(0,1fr));
+ gap:5px!important;
+ padding-top:12px;
+ border-top:1px solid #ffffff10;
+}
+
+.potd-recent-results > button,
+.potd-recent-results > span {
+ display:grid;
+ place-items:center;
+ width:100%;
+ min-width:0;
+ height:auto;
+ aspect-ratio:1;
+ border-radius:6px;
+ padding:0;
+ font-size:12px;
+ font-weight:800;
+ border:1px solid #ffffff08;
+}
+
+.potd-recent-results > button {
+ cursor:pointer;
+}
+
+.potd-recent-results [data-result="win"] {
+ background:#183b29;
+ color:#78d99b;
+ border-color:#78d99b25;
+}
+
+.potd-recent-results [data-result="loss"] {
+ background:#422126;
+ color:#f18b91;
+ border-color:#f18b9125;
+}
+
+.potd-recent-results [data-result="push"] {
+ background:#3b3220;
+ color:#e6c574;
+}
+
+.potd-recent-results .potd-empty-day {
+ background:#ffffff05;
+}
+
+.potd-result-detail {
+ margin-top:10px;
+ color:#d8b76b;
+ font-size:12px;
+}
+
+.potd-result-detail[hidden] {
+ display:none!important;
+}
+
+.potd-profit-graph {
+ width:100%;
+ height:76px;
+ margin:0 0 10px;
+}
+
+.potd-profit-graph path:last-child {
+ filter:drop-shadow(0 0 4px #d8b76b80);
+ vector-effect:non-scaling-stroke;
+}
