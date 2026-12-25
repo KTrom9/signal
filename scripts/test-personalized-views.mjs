@@ -63,7 +63,11 @@ const board=html.slice(html.indexOf('function activePickEntries('),html.indexOf(
  assert(context.d.pendingPicks.some(p=>p.id==="old"));
  assert.match(nodes.get('podcards').innerHTML,/Fri, Dec 18, 2:00 PM ET/);
  assert.match(nodes.get('podcards').innerHTML,/Sat, Dec 19, 2:00 PM ET/);
- assert.match(nodes.get('podcards').innerHTML,/signal-matchup-group/);
+ assert.equal(
+     (nodes.get('podcards').innerHTML.match(/class="signal-game-tray"/g)||[]).length,
+     3
+    );
+    assert.match(nodes.get('podcards').innerHTML,/2 bets · 2 sources/);
  vm.runInContext('personalModes.today="following";podcards()',context);
  assert.match(nodes.get('podcards').innerHTML,/Pick A/);
  assert.doesNotMatch(nodes.get('podcards').innerHTML,/Pick B/);
