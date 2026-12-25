@@ -453,7 +453,58 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #signalBoardRows .signal-board-prices span{padding:8px;background:#0c1016;border-radius:7px;font-size:12px;color:#c8cdd5}
 #signalBoardRows .signal-board-prices b{display:block;color:#f5f5f5;margin-top:4px}
 #signalBoardRows .signal-board-row small{display:block;color:#b5bac4;margin-top:3px}
-</style><link rel="stylesheet" href="/lib/signal-reference.css"><link rel="stylesheet" href="/lib/signal-redesign.css"><link rel="stylesheet" href="/lib/source-identity.css"></head><body><header><div class="wrap"><div class="top"><button type="button" id="signalMenuButton" class="signal-icon-button" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="signalMenu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><img src="/icons/brand/flat-horizontal.webp" alt="SignalCue Sports Intelligence" width="312" height="72"></div><div class="signal-header-actions"><button type="button" id="signalSearchButton" class="signal-icon-button" aria-label="Search SignalCue" aria-expanded="false" aria-controls="signalSearchPanel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button type="button" id="signalBell" class="signal-icon-button" aria-label="Recent notifications" aria-expanded="false" aria-controls="signalNotifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button type="button" id="signalHeaderAccount" class="btn" aria-label="Open account menu" aria-expanded="false" aria-controls="signalAccountMenu" disabled>Account</button><button id="refresh" class="btn header-refresh" aria-label="Refresh Signal data" title="Refresh Signal data"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-13.66-5.66L3 9m0-5v5h5m-4 4a8 8 0 0 0 13.66 5.66L21 15m0 5v-5h-5"/></svg><span>Refresh</span></button></div></div><div class="signal-searchbar" id="signalSearchPanel" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="signalSearch" type="search" autocomplete="off" placeholder="Search teams, plays, people, podcasts…" aria-label="Search SignalCue" aria-controls="signalSearchResults"></div><div class="signal-header-panel" id="signalNotifications" hidden><h2 class="signal-notification-title"><img src="/icons/brand/flat-icon-borderless-emblem.webp" width="24" height="24" alt="">Recent activity</h2><p class="muted">Recent published picks and settled results.</p><div id="signalNotificationList"></div></div><div class="signal-header-panel" id="signalSearchResults" hidden aria-label="Search results"></div><div class="signal-header-panel signal-account-menu" id="signalAccountMenu" hidden aria-label="Account menu"><div class="signal-account-menu-title">Account</div><small id="signalAccountStatus" role="status">Checking account…</small><button type="button" id="signalAccountButton" class="btn" hidden>Sign in with Google</button></div></div></header><dialog class="signal-menu-tray" id="signalMenu" aria-labelledby="signalMenuTitle"><div class="signal-menu-head"><div id="signalMenuTitle"><img class="signal-menu-brand" src="/icons/brand/premium-horizontal.webp" alt="SignalCue" width="346" height="85"></div><button type="button" class="signal-menu-close" data-menu-close aria-label="Close menu">×</button></div><nav class="signal-menu-nav" aria-label="All pages"><button type="button" data-go="today">Daily Board</button><button type="button" data-go="market">Market</button><button type="button" data-go="history">Recent</button><button type="button" data-go="performance">Signal</button><button type="button" data-go="sources">Sources</button><button type="button" data-go="sdna">DNA</button><button type="button" data-go="mysignal">My SignalCue</button><button type="button" id="signalMenuRefresh">Refresh data</button></nav><details class="signal-menu-info"><summary>Data &amp; methodology</summary><small id="fresh">Snapshot</small><p>Signal · Research and paper tracking only. Historical results and simulated returns are not predictions. No bets are placed by this site.</p></details></dialog><main class="wrap"><div class="hero"><div><h1 id="heading">The Daily Board</h1><p class="muted" id="sub">Upcoming games</p><div id="signalTodaySummary" class="signal-board-summary" hidden></div></div></div><div id="message" role="status" class="notice hidden"></div>
+</style><link rel="stylesheet" href="/lib/signal-reference.css"><link rel="stylesheet" href="/lib/signal-redesign.css"><link rel="stylesheet" href="/lib/source-identity.css">
+<style id="signal-consensus-patch">
+.signal-consensus-summary{
+ display:grid;
+ gap:5px;
+ padding:12px;
+ cursor:pointer;
+ list-style:none;
+}
+.signal-consensus-summary::-webkit-details-marker{
+ display:none;
+}
+.signal-consensus-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.signal-consensus-top strong{
+ min-width:0;
+ font-size:16px;
+}
+.signal-consensus-count{
+ color:#E8C66A;
+ font-size:11px;
+ white-space:nowrap;
+}
+.signal-consensus-summary small{
+ color:#aeb7c4;
+ font-size:11px;
+ line-height:1.4;
+}
+.signal-consensus .reference-pick{
+ margin:8px;
+}
+@media(max-width:480px){
+ .performance-hero .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+ .performance-hero .grid .card{
+  min-width:0;
+  padding:6px 8px;
+ }
+ .performance-hero .stat{
+  font-size:clamp(16px,4.5vw,22px);
+  white-space:nowrap;
+ }
+}
+</style>
+
+</head><body><header><div class="wrap"><div class="top"><button type="button" id="signalMenuButton" class="signal-icon-button" aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="signalMenu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><img src="/icons/brand/flat-horizontal.webp" alt="SignalCue Sports Intelligence" width="312" height="72"></div><div class="signal-header-actions"><button type="button" id="signalSearchButton" class="signal-icon-button" aria-label="Search SignalCue" aria-expanded="false" aria-controls="signalSearchPanel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button type="button" id="signalBell" class="signal-icon-button" aria-label="Recent notifications" aria-expanded="false" aria-controls="signalNotifications"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button type="button" id="signalHeaderAccount" class="btn" aria-label="Open account menu" aria-expanded="false" aria-controls="signalAccountMenu" disabled>Account</button><button id="refresh" class="btn header-refresh" aria-label="Refresh Signal data" title="Refresh Signal data"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-13.66-5.66L3 9m0-5v5h5m-4 4a8 8 0 0 0 13.66 5.66L21 15m0 5v-5h-5"/></svg><span>Refresh</span></button></div></div><div class="signal-searchbar" id="signalSearchPanel" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="signalSearch" type="search" autocomplete="off" placeholder="Search teams, plays, people, podcasts…" aria-label="Search SignalCue" aria-controls="signalSearchResults"></div><div class="signal-header-panel" id="signalNotifications" hidden><h2 class="signal-notification-title"><img src="/icons/brand/flat-icon-borderless-emblem.webp" width="24" height="24" alt="">Recent activity</h2><p class="muted">Recent published picks and settled results.</p><div id="signalNotificationList"></div></div><div class="signal-header-panel" id="signalSearchResults" hidden aria-label="Search results"></div><div class="signal-header-panel signal-account-menu" id="signalAccountMenu" hidden aria-label="Account menu"><div class="signal-account-menu-title">Account</div><small id="signalAccountStatus" role="status">Checking account…</small><button type="button" id="signalAccountButton" class="btn" hidden>Sign in with Google</button></div></div></header><dialog class="signal-menu-tray" id="signalMenu" aria-labelledby="signalMenuTitle"><div class="signal-menu-head"><div id="signalMenuTitle"><img class="signal-menu-brand" src="/icons/brand/premium-horizontal.webp" alt="SignalCue" width="346" height="85"></div><button type="button" class="signal-menu-close" data-menu-close aria-label="Close menu">×</button></div><nav class="signal-menu-nav" aria-label="All pages"><button type="button" data-go="today">Daily Board</button><button type="button" data-go="market">Market</button><button type="button" data-go="history">Recent</button><button type="button" data-go="performance">Signal</button><button type="button" data-go="sources">Sources</button><button type="button" data-go="sdna">DNA</button><button type="button" data-go="mysignal">My SignalCue</button><button type="button" id="signalMenuRefresh">Refresh data</button></nav><details class="signal-menu-info"><summary>Data &amp; methodology</summary><small id="fresh">Snapshot</small><p>Signal · Research and paper tracking only. Historical results and simulated returns are not predictions. No bets are placed by this site.</p></details></dialog><main class="wrap"><div class="hero"><div><h1 id="heading">The Daily Board</h1><p class="muted" id="sub">Upcoming games</p><div id="signalTodaySummary" class="signal-board-summary" hidden></div></div></div><div id="message" role="status" class="notice hidden"></div>
 <section id="today"><div class="signal-results-link signal-today-view" role="group" aria-label="Today view"><button type="button" data-go="today" aria-current="page">Daily Board</button><button type="button" data-go="market">Market</button></div><div class="personal-scope signal-today-controls"><span class="signal-today-date"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><strong id="dailySignalDate"></strong></span><small id="todayCount" class="sr-only"></small><div class="personal-scope-buttons" role="group" aria-label="Your daily board"><button type="button" data-personal-scope="today" data-scope-mode="all" aria-pressed="false">All</button><button type="button" data-personal-scope="today" data-scope-mode="following" aria-pressed="true" class="active">Following</button></div></div><div id="dailySignal"></div><div class="signal-today-filters"><div id="todaySports" class="signal-sport-pills" role="group" aria-label="Filter today by sport"></div><details class="signal-today-person"><summary aria-label="Filter by podcast or personality" title="Filter by source"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#151515"/><circle cx="15" cy="17" r="2" fill="#151515"/></svg></summary><div class="signal-board-filter"><select id="todayPerson" aria-label="Filter by podcast or personality"><option value="all">All podcasts &amp; people</option></select></div></details></div><div class="signal-day-tray"><div class="signal-board-heading"><b>Today &amp; upcoming</b><strong id="todaydate"></strong></div><div id="podcards"></div></div></section>
 <section id="sdna" class="hidden"><div id="signalDNAContent"></div></section><section id="history" class="hidden"><div class="personal-scope"><div class="personal-scope-label"><b>Results view</b><small id="historyCount"></small></div><div class="personal-scope-buttons signal-follow-slider" role="group" aria-label="Results view"><button type="button" data-personal-scope="history" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="history" data-scope-mode="all" aria-pressed="false">All Sources</button></div></div><div id="historySports" class="signal-sport-pills signal-cross-sport-pills" role="group" aria-label="Filter results by sport"></div><div id="historyOverview" class="signal-key-metrics" aria-label="Last seven days results"></div><div id="pastSignals"><div class="past-context"><span>Settled podcast picks · ET</span></div><div class="signal-section-info"><span>Simulated results · 1u risk</span><details class="signal-info"><summary aria-label="About this data">i</summary><p>Paper results use 1u risk at simulated −110. Reported odds and stakes appear only when recovered. Missing results are not counted as pushes.</p></details></div><div id="pastFull"></div><div id="pastAwaiting"></div><div class="sectionhead"><h2>Older signals</h2></div><div id="pastTrays"></div></div></section>
 <section id="performance" class="hidden"><div class="tracking-controls signal-filterbar"><div class="filters signal-performance-filters"><div class="personal-scope signal-performance-scope"><div class="personal-scope-label"><b>Performance view</b><small id="performanceCount"></small></div><div class="personal-scope-buttons" role="group" aria-label="Performance view"><button type="button" data-personal-scope="performance" data-scope-mode="following" aria-pressed="true" class="active">Following</button><button type="button" data-personal-scope="performance" data-scope-mode="all" aria-pressed="false">All</button></div></div><label class="signal-period-filter">Period<select id="trackPeriod"><option value="week">Last 7 days</option><option value="rolling" selected>Last 30 days</option><option value="sixty">Last 60 days</option><option value="quarter">Last 90 days</option><option value="ytd">Year to date</option><option value="all">All recorded</option><option value="month">Calendar month</option></select></label><label>Podcast<select id="trackSource"><option value="all">All podcasts</option></select></label><label>Sport<select id="trackSport"><option value="all">All sports</option></select></label><label>Market<select id="trackMarket"><option value="all">All markets</option></select></label></div></div>
@@ -697,6 +748,9 @@ function signalLifecycle(p){
 }
 
 function signalCanBet(c){
+ if(/prediction[\s_-]*market/i.test(
+     String(c.market||"")
+ ))return false;
  const start=Date.parse(c.startTime||"");
  if(signalIsSettled(c))return false;
  if(Number.isFinite(start))return start>Date.now();
@@ -737,7 +791,94 @@ function activePickEntries(data, today, now){
  }
  return entries.sort((a,b)=>Number(a.overdue)-Number(b.overdue)||a.day.localeCompare(b.day)||(a.time===b.time?0:a.time<b.time?-1:1)||String(a.c.id||a.c.selection).localeCompare(String(b.c.id||b.c.selection)));
 }
-function groupedSelections(entries,renderRow){
+
+function signalSelectionKey(c){
+ const norm=v=>String(v??"").trim().toLowerCase();
+ const market=norm(c.market)
+  .replace(/^spreads?$/,"spread")
+  .replace(/^totals?$/,"total")
+  .replace(/^(h2h|moneyline)$/,"moneyline");
+
+ const team=globalThis.SignalUIIcons
+  ?.team(c.sport,c.team)?.id||norm(c.team);
+
+ const direction=norm(c.direction)||
+  (/\bover\b/i.test(c.selection)?"over":
+   /\bunder\b/i.test(c.selection)?"under":"");
+
+ const hasLine=c.line!==null&&
+  c.line!==undefined&&c.line!==""&&
+  Number.isFinite(Number(c.line));
+
+ if(market==="spread"&&(!team||!hasLine))
+  return null;
+
+ if(market==="total"&&(!direction||!hasLine))
+  return null;
+
+ if(market==="moneyline"&&!team)
+  return null;
+
+ if(!["spread","total","moneyline"].includes(market))
+  return null;
+
+ return JSON.stringify([
+  market,
+  market==="total"?"game":team,
+  direction,
+  market==="moneyline"?null:Number(c.line)
+ ]);
+}
+
+function signalConsensusRows(entries,agreement){
+ const groups=new Map();
+
+ for(const entry of entries){
+  const key=signalSelectionKey(entry.c)||Symbol();
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(entry);
+ }
+
+ return [...groups.values()].map(rows=>{
+  if(rows.length===1){
+   return compactPick(rows[0].ep,rows[0].c,agreement);
+  }
+
+  const {ep,c}=rows[0];
+
+  const identities=new Set(rows.map(({ep,c})=>
+   [ep.source,c.handicapper||c.host||ep.host||""]
+   .join("|")
+  ));
+
+  const names=[...new Set(rows.map(({ep,c})=>
+   [ep.source,c.handicapper||c.host||ep.host]
+   .filter(Boolean).join(" · ")
+  ))];
+
+  const books=signalCanBet(c)?
+   rows.map(x=>sportsbookRows(x.c)).find(Boolean)||"":"";
+
+  return '<article class="signal-compact-pick signal-consensus">'+
+   '<details class="signal-compact-details">'+
+   '<summary class="signal-consensus-summary">'+
+   '<div class="signal-consensus-top">'+
+   '<strong>'+e(c.selection)+'</strong>'+
+   '<span class="signal-consensus-count">'+
+   identities.size+' agree</span></div>'+
+   '<small>'+e(names.join(" / "))+'</small>'+
+   '<small>'+e(signalGameDate(c))+'</small>'+
+   '</summary>'+
+   rows.map(({ep,c})=>pickCard(ep,c,agreement,false))
+    .join("")+
+   '</details>'+
+   (books?'<div class="signal-compact-market" data-slip-scope>'+
+    books+'</div>':"")+
+   '</article>';
+ }).join("");
+}
+
+function groupedSelections(entries,renderRow,agreement=new Map()){
  const groups=new Map();
  for(const entry of entries){
   const c=entry.c,team=String(c.team||"").trim(),opponent=String(c.opponent||"").trim(),sport=String(c.sport||"").trim(),start=Date.parse(c.startTime||"");
@@ -750,7 +891,7 @@ function groupedSelections(entries,renderRow){
   if(group.length===1)return renderRow(group[0]);
   const c=group[0].c,team=globalThis.SignalUIIcons?.teamBadge(c.sport,c.team)||"",opponent=globalThis.SignalUIIcons?.teamBadge(c.sport,c.opponent)||"";
   const time=new Date(c.startTime).toLocaleString("en-US",{timeZone:"America/Detroit",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";
-  return '<section class="signal-matchup-group"><div class="signal-matchup-heading">'+team+'<div><strong>'+e(c.team)+' vs '+e(c.opponent)+'</strong><small>'+e(c.sport)+' · '+e(time)+' · '+group.length+' selections</small></div>'+opponent+'</div><div class="signal-matchup-picks">'+group.map(renderRow).join("")+'</div></section>';
+  return '<section class="signal-matchup-group"><div class="signal-matchup-heading">'+team+'<div><strong>'+e(c.team)+' vs '+e(c.opponent)+'</strong><small>'+e(c.sport)+' · '+e(time)+' · '+group.length+' selections</small></div>'+opponent+'</div><div class="signal-matchup-picks">'+signalConsensusRows(group,agreement)+'</div></section>';
  }).join("");
 }
 let todaySport="all";
@@ -772,7 +913,7 @@ function podcards(){
  const entries=all.filter(({c,ep})=>(todaySport==="all"||c.sport===todaySport)&&(person.value==="all"||person.value==="source:"+c.source||person.value==="person:"+(c.handicapper||c.host||ep.host||"")));$("todaydate").textContent=entries.length+" picks";$("signalTodaySummary").textContent=all.length+" posted "+(all.length===1?"pick":"picks");
  const agreement=verifiedSourceAgreement(d),groups=[["Today",entries.filter(x=>!x.overdue&&x.day===today)],["Later",entries.filter(x=>!x.overdue&&x.day!==today&&x.day!=="9999-12-31")],["Awaiting results",entries.filter(x=>x.overdue)],["Time pending",entries.filter(x=>x.day==="9999-12-31")]];
  const expanded=new Set([...$("podcards").querySelectorAll("details.signal-compact-details[open] [data-signal-key]")].map(n=>n.dataset.signalKey));
- $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+groupedSelections(rows,({ep,c})=>compactPick(ep,c,agreement))+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
+ $("podcards").innerHTML=entries.length?groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="signal-board-group"><h2>'+e(label)+'</h2><div class="reference-picks">'+groupedSelections(rows,({ep,c})=>compactPick(ep,c,agreement),agreement)+'</div></section>').join(""):'<div class="reference-empty">No picks match these filters.</div>';
  for(const n of $("podcards").querySelectorAll('details.signal-compact-details [data-signal-key]'))if(expanded.has(n.dataset.signalKey))n.closest('details').open=true;
 }
 $("podcards").addEventListener('click',ev=>{if(accountUI?.adminId())globalThis.SignalDNA?.prepareSlip(ev,$("podcards"))});
