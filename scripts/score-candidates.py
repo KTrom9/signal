@@ -247,37 +247,31 @@ def recover_missing_event(p, cache, deadline):
  matches={}
 
  for sp in sports_to_check:
-  key=("recovery",sp,first.isoformat(),last.isoformat())
+  events=[]
+  cur=first
+  while cur<=last:
+   d_str=cur.isoformat()
+   key=("recovery",sp,d_str)
+   cur+=dt.timedelta(days=1)
 
-  if key not in cache:
-   if time.monotonic()+8>deadline:
-    continue
+   if key not in cache:
+    if time.monotonic()+8>deadline:
+     continue
 
-   params={
-    "dates":first.strftime("%Y%m%d")+"-"+last.strftime("%Y%m%d"),
-    "limit":500
-   }
+    url=scoreboard_url(sp,d_str)
+    try:
+     req=urllib.request.Request(
+      url,headers={"User-Agent":"SignalResearch/1.0"}
+     )
+     with urllib.request.urlopen(req,timeout=8) as res:
+      cache[key]=json.loads(res.read()).get("events",[])
+    except Exception as exc:
+     print("Event recovery retry",sp,d_str,str(exc)[:120])
+     cache[key]=None
 
-   if sp=="NCAAF":params["groups"]=80
-   elif sp=="NCAAB":params["groups"]=50
+   if cache[key]:
+    events.extend(cache[key])
 
-   url=(
-    "https://site.api.espn.com/apis/site/v2/sports/"
-    +LEAGUES[sp]+"/scoreboard?"
-    +urllib.parse.urlencode(params)
-   )
-
-   try:
-    req=urllib.request.Request(
-     url,headers={"User-Agent":"SignalResearch/1.0"}
-    )
-    with urllib.request.urlopen(req,timeout=8) as res:
-     cache[key]=json.loads(res.read()).get("events",[])
-   except Exception as exc:
-    print("Event recovery retry",sp,str(exc)[:120])
-    cache[key]=None
-
-  events=cache[key]
   if not events:
    continue
 
