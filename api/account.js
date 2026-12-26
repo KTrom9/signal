@@ -64,7 +64,7 @@ export default async function handler(req,res){
 
   if(req.method==='GET'){
    const rr=await request(cfg,
-    path+'?select=*&order=created_at.desc&limit=100',
+    path+'?select=*&status=neq.complete&order=created_at.desc&limit=100',
     {token:session.token});
    if(!rr.ok)
     return res.status(503).json({

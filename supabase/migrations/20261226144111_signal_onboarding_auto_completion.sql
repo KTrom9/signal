@@ -1,0 +1,112 @@
+CREATE OR REPLACE FUNCTION public.signal_onboarding_reconcile()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+ j public.signal_source_onboarding%rowtype;
+ n integer; done integer; bets integer; graded integer; people integer;
+ overdue integer; cached integer; audio_ready integer; partial_seconds integer; partial_title text; changed integer:=0;
+ progress jsonb; anchor date; inventory_complete boolean;
+begin
+ for j in select * from public.signal_source_onboarding
+  where status='running' and resolved_source <> '{}'::jsonb
+  for update skip locked
+ loop
+  anchor := (j.created_at at time zone 'America/Detroit')::date;
+  with cohort as (
+   select e.id from public.episodes e
+   where e.source_id in (select f->>'display_name' from jsonb_array_elements(j.resolved_source->'feeds') f)
+   and e.episode_date between anchor-6 and anchor
+  )
+  select count(*),count(*) filter(where p.worker_completed_at is not null)
+  into n,done from cohort c left join public.episode_processing p on p.episode_id=c.id;
+  select count(*),count(*) filter(where g.result in ('win','loss','push','void')),
+   count(distinct s.handicapper_id),
+   count(*) filter(where coalesce(g.result,'pending')='pending' and s.start_time<now())
+  into bets,graded,people,overdue
+  from public.selections s
+  join public.episodes e on e.id=s.episode_id
+  left join public.graded_results g on g.selection_id=s.id
+  where s.publication_status='published'
+  and e.source_id in (select f->>'display_name' from jsonb_array_elements(j.resolved_source->'feeds') f)
+  and e.episode_date between anchor-6 and anchor;
+  select count(*) into cached
+  from public.signal_worker_state w
+  cross join lateral jsonb_object_keys(coalesce(w.checkpoint->'transcripts','{}'::jsonb)) k(id)
+  join public.episodes e on e.id=k.id
+  where e.source_id in (select f->>'display_name' from jsonb_array_elements(j.resolved_source->'feeds') f)
+  and e.episode_date between anchor-6 and anchor;
+  select count(distinct e.id) into audio_ready
+  from public.signal_worker_state w
+  cross join lateral jsonb_each(coalesce(w.checkpoint->'inventory'->'episodes','{}'::jsonb)) k(id,item)
+  join public.episodes e on e.id=k.id
+  where e.source_id in (select f->>'display_name' from jsonb_array_elements(j.resolved_source->'feeds') f)
+  and e.episode_date between anchor-6 and anchor
+  and coalesce(k.item->>'audioUrl','') <> '';
+  select (k.item->>'nextOffset')::integer, k.item->>'title'
+  into partial_seconds,partial_title
+  from public.signal_worker_state w
+  cross join lateral jsonb_each(coalesce(w.checkpoint->'transcripts','{}'::jsonb)) k(id,item)
+  join public.episodes e on e.id=k.id
+  where e.source_id in (select f->>'display_name' from jsonb_array_elements(j.resolved_source->'feeds') f)
+  and e.episode_date between anchor-6 and anchor
+  and k.item->>'status'='machine_transcript_partial'
+  and k.item->>'nextOffset' ~ '^[0-9]+$'
+  order by (k.item->>'nextOffset')::integer desc limit 1;
+  -- A successful, non-304 archive scan after registration establishes
+  -- publisher inventory coverage; every discovered episode must be durable.
+  select not exists (
+   select 1 from jsonb_array_elements(j.resolved_source->'feeds') f
+   where not exists (
+    select 1 from public.signal_worker_state w
+    cross join lateral (select w.checkpoint->'inventory'->'sources'->(f->>'display_name') as info) d
+    where w.lane='archive'
+     and d.info->>'status'='ok'
+     and d.info->'processingStages'->'feed_discovery'->>'status'='completed'
+     and d.info->'processingStages'->'feed_discovery'->>'completedAt' is not null
+     and (d.info->'processingStages'->'feed_discovery'->>'completedAt')::timestamptz >= j.created_at
+     and coalesce(d.info->'priorFailures','[]'::jsonb)='[]'::jsonb
+     and d.info->>'discovered' ~ '^[0-9]+$'
+     and (d.info->>'discovered')::integer <= (
+      select count(*) from public.episodes e
+      where e.source_id=f->>'display_name'
+       and e.episode_date between anchor-6 and
+        ((d.info->'processingStages'->'feed_discovery'->>'completedAt')::timestamptz at time zone 'America/Detroit')::date
+     )
+   )
+  ) into inventory_complete;
+  progress:=j.stages || jsonb_build_object(
+   'history_discovered',jsonb_build_object('status',case when inventory_complete then 'complete' when n>0 then 'running' else 'pending' end),
+   'episodes_processed',jsonb_build_object('status','running'),
+   'bets_extracted',jsonb_build_object('status',case when bets>0 then 'running' else 'pending' end),
+   'historical_graded',jsonb_build_object('status',case when overdue>0 then 'running' else 'pending' end),
+   'monitoring_enabled',jsonb_build_object('status',case when not exists (
+    select 1 from jsonb_array_elements(j.resolved_source->'feeds') f
+    where not exists(select 1 from public.signal_retrieval_sources r where r.id=f->>'id' and r.enabled)
+   ) then 'complete' else 'pending' end));
+  if inventory_complete and n=done and cached=0 and overdue=0
+     and progress->'monitoring_enabled'->>'status'='complete' then
+   select progress || jsonb_object_agg(stage,jsonb_build_object('status',
+    case when stage='profiles_populated' and people=0 then 'skipped' else 'complete' end))
+   into progress from unnest(array['official_channel','discovery_configured',
+    'history_discovered','episodes_processed','bets_extracted','duplicates_eliminated',
+    'historical_graded','upcoming_published','recents_published','profiles_populated',
+    'storage_cleaned','monitoring_enabled']) t(stage);
+   -- Release the fixed onboarding anchor; normal rolling seven-day discovery remains.
+   update public.signal_retrieval_sources
+   set config=config - 'onboarding_day'
+   where config->>'onboarding_id'=j.id::text and id in
+    (select f->>'id' from jsonb_array_elements(j.resolved_source->'feeds') f);
+   j.status:='complete';
+  end if;
+  update public.signal_source_onboarding set stages=progress,status=j.status,
+   counts=jsonb_build_object('episodes_discovered',n,'episodes_processed',done,
+    'bets_published',bets,'bets_graded',graded,'handicappers',people,
+    'overdue_bets',overdue,'temporary_transcripts',cached,
+    'audio_available',audio_ready,'partial_audio_seconds',coalesce(partial_seconds,0),'partial_audio_title',partial_title),
+   updated_at=now() where id=j.id;
+  changed:=changed+1;
+ end loop;
+ return changed;
+end $function$;
