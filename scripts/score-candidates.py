@@ -1,13 +1,29 @@
 """Settle verified final scores against original lines. No odds provider requests."""
-import datetime as dt, json, pathlib, re, sys, time, urllib.request, urllib.parse
+import datetime as dt, importlib.util, json, pathlib, re, sys, time, urllib.request, urllib.parse
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path(".signal-private")
 LEAGUES={"NFL":"football/nfl","NCAAF":"football/college-football","NBA":"basketball/nba","NCAAB":"basketball/mens-college-basketball","NHL":"hockey/nhl","MLB":"baseball/mlb"}
 ET=ZoneInfo("America/Detroit")
 def norm(x): return re.sub(r"[^a-z0-9]","",str(x).lower())
+# Share the publisher's existing aliases and evidence-constrained fuzzy matching.
+_MATCHER=None
+def matcher():
+ global _MATCHER
+ if _MATCHER is None:
+  spec=importlib.util.spec_from_file_location("signal_schedule_matcher",pathlib.Path(__file__).with_name("publish-transcript.py"))
+  _MATCHER=importlib.util.module_from_spec(spec);spec.loader.exec_module(_MATCHER)
+ return _MATCHER
 def aliases(c):
- t=c.get("team",{})
- return {norm(t.get(k,"")) for k in ("abbreviation","displayName","shortDisplayName","name","location")} - {""}
+ return matcher().team_aliases(c.get("team",{}))
+def spread_missing(p):
+ return str(p.get("market") or "").lower() in ("side","spread","spreads") and p.get("line") is None
+def recovery_needed(p):
+ return not p.get("eventId") or not p.get("gameDate") or spread_missing(p)
+def recovery_team_matches(p,competitor,sport):
+ if team_matches(p.get("team"),competitor):return True
+ if p.get("sport")!=sport:return False
+ return matcher().fuzzy_alias({"alias":p.get("team"),"allowFuzzy":True,"sportConstraint":[sport],
+  "localContext":p.get("supportingQuotation") or ""},competitor.get("team",{}),sport)
 def num(x):
  if isinstance(x,bool): raise ValueError("boolean is not a score")
  v=float(x)
@@ -43,7 +59,7 @@ def matching_final(p,events):
    if not p.get("eventId") and day!=p.get("gameDate"):continue
    teams=c.get("competitors",[])
    if len(teams)!=2:continue
-   a=[t for t in teams if team_matches(p.get("team"),t)]
+   a=[t for t in teams if recovery_team_matches(p,t,p.get("sport"))]
    b=[t for t in teams if team_matches(p.get("opponent"),t)] if p.get("opponent") else [t for t in teams if t not in a]
    if len(a)==1 and len(b)==1 and a[0] is not b[0]:found.append((e,c,a[0],b[0]))
  return found[0] if len(found)==1 else None
@@ -201,163 +217,100 @@ def recover_event(p, cache):
 
 
 def spread_from_odds(selected_comp, opp_comp, comp):
+ # Only explicitly labelled opening spreads are evidence. A live/closing
+ # scoreboard spread is NOT an opening line and must not become a quoted bet.
+ side=selected_comp.get("homeAway")
+ if side not in ("home","away"):return None
+ other_side="away" if side=="home" else "home"
  for odd in comp.get("odds") or []:
-  details=str(odd.get("details") or "").strip()
-  m=re.match(r"^([A-Za-z0-9&.'\-\s]+?)\s+([+-]\d+(?:\.\d+)?)$",details)
-  if m:
-   fav,val=m.group(1).strip(),float(m.group(2))
-   if fav.upper()=="EVEN" or abs(val)>100:continue
-   if team_matches(fav,selected_comp):return val
-   if team_matches(fav,opp_comp):return -val
-  spread=odd.get("spread")
-  if isinstance(spread,(int,float)) and not isinstance(spread,bool) and abs(spread)<=100:
-   if selected_comp.get("homeAway")=="home":return float(spread)
-   if selected_comp.get("homeAway")=="away":return -float(spread)
+  points=odd.get("pointSpread") or {}
+  for key,sign in ((side,1),(other_side,-1)):
+   value=((points.get(key) or {}).get("open") or {}).get("line")
+   if isinstance(value,bool) or value is None:continue
+   if isinstance(value,str) and value.strip().upper() in ("PK","PICK","PICK'EM"):value=0
+   try:
+    line=float(value)
+    if abs(line)<=100:return sign*line
+   except (ValueError,TypeError):continue
  return None
 
+def opening_spread(p, selected, other, comp, event_cache, deadline):
+ spread=spread_from_odds(selected,other,comp)
+ if spread is not None:return spread
+ if time.monotonic()+8>deadline:return None
+ key=(p["sport"],p["eventId"])
+ if key not in event_cache:
+  # Existing ESPN summary endpoint; reuse the same cached response as scoring.
+  recover_event(dict(p),event_cache)
+ summary=event_cache.get(key) or {}
+ if str(summary.get("header",{}).get("id") or "")!=p["eventId"]:return None
+ return spread_from_odds(selected,other,{"odds":summary.get("pickcenter") or []})
 
-def recover_missing_event(p, cache, deadline):
+def recover_missing_event(p, cache, deadline, event_cache=None):
+ if event_cache is None:event_cache={}
  sport=str(p.get("sport") or "").upper()
- if not p.get("team"):
-  return p
-
- if p.get("eventId") and not p.get("gameDate"):
-  return p
-
- if p.get("eventId") and p.get("gameDate") and not (str(p.get("market") or "").lower()=="side" and p.get("line") is None):
-  return p
-
- try:
-  anchor=dt.date.fromisoformat(
-   p.get("gameDate") or p.get("date") or ""
-  )
- except (ValueError,TypeError):
-  return p
-
- # Use existing ESPN scoreboards.
- # Never infer the event from publication date alone.
- if p.get("gameDate"):
-  first=anchor
-  last=anchor
- else:
-  first=anchor
-  last=anchor+dt.timedelta(days=7)
-
- sports_to_check=[sport] if sport in LEAGUES else list(LEAGUES.keys())
+ if not p.get("team") or norm(p["team"]) in ("them","they","it","those","this"):return p
+ if not recovery_needed(p):return p
+ try:anchor=dt.date.fromisoformat(p.get("gameDate") or p.get("date") or "")
+ except (ValueError,TypeError):return p
+ quote=p.get("supportingQuotation") or ""
+ pub=dt.datetime.combine(anchor,dt.time.min,tzinfo=ET)
+ hint=matcher().day_hint({"quotation":quote},pub) if not p.get("gameDate") else None
+ first=last=anchor if p.get("gameDate") else hint
+ if first is None:first,last=anchor,anchor+dt.timedelta(days=7)
+ sports=[sport] if sport in LEAGUES else sorted(matcher().title_sports(quote)) or list(LEAGUES)
  matches={}
-
- for sp in sports_to_check:
-  events=[]
+ # A result is only unique if the entire relevant schedule was checked.
+ for sp in sports:
   cur=first
   while cur<=last:
-   d_str=cur.isoformat()
-   key=("recovery",sp,d_str)
-   cur+=dt.timedelta(days=1)
-
+   day=cur.isoformat();cur+=dt.timedelta(days=1)
+   key=("recovery",sp,day)
    if key not in cache:
-    if time.monotonic()+8>deadline:
-     continue
-
-    url=scoreboard_url(sp,d_str)
+    if time.monotonic()+8>deadline:return p
     try:
-     req=urllib.request.Request(
-      url,headers={"User-Agent":"SignalResearch/1.0"}
-     )
+     req=urllib.request.Request(scoreboard_url(sp,day),headers={"User-Agent":"SignalResearch/1.0"})
      with urllib.request.urlopen(req,timeout=8) as res:
       cache[key]=json.loads(res.read()).get("events",[])
     except Exception as exc:
-     print("Event recovery retry",sp,d_str,str(exc)[:120])
-     cache[key]=None
-
-   if cache[key]:
-    events.extend(cache[key])
-
-  if not events:
-   continue
-
-  # Require the actual matchup, not merely a team name
-  # that could belong to several games.
-  for event in events:
-   for comp in event.get("competitions",[]):
-    teams=comp.get("competitors",[])
-    if len(teams)!=2:
-     continue
-
-    selected=[
-     t for t in teams
-     if team_matches(p.get("team"),t)
-    ]
-    if len(selected)!=1:
-     continue
-
-    opponents=[
-     t for t in teams
-     if t is not selected[0]
-    ]
-
-    if len(opponents)!=1:
-     continue
-
-    if p.get("opponent") and not team_matches(
-     p.get("opponent"),opponents[0]
-    ):
-     continue
-
-    opponent_team=opponents[0].get("team",{})
-    opponent_name=(
-     opponent_team.get("displayName")
-     or opponent_team.get("name")
-     or opponent_team.get("shortDisplayName")
-    )
-
-    try:
-     start=dt.datetime.fromisoformat(
-      comp.get("date",event.get("date","")).replace("Z","+00:00")
-     )
-     day=start.astimezone(ET).date()
-
-     if day<first or day>last:
-      continue
-
-     eid=str(event.get("id") or "")
-     if not eid:
-      continue
-
-     spread=spread_from_odds(selected[0],opponents[0],comp)
-     matches[(sp,eid)]=(event,start,day,opponent_name,sp,eid,spread)
-
-    except (ValueError,TypeError,AttributeError):
-     continue
-
- if len(matches)!=1:
-  return p
-
- event,start,day,opponent_name,matched_sport,eid,spread=next(iter(matches.values()))
-
- if opponent_name and not p.get("opponent"):
-  p["opponent"]=opponent_name
-
- if not p.get("sport"):
-  p["sport"]=matched_sport
-
- p["eventId"]=eid
- p["gameDate"]=day.isoformat()
- p["startTime"]=start.isoformat()
- p["recoveredMatch"]=True
- p["scheduleUrl"]=next(
-  (link["href"] for link in event.get("links",[])
-   if link.get("href")),
-  scoreboard_url(matched_sport,day.isoformat())
- )
-
- if str(p.get("market") or "").lower()=="side" and p.get("line") is None and spread is not None:
-  p["market"]="spreads"
-  p["line"]=spread
-  p["selection"]=f"{p.get('team')} {spread:+g}"
-
+     print("Event recovery retry",sp,day,str(exc)[:120]);cache[key]=None
+   if cache[key] is None:return p
+   for event in cache[key]:
+    eid=str(event.get("id") or "")
+    if not eid or (p.get("eventId") and str(p["eventId"])!=eid):continue
+    for comp in event.get("competitions",[]):
+     teams=comp.get("competitors",[])
+     if len(teams)!=2:continue
+     selected=[t for t in teams if recovery_team_matches(p,t,sp)]
+     if len(selected)!=1:continue
+     a=selected[0];b=next(t for t in teams if t is not a)
+     if p.get("opponent") and not team_matches(p["opponent"],b):continue
+     if not matcher().opponent_compatible({"quotation":quote},b.get("team",{})):continue
+     try:
+      start=dt.datetime.fromisoformat((comp.get("date") or event["date"]).replace("Z","+00:00"))
+      game_day=start.astimezone(ET).date()
+      if not first<=game_day<=last:continue
+      if not b.get("team",{}).get("displayName"):continue
+     except (ValueError,TypeError,AttributeError,KeyError):continue
+     matches[(sp,eid)]=(event,start,game_day,a,b,comp)
+ # Context may distinguish several games; never select one merely because it is next.
+ if len(matches)>1 and quote:
+  contextual={k:v for k,v in matches.items() if matcher().alias_in_text(v[4]["team"],quote)}
+  if len(contextual)==1:matches=contextual
+ if len(matches)!=1:return p
+ (matched_sport,eid),(event,start,day,a,b,comp)=next(iter(matches.items()))
+ p.update(sport=matched_sport,eventId=eid,gameDate=day.isoformat(),startTime=start.isoformat(),
+  opponent=b["team"]["displayName"],recoveredMatch=True,
+  scheduleUrl=next((link["href"] for link in event.get("links",[]) if link.get("href")),scoreboard_url(matched_sport,day.isoformat())))
+ # Preserve the original quoted line/odds and stable ID. A recovered line
+ # is explicitly identified in persisted provenance, not attributed to the host.
+ if spread_missing(p):
+  spread=opening_spread(p,a,b,comp,event_cache,deadline)
+  if spread is not None:
+   p.update(market="spreads",line=spread,selection=f"{p['team']} {spread:+g}")
+   p["provenance"]=(p.get("provenance") or "Source selection")+"; ESPN opening spread recovered (not handicapper-quoted)"
  print("Recovered event",p.get("id"),matched_sport,eid,p["gameDate"])
  return p
-
 
 def next_scoreboard_day(day):
  return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
@@ -379,7 +332,7 @@ def main(path):
  # unresolved records across existing worker runs.
  unresolved=[
   p for p in pending
-  if not p.get("eventId") or not p.get("gameDate") or (str(p.get("market") or "").lower()=="side" and p.get("line") is None)
+  if recovery_needed(p) and (dt.date.fromisoformat(today)-dt.timedelta(days=6)).isoformat() <= (p.get("date") or "") <= today
  ]
  unresolved.sort(
   key=lambda p:(p.get("date") or "",str(p.get("id"))),
@@ -401,15 +354,16 @@ def main(path):
    p.get("startTime"),
    p.get("sport"),
    p.get("market"),
-   p.get("line")
+   p.get("line"),
+   p.get("opponent")
   )
 
-  if p.get("eventId") and not (str(p.get("market") or "").lower()=="side" and p.get("line") is None):
+  if p.get("eventId") and not p.get("gameDate") and not spread_missing(p):
    p.update(recover_event(p,event_cache))
   else:
    p.update(
     recover_missing_event(
-     p,recovery_cache,recovery_deadline
+     p,recovery_cache,recovery_deadline,event_cache
     )
    )
 
@@ -419,7 +373,8 @@ def main(path):
    p.get("startTime"),
    p.get("sport"),
    p.get("market"),
-   p.get("line")
+   p.get("line"),
+   p.get("opponent")
   )
 
   if before!=after and p.get("eventId") and p.get("gameDate"):
@@ -530,6 +485,7 @@ def main(path):
  print('Recovered event associations',recovered,flush=True)
  return len(fresh)+recovered
 if __name__=="__main__":main(sys.argv[1])
+
 
 
 
