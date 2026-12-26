@@ -161,6 +161,91 @@ def channel_url(source):
     return "https://www.youtube.com/" + path
 
 
+
+def discover_directory_feeds(name):
+    """Find an exact podcast title using the free Apple directory."""
+    import json
+    import unicodedata
+
+    def normalized(value):
+        value = unicodedata.normalize(
+            "NFKC", str(value)
+        ).casefold()
+        return " ".join(re.findall(r"[a-z0-9]+", value))
+
+    target = normalized(name)
+
+    if not target or target in (
+        "youtube", "playlist", "podcast", "videos"
+    ):
+        return []
+
+    query = urllib.parse.urlencode({
+        "term": name,
+        "media": "podcast",
+        "entity": "podcast",
+        "country": "US",
+        "limit": 25,
+    })
+
+    request = urllib.request.Request(
+        "https://itunes.apple.com/search?" + query,
+        headers={
+            "User-Agent": "SignalResearch/1.0",
+            "Accept": "application/json",
+        },
+    )
+
+    try:
+        with urllib.request.urlopen(
+            request, timeout=8
+        ) as response:
+            raw = response.read(1_000_001)
+
+        if len(raw) > 1_000_000:
+            return []
+
+        results = json.loads(raw).get("results", [])
+    except Exception as exc:
+        print("Directory discovery unavailable:", str(exc)[:160])
+        return []
+
+    feeds = set()
+
+    for result in results:
+        title = (
+            result.get("collectionName")
+            or result.get("trackName")
+            or ""
+        )
+
+        if normalized(title) != target:
+            continue
+
+        url = result.get("feedUrl") or ""
+
+        try:
+            u = urllib.parse.urlparse(url)
+
+            if (
+                u.scheme == "https"
+                and u.hostname in FEED_HOSTS
+                and not u.username
+                and not u.password
+                and not u.port
+                and u.path.strip("/")
+            ):
+                feeds.add(
+                    urllib.parse.urlunparse(
+                        u._replace(fragment="")
+                    )
+                )
+        except ValueError:
+            continue
+
+    return sorted(feeds) if len(feeds) == 1 else []
+
+
 def discover_linked_feeds(page):
     page = html.unescape(page)
     page = page.replace(r"\u0026", "&")
@@ -246,16 +331,6 @@ def resolve_source(source):
         raise ValueError("Channel response too large")
 
     page = raw.decode("utf-8", errors="replace")
-    urls = discover_linked_feeds(page)
-
-    if not urls or (playlist and len(urls) != 1):
-        return {
-            "resolution": "unresolved",
-            "source": source,
-            "feeds": [],
-            "error": "No unambiguous supported publisher RSS link found",
-        }
-
     match = re.search(
         r"<title>(.*?)</title>",
         page,
@@ -267,6 +342,24 @@ def resolve_source(source):
         .replace(" - YouTube", "").strip()
         if match else channel.rsplit("/", 1)[-1]
     )
+
+    urls = discover_linked_feeds(page)
+    resolution = "linked_publisher"
+
+    if not urls or (playlist and len(urls) != 1):
+        print("Discovering podcast directory:", name, flush=True)
+        urls = discover_directory_feeds(name)
+        resolution = "directory_publisher"
+
+    if not urls:
+        return {
+            "resolution": "unresolved",
+            "source": source,
+            "feeds": [],
+            "error": "No unique supported RSS feed found for: " + name,
+        }
+
+    print("Source discovery resolved:", name, urls, flush=True)
 
     feeds = []
 
@@ -291,5 +384,5 @@ def resolve_source(source):
         "name": name,
         "channel": channel,
         "feeds": feeds,
-        "resolution": "linked_publisher",
+        "resolution": resolution,
     }
