@@ -43,7 +43,7 @@ export async function evaluateScheduledPOTD(){
   status:200,
   result:current?.day===today
    ?'published'
-   :'awaiting_evidence',
+   :'not_published',
   day:current?.day??null,
   selection:current?.row?.selection??null
  };
@@ -55,17 +55,10 @@ export default async function handler(req,res){
  if(!process.env.CRON_SECRET||!equal(String(req.headers.authorization||''),'Bearer '+process.env.CRON_SECRET))return res.status(401).json({error:'Unauthorized'});
  if(process.env.VERCEL_ENV!=='production')return res.status(409).json({status:'preview_disabled'});
  const started=Date.now();
+ // Publication uses the existing accumulated snapshot and must not wait for audio work.
+ const potd=evaluateScheduledPOTD().catch(()=>({status:503,result:'retry'}));
  const results=await dispatchDue(started,req);
-
- if(Date.now()-started<250000){
-  try{
-   results.potd=await evaluateScheduledPOTD();
-  }catch{
-   results.potd={status:503,result:'retry'};
-  }
- }else{
-  results.potd={status:200,result:'deferred'};
- }
+ results.potd=await potd;
  console.info('Signal scheduled dispatch',JSON.stringify(results));
  return res.status(Object.values(results).some(r=>r.status>=500)?503:200).json({status:'complete',tasks:results});
 }

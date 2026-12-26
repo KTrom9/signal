@@ -82,7 +82,7 @@ export default async function handler(req,res,{publishPOTD=false}={}){
   const data=buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes);
   let potdHistory=null;
   try{const [{get,put,head},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);const {readPOTDMarket}=await import('../lib/potd-market.mjs');const market=publishPOTD
-   ?await readPOTDMarket()
+   ?readPOTDMarket
    :{};potdHistory=await readPOTDs({data,get,put,head,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
   return res.status(200).json({...data,potdHistory,podcastHealth,identityArtwork,sourceIntelligence,sourceHosts:affiliations.filter(r=>podcastHealth.some(h=>h.source===r.source_id)).map(r=>({source:r.source_id,name:people.find(p=>p.id===r.handicapper_id)?.name})).filter(r=>r.name)});

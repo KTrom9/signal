@@ -150,11 +150,31 @@ test('Independent POTD is persisted in the ledger',async()=>{
  assert.equal(result[0].outcome,'upcoming');
 });
 
-test('Market quote alone cannot force a POTD',()=>{
+test('Valid market quote remains a fallback without fabricated intelligence',()=>{
  const result=choosePOTD({
   pendingPicks:[],
   history:[]
  },now,{quotes:[quote]});
 
- assert.equal(result,null);
+ assert.equal(result.row.independentPOTD,true);
+ assert.equal(result.intelligence.score,null);
+ assert.equal(result.intelligence.coverage,0);
+});
+
+
+test('Strong partial market evidence publishes without mandatory movement or coverage',()=>{
+ const market=strongMarket();delete market.history;
+ const result=choosePOTD({pendingPicks:[],history:[]},now,market);
+ assert.ok(result);
+ assert.equal(result.intelligence.coverage,30);
+ assert.equal(result.intelligence.breakdown.marketMovement.available,false);
+});
+
+test('Sparse capped split does not beat stronger weighted observed evidence',()=>{
+ const market=strongMarket();
+ const other={...quote,eventId:'other',home:'Chicago Bears',away:'Green Bay Packers',team:'Chicago Bears',bookmaker:'draftkings'};
+ market.quotes.push(other);
+ market.splits.push({sport:other.sport,home:other.home,away:other.away,start:other.start,markets:{spread:[{side:other.team,point:other.line,money:95,bets:20}]}});
+ const result=choosePOTD({pendingPicks:[],history:[]},now,market);
+ assert.equal(result.row.eventId,quote.eventId);
 });

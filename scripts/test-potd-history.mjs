@@ -118,15 +118,18 @@ test('no backfilled or invented designation for already-started picks',()=>{
  assert.equal(choosePOTD({history:[{...pick,result:'Win'}]},now),null);
 });
 
-test('POTD does not force a selection without sufficient evidence',()=>{
- assert.equal(
-  choosePOTD({pendingPicks:[pick],history:[]},now,{}),
-  null
- );
+test('POTD publishes a verified candidate even with low score and partial evidence',()=>{
+ const data=supportedData(pick);
+ data.pendingPicks=data.pendingPicks.slice(0,1);
+ data.history=[];
+ const result=choosePOTD(data,now,{});
+ assert.equal(result.row.id,pick.id);
+ assert.ok(result.intelligence.score<70);
+ assert.ok(result.intelligence.coverage<55);
 });
 
-test('POTD cannot publish before 7 AM Eastern',()=>{
- const clock=Date.parse('2026-12-20T11:59:00Z');
+test('POTD cannot publish before 10 AM Eastern',()=>{
+ const clock=Date.parse('2026-12-20T14:59:00Z');
  assert.equal(
   choosePOTD(supportedData(pick),clock,evidenceFor(pick,clock)),
   null
@@ -249,4 +252,17 @@ test('POTD uses authoritative head ETag for conditional writes',async()=>{
  assert.equal(saved.length,2);
  assert.equal(out[0].row.id,'previous');
  assert.equal(out[1].row.id,'one');
+});
+
+
+test('POTD market analysis occurs only at or after 10 and is skipped when today is archived',async()=>{
+ let reads=0,entries=null,writes=0;
+ const initial=supportedData(pick);
+ const market=async clock=>{reads++;return evidenceFor(pick,clock)};
+ const get=async()=>entries?{statusCode:200,blob:{etag:'v'+writes},stream:new Response(JSON.stringify(entries)).body}:null;
+ const put=async(path,body)=>{entries=JSON.parse(body);writes++};
+ const read=clock=>readPOTDs({data:initial,now:clock,market,get,put,path:'test'});
+ await read(now-60000);assert.equal(reads,0);assert.equal(writes,0);
+ await read(now);assert.equal(reads,1);assert.equal(writes,1);
+ await read(now+900000);assert.equal(reads,1);assert.equal(writes,1);
 });
