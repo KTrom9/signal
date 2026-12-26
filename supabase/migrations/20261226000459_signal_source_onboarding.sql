@@ -195,7 +195,8 @@ begin
             coalesce(feed->'config','{}'::jsonb)
             || jsonb_build_object(
                 'onboarding_id', p_id,
-                'history_days', job.history_days
+                'history_days', job.history_days,
+                'onboarding_day', (job.created_at at time zone 'America/Detroit')::date
             )
         )
         on conflict (id) do nothing;
