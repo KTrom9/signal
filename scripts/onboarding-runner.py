@@ -9,6 +9,12 @@ MAX_FEED_BYTES = 5_000_000
 
 ALLOWED_FEED_HOSTS = {
     "feeds.simplecast.com",
+    "feeds.megaphone.fm",
+    "rss.art19.com",
+    "feeds.buzzsprout.com",
+    "feeds.libsyn.com",
+    "anchor.fm",
+    "www.omnycontent.com",
 }
 
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
@@ -109,8 +115,7 @@ def run(db, discovery, state):
 
         if resolved.get("resolution") == "unresolved":
             raise ValueError(
-                "Publisher discovery is not supported "
-                "for this channel yet"
+                resolved.get("error", "Publisher discovery failed")
             )
 
         stage(current, "complete")
@@ -132,6 +137,13 @@ def run(db, discovery, state):
             validate_feed(feed)
             for feed in resolved["feeds"]
         ]
+
+        if resolved.get("resolution") == "linked_publisher":
+            for feed in verified:
+                title = feed.get("publisher_title")
+                if not title or not title.strip():
+                    raise ValueError("Publisher title missing")
+                feed["display_name"] = title.strip()[:200]
 
         resolved = {**resolved, "feeds": verified}
 

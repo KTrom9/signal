@@ -88,3 +88,192 @@ def resolve_source(source):
         "feeds": [],
         "error": "Automatic publisher discovery required",
     }
+
+
+# Bounded publisher discovery. No paid APIs.
+import hashlib
+import html
+import re
+import urllib.request
+
+FEED_HOSTS = {
+    "feeds.simplecast.com",
+    "feeds.megaphone.fm",
+    "rss.art19.com",
+    "feeds.buzzsprout.com",
+    "feeds.libsyn.com",
+    "anchor.fm",
+    "www.omnycontent.com",
+}
+
+YOUTUBE_HOSTS = {
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+}
+
+_known_resolve_source = resolve_source
+
+
+class ChannelRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code,
+                         msg, headers, newurl):
+        u = urllib.parse.urlparse(newurl)
+        if (
+            u.scheme != "https"
+            or u.hostname not in YOUTUBE_HOSTS
+            or u.username or u.password or u.port
+        ):
+            raise ValueError("Unsafe channel redirect")
+        return super().redirect_request(
+            req, fp, code, msg, headers, newurl
+        )
+
+
+def channel_url(source):
+    value = str(source).strip()
+
+    if value.startswith("@"):
+        value = "https://www.youtube.com/" + value
+
+    u = urllib.parse.urlparse(value)
+
+    if (
+        u.scheme != "https"
+        or u.hostname not in YOUTUBE_HOSTS
+        or u.username or u.password or u.port
+    ):
+        raise ValueError("Enter an official YouTube channel URL")
+
+    parts = u.path.strip("/").split("/")
+
+    if re.fullmatch(r"@[A-Za-z0-9_.-]+", parts[0]):
+        path = parts[0]
+    elif (
+        len(parts) >= 2
+        and parts[0] in ("channel", "c", "user")
+        and re.fullmatch(r"[A-Za-z0-9_.-]+", parts[1])
+    ):
+        path = "/".join(parts[:2])
+    else:
+        raise ValueError("Channel URL required, not a video")
+
+    return "https://www.youtube.com/" + path
+
+
+def discover_linked_feeds(page):
+    page = html.unescape(page)
+    page = page.replace(r"\u0026", "&")
+    page = page.replace(r"\u002F", "/")
+    page = page.replace(r"\/", "/")
+
+    feeds = set()
+
+    for raw in re.findall(
+        r'https://[^\s"<>\\]+', page
+    ):
+        try:
+            u = urllib.parse.urlparse(raw)
+
+            if (
+                u.hostname == "www.youtube.com"
+                and u.path == "/redirect"
+            ):
+                raw = urllib.parse.parse_qs(
+                    u.query
+                ).get("q", [""])[0]
+                u = urllib.parse.urlparse(raw)
+
+            if (
+                u.scheme == "https"
+                and u.hostname in FEED_HOSTS
+                and not u.username
+                and not u.password
+                and not u.port
+                and u.path.strip("/")
+            ):
+                feeds.add(
+                    urllib.parse.urlunparse(
+                        u._replace(fragment="")
+                    )
+                )
+        except ValueError:
+            continue
+
+    return sorted(feeds)[:3]
+
+
+def resolve_source(source):
+    known = _known_resolve_source(source)
+
+    if known["resolution"] != "unresolved":
+        return known
+
+    channel = channel_url(source)
+
+    opener = urllib.request.build_opener(
+        ChannelRedirect()
+    )
+
+    req = urllib.request.Request(
+        channel + "/about",
+        headers={
+            "User-Agent": "SignalResearch/1.0",
+            "Accept": "text/html",
+        },
+    )
+
+    with opener.open(req, timeout=8) as response:
+        raw = response.read(4_000_001)
+
+    if len(raw) > 4_000_000:
+        raise ValueError("Channel response too large")
+
+    page = raw.decode("utf-8", errors="replace")
+    urls = discover_linked_feeds(page)
+
+    if not urls:
+        return {
+            "resolution": "unresolved",
+            "source": source,
+            "feeds": [],
+            "error": "No supported publisher RSS links found",
+        }
+
+    match = re.search(
+        r"<title>(.*?)</title>",
+        page,
+        flags=re.S,
+    )
+
+    name = (
+        html.unescape(match.group(1))
+        .replace(" - YouTube", "").strip()
+        if match else channel.rsplit("/", 1)[-1]
+    )
+
+    feeds = []
+
+    for url in urls:
+        key = hashlib.sha256(
+            url.encode()
+        ).hexdigest()[:20]
+
+        feeds.append({
+            "id": "feed:onboard-" + key,
+            "display_name": name + " " + key[:6],
+            "platform": "Podcast",
+            "feed_url": url,
+            "config": {
+                "network": name,
+                "personalities": [],
+                "youtube_url": channel,
+            },
+        })
+
+    return {
+        "name": name,
+        "channel": channel,
+        "feeds": feeds,
+        "resolution": "linked_publisher",
+    }
