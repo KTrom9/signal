@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import feedHandler,{activeFeeds,feedArtwork,latestItem} from '../api/podcast-feeds.js';import '../lib/ui-icons.js';import '../lib/account-ui.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import feedHandler,{activeFeeds,feedArtwork,latestItem} from '../api/podcast-feeds.js';import '../lib/ui-icons.js';import '../lib/account-ui.js';import '../lib/source-preferences.js';import '../lib/handicapper-profiles.js';
 test('league-scoped identity, no ambiguous cross-league or combined matchup guesses',()=>{
  const ui=globalThis.SignalUIIcons;
  assert.equal(ui.team('NFL','BUF').name,'Buffalo Bills');assert.equal(ui.team('NBA','WAS').name,'Washington Wizards');assert.equal(ui.team('NHL','MTL').name,'Montreal Canadiens');assert.equal(ui.team('MLB','DET').name,'Detroit Tigers');assert.equal(ui.team('NCAAF','North Texas Mean Green').id,'249');
@@ -106,7 +106,7 @@ test("Source cards retain an attributed miniature trend and open a dedicated ide
  globalThis.document={getElementById:get,querySelectorAll:()=>[],addEventListener(){}};globalThis.window={localStorage:{getItem(){return null},setItem(){}},addEventListener(){}};
  globalThis.SignalSourcePreferences={read:()=>({followed:[]}),cards:()=>[person],enabled:()=>true,filter:rows=>rows};
  const dates=Array.from({length:14},(_,i)=>"2026-12-"+String(i+1).padStart(2,"0")),trend={values:[0,...Array(13).fill(0),2],dates,direction:"up",net:2,n:2,w:2,l:0,p:0};
- globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend,scope:"show"})};
+ globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend,scope:"show"}),isPodcastFailure:original.SignalProfiles.isPodcastFailure};
  try{
   new Function(readFileSync(new URL("../lib/sources-ui.js",import.meta.url),"utf8"))();
   globalThis.SignalUIIcons.setFeedArt([{source:"Show",status:"ok",artwork:"https://example.com/show.jpg"}]);
@@ -115,7 +115,10 @@ test("Source cards retain an attributed miniature trend and open a dedicated ide
   const root=get("sourcelist"),html=root.innerHTML;
   assert.match(html,/src="https:\/\/example.com\/show.jpg"/);assert.match(html,/No individual graded results/);assert.match(html,/14D · Show-level/);assert.match(html,/class="source-summary-trend"/);assert.match(html,/signal-chart-line signal-chart-tone-green/);assert.match(html,/signal-chart-halo signal-chart-tone-green/);assert.match(html,/vector-effect="non-scaling-stroke"/);assert.match(html,/data-profile-id="person:test"/);assert.match(html,/role="link"/);assert.doesNotMatch(html,/signal-source-detail/);
   globalThis.SignalSourcePreferences.cards=()=>[person,{...person,id:"person:second",name:"Second Host",mark:"SH"}];
-  globalThis.SignalProfiles.podcastStatus=()=>({status:"retrieval_failed",message:"Daily episode retrieval needs attention"});
+  globalThis.SignalProfiles.podcastStatus=()=>({status:"partial",message:"Ambiguous commentary awaiting review"});
+  ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
+  assert.doesNotMatch(root.innerHTML,/Ambiguous commentary awaiting review/);
+  globalThis.SignalProfiles.podcastStatus=()=>({status:"feed_unavailable",message:"Daily episode retrieval needs attention"});
   ui.render(data,feed,()=>({n:0}),x=>x.w+"–"+x.l);
   assert.match(root.innerHTML,/data-show-group="Show"/);assert.match(root.innerHTML,/Tester · Second Host/);
   assert.match(root.innerHTML,/Daily episode retrieval needs attention/);assert.match(root.innerHTML,/No show results yet/);
@@ -132,7 +135,7 @@ test("Signals ranks verified performers above unranked cards and period controls
  globalThis.document={getElementById:get,querySelectorAll:()=>[],addEventListener(){}};
  globalThis.window={localStorage:{getItem(){return null},setItem(){}},addEventListener(){}};
  globalThis.SignalSourcePreferences={read:()=>({followed:[]}),cards:()=>people,enabled:()=>true,filter:()=>visible};
- globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend:null,scope:"none"}),leaderboard:(_data,_grade,period)=>{requestedPeriod=period;return [{id:"person:1",name:"Second Host",feed:"Show",entries:5,w:4,l:1,p:0,rate:80,net:2.64},{id:"person:0",name:"First Host",feed:"Show",entries:4,w:3,l:1,p:0,rate:75,net:1.73},{id:"person:2",name:"Third Host",feed:"Show",entries:3,w:2,l:1,p:0,rate:66.7,net:.82}].map(p=>({...p,trend:{from:period==="7"?"2026-12-11":"2026-11-18",to:"2026-12-17",points:[{date:period==="7"?"2026-12-11":"2026-11-18",net:0},{date:"2026-12-17",net:p.net}]}}))}};
+ globalThis.SignalProfiles={collect:()=>[],cardTrend:()=>({trend:null,scope:"none"}),isPodcastFailure:original.SignalProfiles.isPodcastFailure,leaderboard:(_data,_grade,period)=>{requestedPeriod=period;return [{id:"person:1",name:"Second Host",feed:"Show",entries:5,w:4,l:1,p:0,rate:80,net:2.64},{id:"person:0",name:"First Host",feed:"Show",entries:4,w:3,l:1,p:0,rate:75,net:1.73},{id:"person:2",name:"Third Host",feed:"Show",entries:3,w:2,l:1,p:0,rate:66.7,net:.82}].map(p=>({...p,trend:{from:period==="7"?"2026-12-11":"2026-11-18",to:"2026-12-17",points:[{date:period==="7"?"2026-12-11":"2026-11-18",net:0},{date:"2026-12-17",net:p.net}]}}))}};
  try{
   globalThis.SignalUIIcons.setFeedArt([{source:"Show",status:"ok",artwork:"https://example.com/show.jpg"}]);
   new Function(readFileSync(new URL("../lib/sources-ui.js",import.meta.url),"utf8"))();
