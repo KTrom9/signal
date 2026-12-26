@@ -39,9 +39,22 @@ MAX_PUBLISHER_ATTEMPTS=5
 PUBLISHER_HOSTS={"omny.fm","omnycontent.com","amperwave.net","audacy.com","simplecast.com","buzzsprout.com","beehiiv.com","anchor.fm","spotify.com","sportsgamblingpodcast.com","simplecastcdn.com"}
 BACKFILL_DAYS=7
 
+def history_floor(source,now):
+ day=now.astimezone(ET_ZONE).date()
+ rolling=day-dt.timedelta(days=BACKFILL_DAYS-1)
+ cfg=REGISTERED.get(source,{})
+ try:
+  anchor=dt.date.fromisoformat(cfg.get("onboarding_day",""))
+ except (ValueError,TypeError):
+  return rolling.isoformat()
+ return min(rolling,anchor-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
+
 def in_window(row,now):
  day=now.astimezone(ET_ZONE).date()
- return (day-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()<=row.get("date","")<=day.isoformat()
+ rolling=(day-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
+ date=row.get("date","")
+ if rolling<=date<=day.isoformat():return True
+ return not row.get("processingComplete") and history_floor(row.get("source"),now)<=date<rolling
 def read_url(url,limit):
  if urllib.parse.urlparse(url).scheme!="https": raise ValueError("HTTPS required")
  req=urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"})
@@ -139,7 +152,7 @@ def read_feed(source,url,now,validators=None):
  if isinstance(validators.get("etag"),str) and len(validators["etag"])<=1024 and "\r" not in validators["etag"] and "\n" not in validators["etag"]:headers["If-None-Match"]=validators["etag"]
  if isinstance(validators.get("lastModified"),str) and len(validators["lastModified"])<=1024 and "\r" not in validators["lastModified"] and "\n" not in validators["lastModified"]:headers["If-Modified-Since"]=validators["lastModified"]
  req=urllib.request.Request(url,headers=headers)
- floor=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=BACKFILL_DAYS-1)).isoformat()
+ floor=history_floor(source,now)
  try:
   with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:
    if urllib.parse.urlparse(res.geturl()).scheme!="https":raise ValueError("Insecure redirect")
