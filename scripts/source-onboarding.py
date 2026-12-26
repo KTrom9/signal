@@ -29,7 +29,7 @@ def create_job(source, days=7, discover_rss=True,
     if not source or len(source) > 500:
         raise ValueError("Invalid intelligence source")
 
-    if days not in (3, 7, 14):
+    if days != 7:
         raise ValueError("Invalid historical import period")
 
     return {

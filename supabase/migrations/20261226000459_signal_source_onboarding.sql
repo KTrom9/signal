@@ -3,7 +3,7 @@ create table if not exists public.signal_source_onboarding (
     id uuid primary key default gen_random_uuid(),
     source text not null,
     history_days integer not null default 7
-        check (history_days in (3,7,14)),
+        check (history_days = 7),
     discover_rss boolean not null default true,
     grade_history boolean not null default true,
     status text not null default 'queued'
@@ -95,4 +95,171 @@ revoke all on function public.signal_onboarding_claim()
 from public, anon, authenticated;
 
 grant execute on function public.signal_onboarding_claim()
+to service_role;
+
+
+-- Recover interrupted registration requests.
+create or replace function public.signal_onboarding_claim()
+returns jsonb
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+    job public.signal_source_onboarding%rowtype;
+begin
+    select * into job
+    from public.signal_source_onboarding
+    where status = 'queued'
+       or (
+           status = 'running'
+           and resolved_source = '{}'::jsonb
+           and updated_at < now() - interval '20 minutes'
+       )
+    order by created_at
+    limit 1
+    for update skip locked;
+
+    if not found then
+        return null;
+    end if;
+
+    update public.signal_source_onboarding
+    set status = 'running',
+        updated_at = now(),
+        last_error = null
+    where id = job.id
+    returning * into job;
+
+    return to_jsonb(job);
+end;
+$$;
+
+-- Register verified feeds and checkpoint the job atomically.
+create or replace function public.signal_onboarding_register(
+    p_id uuid,
+    p_claimed_at timestamptz,
+    p_resolved jsonb,
+    p_stages jsonb
+)
+returns boolean
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+    feed jsonb;
+    job public.signal_source_onboarding%rowtype;
+begin
+    select * into job
+    from public.signal_source_onboarding
+    where id = p_id
+      and status = 'running'
+      and updated_at = p_claimed_at
+    for update;
+
+    if not found then
+        return false;
+    end if;
+
+    if jsonb_typeof(p_resolved->'feeds') is distinct from 'array'
+       or jsonb_array_length(p_resolved->'feeds') = 0 then
+        raise exception 'No verified feeds';
+    end if;
+
+    for feed in
+        select value
+        from jsonb_array_elements(p_resolved->'feeds')
+    loop
+        if feed->>'platform' is distinct from 'Podcast'
+           or coalesce(feed->>'feed_url','') not like 'https://%'
+           or coalesce(feed->>'id','') = ''
+           or coalesce(feed->>'display_name','') = '' then
+            raise exception 'Invalid source registration';
+        end if;
+
+        insert into public.signal_retrieval_sources (
+            id,
+            display_name,
+            platform,
+            feed_url,
+            enabled,
+            config
+        )
+        values (
+            feed->>'id',
+            feed->>'display_name',
+            'Podcast',
+            feed->>'feed_url',
+            true,
+            coalesce(feed->'config','{}'::jsonb)
+            || jsonb_build_object(
+                'onboarding_id', p_id,
+                'history_days', job.history_days
+            )
+        )
+        on conflict (id) do nothing;
+
+        if not exists (
+            select 1
+            from public.signal_retrieval_sources r
+            where r.id = feed->>'id'
+              and r.feed_url = feed->>'feed_url'
+              and r.display_name = feed->>'display_name'
+              and r.enabled = true
+        ) then
+            raise exception 'Conflicting or disabled source';
+        end if;
+    end loop;
+
+    update public.signal_source_onboarding
+    set resolved_source = p_resolved,
+        stages = p_stages,
+        last_error = null,
+        updated_at = now()
+    where id = p_id;
+
+    return true;
+end;
+$$;
+
+create or replace function public.signal_onboarding_fail(
+    p_id uuid,
+    p_claimed_at timestamptz,
+    p_error text,
+    p_stages jsonb
+)
+returns boolean
+language plpgsql
+security invoker
+set search_path = public
+as $$
+begin
+    update public.signal_source_onboarding
+    set status = 'needs_retry',
+        last_error = left(p_error,500),
+        stages = p_stages,
+        updated_at = now()
+    where id = p_id
+      and status = 'running'
+      and updated_at = p_claimed_at;
+
+    return found;
+end;
+$$;
+
+revoke all on function
+public.signal_onboarding_register(uuid,timestamptz,jsonb,jsonb)
+from public, anon, authenticated;
+
+grant execute on function
+public.signal_onboarding_register(uuid,timestamptz,jsonb,jsonb)
+to service_role;
+
+revoke all on function
+public.signal_onboarding_fail(uuid,timestamptz,text,jsonb)
+from public, anon, authenticated;
+
+grant execute on function
+public.signal_onboarding_fail(uuid,timestamptz,text,jsonb)
 to service_role;

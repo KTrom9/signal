@@ -80,9 +80,9 @@ export default async function handler(req,res){
    const days=b.history_days??7;
 
    if(!source||source.length>500||
-      ![3,7,14].includes(days))
+      days!==7)
     return res.status(400).json({
-     error:'Invalid source or import period'
+     error:'Valid source and seven-day import required'
     });
 
    if(source.includes('://')){
