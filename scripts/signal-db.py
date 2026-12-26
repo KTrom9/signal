@@ -55,7 +55,8 @@ def hydrate(root):
  current=history_state(data)
  prior=rows("signal_published_picks")
  if not prior:raise RuntimeError("Refusing empty database baseline")
- private={p["id"]:p for p in rows("selections","id,event_id,transcript_id,transcript_version")}
+ private={p["id"]:p for p in rows("selections","id,event_id,transcript_id,transcript_version,publication_status")}
+ withheld_ids={pid for pid,p in private.items() if p.get("publication_status")=="withheld"}
  db_ids=set()
  for p in prior:
   pid=p["id"];db_ids.add(pid);old=current.get(pid,{});record=dict(old.get("record",{}))
@@ -81,6 +82,7 @@ def hydrate(root):
  publisher().write_snapshot(root,data)
  BASELINE.write_text(json.dumps({"db":{p["id"]:p["result"] for p in prior},"baseline":history_state(data)}))
  print("Signal database baseline:",len(prior),"published rows")
+ return withheld_ids
 
 def delta(data,baseline):
  # Only new extracted picks and pending-to-final transitions. Existing finals are immutable.
@@ -182,6 +184,17 @@ def build_batch(data,baseline,inventory,queue,revision,now,known_versions,known_
  for p in items:batch["picks"].append(pick_payload(p,revision,now,episode_ids))
  return batch
 
+def confirmed_publications(ids):
+ """A batch receipt may exclude an existing withheld ID. Verify public visibility before counting it."""
+ ids=sorted(set(ids));confirmed=set()
+ for i in range(0,len(ids),100):
+  chunk=ids[i:i+100]
+  expression="in.("+",".join(json.dumps(x) for x in chunk)+")"
+  result=get_json("signal_published_picks",{"select":"id","id":expression,"limit":len(chunk)})
+  if not isinstance(result,list):raise RuntimeError("Invalid publication confirmation")
+  confirmed.update(x["id"] for x in result if x.get("id") in chunk)
+ return confirmed
+
 def persist(root):
  root=pathlib.Path(root);data=load(root/"data.json",{});baseline=load(BASELINE,None)
  if baseline is None:raise RuntimeError("Missing database baseline")
@@ -226,7 +239,12 @@ def persist(root):
  completed_at=dt.datetime.now(dt.timezone.utc).isoformat();duration_ms=int((time.monotonic()-linkage_clock)*1000)
  pipeline.record_stage(inventory,"episode_linkage",linkage_started_at,"completed",completed_at,duration_ms,reconciled=reconciled)
  newly_published={p["selection"]["id"]:p["audit"]["original_record"] for p in batch["picks"] if p["selection"]["id"] not in baseline["db"]}
- published_ids=set(newly_published)
+ published_ids=confirmed_publications(newly_published)
+ unconfirmed=set(newly_published)-published_ids
+ if unconfirmed:
+  print("Publication not confirmed; retained for review:",len(unconfirmed),flush=True)
+  receipt["unconfirmed"]=len(unconfirmed)
+ newly_published={pid:record for pid,record in newly_published.items() if pid in published_ids}
  for record in data.get("history",[])+data.get("pendingPicks",[]):
   if record.get("id") in published_ids and not record.get("firstPublishedAt"):
    record["firstPublishedAt"]=publication_time

@@ -3,6 +3,12 @@ p=pathlib.Path(__file__).with_name("signal-db.py")
 spec=importlib.util.spec_from_file_location("db",p)
 db=importlib.util.module_from_spec(spec);spec.loader.exec_module(db)
 class DatabaseBridgeTests(unittest.TestCase):
+ def test_confirmed_publications_excludes_unpublished_ids(self):
+  from unittest.mock import patch
+  with patch.object(db,"get_json",return_value=[{"id":"a"}]) as get:
+   self.assertEqual(db.confirmed_publications(["a","b"]),{"a"})
+   self.assertEqual(get.call_args.args[0],"signal_published_picks")
+   self.assertEqual(db.confirmed_publications([]),set())
  def test_financial_unknown(self):
   self.assertEqual(db.financial("win",None,None),(None,100/110))
   self.assertEqual(db.financial("pending",-110,1),(None,None))

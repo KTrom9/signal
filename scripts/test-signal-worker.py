@@ -2,6 +2,24 @@ import importlib.util, pathlib, tempfile, unittest, datetime as dt, json, io, em
 spec=importlib.util.spec_from_file_location("worker",pathlib.Path(__file__).with_name("signal-worker.py"))
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 class WorkerTests(unittest.TestCase):
+ def test_reset_publication_snapshot_discards_unpersisted_pass(self):
+  with tempfile.TemporaryDirectory() as d:
+   seed=pathlib.Path(d)/"seed";seed.mkdir()
+   snapshot=pathlib.Path(d)/"snapshot";snapshot.mkdir()
+   for name in ("data.json","index.html"):(seed/name).write_text("original")
+   worker.reset_publication_snapshot(snapshot,seed)
+   (snapshot/"data.json").write_text("unconfirmed")
+   worker.reset_publication_snapshot(snapshot,seed)
+   self.assertEqual((snapshot/"data.json").read_text(),"original")
+ def test_audio_checkpoint_skips_redundant_transcript_fetch(self):
+  p=worker.module("audio_checkpoint","transcribe-podcasts.py")
+  with tempfile.TemporaryDirectory() as d:
+   p.ROOT=pathlib.Path(d)
+   row={"id":"episode","audioUrl":"https://example.org/audio"}
+   self.assertFalse(p.audio_checkpoint_in_progress(row))
+   p.save(p.ROOT/"episode.json",{"status":"machine_transcript_partial","nextOffset":90})
+   self.assertTrue(p.audio_checkpoint_in_progress(row))
+   self.assertFalse(p.audio_checkpoint_in_progress(dict(row,publisherOnly=True)))
  def test_audio_continues_past_two_chunks_and_resumes(self):
   from unittest.mock import patch,MagicMock
   p=worker.module("audio","transcribe-podcasts.py")

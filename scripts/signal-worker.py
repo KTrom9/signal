@@ -10,6 +10,10 @@ def module(name,filename):
  spec=importlib.util.spec_from_file_location(name,HERE/filename)
  m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
+def reset_publication_snapshot(snapshot,seed_root):
+ """Each pass starts from the immutable deployment seed; Supabase supplies durable picks."""
+ for name in ("data.json","index.html"):shutil.copyfile(seed_root/name,snapshot/name)
+
 def in_lane(ep,now,lane,p):
  return p.in_window(ep,now) and (p.fresh_row(ep,now)==(lane=="fresh"))
 
@@ -214,11 +218,11 @@ def process(lane):
     checkpoint()
     # Publish text first so audio cannot delay it.
     snapshot=pathlib.Path("snapshot");snapshot.mkdir()
-    for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
     def publish():
      os.environ["SIGNAL_RECOVERY_SECONDS"]=str(max(1,min(75,int(started+220-time.monotonic()))))
-     db.hydrate(snapshot)
-     pub.main(snapshot,root,qpath)
+     reset_publication_snapshot(snapshot,HERE.parent)
+     withheld_ids=db.hydrate(snapshot)
+     pub.main(snapshot,root,qpath,withheld_ids=withheld_ids)
      db.persist(snapshot)
      return p.load(snapshot/"data.json",{})
     published_early=False

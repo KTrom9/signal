@@ -1226,7 +1226,8 @@ def write_snapshot(root,data):
  payload=json.dumps(data,ensure_ascii=True,separators=(",",":")).replace("<",r"\u003c")
  (root/"data.json").write_text(json.dumps(data,ensure_ascii=True,indent=2)+"\n",encoding="utf-8")
  path.write_text(html[:a]+payload+html[b:],encoding="utf-8")
-def main(root,transcript_root,queue_path):
+def main(root,transcript_root,queue_path,withheld_ids=()):
+ withheld_ids=set(withheld_ids or ())
  root=pathlib.Path(root);queue_path=pathlib.Path(queue_path);now=dt.datetime.now(UTC)
  spec=importlib.util.spec_from_file_location("podcast_pipeline",pathlib.Path(__file__).with_name("transcribe-podcasts.py"))
  p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
@@ -1602,6 +1603,12 @@ def main(root,transcript_root,queue_path):
    if stronger:
     calls.remove(c)
     item.setdefault("candidateDispositions",[]).append(dict(candidateIndex=c["_candidateIndex"],disposition="duplicate_declaration",selectionIds=[stronger[0]["id"]]))
+  # Respect explicit database withholding; do not stage it as published again.
+  for call in list(calls):
+   if call["id"] not in withheld_ids:continue
+   calls.remove(call)
+   idx=call["_candidateIndex"]
+   item.setdefault("candidateDispositions",[]).append(dict(candidates[idx],candidateIndex=idx,disposition="withheld_existing",selectionIds=[call["id"]]))
   # Group only identical selections; distinct lines and named speakers remain independent.
   groups={}
   for call in calls:

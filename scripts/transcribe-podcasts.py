@@ -467,9 +467,14 @@ def save_publisher(row,published):
  save(path,{**row,"transcribedAt":nowiso(),"model":"publisher transcript","transcriptSource":url,"status":"machine_transcript_unreviewed","complete":True,"nextOffset":int(segments[-1]["end"]),"segments":segments})
  print("Saved published transcript",row["id"],"segments",len(segments),flush=True)
 
+def audio_checkpoint_in_progress(row):
+ if not row.get("audioUrl") or row.get("publisherOnly"):return False
+ cached=load(ROOT/(row["id"]+".json"),{})
+ return cached.get("status")=="machine_transcript_partial" and int(cached.get("nextOffset") or 0)>0
+
 def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only=False):
  cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
- rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and (r.get("youtubeVideoId") or publisher_links(r.get("transcriptLinks",[]))) and not complete(r) and publisher_retry_due(r,now)]
+ rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and (r.get("youtubeVideoId") or publisher_links(r.get("transcriptLinks",[]))) and not complete(r) and not audio_checkpoint_in_progress(r) and publisher_retry_due(r,now)]
  fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
  rows.sort(key=lambda r:(0 if r["date"]>=fresh else 1 if r["date"]>=cutoff else 2,r.get("priority",0),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
  deadline=time.monotonic()+180
