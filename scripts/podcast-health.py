@@ -34,13 +34,18 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
   feed=inventory.get("sources",{}).get(source,{})
   episodes=[ep for ep in inventory.get("episodes",{}).values() if ep.get("source")==source and ep.get("date")==day]
   count=len({r["id"] for r in picks if r.get("source")==source and r.get("date")==day})
-  issues=[]
+  issues=[];failures=[]
   for ep in episodes:
    q=queue.get(ep.get("guid"),{});raw=p.load(root/(ep["id"]+".json"),{})
    linked=len({r["id"] for r in picks if r.get("episodeGuid")==ep.get("guid")})
    reported=len({r["id"] for r in picks if r.get("episodeGuid")==ep.get("guid") and (r.get("verificationStatus")=="reported_unverified" or r["id"].startswith("REP-") and not r.get("verificationStatus"))})
-   if ep.get("state")=="failed":issue="processing failed: "+str(ep.get("error") or "retrieval failed")[:150]
-   elif ep.get("state")=="partial":issue="audio transcription in progress"
+   # Completed episodes may retain ambiguous candidate evidence. That is not an outage.
+   if ep.get("processingComplete"):continue
+   if ep.get("state") in ("failed","audio_unavailable","publisher_blocked") or ep.get("error"):
+    failures.append("processing failed: "+str(ep.get("error") or "retrieval unavailable")[:150]);continue
+   if q.get("scheduleErrors") or q.get("blocker"):
+    failures.append("verification service unavailable; retry pending");continue
+   if ep.get("state")=="partial":issue="audio transcription in progress"
    elif ep.get("state")=="metadata_only":issue="metadata-only source; no publisher transcript is available"
    elif ep.get("state")=="metadata_filtered":issue="episode metadata does not identify relevant betting content"
    elif ep.get("state")=="publisher_blocked":issue="publisher transcript retries exhausted; episode retained for reassessment"
@@ -53,7 +58,9 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    else:issue=None
    if issue:issues.append(issue)
   if failed:status="pipeline_error";message="Processing run failed; published selections remain available."
-  elif feed.get("status")!="ok":status="feed_unavailable";message="Podcast feed unavailable; automatic retry scheduled."
+  elif feed.get("status")=="unavailable":status="feed_unavailable";message="Podcast feed unavailable; automatic retry scheduled."
+  elif failures:status="pipeline_error";message="; ".join(dict.fromkeys(failures)).capitalize()+"."
+  elif feed.get("status")!="ok":status="pending";message="Feed check pending."
   elif not episodes:
    status="episode_missing" if expected_by(source,local) else "awaiting_release"
    message="Expected release not yet detected." if status=="episode_missing" else "No episode detected today; awaiting release."
@@ -61,12 +68,7 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    status="partial" if count else "pending"
    message="; ".join(dict.fromkeys(issues)).capitalize()+"."
   else:status="published";message="Episode review complete."
-  if source in p.REGISTERED:
-   historical=[ep for ep in inventory.get("episodes",{}).values() if ep.get("source")==source and ep.get("date","")<day and p.in_window(ep,now)]
-   if historical:
-    metadata=len([ep for ep in historical if ep.get("state") in ("metadata_only","metadata_filtered")])
-    transcribed=len([ep for ep in historical if ep.get("processingComplete") or reviewer.completed(p.load(root/(ep["id"]+".json"),{}))])
-    message+=f" Historical inventory: {len(historical)} indexed, {transcribed} complete transcripts, {metadata} metadata-only or screened; publication verification separate."
+  # The database supplies seven-day counts across both worker lanes.
   out.append({"source":source,"coverage_date":day,"checked_at":now.isoformat(),"feed_checked_at":feed.get("checkedAt"),"status":status,"message":message,"episode_count":len(episodes),"selection_count":count})
  return out
 def main():

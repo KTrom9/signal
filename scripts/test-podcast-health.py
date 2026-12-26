@@ -25,6 +25,21 @@ class HealthTests(unittest.TestCase):
   self.assertEqual(self.status(q,[pick])["status"],"partial")
   pick["verificationStatus"]="explicit_transcript_schedule_match"
   self.assertEqual(self.status(q,[pick])["status"],"published")
+ def test_completed_with_ambiguous_evidence_is_not_pending(self):
+  self.ep["processingComplete"]=True
+  q={"g":{"evaluationComplete":True,"state":"full_review_complete","unresolvedCandidates":[{"reason":"ambiguous"}],"deferredPublication":True}}
+  self.assertEqual(self.status(q)["status"],"published")
+  self.assertNotIn("pending",self.status(q)["message"])
+ def test_audio_failure_is_a_real_warning(self):
+  self.ep.update(state="queued",error="Audio decode failed")
+  self.assertEqual(self.status({})["status"],"pipeline_error")
+ def test_provider_verification_failure_is_a_real_warning(self):
+  self.assertEqual(self.status({"g":{"scheduleErrors":[{"error":"offline"}]}})["status"],"pipeline_error")
+ def test_feed_failure_and_normal_pending_are_distinct(self):
+  self.inv["sources"][self.source]={"status":"unavailable"}
+  self.assertEqual(self.status({})["status"],"feed_unavailable")
+  self.inv["sources"][self.source]={}
+  self.assertEqual(self.status({})["status"],"pending")
  def test_missing_episode(self):
   self.inv["episodes"]={}
   self.assertEqual(self.status({})["status"],"episode_missing")

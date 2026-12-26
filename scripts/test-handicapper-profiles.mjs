@@ -70,3 +70,8 @@ assert.equal(shows[1].trend.points.at(-1).net,shows[1].net);
 assert.equal(P.showLeaderboard(showData,x=>x.result,"all","2026-12-17")[0].entries,2);
 assert.deepEqual(P.showLeaderboard(showData,x=>x.result,"all","2026-02-30"),[]);
 console.log("Show-level fallback leaderboard checks passed");
+
+// Source cards warn only on actual retrieval/processing failures.
+for(const status of ["pending","partial","published","awaiting_release","episode_missing"])assert.equal(P.isPodcastFailure({status}),false);
+for(const status of ["pipeline_error","feed_unavailable"])assert.equal(P.isPodcastFailure({status}),true);
+assert.equal(P.isPodcastFailure(null),false);
