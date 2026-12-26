@@ -158,9 +158,73 @@ def recent_simplecast_items(stream,floor):
 def read_feed(source,url,now,validators=None):
  cfg=REGISTERED.get(source,{})
  if cfg.get("retrieval_type")=="youtube_playlist":
-  return YT.discover(
-   source,url,now,history_floor(source,now),cfg
-  ),{}
+  rows=YT.discover(source,url,now,history_floor(source,now),cfg)
+  attach_publisher_audio(source,rows,now,cfg)
+  return rows,{}
+ return read_rss_feed(source,url,now,validators)
+
+def episode_title_key(title):
+ return re.sub(r"[^a-z0-9]+"," ",title.casefold()).strip()
+
+def attach_publisher_audio(source,rows,now,cfg):
+ defaults={
+  "Follow the Money":[
+   "https://feeds.simplecast.com/AosjnJ4d",
+   "https://feeds.simplecast.com/iXBZFZCf"
+  ]
+ }
+ feeds=cfg.get("rss_fallback_urls",defaults.get(source,[]))
+
+ for row in rows:
+  row["sourcePlatform"]="Podcast"
+
+ if not isinstance(feeds,list):return
+
+ for feed in feeds[:2]:
+  if not any(not r.get("audioUrl") for r in rows):break
+  if not isinstance(feed,str) or not feed.startswith("https://"):continue
+
+  try:
+   mirror,_=read_rss_feed(source,feed,now)
+   mirror=mirror or []
+
+   for row in rows:
+    if row.get("audioUrl"):continue
+
+    matches=[
+     r for r in mirror
+     if episode_title_key(r["title"])==episode_title_key(row["title"])
+     and r.get("audioUrl","").startswith("https://")
+     and abs((
+      dt.datetime.fromisoformat(r["publishedAt"])
+      -dt.datetime.fromisoformat(row["publishedAt"])
+     ).total_seconds())<=36*3600
+    ]
+
+    if len(matches)!=1:continue
+
+    match=matches[0]
+    row["audioUrl"]=match["audioUrl"]
+    row["transcriptLinks"]=(
+     publisher_links(match.get("transcriptLinks",[]))
+     +row.get("transcriptLinks",[])
+    )
+    row.update(eligible=True,publisherOnly=False)
+
+    print(
+     "Matched publisher RSS audio:",
+     row["id"],
+     flush=True
+    )
+
+  except Exception as exc:
+   print(
+    "Publisher RSS fallback unavailable:",
+    source,str(exc)[:160],
+    flush=True
+   )
+
+def read_rss_feed(source,url,now,validators=None):
 
  if urllib.parse.urlparse(url).scheme!="https":raise ValueError("HTTPS required")
  validators=validators if isinstance(validators,dict) else {}
@@ -172,7 +236,7 @@ def read_feed(source,url,now,validators=None):
  try:
   with urllib.request.urlopen(req,timeout=int(os.environ.get("SIGNAL_HTTP_TIMEOUT","45"))) as res:
    if urllib.parse.urlparse(res.geturl()).scheme!="https":raise ValueError("Insecure redirect")
-   if source=="Sports Gambling Podcast":
+   if source=="Sports Gambling Podcast" or urllib.parse.urlparse(url).hostname=="feeds.simplecast.com":
     items=recent_simplecast_items(res,floor)
    else:
     data=res.read(12*1024*1024+1)
@@ -366,17 +430,17 @@ def published_segments(raw):
  return out
 
 def publisher_transcript(row):
+ errors=[]
  if row.get("youtubeVideoId"):
   try:
-   return YT.transcript(row)
+   result=YT.transcript(row)
+   if result:return result
+   errors.extend(row.get("publisherAttemptErrors",[]))
   except Exception as exc:
-   row["publisherAttemptErrors"]=[{
+   errors.append({
     "host":"youtube.com",
     "reason":str(exc)[:200]
-   }]
-   return None
-
- errors=[]
+   })
  for link in row.get("transcriptLinks",[]):
   url=link.get("url","")
   host=urllib.parse.urlparse(url).hostname or ""

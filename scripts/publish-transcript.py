@@ -67,6 +67,8 @@ def stable_partial_segments(ep):
 def reviewable(ep):return completed(ep) or bool(stable_partial_segments(ep))
 def normalize_episode(ep):
  ep=dict(ep)
+ if ep.get("registeredSource") and ep.get("youtubeVideoId") and ep.get("sourcePlatform")=="YouTube":
+  ep["sourcePlatform"]="Podcast"
  if not completed(ep):ep["segments"]=stable_partial_segments(ep)
  if completed(ep) and not ep.get("date") and ep.get("publishedAt"):
   ep["date"]=iso(ep["publishedAt"]).astimezone(ET).date().isoformat()
@@ -87,7 +89,7 @@ def sentences(segments):
   if m:raw=raw[m.end():]
   buf=(buf+" "+raw).strip()
   while True:
-   m=re.search(r"[.!?](?=\s|$)",buf)
+   m=re.search(r"(?<![A-Z]\.[A-Z])[.!?](?=\s|$)",buf)
    if not m:break
    end=m.end();sentence=buf[:end].strip();buf=buf[end:].strip()
    yield start,sentence
@@ -328,7 +330,7 @@ def special_market_declarations(ep,rows):
  for i,(stamp,raw) in enumerate(rows):
   q=spoken(raw)
   local=" ".join(t for _,t in rows[max(0,i-4):i+3])
-  direct=re.search(r"\b(?:give me|let's (?:go|take)|(?:then )?we(?:'re| are) going with|i(?:'ll| will) take|i(?:'m| am) (?:taking|playing))\s+(?:the\s+)?",q,re.I)
+  direct=re.search(r"\b(?:give me|let's (?:go|take)|(?:then )?we(?:'re| are) going with|i(?:'ll| will) take|i(?:'m| am) (?:taking|playing)|(?:the )?(?:other|next|second) play i like is)\s+(?:the\s+)?",q,re.I)
   if direct and not re.search(r"\b(?:if|unless|maybe|might|would|could|not taking|scratch that)\b",q,re.I):
    body=q[direct.end():]
    m=re.match(rf"({TEAM})\s*,?\s+(over|under)\s+({NUM})\s+((?:(?:passing|rushing|receiving|reception|longest rush|total)\s+)?(?:yards|points|rebounds|assists|receptions|goals|shots|strikeouts|touchdowns))\b",body,re.I)
@@ -493,6 +495,8 @@ def registered_podcast_declarations(episode,rows):
   if i>0 and RECAP_FRAME.search(rows[i-1][1]):continue
   if i+1<len(rows) and CONDITIONAL.search(rows[i+1][1].strip()):continue
   body=raw[cue.end():] if cue else suffix[1]
+  if cue and re.search(r"\bi (?:bet|played|took|laid)\b",cue[0],re.I):
+   body=re.split(r"\s+earlier this week\b",body,maxsplit=1,flags=re.I)[0]
   body=re.sub(r"\b(?:catching|getting)\s+(?=\d|[a-z])","plus ",body,flags=re.I)
   # Reuse the existing explicit market parser, with no synthetic price or line.
   for c in declarations({"complete":True,"segments":[{"start":stamp,"text":"Give me "+body}]}):
