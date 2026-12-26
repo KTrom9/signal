@@ -224,6 +224,18 @@ def attach_publisher_audio(source,rows,now,cfg):
     flush=True
    )
 
+def rss_duration_seconds(item):
+ # Standard publisher duration metadata; unknown durations remain unknown.
+ raw=next((n.text for n in item if n.tag.endswith("}duration") and n.text),None)
+ if not raw:return None
+ try:
+  parts=[int(x) for x in raw.strip().split(":")]
+  if not 1<=len(parts)<=3 or any(x<0 for x in parts):return None
+  seconds=0
+  for part in parts:seconds=seconds*60+part
+  return seconds if seconds>0 else None
+ except ValueError:return None
+
 def read_rss_feed(source,url,now,validators=None):
 
  if urllib.parse.urlparse(url).scheme!="https":raise ValueError("HTTPS required")
@@ -271,6 +283,8 @@ def read_rss_feed(source,url,now,validators=None):
   eligible=eligible or bool(links)
   SHOW_NOTES[key]=item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
   row=dict(transcriptLinks=links,id=key,title=title,publishedAt=published.isoformat(),date=day,source=source,sourceUrl=item.findtext("link") or url,audioUrl=audio,guid=guid,eligible=eligible,priority=priority)
+  duration=rss_duration_seconds(item)
+  if duration is not None:row["durationSeconds"]=duration
   if source in REGISTERED:
    cfg=REGISTERED[source]
    row.update(registeredSource=True,sourcePlatform="Podcast",registeredHosts=cfg.get("personalities",[]),registeredSpeakerAliases=cfg.get("speaker_aliases",{}))
@@ -323,6 +337,11 @@ def choose_next(ready,state,now,partial):
  preferred=preferred_source(now)
  def rank(r):
   isfresh=r["date"]>=fresh
+  if not isfresh:
+   # Round-robin across sources before preferring a partial episode. A long
+   # episode receives another turn, never exclusive access to the archive lane.
+   source_attempt=state.get("lastAttempt",{}).get(r["source"],"")
+   return (2,source_attempt,r.get("priority",0),r.get("lastAttempt",""),r.get("durationSeconds") or float("inf"),0 if partial(r) else 1,-dt.datetime.fromisoformat(r["publishedAt"]).timestamp())
   return (0 if r["date"]==now.astimezone(ET_ZONE).date().isoformat() else 1 if isfresh else 2,
           0 if isfresh else r.get("priority",0),
           0 if isfresh or r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 1,

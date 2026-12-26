@@ -22,12 +22,22 @@ def compact_review(item):
  return {k:item[k] for k in keys if k in item}
 
 def finish_episode(ep,item,picks,now):
- """A determinate, persisted episode is terminal; ambiguous declarations remain retryable."""
+ """Finish evaluated text after verified picks persist; retain unresolved evidence only."""
  if not item.get("evaluationComplete"):return False
  linked={x["id"] for x in picks if x.get("episodeGuid")==ep.get("guid")}
  ids=set(item.get("autoVerifiedIds",[]))|set(item.get("reconciledIds",[]))
  if not ids<=linked:return False
- if any(item.get(k) for k in ("unresolvedCandidates","conflictingCandidates","unresolved","scheduleErrors","blocker")):return False
+ # A genuine provider failure is retryable; ambiguous commentary is not.
+ if item.get("scheduleErrors") or item.get("blocker"):return False
+ unresolved=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved"))
+ if unresolved:
+  item["recoveryStatus"]="unresolved_evidence_retained"
+  item["retryReason"]="unresolved_evidence_retained"
+ for key in ("retryAfter","blockedReassessmentAfter","blockedReassessmentCount"):
+  item.pop(key,None)
+ for key in ("retryAfter","publisherRetryAfter"):
+  ep.pop(key,None)
+ ep["state"]="transcribed"
 
  ep["processingComplete"]=True
  ep["completedAt"]=now.isoformat()
@@ -252,6 +262,8 @@ def process(lane):
       try:
        row=state["episodes"][row["id"]]
        row["lastAttempt"]=now.isoformat()
+       state.setdefault("lastAttempt",{})[row["source"]]=row["lastAttempt"]
+       p.save(p.STATE,state)
        done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+195,models=models);row.pop("error",None);row["state"]="transcribed" if done else "partial"
        row.pop("retryAfter",None)
       except Exception as exc:

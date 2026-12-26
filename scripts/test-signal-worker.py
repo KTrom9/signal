@@ -2,6 +2,32 @@ import importlib.util, pathlib, tempfile, unittest, datetime as dt, json, io, em
 spec=importlib.util.spec_from_file_location("worker",pathlib.Path(__file__).with_name("signal-worker.py"))
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 class WorkerTests(unittest.TestCase):
+ def test_archive_rotation_and_short_episode_priority(self):
+  p=worker.module("audio_fairness","transcribe-podcasts.py")
+  now=dt.datetime(2026,12,26,16,tzinfo=dt.timezone.utc)
+  old={"id":"long","source":"Coast","date":"2026-12-22","publishedAt":"2026-12-22T15:00:00+00:00","priority":0,"durationSeconds":3600,"lastAttempt":"2026-12-26T15:00:00+00:00"}
+  short=dict(old,id="short",source="Morning",durationSeconds=600,lastAttempt="")
+  other=dict(short,id="longer",durationSeconds=1800)
+  state={"lastAttempt":{"Coast":old["lastAttempt"]}}
+  self.assertIs(p.choose_next([old,other,short],state,now,lambda r:r is old),short)
+  state["lastAttempt"]["Morning"]="2026-12-26T16:00:00+00:00"
+  self.assertIs(p.choose_next([old,short],state,now,lambda r:r is old),old)
+  fresh=dict(short,date="2026-12-26",publishedAt="2026-12-26T12:00:00+00:00")
+  self.assertIs(p.choose_next([old,fresh],state,now,lambda r:r is old),fresh)
+ def test_rss_duration_metadata(self):
+  import xml.etree.ElementTree as ET
+  p=worker.module("audio_duration","transcribe-podcasts.py")
+  self.assertEqual(p.rss_duration_seconds(ET.fromstring('<item xmlns:i="urn:test"><i:duration>09:30</i:duration></item>')),570)
+  self.assertIsNone(p.rss_duration_seconds(ET.fromstring('<item/>')))
+ def test_receipt_failure_does_not_delete_transcript(self):
+  now=dt.datetime(2026,12,26,tzinfo=dt.timezone.utc)
+  ep={"id":"a","guid":"g","state":"transcribed"}
+  queue={"g":{"evaluationComplete":True,"autoVerifiedIds":["missing"],"unresolvedCandidates":[{"reason":"ambiguous"}]}}
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True}))
+   worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
+   self.assertFalse(ep.get("processingComplete"))
+   self.assertTrue((root/"a.json").exists())
  def test_reset_publication_snapshot_discards_unpersisted_pass(self):
   with tempfile.TemporaryDirectory() as d:
    seed=pathlib.Path(d)/"seed";seed.mkdir()
@@ -88,7 +114,7 @@ class WorkerTests(unittest.TestCase):
    self.assertEqual(worker.expire_cached_transcripts(state,{},root,now+dt.timedelta(hours=48)),1)
    self.assertEqual(state["episodes"]["a"]["retryAfter"],"later")
    self.assertEqual(state["episodes"]["a"]["state"],"queued")
- def test_keep_complete_transcript_when_review_is_retryable(self):
+ def test_ambiguous_review_completes_and_keeps_only_metadata(self):
   now=dt.datetime(2026,12,18,tzinfo=dt.timezone.utc)
   ep={"id":"a","guid":"g","state":"transcribed"}
   queue={"g":{"state":"announced_card_reviewed_unresolved","evaluationComplete":True,"retryAfter":now.isoformat(),"unresolvedCandidates":[{"quotation":"temporary evidence","reason":"no_unique_context_supported_event"}],"reviewLeadCount":1}}
@@ -96,13 +122,18 @@ class WorkerTests(unittest.TestCase):
    root=pathlib.Path(d)
    (root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher transcript","segments":[{"text":"temporary"}]}))
    saved=worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
-   self.assertTrue((root/"a.json").exists())
-   self.assertIn("a",saved["transcripts"])
+   self.assertFalse((root/"a.json").exists())
+   self.assertNotIn("a",saved["transcripts"])
+   self.assertTrue(ep["processingComplete"])
+   self.assertEqual(queue["g"]["recoveryStatus"],"unresolved_evidence_retained")
+   self.assertNotIn("retryAfter",queue["g"])
    self.assertEqual(queue["g"]["unresolvedCandidates"][0]["reason"],"no_unique_context_supported_event")
  def test_no_unverified_completion(self):
   ep={"id":"a","guid":"g"}
   self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"autoVerifiedIds":["missing"]},[],dt.datetime.now(dt.timezone.utc)))
-  self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"unresolvedCandidates":[{"quotation":"ambiguous"}]},[],dt.datetime.now(dt.timezone.utc)))
+  self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":False},[],dt.datetime.now(dt.timezone.utc)))
+  self.assertFalse(worker.finish_episode(ep,{"evaluationComplete":True,"scheduleErrors":[{"error":"offline"}]},[],dt.datetime.now(dt.timezone.utc)))
+  self.assertTrue(worker.finish_episode(ep,{"evaluationComplete":True,"unresolvedCandidates":[{"quotation":"ambiguous"}]},[],dt.datetime.now(dt.timezone.utc)))
   self.assertTrue(worker.finish_episode(ep,{"evaluationComplete":True,"expectedAnnouncedCount":5,"reviewLeadCount":3},[],dt.datetime.now(dt.timezone.utc)))
  def test_compacted_title_count_is_not_a_retry_gate(self):
   p=worker.module("publisher","publish-transcript.py")
@@ -171,14 +202,14 @@ class WorkerTests(unittest.TestCase):
    root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap"}))
    worker.checkpoint_after_receipt({"episodes":{"a":ep}},{"g":{"evaluationComplete":True,"autoVerifiedIds":["p"]}},root,[{"id":"p","episodeGuid":"g"}],now)
    self.assertTrue(ep.get("processingComplete"));self.assertFalse((root/"a.json").exists())
- def test_recap_retained_while_context_is_unresolved(self):
+ def test_recap_without_audio_closes_ambiguous_review(self):
   now=dt.datetime(2026,12,19,tzinfo=dt.timezone.utc)
   ep={"id":"a","guid":"g","recapAttempted":True}
   queue={"g":{"evaluationComplete":True,"unresolvedCandidates":[{"reason":"no_unique_context_supported_event"}],"retryAfter":now.isoformat()}}
   with tempfile.TemporaryDirectory() as d:
    root=pathlib.Path(d);(root/"a.json").write_text(json.dumps({"complete":True,"model":"publisher recap"}))
    worker.checkpoint_after_receipt({"episodes":{"a":ep}},queue,root,[],now)
-   self.assertFalse(ep.get("processingComplete"));self.assertTrue((root/"a.json").exists())
+   self.assertTrue(ep.get("processingComplete"));self.assertFalse((root/"a.json").exists())
  def test_recovery_revision_requeues_compacted_blocker(self):
   ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","retryAfter":"later","publisherRetryAfter":"later","recapAttempted":True,"targetedRecoveryRevision":2}
   queue={"g":{"retryAfter":"later","retryReason":"unresolved_evidence","recoveryStatus":"temporarily_blocked"}}
