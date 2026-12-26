@@ -163,6 +163,18 @@ def process(lane):
      if expired:print("Expired temporary transcripts",expired,lane)
      p.save(p.STATE,state)
      checkpoint()
+
+    # Onboarding shares the existing worker cadence.
+    # Failure must never interrupt normal podcast ingestion.
+    if lane == "fresh" and time.monotonic()-started < 20:
+     try:
+      onboarding=module("onboarding_runner","onboarding-runner.py")
+      discovery=module("onboarding_discovery","onboarding-discovery.py")
+      onboarding_state=module("onboarding_state","source-onboarding.py")
+      onboarding.run(db,discovery,onboarding_state)
+     except Exception as exc:
+      print("Onboarding deferred",type(exc).__name__,str(exc)[:220])
+
     # Podcast discovery and all backlog work share one authoritative registry.
     podcast_sources=db.get_json("signal_retrieval_sources",{"select":"id,display_name,feed_url,config","platform":"eq.Podcast","enabled":"eq.true","limit":100})
     if not isinstance(podcast_sources,list) or not podcast_sources:raise RuntimeError("Active podcast registry is empty")
@@ -254,6 +266,10 @@ def process(lane):
    finally:
     # No complete text is deleted until the existing ingestion RPC returns a receipt.
     checkpoint(finish=True)
+    try:
+     db.get_json("rpc/signal_onboarding_reconcile",payload={})
+    except Exception as exc:
+     print("Onboarding progress deferred",str(exc)[:200])
   finally:os.chdir(old)
 
 def grade_pending():
