@@ -52,6 +52,83 @@ export default async function handler(req,res){
   try{const {resolvePOTDLink}=await import('../lib/potd-link.mjs');return res.status(200).json(await resolvePOTDLink(q))}
   catch(error){const allowed=['PropLine is not configured','PropLine request limit reached','PropLine unavailable','No exact sportsbook selection found','Verified bet-slip link unavailable','No current exact-line quote'];return res.status(422).json({error:allowed.includes(error.message)?error.message:'Bet-slip lookup unavailable'})}
  }
+
+ if(action==='source-onboarding'){
+  const session=await auth(cfg,c,res);
+  if(!session||accountRole(session.user)!=='admin')
+   return res.status(403).json({
+    error:'Administrator access required'
+   });
+
+  const path='/rest/v1/signal_source_onboarding';
+
+  if(req.method==='GET'){
+   const rr=await request(cfg,
+    path+'?select=*&order=created_at.desc&limit=100',
+    {token:session.token});
+   if(!rr.ok)
+    return res.status(503).json({
+     error:'Onboarding storage unavailable'
+    });
+   return res.status(200).json(await rr.json());
+  }
+
+  if(req.method==='POST'){
+   const b=req.body||{};
+   const source=typeof b.source==='string'
+    ?b.source.trim():'';
+   const days=b.history_days??7;
+
+   if(!source||source.length>500||
+      ![3,7,14].includes(days))
+    return res.status(400).json({
+     error:'Invalid source or import period'
+    });
+
+   if(source.includes('://')){
+    try{
+     const u=new URL(source);
+     if(u.protocol!=='https:'||
+        !['youtube.com','www.youtube.com',
+          'm.youtube.com'].includes(u.hostname)||
+        u.username||u.password||u.port)
+      throw Error('Invalid channel');
+    }catch{
+     return res.status(400).json({
+      error:'Enter a YouTube channel URL or podcast name'
+     });
+    }
+   }
+
+   const rr=await request(cfg,path,{
+    token:session.token,
+    method:'POST',
+    body:{
+     source,
+     history_days:days,
+     discover_rss:b.discover_rss!==false,
+     grade_history:b.grade_history!==false
+    },
+    headers:{Prefer:'return=representation'}
+   });
+
+   if(rr.status===409)
+    return res.status(409).json({
+     error:'Source already submitted'
+    });
+
+   if(!rr.ok)
+    return res.status(503).json({
+     error:'Unable to queue onboarding'
+    });
+
+   return res.status(201).json(await rr.json());
+  }
+
+  return res.status(405).json({
+   error:'Method not allowed'
+  });
+ }
  if(action==='market-history'&&req.method==='GET'){const s=await auth(cfg,c,res);if(!s||accountRole(s.user)!=='admin')return res.status(403).json({error:'Administrator access required'});const {readInternalMarketHistory}=await import('./odds.js');return res.status(200).json(await readInternalMarketHistory())}
  if(action==='session'&&req.method==='GET'){const s=await auth(cfg,c,res);const enabled=await googleEnabled(cfg);if(!s)return res.status(200).json({signedIn:false,googleEnabled:enabled});const rr=await request(cfg,'/rest/v1/user_profiles?select=preferences&user_id=eq.'+encodeURIComponent(s.user.id),{token:s.token});if(!rr.ok){console.warn('signal_account_profile_read_failed',{status:rr.status});throw Error('Profile unavailable')}const rows=await rr.json();if(!rows.length){const created=await request(cfg,'/rest/v1/user_profiles?on_conflict=user_id',{token:s.token,method:'POST',body:{user_id:s.user.id},headers:{Prefer:'resolution=ignore-duplicates,return=minimal'}});if(!created.ok){console.warn('signal_account_profile_create_failed',{status:created.status});throw Error('Profile unavailable')}}let preferences=null;try{if(rows[0]?.preferences?.sourcePreferences)preferences=cleanPrefs(rows[0].preferences.sourcePreferences)}catch{}const saved=await request(cfg,'/rest/v1/saved_selections?select=selection_id&user_id=eq.'+encodeURIComponent(s.user.id),{token:s.token});if(!saved.ok)throw Error('Profile unavailable');return res.status(200).json({signedIn:true,googleEnabled:enabled,userId:s.user.id,preferences,profile:accountProfile(s.user),saved:(await saved.json()).map(x=>x.selection_id)})}
  if(action==='saved'&&req.method==='POST'){const s=await auth(cfg,c,res);if(!s)return res.status(401).json({error:'Sign in required'});let p;try{p=cleanSaved(req.body)}catch{return res.status(400).json({error:'Invalid selection'})}
