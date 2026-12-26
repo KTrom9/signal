@@ -288,6 +288,24 @@ def discover_linked_feeds(page):
     return sorted(feeds)[:3]
 
 
+def playlist_rss_fallbacks(name, page):
+    # Discover corresponding publisher feeds without requiring
+    # the user to supply a second URL.
+    urls = list(dict.fromkeys(
+        discover_directory_feeds(name)
+        + discover_linked_feeds(page)
+    ))[:2]
+
+    print(
+        "Playlist RSS fallback candidates:",
+        name,
+        urls,
+        flush=True
+    )
+
+    return urls
+
+
 def resolve_source(source):
     u = urllib.parse.urlparse(str(source).strip())
     if u.scheme == "https" and u.hostname in FEED_HOSTS and not (u.username or u.password or u.port):
@@ -345,6 +363,8 @@ def resolve_source(source):
 
 
     if playlist:
+        urls = playlist_rss_fallbacks(name, page)
+
         key = hashlib.sha256(
             channel.encode()
         ).hexdigest()[:20]
@@ -361,7 +381,8 @@ def resolve_source(source):
                 "config": {
                     "retrieval_type": "youtube_playlist",
                     "youtube_url": channel,
-                    "personalities": []
+                    "personalities": [],
+                    **({"rss_fallback_urls": urls} if urls else {})
                 }
             }]
         }
