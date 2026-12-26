@@ -324,65 +324,169 @@ def discover(source, url, now, floor, config):
     return rows
 
 
-def transcript(row):
-    url, player, _, _ = video_metadata(
-        row["youtubeVideoId"]
+
+def parse_captions(raw):
+    segments = []
+
+    def add(start, duration, text):
+        text = html.unescape(text).strip()
+        if text and start >= 0 and duration >= 0:
+            segments.append({
+                "start": start,
+                "end": start + duration,
+                "text": text
+            })
+
+    # YouTube JSON3 captions.
+    try:
+        data = json.loads(raw)
+        if isinstance(data, dict):
+            for event in data.get("events", []):
+                if "tStartMs" not in event:
+                    continue
+                text = "".join(
+                    part.get("utf8", "")
+                    for part in event.get("segs", [])
+                )
+                add(
+                    event["tStartMs"] / 1000,
+                    event.get("dDurationMs", 0) / 1000,
+                    text
+                )
+        if segments:
+            return segments
+    except (ValueError, TypeError, AttributeError):
+        pass
+
+    # Standard XML and timed-text XML.
+    try:
+        root = ET.fromstring(raw)
+        for node in root.iter():
+            if node.tag == "text":
+                add(
+                    float(node.get("start", "0")),
+                    float(node.get("dur", "0")),
+                    "".join(node.itertext())
+                )
+            elif node.tag == "p" and node.get("t"):
+                add(
+                    float(node.get("t", "0")) / 1000,
+                    float(node.get("d", "0")) / 1000,
+                    "".join(node.itertext())
+                )
+        if segments:
+            return segments
+    except (ET.ParseError, ValueError):
+        pass
+
+    # WebVTT captions.
+    def seconds(value):
+        return sum(
+            float(part) * 60 ** i
+            for i, part in enumerate(
+                reversed(value.split(":"))
+            )
+        )
+
+    text = raw.decode("utf-8-sig", "replace")
+
+    pattern = (
+        r"(?m)^((?:\d+:)?\d{2}:\d{2}\.\d{3})"
+        r"\s+-->\s+"
+        r"((?:\d+:)?\d{2}:\d{2}\.\d{3})"
+        r"[^\n]*\n"
+        r"([^\n]+(?:\n(?!\s*\n)[^\n]+)*)"
     )
 
-    tracks = player.get("captions", {}).get(
-        "playerCaptionsTracklistRenderer", {}
-    ).get("captionTracks", [])
+    for match in re.finditer(pattern, text):
+        start = seconds(match[1])
+        end = seconds(match[2])
+        body = re.sub(r"<[^>]+>", "", match[3])
+        add(start, end - start, body)
 
-    tracks = [
-        t for t in tracks
-        if t.get("languageCode", "").startswith("en")
-        and t.get("baseUrl")
-    ]
+    return segments
+
+
+def transcript(row):
+    video_id = row["youtubeVideoId"]
+    url, player, _, _ = video_metadata(video_id)
+
+    tracks = []
+
+    # Find caption tracks in the public player metadata.
+    for node in walk(player):
+        candidates = node.get("captionTracks", [])
+        if not isinstance(candidates, list):
+            continue
+        for track in candidates:
+            if (
+                isinstance(track, dict)
+                and track.get("baseUrl")
+                and track.get(
+                    "languageCode", ""
+                ).startswith("en")
+                and track not in tracks
+            ):
+                tracks.append(track)
 
     tracks.sort(key=lambda t: t.get("kind") == "asr")
+
+    print(
+        "YouTube transcript tracks:",
+        video_id,
+        "English tracks", len(tracks),
+        flush=True
+    )
+
+    errors = []
 
     for track in tracks:
         try:
             caption_url = track["baseUrl"]
             validate_url(caption_url)
 
+            # Parse the format supplied by the publisher.
             raw = fetch(caption_url)
-            root = ET.fromstring(raw)
-            segments = []
 
-            for node in root.iter():
-                if node.tag == "text":
-                    start = float(node.get("start", "0"))
-                    duration = float(node.get("dur", "0"))
-                elif node.tag == "p" and node.get("t"):
-                    start = float(node.get("t", "0")) / 1000
-                    duration = float(node.get("d", "0")) / 1000
-                else:
-                    continue
-                text = html.unescape(
-                    "".join(node.itertext())
-                ).strip()
+            if not raw.strip():
+                errors.append("Caption response was empty")
+                continue
 
-                if text:
-                    segments.append({
-                        "start": start,
-                        "end": start + duration,
-                        "text": text
-                    })
+            segments = parse_captions(raw)
 
             if segments:
+                print(
+                    "YouTube transcript retrieved:",
+                    video_id,
+                    "segments", len(segments),
+                    flush=True
+                )
                 return url, segments
 
-        except Exception as exc:
-            print(
-                "YouTube caption retrieval:",
-                str(exc)[:160],
-                flush=True
+            errors.append(
+                "Caption response contained no valid cues"
             )
+
+        except Exception as exc:
+            errors.append(
+                type(exc).__name__ + ": " + str(exc)[:150]
+            )
+
+    if not tracks:
+        errors.append(
+            "Public player metadata exposes no English tracks"
+        )
 
     row["publisherAttemptErrors"] = [{
         "host": "youtube.com",
-        "reason": "No accessible English caption track"
+        "reason": "; ".join(errors)[:500]
     }]
+
+    print(
+        "YouTube transcript unavailable:",
+        video_id,
+        "; ".join(errors)[:500],
+        flush=True
+    )
 
     return None
