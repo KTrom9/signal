@@ -353,7 +353,15 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 .sdna-range-status{font-size:10px;color:#b9b2a4;text-align:center;margin:-5px 0 0}
 
 /* POTD: team accent and the same compact two-book quote treatment as Market. */
-#today #dailySignal .sdna-hero[style*="--potd-team"]{border-color:color-mix(in srgb,var(--potd-team) 78%,#ddd);background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--potd-team) 80%,#111) 0%,transparent 65%),linear-gradient(145deg,color-mix(in srgb,var(--potd-team) 42%,#111),#111 85%);box-shadow:0 0 12px color-mix(in srgb,var(--potd-team) 32%,transparent)}
+#today #dailySignal .sdna-hero[style*="--potd-team"]{
+  --potd-glow:color-mix(in srgb,var(--potd-team) 82%,#fff);
+  border-color:color-mix(in srgb,var(--potd-team) 65%,#d6dce4);
+  background:
+    radial-gradient(ellipse at 10% 8%,color-mix(in srgb,var(--potd-glow) 58%,transparent) 0%,color-mix(in srgb,var(--potd-team) 35%,transparent) 34%,transparent 76%),
+    radial-gradient(ellipse at 96% 100%,color-mix(in srgb,var(--potd-team) 28%,transparent),transparent 68%),
+    linear-gradient(145deg,color-mix(in srgb,var(--potd-team) 42%,#111419),#101112 82%);
+  box-shadow:0 0 22px color-mix(in srgb,var(--potd-team) 48%,transparent),inset 0 1px 0 color-mix(in srgb,var(--potd-glow) 52%,transparent);
+}
 #today #dailySignal .potd-consensus{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin:9px 0 14px;color:#ddd}
 #today #dailySignal .potd-consensus .sdna-avatars{margin:0;display:flex}
 #today .potd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:0 auto}
