@@ -101,7 +101,7 @@ export default async function handler(req,res){
     });
    }
 
-   const source=typeof b.source==='string'
+   let source=typeof b.source==='string'
     ?b.source.trim():'';
    const days=b.history_days??7;
 
@@ -116,12 +116,17 @@ export default async function handler(req,res){
      const u=new URL(source);
      if(u.protocol!=='https:'||
         !['youtube.com','www.youtube.com',
-          'm.youtube.com'].includes(u.hostname)||
+          'm.youtube.com','feeds.simplecast.com','feeds.megaphone.fm','rss.art19.com','feeds.buzzsprout.com','feeds.libsyn.com','anchor.fm','www.omnycontent.com'].includes(u.hostname)||
         u.username||u.password||u.port)
-      throw Error('Invalid channel');
+      throw Error('Invalid source');
+     if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)&&u.pathname==='/playlist'){
+      const id=u.searchParams.get('list');
+      if(!id||!/^[A-Za-z0-9_-]{10,100}$/.test(id))throw Error('Invalid show');
+      source='https://www.youtube.com/playlist?list='+id;
+     }
     }catch{
      return res.status(400).json({
-      error:'Enter a YouTube channel URL or podcast name'
+      error:'Enter a supported YouTube or RSS URL'
      });
     }
    }
@@ -132,8 +137,8 @@ export default async function handler(req,res){
     body:{
      source,
      history_days:days,
-     discover_rss:b.discover_rss!==false,
-     grade_history:b.grade_history!==false
+     discover_rss:true,
+     grade_history:true
     },
     headers:{Prefer:'return=representation'}
    });
