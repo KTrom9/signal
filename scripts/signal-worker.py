@@ -266,6 +266,10 @@ def process(lane):
    finally:
     # No complete text is deleted until the existing ingestion RPC returns a receipt.
     checkpoint(finish=True)
+    try:
+     db.get_json("rpc/signal_onboarding_reconcile",payload={})
+    except Exception as exc:
+     print("Onboarding progress deferred",str(exc)[:200])
   finally:os.chdir(old)
 
 def grade_pending():
