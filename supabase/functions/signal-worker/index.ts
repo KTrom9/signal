@@ -5,7 +5,7 @@ const issuers=["https://oidc.vercel.com/"+owner,"https://oidc.vercel.com"];
 const jwks=issuers.map(i=>createRemoteJWKSet(new URL(i+"/.well-known/jwks")));
 const reads=new Set(["signal_published_picks","selections","episode_processing","extraction_candidates","signal_retrieval_sources","episodes","sources","signal_podcast_health"]);
 const writes=new Set(["selections","signal_podcast_health","signal_retrieval_sources"]);
-const calls=new Set(["rpc/signal_ingest_batch","rpc/signal_worker_claim","rpc/signal_worker_finish","rpc/signal_worker_save","rpc/signal_save_publication_quotes","rpc/signal_onboarding_claim","rpc/signal_onboarding_register","rpc/signal_onboarding_fail"]);
+const calls=new Set(["rpc/signal_ingest_batch","rpc/signal_worker_claim","rpc/signal_worker_finish","rpc/signal_worker_save","rpc/signal_save_publication_quotes","rpc/signal_onboarding_claim","rpc/signal_onboarding_register","rpc/signal_onboarding_fail","rpc/signal_onboarding_reconcile"]);
 const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 Deno.serve(async req=>{
  if(req.method!=="POST")return json({error:"Method not allowed"},405);
