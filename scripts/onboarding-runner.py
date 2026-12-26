@@ -122,11 +122,6 @@ def run(db, discovery, state):
 
         current = "discovery_configured"
 
-        if not job.get("discover_rss", True):
-            raise ValueError(
-                "YouTube-only retrieval is not available yet"
-            )
-
         if job.get("history_days") != 7:
             raise ValueError(
                 "Only seven-day import is supported "
@@ -134,7 +129,11 @@ def run(db, discovery, state):
             )
 
         verified = [
-            validate_feed(feed)
+            feed
+            if feed.get("config", {}).get(
+                "retrieval_type"
+            ) == "youtube_playlist"
+            else validate_feed(feed)
             for feed in resolved["feeds"]
         ]
 

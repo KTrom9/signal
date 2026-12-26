@@ -14,6 +14,16 @@ FEEDS={
  "Sharp or Square":"https://omny.fm/shows/sharp-or-square/playlists/podcast.rss",
  "Kickoff with Boomer and Valenti":"https://rss.amperwave.net/v2/feed/audacynetwork/kickoff-with-boomer-and-valenti"}
 REGISTERED={}
+
+import importlib.util
+
+_yt_spec = importlib.util.spec_from_file_location(
+ "youtube_retrieval",
+ pathlib.Path(__file__).with_name("youtube-retrieval.py")
+)
+YT = importlib.util.module_from_spec(_yt_spec)
+_yt_spec.loader.exec_module(YT)
+
 SHOW_NOTES={}
 def configure_registered(rows=None,authoritative=False):
  # Local tools retain their small defaults; production workers can replace them
@@ -146,6 +156,12 @@ def recent_simplecast_items(stream,floor):
  return items
 
 def read_feed(source,url,now,validators=None):
+ cfg=REGISTERED.get(source,{})
+ if cfg.get("retrieval_type")=="youtube_playlist":
+  return YT.discover(
+   source,url,now,history_floor(source,now),cfg
+  ),{}
+
  if urllib.parse.urlparse(url).scheme!="https":raise ValueError("HTTPS required")
  validators=validators if isinstance(validators,dict) else {}
  headers={"User-Agent":"SignalResearch/1.0"}
@@ -350,6 +366,16 @@ def published_segments(raw):
  return out
 
 def publisher_transcript(row):
+ if row.get("youtubeVideoId"):
+  try:
+   return YT.transcript(row)
+  except Exception as exc:
+   row["publisherAttemptErrors"]=[{
+    "host":"youtube.com",
+    "reason":str(exc)[:200]
+   }]
+   return None
+
  errors=[]
  for link in row.get("transcriptLinks",[]):
   url=link.get("url","")
@@ -379,7 +405,7 @@ def save_publisher(row,published):
 
 def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only=False):
  cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
- rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and publisher_links(r.get("transcriptLinks",[])) and not complete(r) and publisher_retry_due(r,now)]
+ rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and (r.get("youtubeVideoId") or publisher_links(r.get("transcriptLinks",[]))) and not complete(r) and publisher_retry_due(r,now)]
  fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
  rows.sort(key=lambda r:(0 if r["date"]>=fresh else 1 if r["date"]>=cutoff else 2,r.get("priority",0),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
  deadline=time.monotonic()+180

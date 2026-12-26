@@ -21,3 +21,4 @@ supabase/migrations/*
 !scripts/onboarding-runner.py
 !scripts/onboarding-discovery.py
 !scripts/source-onboarding.py
+!scripts/youtube-retrieval.py

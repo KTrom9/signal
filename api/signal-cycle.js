@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {timingSafeEqual} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {capturePublicationQuotes} from '../lib/publication-quotes.js';
-const files=['data.json','index.html','scripts/signal-worker.py','scripts/transcribe-podcasts.py','scripts/signal-db.py','scripts/publish-transcript.py','scripts/podcast-health.py','scripts/score-candidates.py','scripts/onboarding-runner.py','scripts/onboarding-discovery.py','scripts/source-onboarding.py'];
+const files=['data.json','index.html','scripts/signal-worker.py','scripts/transcribe-podcasts.py','scripts/signal-db.py','scripts/publish-transcript.py','scripts/podcast-health.py','scripts/score-candidates.py','scripts/onboarding-runner.py','scripts/youtube-retrieval.py','scripts/onboarding-discovery.py','scripts/source-onboarding.py'];
 const equal=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 export function workerLane(url){const lane=new URL(url||'/','https://signal.pourcue.com').searchParams.get('lane')||'fresh';return ['fresh','archive'].includes(lane)?lane:null}
 // Vercel injects the signed identity into the runtime request; the

@@ -343,6 +343,29 @@ def resolve_source(source):
         if match else channel.rsplit("/", 1)[-1]
     )
 
+
+    if playlist:
+        key = hashlib.sha256(
+            channel.encode()
+        ).hexdigest()[:20]
+
+        return {
+            "name": name,
+            "channel": channel,
+            "resolution": "youtube_playlist",
+            "feeds": [{
+                "id": "feed:youtube-" + key,
+                "display_name": name,
+                "platform": "Podcast",
+                "feed_url": channel,
+                "config": {
+                    "retrieval_type": "youtube_playlist",
+                    "youtube_url": channel,
+                    "personalities": []
+                }
+            }]
+        }
+
     urls = discover_linked_feeds(page)
     resolution = "linked_publisher"
 
