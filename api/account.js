@@ -75,6 +75,32 @@ export default async function handler(req,res){
 
   if(req.method==='POST'){
    const b=req.body||{};
+
+   if(b.retry_id){
+    if(typeof b.retry_id!=='string' ||
+       !/^[0-9a-f-]{36}$/i.test(b.retry_id))
+     return res.status(400).json({
+      error:'Invalid onboarding ID'
+     });
+
+    const rr=await request(cfg,
+     '/rest/v1/rpc/signal_onboarding_retry',{
+      token:session.token,
+      method:'POST',
+      body:{p_id:b.retry_id}
+     });
+
+    if(!rr.ok)
+     return res.status(503).json({
+      error:'Unable to retry onboarding'
+     });
+
+    const retried=await rr.json();
+    return res.status(retried?200:409).json({
+     retried
+    });
+   }
+
    const source=typeof b.source==='string'
     ?b.source.trim():'';
    const days=b.history_days??7;

@@ -263,3 +263,63 @@ from public, anon, authenticated;
 grant execute on function
 public.signal_onboarding_fail(uuid,timestamptz,text,jsonb)
 to service_role;
+
+-- Administrators may requeue failed registration jobs.
+-- Existing published selections are never modified.
+
+grant update (status, last_error, updated_at, stages)
+on public.signal_source_onboarding to authenticated;
+
+create policy signal_onboarding_admin_retry
+on public.signal_source_onboarding
+for update
+to authenticated
+using (
+  (auth.jwt()->'app_metadata'->>'signal_role') = 'admin'
+  and status = 'needs_retry'
+  and resolved_source = '{}'::jsonb
+)
+with check (
+  (auth.jwt()->'app_metadata'->>'signal_role') = 'admin'
+  and status = 'queued'
+  and resolved_source = '{}'::jsonb
+  and last_error is null
+  and stages = '{}'::jsonb
+);
+
+create or replace function public.signal_onboarding_retry(
+  p_id uuid
+)
+returns boolean
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if coalesce(
+    auth.jwt()->'app_metadata'->>'signal_role',''
+  ) <> 'admin' then
+    raise exception 'Administrator access required';
+  end if;
+
+  update public.signal_source_onboarding
+  set status = 'queued',
+      last_error = null,
+      stages = '{}'::jsonb,
+      updated_at = now()
+  where id = p_id
+    and status = 'needs_retry'
+    and resolved_source = '{}'::jsonb;
+
+  return found;
+end;
+$$;
+
+revoke all on function
+public.signal_onboarding_retry(uuid)
+from public, anon, authenticated;
+
+grant execute on function
+public.signal_onboarding_retry(uuid)
+to authenticated;
+
