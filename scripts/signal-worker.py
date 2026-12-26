@@ -166,12 +166,14 @@ def process(lane):
 
     # Onboarding shares the existing worker cadence.
     # Failure must never interrupt normal podcast ingestion.
-    if lane == "fresh" and time.monotonic()-started < 20:
+    if lane == "fresh":
      try:
       onboarding=module("onboarding_runner","onboarding-runner.py")
       discovery=module("onboarding_discovery","onboarding-discovery.py")
       onboarding_state=module("onboarding_state","source-onboarding.py")
+      print("Source onboarding: checking queue", flush=True)
       onboarding.run(db,discovery,onboarding_state)
+      print("Source onboarding: queue check finished", flush=True)
      except Exception as exc:
       print("Onboarding deferred",type(exc).__name__,str(exc)[:220])
 
