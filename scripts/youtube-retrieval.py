@@ -407,7 +407,7 @@ def parse_captions(raw):
     return segments
 
 
-def transcript(row):
+def caption_transcript(row):
     video_id = row["youtubeVideoId"]
     url, player, _, _ = video_metadata(video_id)
 
@@ -488,5 +488,226 @@ def transcript(row):
         "; ".join(errors)[:500],
         flush=True
     )
+
+    return None
+
+
+def transcript_panel(video_id):
+    """Retrieve the public YouTube transcript panel."""
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9_-]{11}", video_id
+    ):
+        raise ValueError("Invalid video ID")
+
+    url = (
+        "https://www.youtube.com/watch?v="
+        + video_id
+    )
+
+    page = fetch(url).decode("utf-8", "replace")
+    data = embedded_json(page, "ytInitialData")
+
+    # Use the transcript endpoint advertised by YouTube
+    # for this specific public video.
+    params = None
+
+    for node in walk(data):
+        endpoint = node.get("getTranscriptEndpoint")
+
+        if (
+            isinstance(endpoint, dict)
+            and endpoint.get("params")
+        ):
+            params = endpoint["params"]
+            break
+
+    if not params:
+        raise ValueError(
+            "Public page exposes no transcript endpoint"
+        )
+
+    # Read the public web-client configuration.
+    config = {}
+
+    for match in re.finditer(
+        r"ytcfg\.set\(\s*", page
+    ):
+        try:
+            value = json.JSONDecoder().raw_decode(
+                page[match.end():]
+            )[0]
+
+            if isinstance(value, dict):
+                config.update(value)
+
+        except ValueError:
+            continue
+
+    context = config.get("INNERTUBE_CONTEXT")
+
+    if not isinstance(context, dict):
+        raise ValueError(
+            "Public transcript client context unavailable"
+        )
+
+    api_url = (
+        "https://www.youtube.com"
+        "/youtubei/v1/get_transcript"
+    )
+
+    key = config.get("INNERTUBE_API_KEY")
+
+    if key:
+        api_url += "?" + urllib.parse.urlencode({
+            "key": key
+        })
+
+    validate_url(api_url)
+
+    payload = json.dumps({
+        "context": context,
+        "params": params
+    }).encode("utf-8")
+
+    request = urllib.request.Request(
+        api_url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0",
+            "Origin": "https://www.youtube.com",
+            "Referer": url
+        },
+        method="POST"
+    )
+
+    opener = urllib.request.build_opener(
+        SafeRedirect()
+    )
+
+    with opener.open(
+        request, timeout=8
+    ) as response:
+        validate_url(response.geturl())
+        raw = response.read(8_000_001)
+
+    if len(raw) > 8_000_000:
+        raise ValueError(
+            "Transcript response too large"
+        )
+
+    result = json.loads(raw)
+
+    segments = []
+    seen = set()
+
+    for node in walk(result):
+        item = node.get(
+            "transcriptSegmentRenderer"
+        )
+
+        if not isinstance(item, dict):
+            continue
+
+        snippet = item.get("snippet", {})
+
+        text = snippet.get("simpleText", "")
+
+        if not text:
+            text = "".join(
+                run.get("text", "")
+                for run in snippet.get("runs", [])
+            )
+
+        text = html.unescape(text).strip()
+
+        if not text:
+            continue
+
+        try:
+            start = float(item["startMs"]) / 1000
+            end = float(item["endMs"]) / 1000
+        except (KeyError, ValueError, TypeError):
+            continue
+
+        if start < 0 or end < start:
+            continue
+
+        identity = (start, end, text)
+
+        if identity in seen:
+            continue
+
+        seen.add(identity)
+
+        segments.append({
+            "start": start,
+            "end": end,
+            "text": text
+        })
+
+    segments.sort(key=lambda x: x["start"])
+
+    if not segments:
+        raise ValueError(
+            "Transcript panel returned no usable segments"
+        )
+
+    print(
+        "YouTube transcript panel retrieved:",
+        video_id,
+        "segments", len(segments),
+        flush=True
+    )
+
+    return url, segments
+
+
+def transcript(row):
+    """Transcript panel first, public captions second."""
+
+    video_id = row["youtubeVideoId"]
+    errors = []
+
+    try:
+        return transcript_panel(video_id)
+
+    except Exception as exc:
+        errors.append({
+            "host": "youtube.com",
+            "reason": (
+                "Transcript panel: "
+                + str(exc)[:250]
+            )
+        })
+
+        print(
+            "YouTube transcript panel unavailable:",
+            video_id,
+            str(exc)[:250],
+            flush=True
+        )
+
+    try:
+        result = caption_transcript(row)
+
+        if result:
+            return result
+
+        errors.extend(
+            row.get("publisherAttemptErrors", [])
+        )
+
+    except Exception as exc:
+        errors.append({
+            "host": "youtube.com",
+            "reason": (
+                "Caption fallback: "
+                + str(exc)[:250]
+            )
+        })
+
+    row["publisherAttemptErrors"] = errors
 
     return None
