@@ -60,20 +60,26 @@ def fetch(url, limit=8_000_000):
     return raw
 
 
-def embedded_json(page, name):
-    match = re.search(
-        r'(?:var\s+)?' + re.escape(name) + r'\s*=\s*',
-        page
-    )
-    if not match:
-        return {}
 
-    try:
-        return json.JSONDecoder().raw_decode(
-            page[match.end():].lstrip()
-        )[0]
-    except ValueError:
-        return {}
+def embedded_json(page, name):
+    patterns = [
+        r'(?:var\s+)?' + re.escape(name) + r'\s*=\s*',
+        r'window\[\s*["\']' + re.escape(name)
+        + r'["\']\s*\]\s*=\s*',
+    ]
+
+    for pattern in patterns:
+        for match in re.finditer(pattern, page):
+            try:
+                value = json.JSONDecoder().raw_decode(
+                    page[match.end():].lstrip()
+                )[0]
+                if isinstance(value, dict):
+                    return value
+            except ValueError:
+                continue
+
+    return {}
 
 
 def walk(value):
@@ -105,32 +111,137 @@ def video_metadata(video_id):
     return url, player, details, metadata
 
 
-def discover(source, url, now, floor, config):
-    validate_url(url)
-    page = fetch(url).decode("utf-8", "replace")
-    data = embedded_json(page, "ytInitialData")
 
+def playlist_ids(page, playlist_id):
+    data = embedded_json(page, "ytInitialData")
     ids = []
 
-    for node in walk(data):
-        item = node.get("playlistVideoRenderer")
-        if not isinstance(item, dict):
-            continue
-
-        video_id = item.get("videoId", "")
-
+    def add(video_id):
         if (
-            re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id)
+            isinstance(video_id, str)
+            and re.fullmatch(
+                r"[A-Za-z0-9_-]{11}", video_id
+            )
             and video_id not in ids
         ):
             ids.append(video_id)
 
+    # Standard and newer playlist renderer formats.
+    for node in walk(data):
+        for key in (
+            "playlistVideoRenderer",
+            "playlistPanelVideoRenderer",
+            "playlistVideoListRenderer",
+        ):
+            item = node.get(key)
+            if not isinstance(item, dict):
+                continue
+
+            add(item.get("videoId"))
+
+            for child in walk(item):
+                endpoint = child.get("watchEndpoint", {})
+                if (
+                    isinstance(endpoint, dict)
+                    and endpoint.get("playlistId")
+                    == playlist_id
+                ):
+                    add(endpoint.get("videoId"))
+
+        endpoint = node.get("watchEndpoint", {})
+        if (
+            isinstance(endpoint, dict)
+            and endpoint.get("playlistId") == playlist_id
+        ):
+            add(endpoint.get("videoId"))
+
+    # Public links explicitly belonging to this playlist.
     if not ids:
-        raise ValueError("Playlist videos unavailable")
+        clean = html.unescape(page)
+        clean = clean.replace(r"\u0026", "&")
+        clean = clean.replace(r"\u003d", "=")
+
+        for match in re.findall(
+            r'/watch\?[^"\'<>\s\\]+', clean
+        ):
+            query = urllib.parse.parse_qs(
+                urllib.parse.urlparse(match).query
+            )
+            if query.get("list", [""])[0] == playlist_id:
+                add(query.get("v", [""])[0])
+
+    return ids
+
+
+def discover(source, url, now, floor, config):
+    validate_url(url)
+
+    playlist_id = urllib.parse.parse_qs(
+        urllib.parse.urlparse(url).query
+    ).get("list", [""])[0]
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9_-]{10,100}", playlist_id
+    ):
+        raise ValueError("Invalid playlist ID")
+
+    ids = []
+    errors = []
+
+    # Method 1: public playlist page.
+    try:
+        page = fetch(url).decode("utf-8", "replace")
+        ids = playlist_ids(page, playlist_id)
+        print(
+            "YouTube playlist discovery:",
+            source, "videos", len(ids), flush=True
+        )
+    except Exception as exc:
+        errors.append("playlist page: " + str(exc)[:150])
+
+    # Method 2: public playlist Atom feed, when available.
+    if not ids:
+        try:
+            feed_url = (
+                "https://www.youtube.com/feeds/videos.xml?"
+                + urllib.parse.urlencode({
+                    "playlist_id": playlist_id
+                })
+            )
+            root = ET.fromstring(fetch(feed_url))
+            ns = {
+                "atom": "http://www.w3.org/2005/Atom",
+                "yt": "http://www.youtube.com/xml/schemas/2015"
+            }
+
+            for entry in root.findall("atom:entry", ns):
+                vid = entry.findtext("yt:videoId", "", ns)
+                if (
+                    re.fullmatch(r"[A-Za-z0-9_-]{11}", vid)
+                    and vid not in ids
+                ):
+                    ids.append(vid)
+
+            print(
+                "YouTube Atom discovery:",
+                source, "videos", len(ids), flush=True
+            )
+
+        except Exception as exc:
+            errors.append("Atom feed: " + str(exc)[:150])
+
+    if not ids:
+        message = (
+            "YouTube playlist contents unavailable: "
+            + source + "; " + "; ".join(errors)
+        )
+        print(message, flush=True)
+        raise ValueError(message)
 
     rows = []
 
     # Bounded retrieval per scheduled execution.
+    metadata_count = 0
     for video_id in ids[:12]:
         try:
             video_url, player, details, metadata = (
@@ -145,6 +256,7 @@ def discover(source, url, now, floor, config):
             if not published:
                 continue
 
+            metadata_count += 1
             stamp = dt.datetime.fromisoformat(
                 published.replace("Z", "+00:00")
             )
@@ -196,6 +308,19 @@ def discover(source, url, now, floor, config):
                 flush=True
             )
 
+    if not metadata_count:
+        raise ValueError(
+            "Playlist videos found but publication metadata unavailable"
+        )
+
+    print(
+        "YouTube discovery complete:",
+        source,
+        "video IDs", len(ids),
+        "eligible episodes", len(rows),
+        flush=True
+    )
+
     return rows
 
 
@@ -225,9 +350,15 @@ def transcript(row):
             root = ET.fromstring(raw)
             segments = []
 
-            for node in root.iter("text"):
-                start = float(node.get("start", "0"))
-                duration = float(node.get("dur", "0"))
+            for node in root.iter():
+                if node.tag == "text":
+                    start = float(node.get("start", "0"))
+                    duration = float(node.get("dur", "0"))
+                elif node.tag == "p" and node.get("t"):
+                    start = float(node.get("t", "0")) / 1000
+                    duration = float(node.get("d", "0")) / 1000
+                else:
+                    continue
                 text = html.unescape(
                     "".join(node.itertext())
                 ).strip()
