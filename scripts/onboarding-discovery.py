@@ -204,19 +204,35 @@ def discover_linked_feeds(page):
 
 
 def resolve_source(source):
-    known = _known_resolve_source(source)
+    u = urllib.parse.urlparse(str(source).strip())
+    if u.scheme == "https" and u.hostname in FEED_HOSTS and not (u.username or u.password or u.port):
+        url = urllib.parse.urlunparse(u._replace(fragment=""))
+        key = hashlib.sha256(url.encode()).hexdigest()[:20]
+        return {"name": url, "feeds": [{"id": "feed:onboard-"+key, "display_name": url, "platform": "Podcast", "feed_url": url, "config": {}}], "resolution": "linked_publisher"}
+    playlist = u.hostname in YOUTUBE_HOSTS and u.path == "/playlist"
+    if playlist:
+        if u.scheme != "https" or u.username or u.password or u.port:
+            raise ValueError("Invalid show URL")
+        pid = urllib.parse.parse_qs(u.query).get("list", [""])[0]
+        if not re.fullmatch(r"[A-Za-z0-9_-]{10,100}", pid):
+            raise ValueError("Invalid show ID")
+        channel = "https://www.youtube.com/playlist?list=" + pid
+        known = {"resolution": "unresolved"}
+    else:
+        known = _known_resolve_source(source)
 
     if known["resolution"] != "unresolved":
         return known
 
-    channel = channel_url(source)
+    if not playlist:
+        channel = channel_url(source)
 
     opener = urllib.request.build_opener(
         ChannelRedirect()
     )
 
     req = urllib.request.Request(
-        channel + "/about",
+        channel if playlist else channel + "/about",
         headers={
             "User-Agent": "SignalResearch/1.0",
             "Accept": "text/html",
@@ -232,12 +248,12 @@ def resolve_source(source):
     page = raw.decode("utf-8", errors="replace")
     urls = discover_linked_feeds(page)
 
-    if not urls:
+    if not urls or (playlist and len(urls) != 1):
         return {
             "resolution": "unresolved",
             "source": source,
             "feeds": [],
-            "error": "No supported publisher RSS links found",
+            "error": "No unambiguous supported publisher RSS link found",
         }
 
     match = re.search(
