@@ -40,7 +40,7 @@
       "path": "/api/signal-dispatch",
       "requestMethod": "GET",
       "timezone": "UTC",
-      "jitter": 0
+      "jitter": 1
     }
   }
 }
