@@ -197,3 +197,43 @@ test('POTD EV is recorded at publication and never rewrites the selection or sco
  assert.deepEqual(stored[0].intelligence,original.intelligence);
  assert.equal(stored[0].lastPregameEV.price,140);
 });
+
+
+test('Price limit applies to every primary market and keeps better prices',()=>{
+ for(const market of ['spreads','h2h','totals']){
+  const base={...quote,market,team:market==='totals'?'over':quote.team,line:market==='h2h'?null:quote.line};
+  for(const price of [-151,-200,-500])assert.equal(marketCandidates({quotes:[{...base,price}]},now).length,0);
+  for(const price of [-150,-110,100,200])assert.equal(marketCandidates({quotes:[{...base,price}]},now).length,1);
+ }
+});
+
+test('Strong movement and splits remain differentiated above the former caps',()=>{
+ const market=strongMarket();
+ const results=[3,4,7].map(delta=>{
+  const m=structuredClone(market);
+  m.history[0].points[0].line=quote.line+delta;
+  m.splits[0].markets.spread[0].money=40+delta*10>100?100:40+delta*10;
+  return choosePOTD({pendingPicks:[],history:[]},now,m).intelligence;
+ });
+ assert.ok(results[0].rankingScore<results[1].rankingScore);
+ assert.ok(results[1].rankingScore<results[2].rankingScore);
+ assert.ok(results[0].breakdown.marketMovement.value<results[2].breakdown.marketMovement.value);
+ assert.ok(results[0].breakdown.bettingSplits.value<results[2].breakdown.bettingSplits.value);
+ assert.ok(results[2].score<82);
+});
+
+test('All eligible games and sides are considered, including a stronger late-listed candidate',()=>{
+ const quotes=Array.from({length:40},(_,i)=>({...quote,eventId:'game-'+i,home:'Home '+i,away:'Away '+i,team:'Home '+i,price:-110,bookmaker:'draftkings'}));
+ const best=quotes.at(-1);
+ const market={quotes,history:[{...best,points:[{line:2,price:-110,observedAt:new Date(now-3600000).toISOString()},{line:-3,price:-110,observedAt:new Date(now-60000).toISOString()}]}]};
+ const result=choosePOTD({pendingPicks:[],history:[]},now,market);
+ assert.equal(result.row.eventId,'game-39');
+});
+
+test('A worse available price cannot bypass the cap through a supported or duplicate quote',()=>{
+ const market=strongMarket();
+ market.quotes[0].price=-151;
+ assert.equal(choosePOTD({pendingPicks:[],history:[]},now,market),null);
+ market.quotes.push({...quote,price:-150,bookmaker:'draftkings'});
+ assert.equal(choosePOTD({pendingPicks:[],history:[]},now,market).row.quotedPrice,-150);
+});

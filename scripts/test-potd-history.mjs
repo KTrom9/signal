@@ -108,7 +108,7 @@ test('POTD designation freezes original pick, survives start, settlement and day
  out=await read({pendingPicks:[{...pick,id:'other',selection:'different'}]},now+1000);assert.equal(out[0].row.id,'one');assert.equal(writes,1);
  out=await read(initial,Date.parse('2026-12-20T22:00:00Z'));assert.equal(out[0].outcome,'awaiting');
  const settled={...pick,result:'Win'};
- out=await read({pendingPicks:[],history:[settled]},Date.parse('2026-12-21T15:00:00Z'));assert.equal(out[0].outcome,'win');assert.equal(out[0].row.quotedPrice,-110);assert.equal(writes,1);
+ out=await read({pendingPicks:[],history:[settled]},Date.parse('2026-12-21T15:00:00Z'));assert.equal(out[0].outcome,'win');assert.equal(out[0].row.quotedPrice,150);assert.equal(out[0].row.originalQuotedPrice,-110);assert.equal(out[0].items[0].row.quotedPrice,-110);assert.equal(writes,1);
  const next={...pick,id:'two',startTime:'2026-12-21T21:00:00Z'};
  out=await read({...supportedData(next),history:[...supportedData(next).history,settled]},Date.parse('2026-12-21T16:00:00Z'));assert.equal(out.length,2);assert.equal(out[1].row.id,'two');assert.equal(writes,2);assert.equal(globalThis.SignalDNA.potdRecord(out),'1–0–0 · 100.0% wins');
  assert.match(globalThis.SignalDNA.potdArchive(out),/POTD history/);
@@ -265,4 +265,11 @@ test('POTD market analysis occurs only at or after 10 and is skipped when today 
  await read(now-60000);assert.equal(reads,0);assert.equal(writes,0);
  await read(now);assert.equal(reads,1);assert.equal(writes,1);
  await read(now+900000);assert.equal(reads,1);assert.equal(writes,1);
+});
+
+
+test('POTD rejects an expensive current price even for a strong supported pick',()=>{
+ const data=supportedData(pick),market=evidenceFor(pick,now);
+ market.quotes[0].price=-200;
+ assert.equal(choosePOTD(data,now,market),null);
 });
