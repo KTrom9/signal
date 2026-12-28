@@ -7,13 +7,13 @@ header .top{min-height:60px!important;gap:12px!important}
 header .header-refresh{display:none!important}
 main .hero{display:none!important}
 main.wrap{padding-top:12px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
-.bottom-nav{background:#101113!important;border-top:1px solid #282828!important;padding-top:0;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));box-shadow:none}
+.bottom-nav{background:#0c0c0f!important;border-top:1px solid #282828!important;padding-top:0;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));box-shadow:none}
 .bottom-nav .bottom-nav-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;overflow:visible!important}
-.bottom-nav .bottom-nav-inner button{min-height:56px!important;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 1px 2px!important;color:#a2a2a2;background:transparent!important;border-radius:0}
+.bottom-nav .bottom-nav-inner button{min-height:58px!important;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 1px 7px!important;color:#9d9d9d;background:transparent!important;border-radius:0}
 .bottom-nav .bottom-nav-inner .bottom-nav-icon{display:grid;place-items:center;width:30px;height:27px;background:transparent;box-shadow:none;border:0;border-radius:0;color:inherit;transform:none;flex:none}
 .bottom-nav .bottom-nav-inner button.active{color:#fff!important}
 .bottom-nav .bottom-nav-inner button.active .bottom-nav-icon{background:transparent;box-shadow:none;color:inherit}
-.bottom-nav .bottom-nav-inner .bottom-nav-label{font-size:11px;font-weight:650;white-space:nowrap}
+.bottom-nav .bottom-nav-inner .bottom-nav-label{font-size:10px;font-weight:600;white-space:nowrap}
 .bottom-nav .bottom-nav-inner button.active:after{display:block!important;content:""!important;position:absolute;top:3px;bottom:auto;left:50%;right:auto;width:26px;height:2px;border-radius:2px;background:currentColor;transform:translateX(-50%)}
 #today .signal-today-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;margin:0 0 12px;border:0;background:none}
 #today .signal-today-controls .personal-scope-buttons{display:flex;gap:0;border:1px solid #393939;border-radius:30px;background:#151515;padding:0;margin:0}
@@ -130,7 +130,6 @@ header .brand-wordmark{font-style:normal!important;font-size:23px!important}
 
 /* Cue family consistency: compact controls, icon highlight only, unobtrusive swipe filters. */
 .bottom-nav .bottom-nav-inner button::before{content:none!important;display:none!important}
-.bottom-nav .bottom-nav-inner button[data-tab=sdna] svg{stroke-width:2.2}
 #today .signal-today-controls{min-width:0;flex-wrap:nowrap!important;gap:8px!important}
 #today .signal-today-controls .signal-today-date{font-size:clamp(13px,3.6vw,16px)!important;min-width:0;flex:1}
 #today .signal-today-controls .personal-scope-buttons{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);width:clamp(132px,45%,188px)!important;max-width:52%;min-width:0!important;flex:none;padding:2px!important;box-sizing:border-box;overflow:hidden}
@@ -211,8 +210,9 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #sdna #signalDNAContent{max-width:720px;margin-inline:auto}
 
 /* Approved custom navigation icons and SignalCue premium emblem. */
-.bottom-nav .bottom-nav-inner .bottom-nav-icon svg{width:24px;height:24px;stroke-width:2}
-.bottom-nav .bottom-nav-inner .signal-nav-brand-mark{display:block;width:29px;height:auto;max-height:25px;object-fit:contain;flex:none;filter:none}
+.bottom-nav .bottom-nav-inner .bottom-nav-icon svg{width:23px;height:23px;stroke-width:1.7}
+.bottom-nav .bottom-nav-inner .signal-nav-brand-mark{display:block;width:26px;height:auto;max-height:23px;object-fit:contain;flex:none;filter:brightness(0) invert(.616)}
+.bottom-nav .bottom-nav-inner button.active .signal-nav-brand-mark{filter:brightness(0) invert(1)}
 
 /* Today now owns the Daily Board / Market switch, while DNA stands alone. */
 #today .signal-today-view,#market .signal-today-view{margin:0 0 10px}
