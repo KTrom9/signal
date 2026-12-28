@@ -47,3 +47,13 @@ test('administrator tiles preserve verified-slip payload and sportsbook identity
  assert.match(html,/data-potd-slip=/);assert.match(html,/data-slip-moneyline="true"/);
  assert.match(html,/\+135/);assert.match(html,/draftkings/);assert.match(html,/fanduel/);
 });
+
+test('POTD-only palette supplies league-scoped team colors including gold for Army',()=>{
+ assert.equal(SignalUIIcons.potdTeamColor('NCAAF','Virginia Tech Hokies'),'#6a2c3e');
+ assert.equal(SignalUIIcons.potdTeamColor('NCAAF','Army Black Knights'),'#d3bc8d');
+ assert.equal(SignalUIIcons.potdTeamColor('NHL','Detroit Red Wings'),'#e30526');
+ assert.equal(SignalUIIcons.potdTeamColor('NHL','Toronto Maple Leafs'),'#003e7e');
+ assert.notEqual(SignalUIIcons.potdTeamColor('NFL','Detroit Lions'),SignalUIIcons.potdTeamColor('NHL','Detroit Red Wings'));
+ const {html}=render({pick:{...row,sport:'NCAAF',team:'Virginia Tech Hokies',opponent:'Army Black Knights'}});
+ assert.match(html,/--potd-team:#6a2c3e;--potd-opponent:#d3bc8d/);
+});
