@@ -138,24 +138,40 @@ def requeue_targeted(state,queue):
    review.pop("recoveryStatus",None)
 
 
-def process(lane):
+def audio_candidates(state,p,now,lane):
+ return [ep for ep in state["episodes"].values() if in_lane(ep,now,lane,p) and ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
+
+def audio_threads():
+ # Affinity reflects the CPUs allocated to this process, not the host count.
+ try: available=len(os.sched_getaffinity(0))
+ except AttributeError: available=os.cpu_count() or 1
+ return max(1,min(available,int(os.environ.get("SIGNAL_SANDBOX_VCPUS","1"))))
+
+def process(lane,phase="all"):
  # Isolate all worker files in an ephemeral directory. No Git checkout, commits or archives.
  os.environ["SIGNAL_WORKER_MODE"]="vercel"
  os.environ["SIGNAL_FRESH_ONLY"]="true" if lane=="fresh" else "false"
  os.environ["SIGNAL_RECOVERY_SECONDS"]="75"
  os.environ["SIGNAL_AUDIO_CHUNK_SECONDS"]="90"
  os.environ["SIGNAL_HTTP_TIMEOUT"]="15"
- os.environ["SIGNAL_AUDIO_THREADS"]="1"
+ os.environ["SIGNAL_AUDIO_THREADS"]=str(audio_threads())
  started=time.monotonic()
+ budget=max(30,min(220,int(os.environ.get("SIGNAL_WORKER_BUDGET_SECONDS","220"))))
  now=dt.datetime.now(dt.timezone.utc)
  with tempfile.TemporaryDirectory(prefix="signal-worker-") as work:
   old=os.getcwd();os.chdir(work)
+  grader=None
   try:
    os.environ["SIGNAL_BASELINE_PATH"]=str(pathlib.Path(work)/"baseline.json")
    db=module("db","signal-db.py");p=module("podcast","transcribe-podcasts.py");pub=module("publisher","publish-transcript.py")
    lease=str(uuid.uuid4())
    saved=db.get_json("rpc/signal_worker_claim",payload={"p_lane":lane,"p_lease":lease})
-   if saved is None:print("Worker already running",lane);return
+   if saved is None:print("Worker already running",lane);return {"audioRequired":False,"status":"busy"}
+   # Start grading only after acquiring the fresh lease; overlapping dispatches
+   # cannot launch another grader. It remains isolated from podcast processing.
+   if lane=="fresh" and phase!="audio":
+    try:grader=subprocess.Popen([sys.executable,str(HERE/"signal-worker.py"),"grade"])
+    except OSError as exc:print("Signal grading launch failed",type(exc).__name__,flush=True)
    root=p.ROOT;root.mkdir(parents=True,exist_ok=True)
    state=saved.get("inventory") or {"episodes":{},"sources":{},"lastAttempt":{}}
    queue=saved.get("reviews") or {}
@@ -180,7 +196,7 @@ def process(lane):
 
     # Onboarding shares the existing worker cadence.
     # Failure must never interrupt normal podcast ingestion.
-    if lane == "fresh":
+    if lane == "fresh" and phase!="audio":
      try:
       onboarding=module("onboarding_runner","onboarding-runner.py")
       discovery=module("onboarding_discovery","onboarding-discovery.py")
@@ -196,15 +212,22 @@ def process(lane):
     if not isinstance(podcast_sources,list) or not podcast_sources:raise RuntimeError("Active podcast registry is empty")
     p.configure_registered(podcast_sources,authoritative=True)
     if not p.FEEDS:raise RuntimeError("Active podcast registry has no valid feeds")
-    if lane=="archive":
+    if lane=="archive" and phase!="audio":
      # Refresh the historical feed inventory so an episode moving out of
      # the fresh lane is not lost to a conditional 304 response.
      for source in state["sources"].values():source.pop("validators",None)
      p.save(p.STATE,state)
-    p.discover(now,fresh_only=lane=="fresh")
+    if phase!="audio":p.discover(now,fresh_only=lane=="fresh")
     state=p.load(p.STATE,{})
     state["episodes"]={key:ep for key,ep in state["episodes"].items() if in_lane(ep,now,lane,p) and ep.get("source") in p.FEEDS}
-    completed={row["episode_id"] for row in db.rows("episode_processing","episode_id,worker_completed_at","episode_id.asc") if row.get("worker_completed_at")}
+    # Only inspect processing records for active lane inventory, not all history.
+    known={}
+    ids=list(state["episodes"])
+    for i in range(0,len(ids),100):
+     chunk=ids[i:i+100]
+     for record in db.get_json("episode_processing",{"select":"episode_id,worker_completed_at","episode_id":"in.("+",".join(json.dumps(x) for x in chunk)+")","limit":len(chunk)}):
+      known[record["episode_id"]]=record
+    completed={eid for eid,row in known.items() if row.get("worker_completed_at")}
     for eid,ep in state["episodes"].items():
      if eid in completed and not (ep.get("marketRepairRevision")==1 and not ep.get("processingComplete")):
       ep["processingComplete"]=True
@@ -216,55 +239,59 @@ def process(lane):
     expired=expire_cached_transcripts(state,queue,root,now)
     if expired:print('Expired temporary transcripts',expired,lane)
     p.save(p.STATE,state);p.save(qpath,queue)
-    requeue_targeted(state,queue)
+    if phase!="audio":requeue_targeted(state,queue)
     p.save(p.STATE,state);p.save(qpath,queue)
     checkpoint()
     eligible=[ep for ep in state["episodes"].values() if ep.get("eligible") and not p.complete(ep) and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
     # Only obtain text for new/due work. Existing partial transcripts are resumed.
-    if eligible and time.monotonic()-started<95:
-     p.batch_publisher(state,now,max_items=len(state["episodes"]),fresh_only=lane=="fresh")
+    if phase!="audio" and eligible and time.monotonic()-started<min(95,budget-35):
+     p.batch_publisher(state,now,max_items=len(state["episodes"]),fresh_only=lane=="fresh",deadline=started+budget-35)
     state=p.load(p.STATE,state)
     # Persist ready text before any slower recap fetch.
     checkpoint()
     # Publish text first so audio cannot delay it.
     snapshot=pathlib.Path("snapshot");snapshot.mkdir()
     def publish():
-     os.environ["SIGNAL_RECOVERY_SECONDS"]=str(max(1,min(75,int(started+220-time.monotonic()))))
+     os.environ["SIGNAL_RECOVERY_SECONDS"]=str(max(1,min(75,int(started+budget-time.monotonic()))))
      reset_publication_snapshot(snapshot,HERE.parent)
      withheld_ids=db.hydrate(snapshot)
      pub.main(snapshot,root,qpath,withheld_ids=withheld_ids)
      db.persist(snapshot)
      return p.load(snapshot/"data.json",{})
     published_early=False
-    if eligible and any(p.complete(x) and not x.get("processingComplete") for x in state["episodes"].values()) and any(ep.get("eligible") and not p.complete(ep) and not ep.get("recapAttempted") for ep in state["episodes"].values()):
+    if phase!="audio" and eligible and any(p.complete(x) and not x.get("processingComplete") for x in state["episodes"].values()) and any(ep.get("eligible") and not p.complete(ep) and not ep.get("recapAttempted") for ep in state["episodes"].values()):
      publish();published_early=True
      state=p.load(p.STATE,state)
      checkpoint()
-    recaps=p.batch_recaps(state,now,max_items=len(state["episodes"])) if eligible else 0
-    if not published_early or recaps:publish()
+    recaps=p.batch_recaps(state,now,max_items=len(state["episodes"])) if phase!="audio" and eligible and time.monotonic()<started+budget-30 else 0
+    # Already indexed and terminal inventory needs no full publication snapshot.
+    needs_publication=any(root.glob("*.json")) or any(eid not in known or not ep.get("processingComplete") for eid,ep in state["episodes"].items())
+    if phase!="audio" and ((needs_publication and not published_early) or recaps):
+     publish()
     state=p.load(p.STATE,state);queue=p.load(qpath,queue)
-    data_picks=db.rows("signal_published_picks","id,episodeGuid","id.asc")
-    receipt=checkpoint_after_receipt(state,queue,root,data_picks,now)
-    p.save(p.STATE,state);p.save(qpath,queue)
-    checkpoint()
+    if any(root.glob("*.json")) and phase!="audio":
+     data_picks=db.rows("signal_published_picks","id,episodeGuid","id.asc")
+     receipt=checkpoint_after_receipt(state,queue,root,data_picks,now)
+     p.save(p.STATE,state);p.save(qpath,queue)
+     checkpoint()
     # Rebuild after publication: a reviewed recap can now be due for audio
     # in the same invocation; don't reuse the pre-publication candidate list.
-    audio=[ep for ep in state["episodes"].values() if ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
+    audio=audio_candidates(state,p,now,lane)
     row=p.choose_next(audio,state,now,lambda r:(root/(r["id"]+".json")).exists())
-    if row and time.monotonic()-started<160:
+    if phase!="text" and row and time.monotonic()-started<min(160,budget-55):
      # Download dependencies only on audio work. The worker uses a private temporary path.
      dep=pathlib.Path(work)/"deps"
      subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","--quiet","--target",str(dep),"faster-whisper==1.2.1","imageio-ffmpeg==0.6.0"],check=True,timeout=60)
      sys.path.insert(0,str(dep))
      models={}
-     while row and time.monotonic()<started+195:
+     while row and time.monotonic()<started+min(195,budget-25):
       audio=[candidate for candidate in audio if candidate["id"]!=row["id"]]
       try:
        row=state["episodes"][row["id"]]
        row["lastAttempt"]=now.isoformat()
        state.setdefault("lastAttempt",{})[row["source"]]=row["lastAttempt"]
        p.save(p.STATE,state)
-       done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+195,models=models);row.pop("error",None);row["state"]="transcribed" if done else "partial"
+       done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+min(195,budget-25),models=models);row.pop("error",None);row["state"]="transcribed" if done else "partial"
        row.pop("retryAfter",None)
       except Exception as exc:
        record_audio_failure(row,exc,now)
@@ -280,7 +307,8 @@ def process(lane):
      health=module("health","podcast-health.py");health.p.FEEDS=p.FEEDS;health.p.REGISTERED=p.REGISTERED
      for status in health.health(state,queue,db.get_json("signal_published_picks",{"select":"id,source,date,episodeGuid,verificationStatus","date":"eq."+now.astimezone(ZoneInfo("America/Detroit")).date().isoformat()}),now,root=root):
       db.get_json("signal_podcast_health",{"source":"eq."+status["source"]},status,method="PATCH")
-    print("Signal worker complete",lane,"episodes",len(state["episodes"]),"temporary transcripts",len(receipt["transcripts"]))
+    print("Signal worker complete",lane,"episodes",len(state["episodes"]),"temporary transcripts",len(list(root.glob("*.json"))))
+    return {"audioRequired":bool(row),"status":"complete","episodes":len(state["episodes"]),"publicationWork":needs_publication}
    finally:
     # No complete text is deleted until the existing ingestion RPC returns a receipt.
     checkpoint(finish=True)
@@ -288,7 +316,11 @@ def process(lane):
      db.get_json("rpc/signal_onboarding_reconcile",payload={})
     except Exception as exc:
      print("Onboarding progress deferred",str(exc)[:200])
-  finally:os.chdir(old)
+  finally:
+   os.chdir(old)
+   if grader is not None:
+    code=grader.wait()
+    if code:print("Signal grading retry",code,flush=True)
 
 def grade_pending():
  # Separate process and snapshot: no podcast lease, transcript work or shared files.
@@ -297,6 +329,8 @@ def grade_pending():
   try:
    os.environ["SIGNAL_BASELINE_PATH"]=str(pathlib.Path(work)/"baseline.json")
    db=module("db","signal-db.py")
+   if not db.get_json("signal_published_picks",{"select":"id","result":"eq.pending","limit":1}):
+    print("No pending selections to grade");return
    scoring=module("scoring","score-candidates.py")
    snapshot=pathlib.Path("snapshot");snapshot.mkdir()
    for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
@@ -304,26 +338,15 @@ def grade_pending():
    if scoring.main(snapshot/"data.json"):db.persist(snapshot)
   finally:os.chdir(old)
 
-def run_lane(lane):
- # Every existing quarter-hour fresh invocation starts grading first and
- # immediately starts podcast processing. A separate subprocess isolates cwd/env.
- if lane!="fresh":return process(lane)
- grader=None
- try:
-  grader=subprocess.Popen([sys.executable,str(HERE/"signal-worker.py"),"grade"])
- except OSError as exc:
-  print("Signal grading launch failed",type(exc).__name__,flush=True)
- try:
-  process(lane)
- finally:
-  if grader is not None:
-   code=grader.wait()
-   if code:print("Signal grading retry",code,flush=True)
+def run_lane(lane,phase="all"):
+ return process(lane,phase)
 
 if __name__=="__main__":
- if len(sys.argv)!=2 or sys.argv[1] not in ("fresh","archive","grade"):raise SystemExit("Specify fresh, archive or grade")
+ if len(sys.argv) not in (2,3) or sys.argv[1] not in ("fresh","archive","grade") or (len(sys.argv)==3 and sys.argv[2] not in ("text","audio")):raise SystemExit("Specify fresh, archive or grade [text|audio]")
  if sys.argv[1]=="grade":grade_pending()
- else:run_lane(sys.argv[1])
+ else:
+  result=run_lane(sys.argv[1],sys.argv[2] if len(sys.argv)==3 else "all")
+  print("SIGNAL_WORKER_RESULT "+json.dumps(result),flush=True)
 
 
 

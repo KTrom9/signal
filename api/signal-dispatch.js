@@ -15,7 +15,7 @@ async function invoke(task,req,now){
  const response={setHeader(){},status(n){code=n;return this},json(value){payload=value;return value}};
  const sub={method:'GET',headers:req.headers,url:task==='market'?'/api/collect-odds':'/api/signal-cycle?lane='+task,signalScheduledAt:now};
  await mod.default(sub,response);
- return {status:code,...(payload?.status?{result:payload.status}:{})};
+ return {status:code,...(payload?.status?{result:payload.status}:{}),...(['fresh','archive'].includes(task)?Object.fromEntries(['reason','sandboxLaunches','sandboxAvoided','nativeDurationMs','durationMs'].filter(k=>payload?.[k]!==undefined).map(k=>[k,payload[k]])):{})};
 }
 export async function dispatchDue(now,req,runner=invoke){
  const tasks=dueTasks(now);

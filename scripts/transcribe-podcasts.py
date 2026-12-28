@@ -491,12 +491,12 @@ def audio_checkpoint_in_progress(row):
  cached=load(ROOT/(row["id"]+".json"),{})
  return cached.get("status")=="machine_transcript_partial" and int(cached.get("nextOffset") or 0)>0
 
-def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only=False):
+def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only=False,deadline=None):
  cutoff=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat()
  rows=[r for r in state["episodes"].values() if in_window(r,now) and (not fresh_only or fresh_row(r,now)) and (r.get("youtubeVideoId") or publisher_links(r.get("transcriptLinks",[]))) and not complete(r) and not audio_checkpoint_in_progress(r) and publisher_retry_due(r,now)]
  fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
  rows.sort(key=lambda r:(0 if r["date"]>=fresh else 1 if r["date"]>=cutoff else 2,r.get("priority",0),-dt.datetime.fromisoformat(r["publishedAt"]).timestamp()))
- deadline=time.monotonic()+180
+ deadline=min(deadline if deadline is not None else float("inf"),time.monotonic()+180)
  count=0
  with ThreadPoolExecutor(max_workers=4) as pool:
   for i in range(0,min(max_items,len(rows)),4):

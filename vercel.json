@@ -32,6 +32,10 @@
     "api/signal-dispatch.js": {
       "maxDuration": 300,
       "includeFiles": "{data.json,index.html,scripts/*.py}"
+    },
+    "api/signal-light-worker.py": {
+      "maxDuration": 240,
+      "includeFiles": "{data.json,index.html,scripts/*.py}"
     }
   },
   "schedules": {
