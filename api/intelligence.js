@@ -22,18 +22,20 @@ export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTime
   if(row.result==='pending'){
    const isDiscussion=/^pick discussion$/i.test(row.market||'');
    const isSide=/^side$/i.test(row.market||'')||/—\s*side$/i.test(row.selection||'');
-   const isStaleUnmatched=!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''))&&row.date&&row.date!==today;
+   const isUnmatched=!row.gameDate&&!Number.isFinite(Date.parse(row.startTime||''));
+   const unsupported=/^prediction market$/i.test(row.market||'');
+   const missingLine=/^(?:spreads?|totals?|team total|puck line|run line)$/i.test(row.market||'')&&(row.line==null||row.line==='');
+   const missingMarket=isSide||unsupported||missingLine;
    const dupKey=[row.source||'',row.gameDate||row.date||'',String(row.market||'').toLowerCase(),String(row.selection||'').trim().toLowerCase(),row.line??'',row.handicapper||''].join('|');
    const isDuplicate=seenPending.has(dupKey);
    const item={...p,result:undefined,status:'pending'};
    if(isDuplicate)item.verificationReason='duplicate';
    else if(isDiscussion)item.verificationReason='discussion_only';
-   else if(isSide)item.verificationReason='missing_market';
-   else if(isStaleUnmatched)item.verificationReason='unmatched_schedule';
-   if(isDuplicate||isDiscussion){pendingVerification.push(item);continue;}
+   else if(missingMarket)item.verificationReason='missing_market';
+   else if(isUnmatched)item.verificationReason='unmatched_schedule';
    seenPending.add(dupKey);
+   if(isDuplicate||isDiscussion||missingMarket||isUnmatched){pendingVerification.push(item);continue;}
    pendingPicks.push(item);
-   if(isSide||isStaleUnmatched)pendingVerification.push(item);
   }
   else history.push(p);
  }

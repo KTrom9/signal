@@ -156,11 +156,11 @@ class WorkerTests(unittest.TestCase):
   ep={"id":"a","guid":"g","eligible":True,"audioUrl":"https://example.invalid/a","error":"Response exceeds bounded size","retryAfter":"later","targetedRecoveryRevision":1}
   worker.requeue_targeted({"episodes":{"a":ep}}, {})
   self.assertNotIn("retryAfter",ep);self.assertEqual(ep["state"],"queued")
- def test_recovery_does_not_reenable_filtered_audio(self):
+ def test_legacy_metadata_filter_allows_audio_fallback(self):
   ep={"id":"a","guid":"g","eligible":False,"publisherOnly":True,"audioUrl":"https://example.invalid/a","metadataRelevant":False,"state":"metadata_filtered","targetedRecoveryRevision":2}
   worker.requeue_targeted({"episodes":{"a":ep}}, {})
-  self.assertFalse(ep["eligible"]);self.assertTrue(ep["publisherOnly"]);self.assertEqual(ep["state"],"metadata_filtered")
- def test_audio_failure_is_retried_only_three_times(self):
+  self.assertTrue(ep["eligible"]);self.assertFalse(ep["publisherOnly"])
+ def test_audio_failure_stops_after_five_attempts(self):
   now=dt.datetime(2026,12,21,tzinfo=dt.timezone.utc);ep={"eligible":True}
   self.assertFalse(worker.record_audio_failure(ep,RuntimeError("one"),now))
   self.assertEqual(ep["retryAfter"],(now+dt.timedelta(minutes=15)).isoformat())
@@ -287,10 +287,13 @@ class WorkerTests(unittest.TestCase):
  def test_repair_reopens_completed_episode_once(self):
   ep={"id":"84e15231fe8cb058438de468","guid":"g","processingComplete":True,"state":"transcribed","eligible":True}
   state={"episodes":{ep["id"]:ep}};queue={"g":{"evaluationComplete":True}}
-  worker.requeue_targeted(state,queue)
+  ep["audioUrl"]="https://example.invalid/audio"
+  row={"worker_completed_at":"done","unresolved_count":1}
+  self.assertTrue(worker.requeue_quality_repair(ep,row,queue["g"],set(),21))
+  queue.pop("g")
   self.assertFalse(ep.get("processingComplete"));self.assertEqual(ep["state"],"queued");self.assertNotIn("g",queue)
   ep["processingComplete"]=True
-  worker.requeue_targeted(state,queue)
+  self.assertFalse(worker.requeue_quality_repair(ep,row,{},set(),21))
   self.assertTrue(ep["processingComplete"])
  def test_valid_short_transcript(self):
   from unittest.mock import patch

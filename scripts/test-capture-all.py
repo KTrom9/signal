@@ -29,6 +29,9 @@ with tempfile.TemporaryDirectory() as tmp:
  raw=json.loads(q.read_text())
  state={"episodes":{"fixture":dict(episode)}}
  receipt=worker.checkpoint_after_receipt(state,raw,transcripts,[{"id":p["id"],"episodeGuid":"fixture-guid"} for p in picks],now)
+ assert "fixture" in receipt["transcripts"] and not state["episodes"]["fixture"].get("processingComplete")
+ raw["fixture-guid"].pop("scheduleErrors",None)
+ receipt=worker.checkpoint_after_receipt(state,raw,transcripts,picks,now)
  assert not receipt["transcripts"],receipt
  print("PASS: schedule outage, raw market, repeat dedupe, receipt cleanup")
 

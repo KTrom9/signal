@@ -1,7 +1,7 @@
 """Single Vercel worker using the existing discovery, publication and grading modules.
 The database is the durable queue. Only incomplete/retry work can retain temporary text.
 """
-import datetime as dt, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, time, uuid
+import re, datetime as dt, importlib.util, json, os, pathlib, shutil, subprocess, sys, tempfile, time, uuid
 from zoneinfo import ZoneInfo
 
 HERE=pathlib.Path(__file__).resolve().parent
@@ -116,8 +116,11 @@ def record_audio_failure(row,error,now):
  row["state"]="queued"
  row["error"]=str(error)[:220]
  row["eligible"]=bool(row.get("audioUrl","").startswith("https://") or row.get("transcriptLinks"))
- row.pop("retryAfter",None)
- row.pop("publisherRetryAfter",None)
+ if row["failureAttempts"]>=MAX_AUDIO_ATTEMPTS:
+  row.update(eligible=False,state="audio_unavailable")
+  row.pop("retryAfter",None)
+  return True
+ row["retryAfter"]=(now+dt.timedelta(minutes=15*row["failureAttempts"])).isoformat()
  return False
 
 
@@ -125,11 +128,20 @@ def requeue_targeted(state,queue):
  for ep in state["episodes"].values():
   if ep.get("processingComplete"):
    continue
+  if ep.get("failureAttempts",0)>=MAX_AUDIO_ATTEMPTS:
+   ep.update(eligible=False,state="audio_unavailable")
+   continue
+  if ep.get("targetedRecoveryRevision",0)<3 and not ep.get("failureAttempts"):
+   ep.update(targetedRecoveryRevision=3)
+   if ep.get("error") or ep.get("retryAfter"):
+    ep["state"]="queued"
+    ep.pop("recapAttempted",None)
   audio=ep.get("audioUrl","").startswith("https://")
   if audio or ep.get("transcriptLinks"):
    ep["eligible"]=True
-   ep["publisherOnly"]=not audio
-  for key in ("retryAfter","publisherRetryAfter","publisherBlocked","retrievalBlocker"):
+   ep["publisherOnly"]=not audio or bool(ep.get("metadataOnly") and ep.get("transcriptLinks") and not ep.get("publisherAttempts"))
+  if ep.get("failureAttempts"):continue
+  for key in ("retryAfter","publisherRetryAfter","retrievalBlocker"):
    ep.pop(key,None)
   review=queue.get(ep.get("guid"),{})
   for key in ("retryAfter","blockedReassessmentAfter","blockedReassessmentCount"):
@@ -137,6 +149,21 @@ def requeue_targeted(state,queue):
   if review.get("recoveryStatus") in ("blocked_retry_exhausted","temporarily_blocked"):
    review.pop("recoveryStatus",None)
 
+
+def requeue_quality_repair(ep,record,review,bad_guids,version):
+ """One targeted re-review per extraction revision; never re-run good history."""
+ stored=record.get("review") or {}
+ if stored.get("candidateVersion")==version or (review.get("candidateVersion")==version and ep.get("processingComplete")):return False
+ if not record.get("worker_completed_at"):return False
+ if ep.get("qualityRepairRevision")==version:return not ep.get("processingComplete")
+ zero_picks=stored.get("explicitCandidates")==0 and re.search(r"\b(?:best bets|morning bets|daily picks|prop bets)\b",ep.get("title",""),re.I)
+ if not (record.get("unresolved_count") or ep.get("guid") in bad_guids or zero_picks):return False
+ if not (ep.get("audioUrl","").startswith("https://") or ep.get("transcriptLinks") or ep.get("youtubeVideoId")):return False
+ ep.update(qualityRepairRevision=version,eligible=True,publisherOnly=not ep.get("audioUrl","").startswith("https://"),state="queued")
+ for k in ("processingComplete","completedAt","retryAfter","publisherRetryAfter","publisherBlocked","recapAttempted","publisherAttempts","failureAttempts"):
+  ep.pop(k,None)
+ # Retry original source evidence, not the already discarded transcript.
+ return True
 
 def audio_candidates(state,p,now,lane):
  return [ep for ep in state["episodes"].values() if in_lane(ep,now,lane,p) and ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
@@ -225,11 +252,25 @@ def process(lane,phase="all"):
     ids=list(state["episodes"])
     for i in range(0,len(ids),100):
      chunk=ids[i:i+100]
-     for record in db.get_json("episode_processing",{"select":"episode_id,worker_completed_at","episode_id":"in.("+",".join(json.dumps(x) for x in chunk)+")","limit":len(chunk)}):
+     for record in db.get_json("episode_processing",{"select":"episode_id,worker_completed_at,unresolved_count,review","episode_id":"in.("+",".join(json.dumps(x) for x in chunk)+")","limit":len(chunk)}):
       known[record["episode_id"]]=record
     completed={eid for eid,row in known.items() if row.get("worker_completed_at")}
+    # Read recent unresolved publication rows once per lane, not each episode.
+    candidates=[ep for eid,ep in state["episodes"].items() if eid in completed and not ep.get("qualityRepairChecked")==pub.RECOVERY_VERSION and (known[eid].get("review") or {}).get("candidateVersion")!=pub.RECOVERY_VERSION]
+    bad_guids=set()
+    if phase!="audio" and candidates:
+     for i in range(0,len(candidates),100):
+      guids=[ep["guid"] for ep in candidates[i:i+100] if ep.get("guid")]
+      if not guids:continue
+      rows=db.get_json("signal_published_picks",{"select":"episodeGuid,gameDate,market,line","episodeGuid":"in.("+",".join(json.dumps(g) for g in guids)+")","result":"eq.pending","limit":1000})
+      bad_guids.update(r["episodeGuid"] for r in rows if not r.get("gameDate") or r.get("market") in ("side","prediction market") or (r.get("market") in ("spreads","totals","team total") and r.get("line") is None))
     for eid,ep in state["episodes"].items():
-     if eid in completed and not (ep.get("marketRepairRevision")==1 and not ep.get("processingComplete")):
+     if eid not in completed:continue
+     repair=phase!="audio" and requeue_quality_repair(ep,known[eid],queue.get(ep.get("guid"),{}),bad_guids,pub.RECOVERY_VERSION)
+     if phase!="audio":ep["qualityRepairChecked"]=pub.RECOVERY_VERSION
+     if repair and queue.get(ep.get("guid"),{}).get("candidateVersion")!=pub.RECOVERY_VERSION:queue.pop(ep.get("guid"),None)
+     if repair or (ep.get("qualityRepairRevision")==pub.RECOVERY_VERSION and not ep.get("processingComplete")):continue
+     if not (ep.get("marketRepairRevision")==1 and not ep.get("processingComplete")):
       ep["processingComplete"]=True
       ep["state"]="transcribed"
     # Keep verified history in Supabase; only recent actionable inventory stays in the worker.
@@ -291,7 +332,7 @@ def process(lane,phase="all"):
        row["lastAttempt"]=now.isoformat()
        state.setdefault("lastAttempt",{})[row["source"]]=row["lastAttempt"]
        p.save(p.STATE,state)
-       done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+min(195,budget-25),models=models);row.pop("error",None);row["state"]="transcribed" if done else "partial"
+       done=p.transcribe(row,on_checkpoint=checkpoint,deadline=started+min(195,budget-25),models=models);row.pop("error",None);row.pop("failureAttempts",None);row["state"]="transcribed" if done else "partial"
        row.pop("retryAfter",None)
       except Exception as exc:
        record_audio_failure(row,exc,now)

@@ -64,21 +64,29 @@ def matching_final(p,events):
    if len(a)==1 and len(b)==1 and a[0] is not b[0]:found.append((e,c,a[0],b[0]))
  return found[0] if len(found)==1 else None
 def prop_observation(p,competitor,summary):
- # ESPN NFL box scores group athlete stats by team and category.
+ # ESPN box scores group athlete stats by team and category.
  # Match the named athlete and exact stat column; never infer a missing stat as zero.
- if p.get("sport")!="NFL" or not p.get("player") or not isinstance(summary,dict):return None
+ if p.get("sport") not in ("NFL","NCAAF","NBA","NCAAB") or not p.get("player") or not isinstance(summary,dict):return None
  selection=str(p.get("selection","")).lower()
  direction=str(p.get("direction","")).lower()
  line=p.get("line")
- if re.search(r"\binterceptions?\b",selection) and direction in ("yes","no"):
+ if p.get("sport") in ("NBA","NCAAB"):
+  if direction not in ("over","under") or not isinstance(line,(int,float)) or isinstance(line,bool):return None
+  # Only standalone stats, not combined PRA or fantasy points.
+  if re.search(r"\b(?:fantasy|combined|plus|and|pra)\b|[+]",selection):return None
+  categories={"points":"PTS","rebounds":"REB","assists":"AST"}
+  matched=[v for k,v in categories.items() if re.search(r"\b"+k+r"\b",selection)]
+  if len(matched)!=1:return None
+  category,label,threshold=None,matched[0],line
+ elif re.search(r"\binterceptions?\b",selection) and direction in ("yes","no"):
   category,label="passing","INT"
   threshold=.5
   direction="over" if direction=="yes" else "under"
  elif direction in ("over","under") and isinstance(line,(int,float)) and not isinstance(line,bool):
-  categories={"passing yards":"passing","rushing yards":"rushing","receiving yards":"receiving"}
+  categories={"passing yards":"passing","rushing yards":"rushing","receiving yards":"receiving","receptions":"receiving"}
   category=next((v for k,v in categories.items() if re.search(r"\b"+k+r"\b",selection)),None)
   if not category:return None
-  label,threshold="YDS",line
+  label,threshold=("REC" if re.search(r"\breceptions\b",selection) else "YDS"),line
  else:return None
  matches=[]
  team_id=str(competitor.get("team",{}).get("id",""))
@@ -86,13 +94,13 @@ def prop_observation(p,competitor,summary):
  for team in summary.get("boxscore",{}).get("players",[]):
   if str(team.get("team",{}).get("id",""))!=team_id:continue
   for group in team.get("statistics",[]):
-   if group.get("name")!=category:continue
+   if category is not None and group.get("name")!=category:continue
    labels=group.get("labels",[])
    if label not in labels:continue
    index=labels.index(label)
    for row in group.get("athletes",[]):
     athlete=row.get("athlete",{})
-    if norm(p["player"]) not in {norm(athlete.get(k,"")) for k in ("displayName","fullName")} or row.get("didNotPlay"):continue
+    if matcher().player_name_key(p["player"]) not in {matcher().player_name_key(athlete.get(k,"")) for k in ("displayName","fullName")} or row.get("didNotPlay"):continue
     try:
      value=float(row["stats"][index])
      if not -1000<value<10000:continue
@@ -114,7 +122,7 @@ def settle(p,events,summary=None):
   line=p.get("line")
   if market=="player prop":
    prop=prop_observation(p,a,summary)
-   if prop is None:return None
+   if prop is None or str((summary.get("header") or {}).get("id") or e.get("id"))!=str(e.get("id")):return None
    observed,margin=prop
   elif market in ("spread","spreads","puck line","run line") and isinstance(line,(int,float)) and not isinstance(line,bool):margin=score+line-opp
   elif market=="same-game teaser" and isinstance(line,(int,float)) and direction in ("over","under"):
@@ -246,10 +254,32 @@ def opening_spread(p, selected, other, comp, event_cache, deadline):
  if str(summary.get("header",{}).get("id") or "")!=p["eventId"]:return None
  return spread_from_odds(selected,other,{"odds":summary.get("pickcenter") or []})
 
+def prop_recovery_leagues(p):
+ sport=str(p.get("sport") or "").upper()
+ if sport in LEAGUES:return [sport]
+ text=str(p.get("selection") or "").lower()
+ if re.search(r"\b(?:passing|rushing|receiving|receptions?|touchdowns?|interceptions?)\b",text):return ["NFL","NCAAF"]
+ if re.search(r"\b(?:points|rebounds|assists)\b",text):return ["NBA","NCAAB"]
+ if re.search(r"\b(?:strikeouts|hits|home runs)\b",text):return ["MLB"]
+ return []
+
+def athlete_on_side(p,side,comp):
+ name=matcher().player_name_key(p.get("player"))
+ if not name:return None
+ names=set()
+ for group in side.get("leaders") or []:
+  for lead in group.get("leaders") or []:
+   athlete=(lead.get("athlete") or {}).get("displayName")
+   if (lead.get("team") or {}).get("id") not in (None,side.get("team",{}).get("id")):continue
+   if athlete and matcher().player_name_key(athlete)==name:names.add(athlete)
+ return next(iter(names)) if len(names)==1 else None
+
 def recover_missing_event(p, cache, deadline, event_cache=None):
  if event_cache is None:event_cache={}
  sport=str(p.get("sport") or "").upper()
- if not p.get("team") or norm(p["team"]) in ("them","they","it","those","this"):return p
+ is_prop=str(p.get("market") or "").lower()=="player prop" and bool(p.get("player"))
+ if not is_prop and (not p.get("team") or norm(p["team"]) in ("them","they","it","those","this")):return p
+ if p.get("market")=="prediction market":return p
  if not recovery_needed(p):return p
  try:anchor=dt.date.fromisoformat(p.get("gameDate") or p.get("date") or "")
  except (ValueError,TypeError):return p
@@ -258,7 +288,8 @@ def recover_missing_event(p, cache, deadline, event_cache=None):
  hint=matcher().day_hint({"quotation":quote},pub) if not p.get("gameDate") else None
  first=last=anchor if p.get("gameDate") else hint
  if first is None:first,last=anchor,anchor+dt.timedelta(days=7)
- sports=[sport] if sport in LEAGUES else sorted(matcher().title_sports(quote)) or list(LEAGUES)
+ sports=prop_recovery_leagues(p) if is_prop else [sport] if sport in LEAGUES else sorted(matcher().title_sports(quote)) or list(LEAGUES)
+ if not sports:return p
  matches={}
  # A result is only unique if the entire relevant schedule was checked.
  for sp in sports:
@@ -281,16 +312,16 @@ def recover_missing_event(p, cache, deadline, event_cache=None):
     for comp in event.get("competitions",[]):
      teams=comp.get("competitors",[])
      if len(teams)!=2:continue
-     selected=[t for t in teams if recovery_team_matches(p,t,sp)]
+     selected=[t for t in teams if athlete_on_side(p,t,comp)] if is_prop and not p.get("team") else [t for t in teams if recovery_team_matches(p,t,sp)]
      if len(selected)!=1:continue
      a=selected[0];b=next(t for t in teams if t is not a)
      if p.get("opponent") and not team_matches(p["opponent"],b):continue
-     if not matcher().opponent_compatible({"quotation":quote},b.get("team",{})):continue
+     if not is_prop and not matcher().opponent_compatible({"quotation":quote},b.get("team",{})):continue
      try:
       start=dt.datetime.fromisoformat((comp.get("date") or event["date"]).replace("Z","+00:00"))
       game_day=start.astimezone(ET).date()
       if not first<=game_day<=last:continue
-      if not b.get("team",{}).get("displayName"):continue
+      if not all(t.get("team",{}).get("displayName") for t in teams):continue
      except (ValueError,TypeError,AttributeError,KeyError):continue
      matches[(sp,eid)]=(event,start,game_day,a,b,comp)
  # Context may distinguish several games; never select one merely because it is next.
@@ -300,8 +331,12 @@ def recover_missing_event(p, cache, deadline, event_cache=None):
  if len(matches)!=1:return p
  (matched_sport,eid),(event,start,day,a,b,comp)=next(iter(matches.items()))
  p.update(sport=matched_sport,eventId=eid,gameDate=day.isoformat(),startTime=start.isoformat(),
-  opponent=b["team"]["displayName"],recoveredMatch=True,
+  team=a["team"]["displayName"],opponent=b["team"]["displayName"],recoveredMatch=True,
   scheduleUrl=next((link["href"] for link in event.get("links",[]) if link.get("href")),scoreboard_url(matched_sport,day.isoformat())))
+ if is_prop:
+  canonical=athlete_on_side(p,a,comp)
+  if canonical and canonical!=p["player"]:
+   p["selection"]=p["selection"].replace(p["player"],canonical,1);p["player"]=canonical
  # Preserve the original quoted line/odds and stable ID. A recovered line
  # is explicitly identified in persisted provenance, not attributed to the host.
  if spread_missing(p):

@@ -600,7 +600,7 @@ def context_pass(ep,structured):
 
 def explicit_side(c):
  q=c.get("quotation","").replace("’","'")
- return bool(c.get("alias") and not BLOCK.search(q) and not RECOMMENDATION_BLOCK.search(q) and
+ return bool(c.get("alias") and not re.search(r"\b(?:first touchdown|anytime touchdown|player prop)\b",c.get("context",""),re.I) and not BLOCK.search(q) and not RECOMMENDATION_BLOCK.search(q) and
   re.search(r"\b(?:give me|i(?:'ll| will) take|i(?:'m| am) (?:taking|playing|on)|we(?:'re| are) (?:taking|playing|going with)|(?:my|our) (?:official |best )?(?:pick|play|bet) is)\s+(?:the )?"+re.escape(c["alias"])+r"(?=\s*(?:[.!?,;]|$|here\b|tonight\b|today\b|against\b|to win\b))",q,re.I))
 
 def discussion_declarations(ep,structured):
@@ -649,7 +649,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=20
+RECOVERY_VERSION=21
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -1103,6 +1103,10 @@ def contextual_pair(candidate,team,other):
  # separately spoken matchup in a bounded, nearby sentence window.
  return any(alias_in_text(team,window,3) and alias_in_text(other,window,3) for window in candidate.get("matchupWindows",[]))
 
+def player_name_key(name):
+ key=norm(name or "")
+ return {"stephdigs":"stefondiggs","stephdiggs":"stefondiggs","devontaesmith":"devontasmith","ramondrestevenson":"rhamondrestevenson"}.get(key,key)
+
 def prop_match(c,events,rows,published):
  # Use the same schedule payload as team picks. A recap may repeat the
  # player's name several minutes after the original matchup discussion.
@@ -1129,7 +1133,7 @@ def prop_match(c,events,rows,published):
       if not athlete or not team.get("displayName") or not other.get("displayName"):continue
       if (leader.get("team") or {}).get("id") not in (None,team.get("id")):continue
       # Omny sometimes drops the silent h in Rhamondre.
-      if norm(athlete)!=norm(name) and (norm(name),norm(athlete))!=("ramondrestevenson","rhamondrestevenson"):continue
+      if player_name_key(athlete)!=player_name_key(name):continue
       if not (alias_in_text(team,context) or alias_in_text(other,context)):continue
       matches[sport,event["id"],team["displayName"]]=dict(eventId=str(event["id"]),sport=sport,team=team["displayName"],opponent=other["displayName"],gameDate=target.isoformat(),startTime=start.isoformat(),scheduleUrl=url,player=athlete,selection=reported_label(dict(c,alias=athlete)),evidenceStatus="Explicit transcript declaration; independent schedule match",verificationStatus="explicit_transcript_schedule_match")
  return next(iter(matches.values())) if len(matches)==1 else None
@@ -1409,8 +1413,9 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     call=reported_call(ep,c,path.stem,version)
     game=prop_match(c,events,transcript_rows,pub)
     if game:call.update(game)
-    elif any(not c.get("explicitSport") or f["sport"]==c["explicitSport"] for f in failures):
-     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="independent_schedule_unavailable",seconds=c["seconds"]))
+    else:
+     reason="independent_schedule_unavailable" if any(not c.get("explicitSport") or f["sport"]==c["explicitSport"] for f in failures) else "no_unique_player_event"
+     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason=reason,seconds=c["seconds"]))
     calls.append(dict(call,_candidateIndex=idx));continue
    if c.get("rawDiscussion"):
     if c.get("market")=="side" and c.get("line") is None:
@@ -1603,6 +1608,20 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    if stronger:
     calls.remove(c)
     item.setdefault("candidateDispositions",[]).append(dict(candidateIndex=c["_candidateIndex"],disposition="duplicate_declaration",selectionIds=[stronger[0]["id"]]))
+  # Raw commentary is evidence, not a bet title. Preserve the candidate for
+  # review, but never persist a prediction-market fragment or malformed target.
+  for call in list(calls):
+   target=call.get("player") or call.get("team") or ""
+   opp=call.get("opponent") or ""
+   c=candidates[call["_candidateIndex"]]
+   invalid=not target or norm(target) in {"them","they","it","those","this"} or call.get("market")=="prediction market"
+   if not call.get("eventId"):
+    invalid=invalid or len(target.split())>7 or len(opp.split())>7 or re.search(r"\b(?:facing off|on the road|give me|against the spread)\b",target+" "+opp,re.I)
+    if call.get("market")=="side":invalid=True
+   invalid=invalid or (call.get("market")=="side" and re.search(r"\b(?:first touchdown|anytime touchdown|player prop)\b",c.get("context","")+" "+c.get("quotation",""),re.I))
+   if invalid:
+    calls.remove(call)
+    item.setdefault("candidateDispositions",[]).append(dict(c,candidateIndex=call["_candidateIndex"],disposition="unresolved",reason="malformed_or_unsupported_market"))
   # Respect explicit database withholding; do not stage it as published again.
   for call in list(calls):
    if call["id"] not in withheld_ids:continue

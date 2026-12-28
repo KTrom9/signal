@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildIntelligence,mergeRegisteredSources,readPages} from '../api/intelligence.js';
 test('Database result preserves stable IDs, settlement and pending status',()=>{
- const x=buildIntelligence([{id:'one',source:'Example',result:'win',updatedAt:'2026-01-01T00:00:00Z',quotedPriceRange:'[-110,-105]'},{id:'two',source:'Example',result:'pending'}],[{id:'Example',name:'Example'}],[]);
+ const x=buildIntelligence([{id:'one',source:'Example',result:'win',updatedAt:'2026-01-01T00:00:00Z',quotedPriceRange:'[-110,-105]'},{id:'two',source:'Example',result:'pending',gameDate:'2026-01-02'}],[{id:'Example',name:'Example'}],[]);
  assert.equal(x.history[0].id,'one');assert.equal(x.history[0].result,'Win');assert.deepEqual(x.history[0].quotedPriceRange,[-110,-105]);assert.equal(x.pendingPicks[0].status,'pending');assert.equal(x.pendingPicks[0].result,undefined);
 });
 test('Read pagination and nonprivileged key',async()=>{
@@ -20,8 +20,8 @@ test('Genuine pending bets appear in pendingPicks while discussion-only and dupl
  const base={source:'Podcast',episodeGuid:'e',result:'pending',date:'2026-12-21',market:'player prop',selection:'Player over 51.5 rushing yards'};
  const picks=[{...base,id:'prop'},{...base,id:'dup'},{...base,id:'disc',market:'pick discussion',selection:'Some game discussion'},{...base,id:'old',date:'2026-11-01'},{...base,id:'side',market:'side',selection:'Iowa — side'},{...base,id:'later',date:'2026-12-17',gameDate:'2026-12-22'}];
  const data=buildIntelligence(picks,[],[{guid:'e'}],'2026-12-21');
- for(const rows of [data.pendingPicks,data.episodes[0].calls])assert.deepEqual(rows.map(r=>r.id),['prop','old','side','later']);
- assert.equal(data.pendingPicks.find(r=>r.id==='old').verificationReason,'unmatched_schedule');
- assert.equal(data.pendingPicks.find(r=>r.id==='side').verificationReason,'missing_market');
- assert.deepEqual(data.pendingVerification.map(r=>[r.id,r.verificationReason]),[['dup','duplicate'],['disc','discussion_only'],['old','unmatched_schedule'],['side','missing_market']]);
+ for(const rows of [data.pendingPicks,data.episodes[0].calls])assert.deepEqual(rows.map(r=>r.id),['later']);
+ assert.equal(data.pendingVerification.find(r=>r.id==='old').verificationReason,'unmatched_schedule');
+ assert.equal(data.pendingVerification.find(r=>r.id==='side').verificationReason,'missing_market');
+ assert.deepEqual(data.pendingVerification.map(r=>[r.id,r.verificationReason]),[['prop','unmatched_schedule'],['dup','duplicate'],['disc','discussion_only'],['old','unmatched_schedule'],['side','missing_market']]);
 });

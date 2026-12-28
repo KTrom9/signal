@@ -13,20 +13,26 @@ def pick(**kw):
 def box(stat,labels,name,values,team="1"):
  return {"boxscore":{"players":[{"team":{"id":team},"statistics":[{"name":stat,"labels":labels,"athletes":[{"athlete":{"displayName":name},"stats":values}]}]}]}}
 class Tests(unittest.TestCase):
- def test_parallel_start(self):
+ def exercise_lane(self,lane,launch_error=False,exit_code=0):
   order=[]
-  class Child:
-   def wait(self):order.append("wait");return 0
-  with patch.object(w.subprocess,"Popen",side_effect=lambda *a,**k:order.append("grade") or Child()),patch.object(w,"process",side_effect=lambda lane:order.append(lane)):
-   w.run_lane("fresh")
-   w.run_lane("archive")
-  self.assertEqual(order,["grade","fresh","wait","archive"])
+  db=Mock()
+  db.get_json.side_effect=lambda *a,**k: order.append("claim") or {}
+  podcast=Mock()
+  podcast.ROOT.mkdir.side_effect=lambda **k: order.append("work") or (_ for _ in ()).throw(RuntimeError("end fixture"))
+  def launch(*a,**k):
+   order.append("grade")
+   if launch_error:raise OSError()
+   return Mock(wait=lambda:order.append("wait") or exit_code)
+  with patch.dict(os.environ),patch.object(w,"module",side_effect=lambda name,file:db if name=="db" else podcast),patch.object(w.subprocess,"Popen",side_effect=launch):
+   with self.assertRaisesRegex(RuntimeError,"end fixture"):w.run_lane(lane)
+  return order
+ def test_parallel_start(self):
+  self.assertEqual(self.exercise_lane("fresh"),["claim","grade","work","wait"])
+  self.assertEqual(self.exercise_lane("archive"),["claim","work"])
  def test_grader_launch_failure_does_not_block(self):
-  with patch.object(w.subprocess,"Popen",side_effect=OSError()),patch.object(w,"process") as proc:
-   w.run_lane("fresh");proc.assert_called_once_with("fresh")
+  self.assertEqual(self.exercise_lane("fresh",launch_error=True),["claim","grade","work"])
  def test_grader_exit_failure_does_not_block(self):
-  with patch.object(w.subprocess,"Popen",return_value=Mock(wait=Mock(return_value=1))),patch.object(w,"process") as proc:
-   w.run_lane("fresh");proc.assert_called_once_with("fresh")
+  self.assertEqual(self.exercise_lane("fresh",exit_code=1),["claim","grade","work","wait"])
  def test_original_line_odds_and_history(self):
   p=pick();c=g.settle(p,[event()]);self.assertEqual(c["result"],"Win")
   old={"id":"old","result":"Loss","line":3.5}

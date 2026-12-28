@@ -106,7 +106,9 @@ def publisher_fingerprint(links):
  return hashlib.sha256(value.encode()).hexdigest()
 
 def publisher_retry_due(row,now):
- return True
+ if int(row.get("publisherAttempts",0))>=MAX_PUBLISHER_ATTEMPTS:return False
+ due=row.get("publisherReassessmentAfter") or row.get("publisherRetryAfter")
+ return not due or due<=now.isoformat()
 
 
 def configure_registered_episode(row,cfg,item):
@@ -116,7 +118,7 @@ def configure_registered_episode(row,cfg,item):
  fallback=bool(row.get("audioUrl","").startswith("https://"))
  row.update(metadataRelevant=relevant,metadataOnly=metadata_only,publisherTranscriptEligible=bool(links))
  row["eligible"]=bool(links) or fallback
- row["publisherOnly"]=not fallback
+ row["publisherOnly"]=not fallback or bool(metadata_only and links)
  row["transcriptFingerprint"]=publisher_fingerprint(links)
  if links or fallback:
   row.pop("retrievalBlocker",None)
@@ -390,6 +392,9 @@ def discover(now=None,fresh_only=False):
     if not prior:
      new_count+=1
      new_episode_ids.append(row["id"])
+    if prior and prior.get("audioUrl")!=row.get("audioUrl"):
+     prior.pop("failureAttempts",None)
+     prior.pop("retryAfter",None)
     row_state={**prior,**row,"firstDiscoveredAt":prior.get("firstDiscoveredAt",now.isoformat())}
     if not prior and row.get("publishedAt"):
      published_at=dt.datetime.fromisoformat(row["publishedAt"])
@@ -519,6 +524,7 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
     else:
      attempts=int(row.get("publisherAttempts",0))+1
      row["publisherAttempts"]=attempts
+     if row.get("audioUrl","").startswith("https://"):row["publisherOnly"]=False
      row["publisherError"]="No accessible timestamped publisher transcript"
      if row.get("publisherAttemptErrors"):row["publisherError"]+=": "+json.dumps(row["publisherAttemptErrors"])[:500]
      if attempts>=MAX_PUBLISHER_ATTEMPTS:
