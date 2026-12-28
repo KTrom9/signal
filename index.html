@@ -1938,7 +1938,7 @@ function sportsbookRows(c){
   const q=rows.find(item=>item.bookmaker===book),name=book==='draftkings'?'DraftKings':'FanDuel';
   const shown=q?(q.line==null?'ML':q.market==='player_prop'?String(q.line):line(q.line)):'Open',price=q?line(q.price):(book==='draftkings'?'DK':'FD');
   const href=book==='draftkings'?'https://sportsbook.draftkings.com/':'https://sportsbook.fanduel.com/';
-  const values='<span class="market-quote-values"><b>'+e(shown)+'</b><small>'+e(price)+'</small></span>'+(globalThis.SignalUIIcons?.book(book)||'<span class="signal-book-mark '+(book==='fanduel'?'fd':'dk')+'">'+labels[book]+'</span>');
+  const values='<span class="market-quote-values"><b>'+e(shown)+'</b><small>'+e(price)+'</small>'+(globalThis.SignalDNA?.evMarkup?.(q)||'')+'</span>'+(globalThis.SignalUIIcons?.book(book)||'<span class="signal-book-mark '+(book==='fanduel'?'fd':'dk')+'">'+labels[book]+'</span>');
   return '<a class="market-quote-tile" data-book="'+book+'" href="'+href+'" target="_blank" rel="noopener noreferrer" aria-label="'+(q?name+' · '+e(shown)+' · '+e(price):'Open '+name+' sportsbook')+'">'+values+'</a>';
  }).join('');
  return '<div class="pick-market"><div class="potd-tiles" data-live-market-quotes>'+tiles+'</div><small class="signal-odds-time">'+(rows.length?'Delayed odds · '+e(new Date(Math.min(...rows.map(q=>Date.parse(q.updated)))).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' ET · <a href="https://sharpapi.io" target="_blank" rel="noopener">SharpAPI</a>':'Odds unavailable from this feed · Open a sportsbook to check live availability')+'</small></div>';

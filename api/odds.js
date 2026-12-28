@@ -1,3 +1,4 @@
+import {annotateEV} from '../lib/expected-value.mjs';
 import {get} from '@vercel/blob';
 import {readLatestSnapshot,publicAvailability,visibleQuotes,visibleObservations,marketSlotPath,visibleEventQuotes,priorSlotTimes,MARKET_RETENTION_MS,internalEventObservations,visibleMarketHistory,HISTORY_WINDOW_MS} from '../lib/market-intelligence.js';
 export default async function handler(req,res){
@@ -9,7 +10,7 @@ export default async function handler(req,res){
   return result?.statusCode===200?await new Response(result.stream).json():null;
  };
  const o=await readLatestSnapshot(read,now,marketSlotPath)||await readLatestSnapshot(read,now);
- const quotes=visibleQuotes(o,now),eventQuotes=visibleEventQuotes(o,now);
+ const rawEvents=visibleEventQuotes(o,now),quotes=annotateEV(visibleQuotes(o,now),rawEvents,now),eventQuotes=annotateEV(rawEvents,rawEvents,now);
  const status=publicAvailability(o,quotes,eventQuotes,now);
  return res.status(200).json({status,provider:'SharpAPI',fetchedAt:o?.collectionStatus==='no_new_observations'?(o.lastSuccessfulAt??null):(o?.fetchedAt??null),delaySeconds:60,partial:!!o?.partial,collectionEnabled:process.env.SIGNAL_SHARP_COLLECTION_ENABLED==='true',lastSnapshotCount:o?.quotes.length??0,quotes,eventQuotes,marketSplits:(o?.marketSplits||[]).filter(g=>Date.parse(g.start)>now),observations:[]});
 }

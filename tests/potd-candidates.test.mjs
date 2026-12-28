@@ -178,3 +178,22 @@ test('Sparse capped split does not beat stronger weighted observed evidence',()=
  const result=choosePOTD({pendingPicks:[],history:[]},now,market);
  assert.equal(result.row.eventId,quote.eventId);
 });
+
+test('POTD EV is recorded at publication and never rewrites the selection or score',async()=>{
+ const stamp=new Date(now-60000).toISOString();
+ const rows=strongMarket().quotes.map(q=>({...q,line:-3.5,observedAt:stamp,updated:stamp}));
+ // Both sides of the reference book, no vig assumed in reference.
+ rows.push({...rows[1],team:quote.away,line:3.5,price:180});
+ const market={...strongMarket(),quotes:rows};
+ let stored;
+ await readPOTDs({data:{pendingPicks:[],history:[]},now,market,path:'test',get:async()=>null,put:async(_,body)=>{stored=JSON.parse(body)}});
+ const original=structuredClone(stored[0]);
+ assert.ok(original.intelligence.publicationEV);
+ assert.equal(original.intelligence.publicationEV.price,150);
+ assert.equal(original.intelligence.publicationEV.referenceBook,'fanduel');
+ const next=now+900000,updated=new Date(next-60000).toISOString();
+ await readPOTDs({data:{pendingPicks:[],history:[]},now:next,market:{...market,quotes:rows.map(q=>({...q,observedAt:updated,updated,price:q.bookmaker==='draftkings'?140:q.price}))},path:'test',get:async()=>({statusCode:200,etag:'test',stream:JSON.stringify(stored)}),put:async(_,body)=>{stored=JSON.parse(body)}});
+ assert.deepEqual(stored[0].row,original.row);
+ assert.deepEqual(stored[0].intelligence,original.intelligence);
+ assert.equal(stored[0].lastPregameEV.price,140);
+});
