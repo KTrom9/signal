@@ -865,7 +865,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-team-slot .sdna-fallback-team{font-size:22px;color:#fff}
 #today #dailySignal .potd-versus{position:relative;display:grid;place-items:center;height:92px}
 #today #dailySignal .potd-versus::before{content:"";position:absolute;width:1px;height:100%;background:linear-gradient(transparent,#d4a64488,transparent);transform:rotate(15deg)}
-#today #dailySignal .potd-versus b{z-index:1;display:grid;place-items:center;width:31px;height:31px;border:1px solid #d4a6448c;border-radius:50%;background:#141619;color:var(--potd-gold);font-size:11px;box-shadow:0 0 9px #0009}
+#today #dailySignal .potd-versus span{z-index:1;display:grid;place-items:center;width:31px;height:31px;border:1px solid #d4a6448c;border-radius:50%;background:#141619;color:var(--potd-gold);font-size:11px;box-shadow:0 0 9px #0009}
 #today #dailySignal .potd-premium-main{margin:0;padding:16px 14px 13px;grid-template-columns:minmax(0,1fr) clamp(100px,31vw,132px);gap:10px;align-items:center}
 #today #dailySignal .potd-premium-pick{text-align:left}
 #today #dailySignal .potd-pick-team{font-size:clamp(13px,3.6vw,17px);font-weight:700;color:#e5e7eb;overflow-wrap:anywhere}
