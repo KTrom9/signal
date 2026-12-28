@@ -867,7 +867,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-versus{position:relative;display:grid;place-items:center;height:92px}
 #today #dailySignal .potd-versus::before{content:"";position:absolute;width:1px;height:100%;background:linear-gradient(transparent,#d4a64488,transparent);transform:rotate(15deg)}
 #today #dailySignal .potd-versus span{z-index:1;display:grid;place-items:center;width:31px;height:31px;border:1px solid #d4a6448c;border-radius:50%;background:#141619;color:var(--potd-gold);font-size:11px;box-shadow:0 0 9px #0009}
-#today #dailySignal .potd-premium-main{margin:0;padding:13px 14px 11px;grid-template-columns:minmax(0,1fr) clamp(88px,26vw,110px);gap:10px;align-items:center}
+#today #dailySignal .potd-premium-main{margin:0;padding:13px 14px 11px;grid-template-columns:minmax(0,1fr) 108px;gap:10px;align-items:center}
 #today #dailySignal .potd-premium-pick{text-align:left}
 #today #dailySignal .potd-pick-team{font-size:clamp(13px,3.6vw,17px);font-weight:700;color:#e5e7eb;overflow-wrap:anywhere}
 #today #dailySignal .potd-premium-pick .sdna-selection{margin:3px 0 7px;font-size:clamp(21px,5.5vw,32px);line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
@@ -889,15 +889,12 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-compact-books .market-quote-values small{font-size:10px;color:#e5e7eb}
 #today #dailySignal .potd-compact-books .signal-book-mark{width:22px;height:22px;min-width:18px;flex-shrink:0}
 #today #dailySignal .potd-compact-books .signal-book-mark img{width:100%;height:100%;object-fit:contain}
-#today #dailySignal .potd-dial-wrapper{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-#today #dailySignal .potd-score-dial{width:100%;height:auto;aspect-ratio:1;border-radius:50%;padding:4px;
-  background:conic-gradient(#ffe6a0 0%,#d4a644 var(--signal-score),#35322b var(--signal-score),#35322b 100%);
-  box-shadow:0 0 16px #d4a64435,inset 0 0 0 1px #f1d17825;
-}
-#today #dailySignal .potd-score-inner{height:100%;border:1px solid #d4a64445;background:radial-gradient(circle,#26231d,#121416 76%)}
-#today #dailySignal .potd-score-inner b{font-size:clamp(27px,8vw,36px);color:#fff}
+#today #dailySignal .potd-dial-wrapper{display:grid;place-items:center;min-width:0}
+#today #dailySignal .potd-score-dial{position:relative;display:grid;place-items:center;flex:none;width:108px;height:108px;aspect-ratio:1;padding:0;border-radius:50%;background:none;box-shadow:none}
+#today #dailySignal .potd-score-dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible;pointer-events:none}
+#today #dailySignal .potd-score-inner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:auto;border:0;background:none}
+#today #dailySignal .potd-score-inner b{font-size:26px;font-weight:900;line-height:1;color:#fff}
 #today #dailySignal .potd-score-inner small{font-size:9px;font-weight:800;letter-spacing:.5px;color:var(--potd-gold);margin-top:3px}
-#today #dailySignal .potd-dial-label{font-size:9px;letter-spacing:.08em;font-weight:700;color:#b8ac8b;white-space:nowrap}
 #today #dailySignal .potd-intelligence-details[open]{margin:0 14px 12px;padding-top:5px;border-top:1px solid #ffffff15}
 #today #dailySignal .potd-factor-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
 #today #dailySignal .potd-factor-progress i{grid-column:1/-1;height:4px;border-radius:9px;background:linear-gradient(90deg,#9c7524,#f3d27a) 0 0/var(--factor-progress) 100% no-repeat,#ffffff14}
@@ -906,7 +903,9 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-retained-result[data-potd-outcome="win"]{color:#66cf8b}
 #today #dailySignal .potd-retained-result[data-potd-outcome="loss"]{color:#f87171}
 @media(max-width:350px){
- #today #dailySignal .potd-premium-main{padding:11px 10px;gap:7px;grid-template-columns:minmax(0,1fr) 86px}
+ #today #dailySignal .potd-score-dial{width:92px;height:92px}
+ #today #dailySignal .potd-score-inner b{font-size:22px}
+ #today #dailySignal .potd-premium-main{padding:11px 10px;gap:7px;grid-template-columns:minmax(0,1fr) 92px}
  #today #dailySignal .potd-compact-books .market-quote-tile{gap:2px;padding:4px 3px}
  #today #dailySignal .potd-compact-books .signal-book-mark{width:18px;height:18px}
  #today #dailySignal .potd-premium-pick .sdna-selection{font-size:20px}

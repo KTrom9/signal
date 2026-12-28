@@ -18,6 +18,7 @@ test('premium hero uses actual team artwork, score, price and EV',()=>{
  assert.match(html,/Detroit Red Wings/);assert.match(html,/Toronto Maple Leafs/);
  assert.match(html,/--potd-team:#[a-f0-9]{6};--potd-opponent:#[a-f0-9]{6}/i);
  assert.match(html,/--signal-score:86%/);assert.match(html,/<b>86<\/b><small>Strong<\/small>/);
+ assert.match(html,/viewBox="0 0 104 104"/);assert.match(html,/potdRingGlow/);assert.doesNotMatch(html,/SIGNAL SCORE/);
  assert.match(html,/\+6\.42% est\. EV<small>DraftKings \+135/);
  assert.equal((html.match(/BEST ODDS/g)||[]).length,1);
  assert.match(html,/DraftKings.*BEST ODDS/);
