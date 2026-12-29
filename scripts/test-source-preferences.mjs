@@ -15,10 +15,13 @@ const cards=m.cards(directory);
 assert.deepEqual(cards.map(x=>x.name).sort(),["Matt Perrault","Mike Valenti","Sharp or Square"]);
 assert.equal(m.filter(cards,{followed:[]},{query:"Empty Host"}).length,0);
 directory.pendingPicks.push({source:"Sharp or Square",handicapper:"Empty Host"});
-assert.deepEqual(m.cards(directory).map(x=>x.name).sort(),["Empty Host","Matt Perrault","Mike Valenti"]);
+assert.deepEqual(m.cards(directory).map(x=>x.name).sort(),["Empty Host","Matt Perrault","Mike Valenti","Sharp or Square"]);
 assert.equal(m.cards({history:[{handicapperId:"person:rob-donaldson"}]})[0].name,"Rob Donaldson");
 const matt=cards.find(x=>x.id==="person:matt-perrault");const md={sources:data.sources,history:[{source:"The Daily Juice",handicapper:"Matt Perrault"},{source:"The Daily Juice"}]};assert.equal(m.scope(md,m.setEnabled(defaultPrefs,matt,false)).history.length,0);assert.equal(m.scope(md,m.setEnabled(defaultPrefs,matt,false),"all").history.length,2);assert.equal(m.scope(md,{version:1,followed:[matt.id]}).history.length,2);assert.equal(m.scope(md,defaultPrefs).history.length,2);console.log("Personality card checks passed");
 
 
 const showData={sources:[{name:"Test Podcast",sport:"NCAAF"}],sourceHosts:[{source:"Test Podcast",name:"Test Host"},{source:"Test Podcast",name:"Other Host"}],history:[{id:"show",source:"Test Podcast",handicapper:null},{id:"other",source:"Test Podcast",handicapper:"Other Host"}]};
 assert.deepEqual(m.scope(showData,{version:1,followed:["person:test-host"]}).history.map(x=>x.id),["show"]);assert.equal(m.personId(showData.history[0],showData),null);
+
+
+assert.deepEqual(m.cards(md).map(x=>x.name).sort(),["Matt Perrault","The Daily Juice"]);
