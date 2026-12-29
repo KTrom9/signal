@@ -58,6 +58,65 @@ export function mergeRegisteredSources(sources,registered){
  }
  return [...sources,...additions];
 }
+import '../lib/source-preferences.js';
+import '../lib/handicapper-profiles.js';
+export function consolidateHosts(picks,hosts,stats){
+ const roster=new Map(),bySource=new Map();
+ for(const {source,name} of hosts){
+  if(!roster.has(source))roster.set(source,new Set());
+  roster.get(source).add(name);
+ }
+ for(const pick of picks){
+  if(!bySource.has(pick.source))bySource.set(pick.source,[]);
+  bySource.get(pick.source).push(pick);
+ }
+ const solo=new Map();
+ for(const [source,names] of roster){
+  const [name]=names,rows=bySource.get(source)||[];
+  if(names.size!==1||!name||!rows.length||rows.some(r=>r.handicapper&&r.handicapper!==name))continue;
+  solo.set(source,name);
+  for(const row of rows)if(!row.handicapper){
+   row.originalHandicapper=null;
+   row.attributionBasis='single-host';
+   row.attributionVerified=false;
+   row.handicapper=name;
+  }
+ }
+ // Rebuild only affected identities from the same selections as the profile.
+ const names=new Set(solo.values());
+ const combined=stats.filter(r=>r.identity_kind==='person'?!names.has(r.name):!solo.has(r.source_id));
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit'}).format(new Date());
+ for(const name of names){
+  const person=stats.find(r=>r.identity_kind==='person'&&r.name===name);
+  const seen=new Set(),daily=new Map(),timeframes={};
+  for(const row of picks){
+   if(row.handicapper!==name||!['win','loss','push'].includes(row.result))continue;
+   const key=globalThis.SignalProfiles.pickKey(row)||row.id;
+   if(key&&seen.has(key))continue;
+   if(key)seen.add(key);
+   const date=row.settledDate||row.gameDate||row.date;
+   if(!daily.has(date))daily.set(date,{date,w:0,l:0,p:0,n:0,net:0});
+   const point=daily.get(date);
+   point[row.result[0]]++;
+   point.n++;
+   point.net+=Number(row.simulatedUnits??(row.result==='win'?100/110:row.result==='loss'?-1:0));
+  }
+  for(const period of ['7','14','30','60','90','all']){
+   const f=timeframes[period]={w:0,l:0,p:0,n:0,net:0};
+   for(const point of daily.values()){
+    const age=(Date.parse(today)-Date.parse(point.date))/86400000;
+    if(period!=='all'&&!(age>=0&&age<Number(period)))continue;
+    for(const k of ['w','l','p','n','net'])f[k]+=point[k];
+   }
+   f.rate=f.w+f.l?100*f.w/(f.w+f.l):null;
+   f.roi=f.n?100*f.net/f.n:null;
+  }
+  const id='person:'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  combined.push({...(person||{identity_kind:'person',identity_id:id,name,handicapper_id:name,source_id:null}),
+   intelligence:{timeframes,daily:[...daily.values()].sort((a,b)=>String(a.date).localeCompare(String(b.date)))}});
+ }
+ return combined;
+}
 export default async function handler(req,res,{publishPOTD=false}={}){
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  const url=process.env.SIGNAL_SUPABASE_URL,key=process.env.SIGNAL_SUPABASE_PUBLISHABLE_KEY;
@@ -81,13 +140,16 @@ export default async function handler(req,res,{publishPOTD=false}={}){
   const artworkByName=new Map(identityArtwork.filter(a=>a.identity_kind==='person'&&a.image_url).map(a=>[a.identity_name, a.image_url]));
   for(const row of sourceIntelligence)row.image_url=row.image_url||artworkByName.get(row.name)||null;
   if(!picks.length||!sources.length)throw Error('Unexpected empty database');
+  const sourceHosts=affiliations.map(r=>({source:r.source_id,name:people.find(p=>p.id===r.handicapper_id)?.name}));
+  const combined=consolidateHosts(picks,sourceHosts,sourceIntelligence);
   const data=buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes);
+  data.sourceHosts=sourceHosts;
   let potdHistory=null;
   try{const [{get,put,head},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);const {readPOTDMarket}=await import('../lib/potd-market.mjs');const market=publishPOTD
    ?readPOTDMarket
    :{};potdHistory=await readPOTDs({data,get,put,head,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
-  return res.status(200).json({...data,potdHistory,podcastHealth,identityArtwork,sourceIntelligence,sourceHosts:affiliations.filter(r=>podcastHealth.some(h=>h.source===r.source_id)).map(r=>({source:r.source_id,name:people.find(p=>p.id===r.handicapper_id)?.name})).filter(r=>r.name)});
+  return res.status(200).json({...data,potdHistory,podcastHealth,identityArtwork,sourceIntelligence:combined,sourceHosts});
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}
 }
 

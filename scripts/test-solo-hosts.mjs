@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {consolidateHosts,buildIntelligence} from '../api/intelligence.js';
+const source='The Daily Juice',name='Matt Perrault',hosts=[{source,name}];
+const pick={source,gameDate:'2026-12-19',team:'A',opponent:'B',sport:'NBA',market:'moneyline',selection:'A ML',sourceUrl:'https://example.org',result:'win'};
+const rows=[{...pick,id:'1',handicapper:name},{...pick,id:'2'},{...pick,id:'3',team:'B',selection:'B ML',result:'loss'}];
+const stats=consolidateHosts(rows,hosts,[{identity_kind:'source',source_id:source}]);
+assert.equal(stats.length,1);
+assert.equal(stats[0].intelligence.timeframes.all.n,2);
+assert.equal(rows[2].attributionVerified,false);
+const data={...buildIntelligence(rows,[{name:source}],[]),sourceHosts:hosts};
+assert.deepEqual(globalThis.SignalSourcePreferences.cards(data).map(x=>x.name),[name]);
+assert.equal(globalThis.SignalProfiles.collect(data).length,2);
+const other=[{source:'X'},{source:'Y'},{source:'Y',handicapper:'Guest'}];
+consolidateHosts(other,[{source:'X',name:'A'},{source:'X',name:'B'},{source:'Y',name:'A'}],[]);
+assert(!other[0].handicapper&&!other[1].handicapper);
