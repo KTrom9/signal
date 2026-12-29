@@ -946,3 +946,34 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-profit-graph{height:38px;margin-bottom:5px}
 #today #dailySignal .potd-recent-results{gap:4px!important;padding-top:7px}
 #today #dailySignal .potd-recent-results>button,#today #dailySignal .potd-recent-results>span{font-size:10px;max-height:30px}
+
+
+/* Signal gold-and-black performance styling — compact, with outcome colors. */
+#today #dailySignal .potd-performance-card{
+  position:relative;border:1px solid #b9984d75;
+  background:radial-gradient(ellipse at 8% 0%,#d8ad5420,transparent 60%),linear-gradient(145deg,#191a1c,#0d1014);
+  box-shadow:inset 0 1px 0 #e5c57428,0 4px 14px #0008;
+  padding:11px 12px!important;
+}
+#today #dailySignal .potd-performance-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+#today #dailySignal .potd-performance-heading h3{margin:0!important;color:#f3d27a;letter-spacing:1.1px;font-size:11px;font-weight:850}
+#today #dailySignal .potd-performance-method{position:relative;flex:none;z-index:2}
+#today #dailySignal .potd-performance-method>summary{display:grid;place-items:center;width:24px;height:24px;color:#f3d27a;cursor:pointer;list-style:none;border-radius:50%;background:#d4a6440f;border:1px solid #d4a64430}
+#today #dailySignal .potd-performance-method>summary::-webkit-details-marker{display:none}
+#today #dailySignal .potd-performance-method>summary:focus-visible{outline:2px solid #f3d27a;outline-offset:2px}
+#today #dailySignal .potd-performance-method>.potd-price-assumption{position:absolute;right:0;top:calc(100% + 5px);width:215px;max-width:calc(100vw - 48px);padding:9px 10px;margin:0;z-index:3;border:1px solid #b9984d;background:#171b20;color:#f5eedc;border-radius:9px;text-align:left;font-size:11px;line-height:1.4;box-shadow:0 5px 18px #000b}
+#today #dailySignal .potd-performance-stats{gap:4px;margin-bottom:8px}
+#today #dailySignal .potd-performance-stats>div{min-width:0;padding:2px 2px 3px}
+#today #dailySignal .potd-performance-stats>div+div{border-left:1px solid #d8ad5422}
+#today #dailySignal .potd-performance-stats b{display:block;color:#f3d27a;font-size:clamp(18px,5.3vw,22px)!important;line-height:1.2}
+#today #dailySignal .potd-performance-stats [data-return-tone="positive"] b{color:#63dca1;text-shadow:0 0 9px #31b97534}
+#today #dailySignal .potd-performance-stats [data-return-tone="negative"] b{color:#ff8188;text-shadow:0 0 9px #ef44442c}
+#today #dailySignal .potd-performance-stats span{color:#f1e7d1;font-size:10px;font-weight:600}
+#today #dailySignal .potd-recent-results{border-top-color:#d8ad5428;padding-top:7px}
+#today #dailySignal .potd-recent-results [data-result="win"]{background:linear-gradient(145deg,#164b36,#103325);border-color:#63dca14a;color:#75e6ad;box-shadow:inset 0 1px 0 #ffffff10}
+#today #dailySignal .potd-recent-results [data-result="loss"]{background:linear-gradient(145deg,#54282d,#381b22);border-color:#ff818846;color:#ff9ba1;box-shadow:inset 0 1px 0 #ffffff10}
+#today #dailySignal .potd-recent-results .potd-empty-day{background:#ffffff04;border-color:#d4a64418}
+#today #dailySignal .potd-score-inner b{color:#f8dc8c;text-shadow:0 0 12px #d4a64465}
+#today #dailySignal .potd-score-inner small{color:#f7e2a9}
+#today #dailySignal .potd-pick-team{color:#f3d27a}
+#today #dailySignal .potd-compact-books .market-quote-values small{color:#f4eee1}
