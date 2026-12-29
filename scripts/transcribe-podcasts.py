@@ -412,6 +412,9 @@ def discover(now=None,fresh_only=False):
    source_state={**prior,"status":"unavailable","checkedAt":now.isoformat(),"error":str(err)[:220],"validators":validators}
    record_stage(source_state,"feed_discovery",started_at,"failed",completed_at,duration_ms,error=str(err)[:220])
    state["sources"][source]=source_state
+  trial=REGISTERED.get(source,{}).pop("_trial",None)
+  if trial is not None:state["sources"][source]["captionTrial"]=trial
+  else:state["sources"][source].pop("captionTrial",None)
  state["lastDiscoveryRun"]={"startedAt":started_at,"completedAt":completed_at,"durationMs":duration_ms,"newEpisodeIds":new_episode_ids}
  podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
  for row in podcast_rows:

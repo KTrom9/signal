@@ -199,36 +199,26 @@ def discover(source, url, now, floor, config):
     except Exception as exc:
         errors.append("playlist page: " + str(exc)[:150])
 
-    # Method 2: public playlist Atom feed, when available.
-    if not ids:
-        try:
-            feed_url = (
-                "https://www.youtube.com/feeds/videos.xml?"
-                + urllib.parse.urlencode({
-                    "playlist_id": playlist_id
-                })
-            )
-            root = ET.fromstring(fetch(feed_url))
-            ns = {
-                "atom": "http://www.w3.org/2005/Atom",
-                "yt": "http://www.youtube.com/xml/schemas/2015"
-            }
-
-            for entry in root.findall("atom:entry", ns):
-                vid = entry.findtext("yt:videoId", "", ns)
-                if (
-                    re.fullmatch(r"[A-Za-z0-9_-]{11}", vid)
-                    and vid not in ids
-                ):
-                    ids.append(vid)
-
-            print(
-                "YouTube Atom discovery:",
-                source, "videos", len(ids), flush=True
-            )
-
-        except Exception as exc:
-            errors.append("Atom feed: " + str(exc)[:150])
+    # The public feed carries timestamps even when the watch page is sparse.
+    dated = {}
+    try:
+        root = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?" +
+                                   urllib.parse.urlencode({"playlist_id": playlist_id})))
+        ns = {"a":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015"}
+        for entry in root.findall("a:entry", ns):
+            vid = entry.findtext("yt:videoId", "", ns)
+            if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+                continue
+            if vid not in ids:
+                ids.append(vid)
+            try:
+                date = dt.datetime.fromisoformat(entry.findtext("a:published", "", ns).replace("Z","+00:00"))
+            except ValueError:
+                continue
+            if date.tzinfo and date <= now:
+                dated[vid] = (date, entry.findtext("a:title", "", ns))
+    except Exception as exc:
+        errors.append("Atom feed: " + str(exc)[:150])
 
     if not ids:
         message = (
@@ -242,28 +232,25 @@ def discover(source, url, now, floor, config):
 
     # Bounded retrieval per scheduled execution.
     metadata_count = 0
-    for video_id in ids[:12]:
+    missing = [vid for vid in ids if vid not in dated]
+    # Rotate through long playlists instead of polling the same first page.
+    offset = (int(now.timestamp()) // 900 * 12) % max(1, len(missing))
+    batch = (missing[offset:] + missing[:offset])[:12]
+    for video_id in list(dated) + batch:
         try:
-            video_url, player, details, metadata = (
-                video_metadata(video_id)
-            )
-
-            published = (
-                metadata.get("publishDate")
-                or metadata.get("uploadDate")
-            )
-
-            if not published:
-                continue
-
+            if video_id in dated:
+                stamp, title = dated[video_id]
+                details = {"title":title}
+                video_url = "https://www.youtube.com/watch?v=" + video_id
+            else:
+                video_url, _, details, metadata = video_metadata(video_id)
+                published = metadata.get("publishDate") or metadata.get("uploadDate")
+                if not published:
+                    continue
+                stamp = dt.datetime.fromisoformat(published.replace("Z", "+00:00"))
+                if stamp.tzinfo is None:
+                    stamp = stamp.replace(tzinfo=EASTERN)
             metadata_count += 1
-            stamp = dt.datetime.fromisoformat(
-                published.replace("Z", "+00:00")
-            )
-
-            if stamp.tzinfo is None:
-                stamp = stamp.replace(tzinfo=EASTERN)
-
             day = stamp.astimezone(EASTERN).date().isoformat()
 
             if day < floor or stamp > now:
@@ -307,6 +294,24 @@ def discover(source, url, now, floor, config):
                 video_id, str(exc)[:160],
                 flush=True
             )
+
+    if config.get("caption_trial"):
+        recent = sorted(rows, key=lambda x:x["publishedAt"], reverse=True)
+        sample = [row["youtubeVideoId"] for row in recent[:3]]
+        # Undated IDs may prove accessibility, but must never be published.
+        if not sample and not metadata_count:
+            sample = ids[:3]
+        tested = 0
+        for vid in sample:
+            tested += 1
+            result = transcript({"youtubeVideoId":vid})
+            if result and any(re.search(r"[A-Za-z]{2,}",seg.get("text","")) for seg in result[1]):
+                config["_trial"] = {"tested":tested,"usable":True}
+                break
+        else:
+            config["_trial"] = {"tested":tested,"usable":False}
+            if tested:
+                raise ValueError("No usable transcript or captions for %d sampled videos" % tested)
 
     if not metadata_count:
         raise ValueError(
