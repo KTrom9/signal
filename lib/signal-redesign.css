@@ -918,3 +918,31 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 }
 
 
+
+
+/* Compact mobile POTD and performance; keep the full record visible. */
+#today #dailySignal .sdna-hero:has(.potd-matchup-hero) .potd-premium-title{padding:7px 11px;font-size:clamp(11px,3.45vw,15px)}
+#today #dailySignal .potd-matchup-hero{padding:10px 10px 7px}
+#today #dailySignal .potd-team-slot{gap:3px}
+#today #dailySignal .potd-team-slot .signal-team-art,#today #dailySignal .potd-team-slot>.signal-sport-icon{width:clamp(72px,24vw,116px);height:clamp(72px,24vw,116px)}
+#today #dailySignal .potd-versus{height:clamp(72px,24vw,116px)}
+#today #dailySignal .potd-team-name{font-size:clamp(9px,2.7vw,11px);min-height:2.4em}
+#today #dailySignal .potd-premium-main{padding:9px 11px 8px;gap:7px;grid-template-columns:minmax(0,1fr) clamp(82px,24vw,100px)}
+#today #dailySignal .potd-pick-team{font-size:clamp(12px,3.2vw,15px)}
+#today #dailySignal .potd-premium-pick .sdna-selection{font-size:clamp(19px,5vw,28px);margin:2px 0 5px}
+#today #dailySignal .potd-ev-badge{font-size:10px;padding:3px 5px;gap:3px}
+#today #dailySignal .potd-ev-badge small{font-size:9px}
+#today #dailySignal .potd-compact-books .potd-tiles{margin-top:8px}
+#today #dailySignal .potd-compact-books .market-quote-tile{min-height:40px;padding:4px}
+#today #dailySignal .potd-score-dial{width:clamp(82px,24vw,100px);height:clamp(82px,24vw,100px)}
+#today #dailySignal .potd-score-inner b{font-size:24px}
+#today #dailySignal .potd-retained-result{padding:7px 10px}
+#today #dailySignal .potd-performance-card{padding:10px!important}
+#today #dailySignal .potd-performance-card h3{margin:0 0 7px!important;font-size:11px}
+#today #dailySignal .potd-performance-stats{gap:5px;margin-bottom:7px}
+#today #dailySignal .potd-performance-stats b{font-size:clamp(18px,5vw,21px)!important;line-height:1.15}
+#today #dailySignal .potd-performance-stats span{font-size:10px}
+#today #dailySignal .potd-price-assumption{text-align:center;color:#a0a0a5;font-size:9px;line-height:1.25;margin:0 0 6px}
+#today #dailySignal .potd-profit-graph{height:38px;margin-bottom:5px}
+#today #dailySignal .potd-recent-results{gap:4px!important;padding-top:7px}
+#today #dailySignal .potd-recent-results>button,#today #dailySignal .potd-recent-results>span{font-size:10px;max-height:30px}
