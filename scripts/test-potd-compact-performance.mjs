@@ -22,8 +22,9 @@ test('missing winner prices have a transparent -110 simulation, record stays rea
  assert.match(ui,/<b>4–3–0<\/b>/);
  assert.match(ui,/<b>\+0\.61u<\/b><span>Est\. Profit/);
  assert.match(ui,/<b>\+8\.8%<\/b><span>Est\. ROI/);
- assert.match(ui,/<details class="potd-performance-method"><summary/);
- assert.match(ui,/1u risked per pick\. 2 wins estimated at −110\./);
+ assert.doesNotMatch(ui,/potd-performance-method|potd-price-assumption/);
+ assert.match(ui,/<h3>POTD Performance<\/h3><span class="potd-unit-label">1u \/ pick/);
+ assert.equal((ui.match(/data-potd-detail="[^"]*winning price estimated at −110/g)||[]).length,2);
  assert.equal((ui.match(/data-return-tone="positive"/g)||[]).length,2);
 });
 test('known publication price is preferred to any simulation',()=>{
@@ -45,3 +46,4 @@ test('negative returns have a separately themed tone and no false estimated labe
  assert.match(ui,/<b>-2\.00u<\/b><span>Profit/);
  assert.doesNotMatch(ui,/Est\. Profit/);
 });
+
