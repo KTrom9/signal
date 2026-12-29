@@ -19,7 +19,8 @@ test('premium hero uses actual team artwork, score, price and EV',()=>{
  assert.match(html,/--potd-team:#[a-f0-9]{6};--potd-opponent:#[a-f0-9]{6}/i);
  assert.match(html,/--signal-score:86%/);assert.match(html,/<b>86<\/b><small>Strong<\/small>/);
  assert.match(html,/viewBox="0 0 104 104"/);assert.match(html,/potdRingGlow/);assert.doesNotMatch(html,/SIGNAL SCORE/);
- assert.match(html,/\+6\.42% est\. EV<small>DraftKings \+135/);
+ assert.match(html,/\+6\.42% est\. EV<small>Current price<\/small>/);
+ assert.match(html,/Current estimate<\/span><b>\+6\.42% est\. EV · DraftKings \+135/);
  assert.equal((html.match(/BEST ODDS/g)||[]).length,1);
  assert.match(html,/DraftKings.*BEST ODDS/);
  assert.doesNotMatch(html,/Top 5%|Lock in Best Price/);
@@ -33,7 +34,8 @@ test('current negative EV is red, historical estimate explicitly labeled',()=>{
  const negative=render({quotes:[q('draftkings',135,-.02),fd]}).html;
  assert.match(negative,/data-ev-tone="negative"/);
  const historical=render({quotes:[],publication:{...dk.estimatedEV,probability:.45}}).html;
- assert.match(historical,/\+6\.42% est\. EV · Pub\./);
+ assert.match(historical,/\+6\.42% est\. EV<small>At pick<\/small>/);
+ assert.match(historical,/EV at pick<\/span><b>\+6\.42% est\. EV · DraftKings \+135/);
  assert.doesNotMatch(historical,/potd-ev-current/);
 });
 test('crosshair opens details, breakdown is not visible in collapsed hero',()=>{
@@ -58,3 +60,4 @@ test('POTD-only palette supplies league-scoped team colors including gold for Ar
  const {html}=render({pick:{...row,sport:'NCAAF',team:'Virginia Tech Hokies',opponent:'Army Black Knights'}});
  assert.match(html,/--potd-team:#6a2c3e;--potd-opponent:#d3bc8d/);
 });
+
