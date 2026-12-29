@@ -327,6 +327,11 @@ def resolve_source(source):
     if known["resolution"] != "unresolved":
         return known
 
+    if not u.scheme and not str(source).strip().startswith("@") and "/" not in str(source):
+        feeds = discover_directory_feeds(str(source).strip())
+        if len(feeds) != 1:
+            raise ValueError("No unique podcast title match. Enter the official RSS URL.")
+        return resolve_source(feeds[0])
     if not playlist:
         channel = channel_url(source)
 
@@ -390,12 +395,20 @@ def resolve_source(source):
     urls = discover_linked_feeds(page)
     resolution = "linked_publisher"
 
-    if not urls or (playlist and len(urls) != 1):
+    if not urls:
         print("Discovering podcast directory:", name, flush=True)
         urls = discover_directory_feeds(name)
         resolution = "directory_publisher"
 
     if not urls:
+        ids = set(re.findall(r'"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{22})"',page))
+        if len(ids)==1:
+            uploads="UU"+next(iter(ids))[2:]
+            url="https://www.youtube.com/playlist?list="+uploads
+            return {"name":name,"channel":channel,"resolution":"youtube_playlist",
+                    "feeds":[{"id":"feed:youtube-"+hashlib.sha256(url.encode()).hexdigest()[:20],
+                    "display_name":name,"platform":"Podcast","feed_url":url,
+                    "config":{"retrieval_type":"youtube_playlist","youtube_url":channel,"personalities":[]}}]}
         return {
             "resolution": "unresolved",
             "source": source,

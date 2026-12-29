@@ -153,10 +153,12 @@ def requeue_targeted(state,queue):
 def requeue_quality_repair(ep,record,review,bad_guids,version):
  """One targeted re-review per extraction revision; never re-run good history."""
  stored=record.get("review") or {}
+ # A partial receipt must survive discovery and lane changes.
+ if ep.get("qualityRepairRevision")==version and not ep.get("processingComplete"):return True
  if stored.get("candidateVersion")==version or (review.get("candidateVersion")==version and ep.get("processingComplete")):return False
  if not record.get("worker_completed_at"):return False
  if ep.get("qualityRepairRevision")==version:return not ep.get("processingComplete")
- zero_picks=stored.get("explicitCandidates")==0 and re.search(r"\b(?:best bets|morning bets|daily picks|prop bets)\b",ep.get("title",""),re.I)
+ zero_picks=stored.get("linkedSelectionCount",stored.get("explicitCandidates"))==0 and re.search(r"\b(?:best bets|morning bets|daily picks|prop bets)\b",ep.get("title",""),re.I)
  if not (record.get("unresolved_count") or ep.get("guid") in bad_guids or zero_picks):return False
  if not (ep.get("audioUrl","").startswith("https://") or ep.get("transcriptLinks") or ep.get("youtubeVideoId")):return False
  ep.update(qualityRepairRevision=version,eligible=True,publisherOnly=not ep.get("audioUrl","").startswith("https://"),state="queued")
@@ -376,7 +378,12 @@ def grade_pending():
    snapshot=pathlib.Path("snapshot");snapshot.mkdir()
    for name in ("data.json","index.html"):shutil.copyfile(HERE.parent/name,snapshot/name)
    db.hydrate(snapshot)
-   if scoring.main(snapshot/"data.json"):db.persist(snapshot)
+   floor=(dt.datetime.now(ZoneInfo("America/Detroit")).date()-dt.timedelta(days=6)).isoformat()
+   titles={}
+   try:
+    titles={e["guid"]:e.get("title") or "" for e in db.get_json("episodes",{"select":"guid,title","episode_date":"gte."+floor,"limit":1000})}
+   except Exception as exc:print("Episode date context unavailable",type(exc).__name__)
+   if scoring.main(snapshot/"data.json",titles):db.persist(snapshot)
   finally:os.chdir(old)
 
 def run_lane(lane,phase="all"):

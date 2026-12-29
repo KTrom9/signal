@@ -274,7 +274,7 @@ def athlete_on_side(p,side,comp):
    if athlete and matcher().player_name_key(athlete)==name:names.add(athlete)
  return next(iter(names)) if len(names)==1 else None
 
-def recover_missing_event(p, cache, deadline, event_cache=None):
+def recover_missing_event(p, cache, deadline, event_cache=None, late_upload=False):
  if event_cache is None:event_cache={}
  sport=str(p.get("sport") or "").upper()
  is_prop=str(p.get("market") or "").lower()=="player prop" and bool(p.get("player"))
@@ -316,6 +316,10 @@ def recover_missing_event(p, cache, deadline, event_cache=None):
      if len(selected)!=1:continue
      a=selected[0];b=next(t for t in teams if t is not a)
      if p.get("opponent") and not team_matches(p["opponent"],b):continue
+     # A scoreboard leader can appear in several games. Require independent
+     # evidence for the opponent or date before inferring a player's fixture.
+     if (is_prop or late_upload) and not (p.get("eventId") or p.get("gameDate") or hint or p.get("opponent")):
+      if not matcher().alias_in_text(b.get("team",{}),quote):continue
      if not is_prop and not matcher().opponent_compatible({"quotation":quote},b.get("team",{})):continue
      try:
       start=dt.datetime.fromisoformat((comp.get("date") or event["date"]).replace("Z","+00:00"))
@@ -349,7 +353,7 @@ def recover_missing_event(p, cache, deadline, event_cache=None):
 
 def next_scoreboard_day(day):
  return (dt.date.fromisoformat(day)+dt.timedelta(days=1)).isoformat()
-def main(path):
+def main(path,episode_titles=None):
  d=json.loads(pathlib.Path(path).read_text())
  pending=sorted((prepare_pending(p) for p in d.get("pendingPicks",[])),key=lambda p:p.get("gameDate") or "9999-12-31")
  oldpath=BASE/"score-candidates.json"
@@ -383,6 +387,16 @@ def main(path):
   if time.monotonic()+8>recovery_deadline:
    break
 
+  # Late uploads of a dated daily show cannot establish a future fixture.
+  # Keep the actual publication timestamp and never backdate a recommendation.
+  late_upload=False
+  title=(episode_titles or {}).get(p.get("episodeGuid"),"")
+  printed=re.search(r"\b([A-Za-z]+ \d{1,2}, \d{4})\s*$",title)
+  if printed and not p.get("eventId") and not p.get("gameDate"):
+   try:show_day=dt.datetime.strptime(printed[1],"%B %d, %Y").date()
+   except ValueError:show_day=None
+   if show_day and show_day.isoformat()<p["date"] and not matcher().day_hint({"quotation":p.get("supportingQuotation") or ""},dt.datetime.combine(show_day,dt.time.min,tzinfo=ET)):
+    late_upload=True
   before=(
    p.get("eventId"),
    p.get("gameDate"),
@@ -398,7 +412,7 @@ def main(path):
   else:
    p.update(
     recover_missing_event(
-     p,recovery_cache,recovery_deadline,event_cache
+     p,recovery_cache,recovery_deadline,event_cache,late_upload
     )
    )
 

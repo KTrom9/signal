@@ -40,6 +40,10 @@ def verified_podcast_speaker(ep,seconds):
   else:turns.append((sp,raw))
  for sp,raw in turns:
   if not re.fullmatch(r"speaker\s+\d+",sp):continue
+  if not hosts:
+   for intro in re.finditer(r"(?:^|[.!?]\s+)(?:I'm|I am|My name is) (?:your host,? )?([A-Z][a-z]+(?:[-\x27][A-Z][a-z]+)? [A-Z][a-z]+)(?=[,.!]|$)",raw):
+    if re.search(r"\b(?:your host|welcome to|hosting)\b",raw,re.I):
+     introductions.setdefault(sp,set()).add(intro[1])
   for name,full in names.items():
    if re.search(r"\b(?:i am|i'm|my name is|this is)\s+(?:your host(?: tonight)?[, ]+)?"+re.escape(name)+r"(?=[,.!?]|$)",raw,re.I):
     introductions.setdefault(sp,set()).add(full)
@@ -369,6 +373,11 @@ def declarations(episode):
  for i,(stamp,original) in enumerate(rows):
   raw=original.strip().replace("’","'")
   cue=CUE.match(raw)
+  if not cue and not BLOCK.search(raw) and not RECOMMENDATION_BLOCK.search(raw):
+   # Spoken introductions often precede a direct bet in the same caption.
+   prefix=re.match(r"^(?:all right|okay|ok|so|for (?:my|our) (?:first|next|last|final) (?:bet|pick|play))[,.:! ]+",raw,re.I)
+   if prefix and CUE.match(raw[prefix.end():]):
+    raw=raw[prefix.end():];cue=CUE.match(raw)
   if not cue:continue
   if i>0 and RECAP_FRAME.search(rows[i-1][1].strip()):continue
   if conditional_follow_up(rows,i):continue
@@ -1027,6 +1036,7 @@ def team_aliases(team):
  if full=="arizonacardinals":names.add("cards")
  if full=="indianapoliscolts":names.add("indy")
  if full=="newyorkgiants":names.add("newyorkfootballgiants")
+ if full in ("miamiohredhawks","miamiohioredhawks"):names.update(("miamiofohio","miamiohio","miamioh"))
  if full=="pittsburghpanthers":names.update(("pitt","pit"))
  if full=="kennesawstateowls":names.add("kennesaw")
  if full=="illinoisfightingillini":names.add("illini")

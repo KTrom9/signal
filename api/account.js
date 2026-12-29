@@ -64,13 +64,13 @@ export default async function handler(req,res){
 
   if(req.method==='GET'){
    const rr=await request(cfg,
-    path+'?select=*&status=neq.complete&order=created_at.desc&limit=100',
+    path+'?select=*&order=created_at.desc&limit=100',
     {token:session.token});
    if(!rr.ok)
     return res.status(503).json({
      error:'Onboarding storage unavailable'
     });
-   return res.status(200).json(await rr.json());
+   return res.status(200).json((await rr.json()).filter(job=>job.status!=='complete'||job.counts?.attention));
   }
 
   if(req.method==='POST'){
