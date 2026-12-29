@@ -836,25 +836,31 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 /* POTD only: split team-color matchup, compact odds and signature gold dial. */
 #today #dailySignal .sdna-hero:has(.potd-matchup-hero){
   --potd-gold:#f3d27a;--potd-gold-mid:#d4a644;--potd-gold-dark:#9c7524;
-  max-width:520px;margin-inline:auto;padding:0;border:1px solid #b9984d;
+  max-width:520px;margin-inline:auto;padding:0;border:1px solid #e2bd67;
   border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#191b1e,#111214 90%);
-  box-shadow:0 0 24px #d4a64420,inset 0 1px 0 #ffffff16;text-align:left;
+  box-shadow:0 0 0 1px #be914c55,0 0 22px #d4a64438,0 7px 22px #0009,inset 0 1px 0 #ffffff20;text-align:left;
 }
 #today #dailySignal .sdna-hero:has(.potd-matchup-hero) .potd-premium-title{
-  margin:0;padding:12px 14px;border-bottom:1px solid #d4a64430;
-  background:linear-gradient(180deg,#202020,#15171a);color:var(--potd-gold);font-size:15px;letter-spacing:.06em;
+  margin:0;padding:11px 12px;border-bottom:1px solid #f5d98e;
+  background:linear-gradient(118deg,#b9893e 0%,#e5bd69 26%,#f8df9c 50%,#e4b965 76%,#b78942 100%);
+  color:#2b1e0d;font-size:clamp(12px,3.7vw,17px);font-weight:900;letter-spacing:.015em;box-shadow:inset 0 1px 0 #fff6d3;
+  flex-wrap:wrap;gap:5px 8px;
 }
-#today #dailySignal .potd-header-game{font-size:11px;font-weight:600;letter-spacing:0;color:#d1d5db;white-space:nowrap}
+#today #dailySignal .sdna-hero:has(.potd-matchup-hero) .potd-header-tools{margin-left:auto;gap:2px;padding:2px 4px 2px 8px;background:#34270ec9;border:1px solid #fff8d14d;border-radius:8px;min-width:0}
+#today #dailySignal .potd-header-game{font-size:clamp(9px,2.7vw,11px);font-weight:700;letter-spacing:0;color:#ffe4a5;white-space:nowrap}
 #today #dailySignal .potd-header-crosshair{color:var(--potd-gold)}
+#today #dailySignal .potd-header-crosshair:focus-visible{outline:2px solid #fff1c3;outline-offset:1px}
 #today #dailySignal .potd-matchup-hero{
-  padding:15px 12px 11px;
+  padding:15px 12px 12px;
   background:
     radial-gradient(ellipse at 10% 48%,color-mix(in srgb,var(--potd-team,#68615a) 88%,transparent),transparent 50%),
     radial-gradient(ellipse at 90% 48%,color-mix(in srgb,var(--potd-opponent,#68615a) 88%,transparent),transparent 50%),
     linear-gradient(110deg,color-mix(in srgb,var(--potd-team,#68615a) 66%,#141619) 0%,color-mix(in srgb,var(--potd-team,#68615a) 35%,#141619) 36%,#141619 49%,#141619 51%,color-mix(in srgb,var(--potd-opponent,#68615a) 35%,#141619) 64%,color-mix(in srgb,var(--potd-opponent,#68615a) 66%,#141619) 100%);border-bottom:1px solid #ffffff0a;
 }
-#today #dailySignal .potd-logo-matchup{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:5px;margin:0;align-items:center}
-#today #dailySignal .potd-team-slot{min-width:0;display:flex;justify-content:center;align-items:center}
+#today #dailySignal .potd-logo-matchup{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:5px;margin:0;align-items:start}
+#today #dailySignal .potd-team-slot{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:6px}
+#today #dailySignal .potd-team-name{display:block;min-width:0;max-width:100%;min-height:2.4em;color:#f9f7f2;font-size:clamp(10px,3vw,13px);font-weight:800;line-height:1.2;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;text-shadow:0 1px 5px #000b}
+#today #dailySignal .potd-analysis-count{padding:0 10px 9px;text-align:center;color:#d8b76b;font-size:11px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
 #today #dailySignal .potd-team-slot .signal-team-art,#today #dailySignal .potd-team-slot>.signal-sport-icon{
   position:relative;width:clamp(86px,30vw,142px);height:clamp(86px,30vw,142px);max-width:100%;
   flex:none;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;overflow:visible;
@@ -864,7 +870,7 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
   filter:drop-shadow(0 4px 7px #0009) drop-shadow(0 0 7px color-mix(in srgb,var(--team-color,#fff) 54%,transparent));
 }
 #today #dailySignal .potd-team-slot .sdna-fallback-team{font-size:22px;color:#fff}
-#today #dailySignal .potd-versus{position:relative;display:grid;place-items:center;height:92px}
+#today #dailySignal .potd-versus{position:relative;display:grid;place-items:center;height:clamp(86px,30vw,142px)}
 #today #dailySignal .potd-versus::before{content:"";position:absolute;width:1px;height:100%;background:linear-gradient(transparent,#d4a64488,transparent);transform:rotate(15deg)}
 #today #dailySignal .potd-versus span{z-index:1;display:grid;place-items:center;width:31px;height:31px;border:1px solid #d4a6448c;border-radius:50%;background:#141619;color:var(--potd-gold);font-size:11px;box-shadow:0 0 9px #0009}
 #today #dailySignal .potd-premium-main{margin:0;padding:13px 14px 11px;grid-template-columns:minmax(0,1fr) 108px;gap:10px;align-items:center}
@@ -910,4 +916,5 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
  #today #dailySignal .potd-compact-books .signal-book-mark{width:18px;height:18px}
  #today #dailySignal .potd-premium-pick .sdna-selection{font-size:20px}
 }
+
 
