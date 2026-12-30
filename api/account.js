@@ -116,7 +116,7 @@ export default async function handler(req,res){
      const u=new URL(source);
      if(u.protocol!=='https:'||
         !['youtube.com','www.youtube.com',
-          'm.youtube.com','feeds.simplecast.com','feeds.megaphone.fm','rss.art19.com','feeds.buzzsprout.com','feeds.libsyn.com','anchor.fm','www.omnycontent.com'].includes(u.hostname)||
+          'm.youtube.com','feeds.simplecast.com','www.podserve.fm','feeds.megaphone.fm','rss.art19.com','feeds.buzzsprout.com','feeds.libsyn.com','anchor.fm','www.omnycontent.com'].includes(u.hostname)||
         u.username||u.password||u.port)
       throw Error('Invalid source');
      if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)&&u.pathname==='/playlist'){

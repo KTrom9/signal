@@ -124,6 +124,25 @@ def walk(value):
             yield from walk(child)
 
 
+class RestrictedVideo(ValueError):
+    pass
+
+
+def access_restriction(player):
+    """Only explicit player evidence can exclude a video. Login challenges are transient."""
+    status = player.get("playabilityStatus") or {}
+    if status.get("status") not in ("LOGIN_REQUIRED","UNPLAYABLE","ERROR"):
+        return None
+    reason = str(status.get("reason","")).lower()
+    if "members-only" in reason or "join this channel to get access" in reason:
+        return "members_only"
+    if "private video" in reason or "this video is private" in reason:
+        return "private"
+    if "removed by the uploader" in reason or "deleted by the uploader" in reason:
+        return "deleted"
+    return None
+
+
 def video_metadata(video_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
         raise ValueError("Invalid video ID")
@@ -132,6 +151,9 @@ def video_metadata(video_id):
     page = fetch(url).decode("utf-8", "replace")
     player = embedded_json(page, "ytInitialPlayerResponse")
 
+    restriction = access_restriction(player)
+    if restriction:
+        raise RestrictedVideo(restriction)
     details = player.get("videoDetails", {})
     metadata = player.get("microformat", {}).get(
         "playerMicroformatRenderer", {}
@@ -240,6 +262,7 @@ def discover(source, url, now, floor, config):
 
     # The public feed carries timestamps even when the watch page is sparse.
     dated = {}
+    notes = {}
     try:
         root = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?" +
                                    urllib.parse.urlencode({"playlist_id": playlist_id})))
@@ -256,6 +279,7 @@ def discover(source, url, now, floor, config):
                 continue
             if date.tzinfo and date <= now:
                 dated[vid] = (date, entry.findtext("a:title", "", ns))
+                notes[vid] = entry.findtext(".//{http://search.yahoo.com/mrss/}description", "")[:12000]
     except Exception as exc:
         errors.append("Atom feed: " + diagnostic(exc))
 
@@ -321,6 +345,7 @@ def discover(source, url, now, floor, config):
                     "speaker_aliases", {}
                 ),
                 "youtubeVideoId": video_id,
+                "_publicDescription": notes.get(video_id, ""),
                 "transcriptLinks": [{
                     "url": video_url,
                     "type": "youtube/captions"
@@ -871,8 +896,17 @@ def transcript(row):
                 print("YouTube cues", video_id, route, len(result[1]), flush=True)
                 return result
             errors[route] = "No valid English cues"
+        except RestrictedVideo as exc:
+            row["youtubeRestriction"] = exc.args[0]
+            row["youtubeDiagnostics"] = {"access":exc.args[0]}
+            return None
         except Exception as exc:
             errors[route] = diagnostic(exc)
+            if route=="library" and errors[route] in ("RequestBlocked","IpBlocked"):
+                # The entire client was challenged. Do not hammer related endpoints.
+                row["youtubeDiagnostics"] = errors
+                row["publisherAttemptErrors"] = [{"host":"youtube.com","reason":errors[route]}]
+                return None
     for kind in ("", "&kind=asr"):
         route = "asr" if kind else "timedtext"
         try:

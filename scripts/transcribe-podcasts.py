@@ -107,6 +107,7 @@ def publisher_fingerprint(links):
 
 def publisher_retry_due(row,now):
  if row.get("youtubeVideoId"):
+  if row.get("youtubeRestriction"):return False
   if row.get("youtubeAudioReady") or (row.get("audioUrl") and row.get("publisherAttempts")):return False
   if row.get("youtubeRetrievalVersion")!=3:return True
  if int(row.get("publisherAttempts",0))>=MAX_PUBLISHER_ATTEMPTS:return False
@@ -164,6 +165,10 @@ def read_feed(source,url,now,validators=None):
  cfg=REGISTERED.get(source,{})
  if cfg.get("retrieval_type")=="youtube_playlist":
   rows=YT.discover(source,url,now,history_floor(source,now),cfg)
+  for row in rows:
+   notes=row.pop("_publicDescription","")
+   if notes:SHOW_NOTES[row["id"]]=notes
+   else:SHOW_NOTES.pop(row["id"],None)
   attach_publisher_audio(source,rows,now,cfg)
   return rows,{}
  return read_rss_feed(source,url,now,validators)
@@ -399,6 +404,10 @@ def discover(now=None,fresh_only=False):
      prior.pop("failureAttempts",None)
      prior.pop("retryAfter",None)
     row_state={**prior,**row,"firstDiscoveredAt":prior.get("firstDiscoveredAt",now.isoformat())}
+    if row.get("youtubeVideoId") and not prior.get("processingComplete"):
+     digest=hashlib.sha256(SHOW_NOTES.get(row["id"],"").encode()).hexdigest()
+     if digest!=prior.get("descriptionDigest"):
+      row_state.update(descriptionDigest=digest,recapAttempted=False)
     if not prior and row.get("publishedAt"):
      published_at=dt.datetime.fromisoformat(row["publishedAt"])
      if published_at.tzinfo is None:published_at=published_at.replace(tzinfo=UTC)
@@ -421,7 +430,8 @@ def discover(now=None,fresh_only=False):
  state["lastDiscoveryRun"]={"startedAt":started_at,"completedAt":completed_at,"durationMs":duration_ms,"newEpisodeIds":new_episode_ids}
  podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
  for row in podcast_rows:
-  if complete(row): row["state"]="transcribed"
+  if row.get("youtubeRestriction"):row.update(state="skipped",eligible=False)
+  elif complete(row): row["state"]="transcribed"
   elif row.get("youtubeVideoId") and row.get("state")=="retrieval_failed":continue
   elif not row["eligible"] and row.get("audioUrl","").startswith("https://"): row["state"]="audio_deferred"
   elif not row["eligible"]: row["state"]="audio_unavailable"
@@ -466,6 +476,7 @@ def publisher_transcript(row):
   try:
    result=YT.transcript(row)
    if result:return result
+   if row.get("youtubeRestriction"):return None
    errors.extend(row.get("publisherAttemptErrors",[]))
   except Exception as exc:
    errors.append({
@@ -530,6 +541,12 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
    results=list(pool.map(fetch,group))
    completed_at=nowiso();duration_ms=int((time.monotonic()-attempt_clock)*1000)
    for row,result in zip(group,results):
+    if not result and row.get("youtubeRestriction"):
+     row.update(state="skipped",processingComplete=True,completedAt=completed_at,eligible=False)
+     for key in ("publisherError","publisherRetryAfter","publisherAttemptErrors","publisherBlocked"):
+      row.pop(key,None)
+     record_stage(row,"publisher_transcript",attempt_started,"skipped",completed_at,duration_ms,reason=row["youtubeRestriction"])
+     continue
     if result:
      save_publisher(row,result);row["state"]="transcribed";row["publisherAttempts"]=0;row.pop("publisherRetryAfter",None);row.pop("publisherBlocked",None);row.pop("publisherError",None);row.pop("retryAfter",None);count+=1
      record_stage(row,"publisher_transcript",attempt_started,"completed",completed_at,duration_ms,transcriptId=row["id"])
@@ -587,7 +604,7 @@ def episode_slug(title):
  return re.sub(r"[^a-z0-9]+","-",re.sub(r"\s*\(Ep\.?\s*\d+\)\s*$","",title.split(" | ")[0],flags=re.I).lower()).strip("-")
 
 def written_recap(row):
- if row.get("recapAttempted"):return None
+ if row.get("recapAttempted") or row.get("youtubeRestriction"):return None
  urls=[]
  source=row.get("sourceUrl","")
  host=urllib.parse.urlparse(source).hostname or ""
@@ -609,6 +626,12 @@ def written_recap(row):
    if text:return url,[{"start":i,"end":i,"text":body} for i,body in enumerate(text)]
   except Exception:continue
  notes=SHOW_NOTES.get(row["id"],"")
+ if row.get("youtubeVideoId"):
+  # Publisher-authored public picks only, never titles, promos or automated captions.
+  lines=[line.strip() for line in notes.splitlines() if re.fullmatch(
+   r"(?:my |our )?(?:free |official |best )?(?:pick|bet|play)\s*[:\-]\s*[^:]{2,65}(?:money ?line|ML|[+-]\d{1,2}(?:\.5)?|(?:over|under) \d{1,3}(?:\.5)?)[.!]?",line.strip(),re.I)]
+  if not lines or row.get("audioUrl") or row.get("youtubeAudioReady"):return None
+  return source,[{"start":i,"end":i,"text":line} for i,line in enumerate(lines)]
  blocks=article_blocks(notes)
  text=[body for tag,body in blocks if tag in ("p","li") and len(body)>25] or ([re.sub(r"<[^>]+>"," ",notes)] if notes else [])
  if text:return source,[{"start":i,"end":i,"text":body} for i,body in enumerate(text)]

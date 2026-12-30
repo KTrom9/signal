@@ -80,6 +80,13 @@ def checkpoint_after_receipt(state,queue,root,picks,now):
   raw=json.loads(path.read_text(encoding="utf-8"))
   item=queue.get(ep.get("guid"),{})
   if not raw.get("complete") or not item.get("evaluationComplete"):continue
+  if raw.get("model")=="publisher recap" and ep.get("youtubeVideoId"):
+   # A description without an accepted selection is not a reviewed video.
+   if not item.get("linkedSelectionCount") and not item.get("autoVerifiedIds"):
+    ep.update(state="retrieval_failed",recapAttempted=True)
+    path.unlink()
+    queue[ep["guid"]]=compact_review(item)
+    continue
   # Show notes are not a complete episode. Zero declarations from a recap
   # must fall through to the original audio, not be recorded as a no-pick result.
   linked=any(x.get("episodeGuid")==ep.get("guid") for x in picks)
@@ -142,6 +149,7 @@ def requeue_targeted(state,queue):
    ep["publisherOnly"]=not audio or bool(ep.get("metadataOnly") and ep.get("transcriptLinks") and not ep.get("publisherAttempts"))
   if ep.get("failureAttempts"):continue
   for key in ("retryAfter","publisherRetryAfter","retrievalBlocker"):
+   if key=="publisherRetryAfter" and ep.get("youtubeVideoId"):continue
    ep.pop(key,None)
   review=queue.get(ep.get("guid"),{})
   for key in ("retryAfter","blockedReassessmentAfter","blockedReassessmentCount"):
@@ -308,7 +316,7 @@ def process(lane,phase="all"):
      checkpoint()
     recaps=p.batch_recaps(state,now,max_items=len(state["episodes"])) if phase!="audio" and eligible and time.monotonic()<started+budget-30 else 0
     # Already indexed and terminal inventory needs no full publication snapshot.
-    needs_publication=any(root.glob("*.json")) or any(eid not in known or not ep.get("processingComplete") for eid,ep in state["episodes"].items())
+    needs_publication=any(pub.retained_matchups(state["episodes"],queue,now)) or any(root.glob("*.json")) or any(eid not in known or not ep.get("processingComplete") for eid,ep in state["episodes"].items())
     if phase!="audio" and ((needs_publication and not published_early) or recaps):
      publish()
     state=p.load(p.STATE,state);queue=p.load(qpath,queue)

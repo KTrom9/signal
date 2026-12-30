@@ -98,6 +98,7 @@ import urllib.request
 
 FEED_HOSTS = {
     "feeds.simplecast.com",
+    "www.podserve.fm",
     "feeds.megaphone.fm",
     "rss.art19.com",
     "feeds.buzzsprout.com",

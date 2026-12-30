@@ -9,6 +9,7 @@ MAX_FEED_BYTES = 5_000_000
 
 ALLOWED_FEED_HOSTS = {
     "feeds.simplecast.com",
+    "www.podserve.fm",
     "feeds.megaphone.fm",
     "rss.art19.com",
     "feeds.buzzsprout.com",

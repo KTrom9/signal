@@ -366,7 +366,18 @@ def parse_period_total(clean):
  return m,{"alias":alias.strip(),"opponentAlias":opp.strip() if opp else None,"market":f"{label}-period total","direction":direction.lower(),"line":float(line)}
 
 def declarations(episode):
- if episode.get("model")=="publisher recap":return recap_declarations(episode)
+ if episode.get("model")=="publisher recap":
+  if episode.get("youtubeVideoId"):
+   picks=[]
+   for seg in episode.get("segments",[]):
+    text=seg["text"]
+    m=re.fullmatch(r"(?:my |our )?(?:free |official |best )?(?:pick|bet|play)\s*[:\-]\s*(.+?)[.!]?",text,re.I)
+    if not m or BLOCK.search(text):continue
+    body=re.sub(r"\s+(?:ML|money ?line)$"," moneyline",m[1],flags=re.I)
+    c=matchup_declaration(episode,seg["start"],"Give me "+body)
+    if c:c.update(quotation=text);picks.append(c)
+   return picks
+  return recap_declarations(episode)
  if not reviewable(episode):return []
  found=[]
  rows=list(sentences(episode.get("segments",[])))
@@ -462,6 +473,12 @@ def declarations(episode):
  if episode.get("registeredSource") is True and episode.get("sourcePlatform")=="Podcast":
   found.extend(conversational_declarations(episode,rows))
   found.extend(registered_podcast_declarations(episode,rows))
+  if single_matchup(episode):
+   for idx,(stamp,raw) in enumerate(rows):
+    c=matchup_declaration(episode,stamp,raw)
+    if c and not conditional_follow_up(rows,idx) and not (idx and RECAP_FRAME.search(rows[idx-1][1])):
+     found=[other for other in found if not (other.get("quotation")==raw and other.get("market")==c["market"] and other.get("line")==c["line"])]
+     found.append(c)
  for c in special_market_declarations(episode,rows):
   if not any(candidate_key(c)==candidate_key(x) and c["seconds"]==x["seconds"] for x in found):found.append(c)
  found.extend(announced_list_declarations(episode))
@@ -492,6 +509,61 @@ def named_pick_declarations(episode,rows):
 # Daily Juice closing-card syntax. Keep exact original line and quotation.
 # Do not turn generic opinions, projections, conditional bets or recaps into picks.
 REGISTERED_WAGER=re.compile(r"^(?:(?:well|so|but|and|again|regardless|look|okay|now)[, ]+)*(?:i (?:bet|played|took|laid)|i(?:'m| am) (?:on|going to (?:take|play|lay|bet))|i(?:'ll| will) (?:take|play|lay|bet)|(?:my|our) (?:main|official|best) (?:play|bet|pick) is)\s+(?:the\s+)?",re.I)
+def single_matchup(ep):
+ """One named fixture, explicit league and publication date. Titles supply context only."""
+ title=ep.get("title","")
+ sports=title_sports(title)
+ if len(sports)!=1 or len(re.findall(r"\bvs\.?\s+",title,re.I))!=1:return
+ hit=re.fullmatch(r"(.{2,52}?)\s+vs\.?\s+(.{2,52}?)\s+(?=(?:\d{1,2}/|NFL\b|NBA\b|NHL\b|NCAAB\b|NCAAF\b|MLB\b|College Football|College Basketball)).+",title,re.I)
+ if not hit:return
+ pairs=[s.strip() for s in hit.groups()]
+ if any(re.search(r"[|,:/&]|\band\b",s,re.I) for s in pairs):return
+ dates=re.findall(r"\b\d{1,2}/\d{1,2}/(?:\d{4}|\d{2})\b",title)
+ if len(dates)!=1:return
+ try:day=dt.datetime.strptime(dates[0],"%m/%d/%Y" if len(dates[0].split("/")[-1])==4 else "%m/%d/%y").date()
+ except ValueError:return
+ if day.isoformat()!=ep.get("date"):return
+ return pairs,next(iter(sports)),day
+
+def matchup_declaration(ep,stamp,raw):
+ fixture=single_matchup(ep)
+ if not fixture:return
+ pair,sport,day=fixture
+ q=raw.strip().replace("’","'")
+ if BLOCK.search(q) or RECOMMENDATION_BLOCK.search(q):return
+ cue=re.match(r"^(?:(?:so|and|but)\s+)?(?:give me|i(?:'m| am) (?:going to take|taking|playing)|i(?:'ll| will) (?:take|play))\s+(?:the )?",q,re.I)
+ if not cue:return
+ body=q[cue.end():].strip().rstrip(".!")
+ winner=re.fullmatch(r"(.+?)(?: here| in this one| tonight)* (?:to win(?: outright)?|(?:on the )?money ?line)(?: (?:against|over) (.+))?",body,re.I)
+ total=re.fullmatch(r"(over|under) (\d{1,3}(?:\.5)?)(?: here| in this one| tonight)*",body,re.I)
+ if winner:
+  if norm(winner[1]) not in [norm(n) for n in pair]:return
+  if norm(winner[1])!=norm(pair[0]):pair.reverse()
+  if winner[2] and norm(winner[2])!=norm(pair[1]):return
+ elif not total:
+  spread=re.fullmatch(r"(.+?) ([+-]\d{1,2}(?:\.5)?)",body)
+  if not spread or abs(float(spread[2]))>45 or norm(spread[1]) not in [norm(n) for n in pair]:return
+  if norm(spread[1])!=norm(pair[0]):pair.reverse()
+  return dict(alias=pair[0],opponentAlias=pair[1],market="spreads",line=float(spread[2]),direction=None,
+              explicitSport=sport,seconds=int(stamp),quotation=raw,context=ep["title"]+" "+raw,
+              quotedPrice=None,reportedUnits=None,fixtureDay=day.isoformat())
+ return dict(alias=pair[0],opponentAlias=pair[1],market="moneyline" if winner else "totals",
+             line=float(total[2]) if total else None,direction=total[1].lower() if total else None,
+             explicitSport=sport,seconds=int(stamp),quotation=raw,context=ep["title"]+" "+raw,
+             quotedPrice=None,reportedUnits=None,fixtureDay=day.isoformat())
+
+def retained_matchups(inventory,queue,now):
+ for key,ep in inventory.items():
+  if not ep.get("processingComplete") or not ep.get("youtubeVideoId") or not ep.get("date") or not review_window(ep["date"],now):continue
+  review=queue.get(ep.get("guid"),{})
+  if review.get("fixtureReview") or not review.get("transcriptVersion") or not review.get("evaluationComplete"):continue
+  candidates=[]
+  for u in review.get("unresolvedCandidates",[]):
+   if u.get("reason")!="selection_target_not_identified" or not u.get("quotation") or u.get("seconds") is None:continue
+   c=matchup_declaration(ep,u["seconds"],u["quotation"])
+   if c:candidates.append(c)
+  if candidates:yield key,ep,review,candidates
+
 def registered_podcast_declarations(episode,rows):
  if retrospective(episode):return []
  title=episode.get("title","")
@@ -1253,6 +1325,12 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
  inventory_path=pathlib.Path(transcript_root).parent/"inventory.json"
  inventory=json.loads(inventory_path.read_text(encoding="utf-8")).get("episodes",{}) if inventory_path.exists() else {}
+ # Replay only stored timestamped evidence. Never redownload a reviewed video.
+ present={path.stem for path,_ in episodes}
+ for key,row,review,candidates in retained_matchups(inventory,queue,now):
+  if key not in present:
+   episodes.append((pathlib.Path(transcript_root)/(key+".json"),dict(row,retainedEvidence=candidates,
+    transcribedAt=review["transcriptVersion"],model="publisher transcript",segments=[],complete=True,status="machine_transcript_unreviewed")))
  for path,ep in episodes:
   row=inventory.get(path.stem,{})
   if ep.get("registeredSource") and row.get("source")==ep.get("source"):
@@ -1284,7 +1362,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   existing_ids={p.get("id") for p in data.get("history",[])+data.get("pendingPicks",[])}
   expected=announced_count(ep.get("title",""))
   previous_count=linked_count(data,guid)
-  if not needs_review(prior,version,existing_ids,now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"):
+  if not ep.get("retainedEvidence") and not needs_review(prior,version,existing_ids,now,ep.get("registeredSource") is True and ep.get("sourcePlatform")=="Podcast"):
    prior["activeBackfill"]=True
    continue
   extraction_started=time.monotonic()
@@ -1327,7 +1405,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   # Carry explicit contextual review decisions forward only for the unchanged
   # transcript and an existing stable selection ID.
   item["reviewResolutions"]=[x for x in prior.get("reviewResolutions",[]) if x.get("transcriptVersion")==version and x.get("selectionId") in existing_ids]
-  item["declarations"]=declarations(ep)
+  item["declarations"]=ep.get("retainedEvidence") or declarations(ep)
   item["declarations"].extend(context_pass(ep,item["declarations"]))
   item["declarations"].extend(discussion_declarations(ep,item["declarations"]))
   # Keep an explicit unresolved wager eligible even when no parser recognized its target.
@@ -1370,7 +1448,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   if ep["source"]!="The Daily Juice" and constraint:sports=sorted(set(constraint)|explicit_sports)
   if ep.get("registeredSource") is True and candidates and all(c.get("explicitSport") in LEAGUES for c in candidates):
    sports=sorted({c["explicitSport"] for c in candidates})
-  focused_list=bool(candidates) and all(c.get("announcedListEvidence") for c in candidates)
+  focused_list=bool(candidates) and all(c.get("announcedListEvidence") or c.get("fixtureDay") for c in candidates)
   preview=ep["source"]=="The Daily Juice" and bool(re.search(r"\b(?:Thanksgiving|Black Friday|preview)\b",title,re.I))
   pub=iso(ep["publishedAt"])
   events=[];failures=[];event_keys=set();coverage={}
@@ -1466,7 +1544,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    explicit=title_sports(c.get("quotation",""))
    candidate_constraint=[c["explicitSport"]] if c.get("explicitSport") else sorted(explicit) if len(explicit)==1 else (constraint if ep["source"]!="The Daily Juice" else [])
    pub=iso(ep["publishedAt"])
-   target=day_hint(c,pub)
+   target=dt.date.fromisoformat(c["fixtureDay"]) if c.get("fixtureDay") else day_hint(c,pub)
    if c.get("announcedListEvidence"):
     target=pub.astimezone(ET).date()
    # Candidate-specific league can override a misleading episode title.
@@ -1497,6 +1575,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    relevant=opts.get("sportConstraint") or sports
    relevant_days={target.isoformat(),(target+dt.timedelta(days=1)).isoformat()} if target else None
    incomplete=any(f["sport"] in relevant and (not relevant_days or f["date"] in relevant_days) for f in failures)
+   if incomplete and ep.get("youtubeVideoId") and ep.get("model")=="publisher recap":continue
    if incomplete:
     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="independent_schedule_unavailable",seconds=c["seconds"]))
     calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
@@ -1506,6 +1585,9 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     result=match(dict(opts,sportConstraint=sorted(title_hint),requirePair=True,allowFuzzy=False),events,now,pub)
    if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
     result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
+   if not result and c.get("fixtureDay"):
+    item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="no_unique_event",seconds=c["seconds"],quotation=c["quotation"]))
+    continue
    if not result:
     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="no_unique_event",seconds=c["seconds"]))
     canonical={x["team"]["displayName"] for sport,event,_ in events if not candidate_constraint or sport in candidate_constraint for comp in event.get("competitions",[]) for x in comp.get("competitors",[]) if x.get("team",{}).get("displayName") and norm(c.get("alias")) in team_aliases(x["team"])}
@@ -1576,6 +1658,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     call["timestamp"]=None
     call["handicapper"]=c.get("recapSpeaker")
     call["provenance"]="Official publisher recap; named selection and independent event match; no inferred odds or audio timestamp"
+    if ep.get("youtubeVideoId"):call["provenance"]="Public YouTube description; explicit selection and independent event match; no inferred speaker or timestamp"
    if call.get("handicapper"):
     call["id"]="AUTO-"+hashlib.sha256(f"{key}|{call['handicapper']}".encode()).hexdigest()[:20]
    duplicate=False
@@ -1701,6 +1784,22 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   else:item["recoveryStatus"]="classified"
   completed_at=dt.datetime.now(UTC).isoformat()
   p.record_stage(item,"contextual_review",item["lastReviewAttempt"],"completed" if item.get("evaluationComplete") else "partial",completed_at,int((time.monotonic()-review_started)*1000),candidateCount=len(candidates),unresolvedCount=sum(len(item.get(k,[])) for k in ("unresolvedCandidates","conflictingCandidates","unresolved")),scheduleErrorCount=len(item.get("scheduleErrors",[])))
+  if ep.get("retainedEvidence"):
+   # Do not replace the prior full transcript review with a partial one.
+   recovered={c["quotation"] for c in item["candidateDispositions"] if c.get("disposition") in ("verified","already_published") and c.get("quotation")}
+   before=len(prior.get("unresolvedCandidates",[]))
+   prior["unresolvedCandidates"]=[u for u in prior.get("unresolvedCandidates",[]) if u.get("quotation") not in recovered]
+   resolved=before-len(prior["unresolvedCandidates"])
+   if resolved:
+    counts=prior.setdefault("candidateOutcomeCounts",{})
+    counts["unresolved"]=max(0,counts.get("unresolved",0)-resolved)
+    counts["verified"]=counts.get("verified",0)+resolved
+   prior.update(autoVerifiedIds=item["autoVerifiedIds"],linkedSelectionCount=item["linkedSelectionCount"],reviewedAt=completed_at)
+   if not item.get("scheduleErrors"):prior["fixtureReview"]=1
+   if not prior["unresolvedCandidates"] and recovered:
+    prior.pop("retryReason",None)
+    prior["recoveryStatus"]="classified"
+   queue[guid]=prior
   publication_status="staged" if published else "no_new_selection" if item["linkedSelectionCount"] else "no_verified_selection"
   p.record_stage(item,"selection_publication",item["lastReviewAttempt"],publication_status,completed_at,publication_duration,verifiedSelectionCount=item["linkedSelectionCount"],snapshotChanged=published)
  classify_lead_windows(episodes,queue)
