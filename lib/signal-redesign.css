@@ -860,7 +860,6 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-logo-matchup{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:5px;margin:0;align-items:start}
 #today #dailySignal .potd-team-slot{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:6px}
 #today #dailySignal .potd-team-name{display:block;min-width:0;max-width:100%;min-height:2.4em;color:#f9f7f2;font-size:clamp(10px,3vw,13px);font-weight:800;line-height:1.2;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;text-shadow:0 1px 5px #000b}
-#today #dailySignal .potd-analysis-count{padding:0 10px 9px;text-align:center;color:#d8b76b;font-size:11px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
 #today #dailySignal .potd-team-slot .signal-team-art,#today #dailySignal .potd-team-slot>.signal-sport-icon{
   position:relative;width:clamp(86px,30vw,142px);height:clamp(86px,30vw,142px);max-width:100%;
   flex:none;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;overflow:visible;
@@ -868,6 +867,13 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-team-slot .signal-team-art img{
   width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;
   filter:drop-shadow(0 4px 7px #0009) drop-shadow(0 0 7px color-mix(in srgb,var(--team-color,#fff) 54%,transparent));
+}
+/* Preserve original artwork while making dark marks legible on team-color backgrounds. */
+#today #dailySignal .potd-team-slot.potd-dark-logo .signal-team-art{
+  background:radial-gradient(ellipse at center,#e5e9f1bf 0%,#cad3e5a6 34%,#aebbd45c 56%,transparent 74%);
+}
+#today #dailySignal .potd-team-slot.potd-dark-logo .signal-team-art img{
+  filter:drop-shadow(0 0 1px #f5f7ff) drop-shadow(0 0 2px #e6ebf7a6) drop-shadow(0 3px 5px #0006);
 }
 #today #dailySignal .potd-team-slot .sdna-fallback-team{font-size:22px;color:#fff}
 #today #dailySignal .potd-versus{position:relative;display:grid;place-items:center;height:clamp(86px,30vw,142px)}
@@ -972,7 +978,6 @@ header #signalAccountMenu #signalAccountButton[hidden]{display:none!important}
 #today #dailySignal .potd-recent-results [data-result="push"]{background:#252c33;border-color:#414a54;color:#e6e9ec}
 #today #dailySignal .potd-performance-card .potd-result-detail{color:#e6e9ec}
 #today #dailySignal .potd-performance-card .potd-profit-graph path:last-child{filter:none}
-#today #dailySignal .potd-performance-card .potd-factor-row{color:#e6e9ec}
 #today #dailySignal .potd-score-inner b{color:#f8dc8c;text-shadow:0 0 12px #d4a64465}
 #today #dailySignal .potd-score-inner small{color:#f7e2a9}
 #today #dailySignal .potd-pick-team{color:#f3d27a}

@@ -15,7 +15,7 @@ test('POTD persists existing evaluation counts without changing the selected mar
  assert.equal(entry.row.quotedPrice,-110);
  assert.deepEqual(entry.evaluation,{marketEvents:1,evaluated:1,eligible:1,liveEligible:1,ranked:1});
 });
-test('Hero shows names and confirmed counts, preserves the performance card and supports older entries',()=>{
+test('Hero shows names without diagnostic counts, preserves the performance card and supports older entries',()=>{
  const entry={...choosePOTD(data,now,{quotes:[q]}),outcome:'upcoming'};
  const settled={day:'2026-12-28',row:{...entry.row,quotedPrice:-110},outcome:'win'};
  const draw=e=>{
@@ -27,7 +27,7 @@ test('Hero shows names and confirmed counts, preserves the performance card and 
  assert.match(markup,/PICK OF THE DAY/);
  assert.match(markup,/class="potd-team-name">Florida State Seminoles/);
  assert.match(markup,/class="potd-team-name">Syracuse Orange/);
- assert.match(markup,/1 candidate ranked · 1 market game/);
+ assert.doesNotMatch(markup,/potd-analysis-count|candidate[s]? ranked|market game[s]?/);
  assert.match(markup,/potd-header-crosshair/);
  const old={...entry};delete old.evaluation;
  const legacy=draw(old);

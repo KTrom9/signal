@@ -61,3 +61,11 @@ test('POTD-only palette supplies league-scoped team colors including gold for Ar
  assert.match(html,/--potd-team:#6a2c3e;--potd-opponent:#d3bc8d/);
 });
 
+
+test('dark team logo contrast is scoped to the POTD artwork, on either side',()=>{
+ for(const [team,opponent] of [['Penn State Nittany Lions','Clemson Tigers'],['Clemson Tigers','Penn State Nittany Lions']]){
+  const {html}=render({pick:{...row,sport:'NCAAF',team,opponent}});
+  assert.match(html,/class="potd-team-slot potd-dark-logo"><span class="signal-team-art" title="Penn State Nittany Lions"/);
+  assert.match(html,/class="potd-team-slot"><span class="signal-team-art" title="Clemson Tigers"/);
+ }
+});

@@ -47,3 +47,11 @@ test('negative returns have a separately themed tone and no false estimated labe
  assert.doesNotMatch(ui,/Est\. Profit/);
 });
 
+
+test('performance card hides aggregate EV without losing actual ROI or individual EV history',()=>{
+ const ui=draw([entry('win',-110,{publicationEV:{ev:-.0413,conditionalEV:-.0413,decimalOdds:1+100/110,price:-110,book:'fanduel',probability:.502,conditional:false}})]);
+ const performance=ui.slice(ui.indexOf('<section class="potd-performance-card"'));
+ assert.doesNotMatch(performance,/Estimated EV \/ ROI/);
+ assert.match(performance,/<b>\+90\.9%<\/b><span>ROI/);
+ assert.match(performance,/data-potd-detail="[^"]*-4\.13% est\. EV/);
+});
