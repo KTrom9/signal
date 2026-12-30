@@ -2483,7 +2483,8 @@ document.querySelectorAll("[data-personal-scope]").forEach(b=>b.onclick=()=>{per
 function renderFeed(){const root=$('feedmonitor');if(!root)return;const fmt=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'Unknown';$('feedcheck').textContent=feedState?'Feed check '+fmt(feedState.checkedAt):'Feed status unavailable';root.innerHTML=(feedState?.feeds||d.sources.map(s=>({source:s.name,status:'unavailable'}))).map(f=>{const a=d.feedProgress?.find(x=>x.source===f.source);
  const h=d.podcastHealth?.find(x=>x.source===f.source);
  const pub=f.latest?.publishedAt;
- const newer=pub&&a&&(!a.latest_release||Date.parse(pub)>Date.parse(a.latest_release));
+ const knownVideo=f.latest?.videoId&&a?.video_ids?.includes(f.latest.videoId);
+ const newer=pub&&a&&!knownVideo&&(!a.latest_release||Date.parse(pub)>Date.parse(a.latest_release));
  const state=!a?'Progress unavailable':a.failed?'Retrieval failed':newer?'New release pending':!a.indexed?'No recent episodes':a.completed<a.indexed?'Processing incomplete':a.unmatched?'Match pending':'Processed';
  const activity=a?.last_activity||h?.checked_at;
  const counts=a?('7 days · '+a.completed+'/'+a.indexed+' processed · '+a.bets+' matched bets'+(a.unmatched?' · '+a.unmatched+' unmatched':'')+(a.failed?' · '+a.failed+' failed':'')):'';
