@@ -24,6 +24,7 @@ class Fallback(unittest.TestCase):
                         transcriptLinks=[dict(type='youtube/captions',url='https://www.youtube.com/watch?v='+vid)])
         self.state = {'episodes':{'test':self.row}}
         for ctx in (patch.dict(p['batch_publisher'].__globals__,ROOT=root,STATE=root/'state'),
+                    patch.object(yt,'library_transcript',return_value=None),
                     patch.object(yt,'transcript_panel',side_effect=ValueError('HTTP 400')),
                     patch.object(yt,'caption_transcript',side_effect=ValueError('metadata unavailable'))):
             ctx.start()
@@ -37,6 +38,40 @@ class Fallback(unittest.TestCase):
     def test_timed_text_first(self):
         self.assertEqual(self.attempt(raw=b'{"events":[{"tStartMs":0,"dDurationMs":500,"segs":[{"utf8":"pick"}]}]}'),0)
         self.assertTrue(p['complete'](self.row))
+
+    def test_library_short_circuits_panel_and_audio(self):
+        yt.library_transcript.return_value=('url',[dict(start=0,end=2,text="test")])
+        self.assertEqual(self.attempt(),0)
+        self.assertTrue(p['complete'](self.row))
+        yt.transcript_panel.assert_not_called()
+        self.assertEqual(self.row['youtubeRoute'],'library')
+
+    def test_http_details_are_sanitized(self):
+        from urllib.error import HTTPError
+        from io import BytesIO
+        secret = b'{"error":{"status":"INVALID_ARGUMENT","message":"invalid argument key=secret"}}'
+        yt.transcript_panel.side_effect=HTTPError('https://example.com?key=secret',400,'secret',{},BytesIO(secret))
+        self.attempt()
+        self.assertIn('HTTP 400 INVALID_ARGUMENT',self.row['youtubeDiagnostics']['panel'])
+        self.assertNotIn('secret',str(self.row))
+        self.assertEqual(self.row['youtubeDiagnostics']['timedtext'],'Empty')
+
+    def test_audio_uses_a_new_session_and_separate_player(self):
+        fmt = dict(mimeType='audio/mp4',url='https://x.googlevideo.com/videoplayback')
+        player = dict(playabilityStatus=dict(status='OK'),streamingData=dict(adaptiveFormats=[fmt]))
+        with patch.object(yt,'video_metadata',side_effect=ValueError('Missing player data')), \
+             patch.object(yt,'public_player',return_value=player) as reader:
+            self.assertEqual(yt.audio_url(vid),fmt['url'])
+            reader.assert_called_once_with(vid)
+
+    def test_denied_audio_never_triggers_sandbox(self):
+        from urllib.error import HTTPError
+        with patch.object(yt,'fetch',return_value=b''), patch.object(yt,'public_audio',
+                side_effect=HTTPError('https://media/?sig=secret',403,'secret',{},None)):
+            p['batch_publisher'](self.state,now)
+        self.assertEqual(self.row['youtubeDiagnostics']['audio'],'HTTP 403')
+        self.assertFalse(self.row['youtubeAudioReady'])
+        self.assertNotIn('secret',str(self.row))
 
     def test_public_audio(self):
         self.assertEqual(self.attempt(True),1)

@@ -1,1 +1,2 @@
-# Standard library only; audio dependencies are installed only in Sandbox.
+# Caption retrieval only. Speech recognition stays in the audio sandbox.
+youtube-transcript-api==1.2.6

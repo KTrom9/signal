@@ -11,6 +11,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 
 from zoneinfo import ZoneInfo
@@ -137,6 +138,13 @@ def video_metadata(video_id):
     )
 
     if details.get("videoId") != video_id:
+        status = player.get("playabilityStatus", {}).get("status")
+        if status == "LOGIN_REQUIRED":
+            raise ValueError("Player login required")
+        if not player:
+            raise ValueError("Missing player data")
+        if details.get("videoId"):
+            raise ValueError("Video ID mismatch")
         raise ValueError("Video metadata unavailable")
 
     return url, player, details, metadata
@@ -228,7 +236,7 @@ def discover(source, url, now, floor, config):
             source, "videos", len(ids), flush=True
         )
     except Exception as exc:
-        errors.append("playlist page: " + str(exc)[:150])
+        errors.append("playlist page: " + diagnostic(exc))
 
     # The public feed carries timestamps even when the watch page is sparse.
     dated = {}
@@ -249,7 +257,7 @@ def discover(source, url, now, floor, config):
             if date.tzinfo and date <= now:
                 dated[vid] = (date, entry.findtext("a:title", "", ns))
     except Exception as exc:
-        errors.append("Atom feed: " + str(exc)[:150])
+        errors.append("Atom feed: " + diagnostic(exc))
 
     if not ids:
         message = (
@@ -322,7 +330,7 @@ def discover(source, url, now, floor, config):
         except Exception as exc:
             print(
                 "YouTube metadata unavailable:",
-                video_id, str(exc)[:160],
+                video_id, diagnostic(exc),
                 flush=True
             )
 
@@ -505,7 +513,7 @@ def caption_transcript(row):
 
         except Exception as exc:
             errors.append(
-                type(exc).__name__ + ": " + str(exc)[:150]
+                diagnostic(exc)
             )
 
     if not tracks:
@@ -526,6 +534,53 @@ def caption_transcript(row):
     )
 
     return None
+
+
+def client_config(page):
+    # Read the public web-client configuration.
+    config = {}
+
+    for match in re.finditer(
+        r"ytcfg\.set\(\s*", page
+    ):
+        try:
+            value = json.JSONDecoder().raw_decode(
+                page[match.end():]
+            )[0]
+
+            if isinstance(value, dict):
+                config.update(value)
+
+        except ValueError:
+            continue
+
+    return config
+
+
+def public_player(video_id):
+    page = fetch("https://www.youtube.com/watch?v=" + video_id).decode("utf-8", "replace")
+    config = client_config(page)
+    context = config.get("INNERTUBE_CONTEXT")
+    if not isinstance(context, dict):
+        raise ValueError("No public client context")
+    url = "https://www.youtube.com/youtubei/v1/player"
+    if config.get("INNERTUBE_API_KEY"):
+        url += "?" + urllib.parse.urlencode({"key":config["INNERTUBE_API_KEY"]})
+    request = urllib.request.Request(url, data=json.dumps({
+        "context":context, "videoId":video_id}).encode(),
+        headers={"Content-Type":"application/json","User-Agent":"Mozilla/5.0",
+                 "Origin":"https://www.youtube.com"})
+    with _session.get()[0].open(request, timeout=8) as response:
+        validate_url(response.geturl())
+        raw = response.read(8_000_001)
+    if len(raw) > 8_000_000:
+        raise ValueError("Player unavailable")
+    player = json.loads(raw)
+    if player.get("playabilityStatus",{}).get("status") == "LOGIN_REQUIRED":
+        raise ValueError("Player login required")
+    if player.get("videoDetails",{}).get("videoId") != video_id:
+        raise ValueError("Video ID mismatch")
+    return player
 
 
 def transcript_panel(video_id):
@@ -563,23 +618,7 @@ def transcript_panel(video_id):
             "Public page exposes no transcript endpoint"
         )
 
-    # Read the public web-client configuration.
-    config = {}
-
-    for match in re.finditer(
-        r"ytcfg\.set\(\s*", page
-    ):
-        try:
-            value = json.JSONDecoder().raw_decode(
-                page[match.end():]
-            )[0]
-
-            if isinstance(value, dict):
-                config.update(value)
-
-        except ValueError:
-            continue
-
+    config = client_config(page)
     context = config.get("INNERTUBE_CONTEXT")
 
     if not isinstance(context, dict):
@@ -701,11 +740,78 @@ def transcript_panel(video_id):
     return url, segments
 
 
+def diagnostic(exc):
+    """Return only fixed categories, never exception text, headers, cookies or URLs."""
+    if isinstance(exc, urllib.error.HTTPError):
+        status = "HTTP " + str(exc.code)
+        try:
+            error = json.loads(exc.read(4096)).get("error", {})
+            if error.get("status") in {"INVALID_ARGUMENT", "FAILED_PRECONDITION",
+                    "PERMISSION_DENIED", "UNAUTHENTICATED", "RESOURCE_EXHAUSTED",
+                    "NOT_FOUND", "UNAVAILABLE", "INTERNAL"}:
+                status += " " + error["status"]
+            message = str(error.get("message", "")).lower()
+            for token in ("invalid api key", "invalid argument", "login required",
+                          "precondition check failed", "quota", "invalid json"):
+                if token in message:
+                    status += " " + token
+                    break
+        except Exception:
+            pass
+        return status
+    if isinstance(exc, ValueError) and str(exc) in {
+        "Video metadata unavailable", "Invalid YouTube URL", "Video ID mismatch",
+        "Public page exposes no transcript endpoint", "No valid English cues",
+        "Public transcript client context unavailable", "No public audio format",
+        "Player login required", "Player unavailable", "Missing player data",
+        "No public client context", "Invalid video ID", "Media redirect refused"}:
+        return str(exc)
+    return type(exc).__name__
+
+
+def library_transcript(video_id):
+    """A separate client with bounded waits and no shared watch-page cache."""
+    import math
+    import requests
+    from youtube_transcript_api import YouTubeTranscriptApi
+
+    class CaptionSession(requests.Session):
+        def send(self, request, **kwargs):
+            validate_url(request.url)
+            kwargs["timeout"] = (6, 15)
+            return super().send(request, **kwargs)
+
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        raise ValueError("Invalid video ID")
+    with CaptionSession() as session:
+        result = YouTubeTranscriptApi(http_client=session).fetch(
+            video_id, languages=["en", "en-US", "en-GB"])
+        if result.video_id != video_id:
+            raise ValueError("Video ID mismatch")
+        cues = []
+        for cue in result:
+            start, end = cue.start, cue.start + cue.duration
+            if (math.isfinite(start) and math.isfinite(end) and
+                    0 <= start < end and cue.text.strip()):
+                cues.append(dict(start=start, end=end, text=cue.text.strip()))
+        if not cues:
+            raise ValueError("No valid English cues")
+        return "https://www.youtube.com/watch?v=" + video_id, sorted(cues, key=lambda c:c["start"])
+
+
+@public_session
 def audio_url(video_id):
     """Only direct public audio. Never store signed URLs or follow media redirects."""
-    _, player, _, _ = video_metadata(video_id)
+    # Audio has its own session and player request even after a caption failure.
+    # Never use a failed transcript page as evidence about stream availability.
+    try:
+        _, player, _, _ = video_metadata(video_id)
+    except ValueError as exc:
+        if str(exc) not in ("Missing player data", "Video metadata unavailable"):
+            raise
+        player = public_player(video_id)
     if player.get("playabilityStatus", {}).get("status") != "OK":
-        return None
+        raise ValueError("Player unavailable")
     for fmt in player.get("streamingData", {}).get("adaptiveFormats", []):
         url = fmt.get("url", "")
         u = urllib.parse.urlsplit(url)
@@ -747,65 +853,47 @@ def public_audio(video_id, destination=None):
 
 @public_session
 def transcript(row):
-    """Transcript panel first, public captions second."""
-
+    """Return timestamped publisher cues or independently verify an audio source."""
     video_id = row["youtubeVideoId"]
-    errors = []
-
-    try:
-        return transcript_panel(video_id)
-
-    except Exception as exc:
-        errors.append({
-            "host": "youtube.com",
-            "reason": (
-                "Transcript panel: "
-                + str(exc)[:250]
-            )
-        })
-
-        print(
-            "YouTube transcript panel unavailable:",
-            video_id,
-            str(exc)[:250],
-            flush=True
-        )
-
-    try:
-        result = caption_transcript(row)
-
-        if result:
-            return result
-
-        errors.extend(
-            row.get("publisherAttemptErrors", [])
-        )
-
-    except Exception as exc:
-        errors.append({
-            "host": "youtube.com",
-            "reason": (
-                "Caption fallback: "
-                + str(exc)[:250]
-            )
-        })
-
-    # Public timed text can work even when player metadata is incomplete.
-    if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
-        for kind in ("", "&kind=asr"):
-            try:
-                raw = fetch("https://www.youtube.com/api/timedtext?lang=en&fmt=json3&v=" + video_id + kind)
-                segments = parse_captions(raw) if raw.strip() else []
-                if segments:
-                    return "https://www.youtube.com/watch?v=" + video_id, segments
-            except Exception:
-                continue
-        if not row.get("audioUrl") and row.get("id"):
-            try:
-                row["youtubeAudioReady"] = public_audio(video_id)
-            except Exception:
-                row["youtubeAudioReady"] = False
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        raise ValueError("Invalid video ID")
+    errors = {}
+    row.pop("publisherAttemptErrors", None)
+    row.pop("youtubeDiagnostics", None)
+    for route, reader, arg in (("library", library_transcript, video_id),
+                               ("panel", transcript_panel, video_id),
+                               ("tracks", caption_transcript, row)):
+        try:
+            result = reader(arg)
+            if result and result[1]:
+                row["youtubeRoute"] = route
+                row.pop("publisherAttemptErrors", None)
+                print("YouTube cues", video_id, route, len(result[1]), flush=True)
+                return result
+            errors[route] = "No valid English cues"
+        except Exception as exc:
+            errors[route] = diagnostic(exc)
+    for kind in ("", "&kind=asr"):
+        route = "asr" if kind else "timedtext"
+        try:
+            raw = fetch("https://www.youtube.com/api/timedtext?lang=en&fmt=json3&v=" + video_id + kind)
+            segments = parse_captions(raw) if raw.strip() else []
+            if segments:
+                row["youtubeRoute"] = route
+                row.pop("publisherAttemptErrors", None)
+                return "https://www.youtube.com/watch?v=" + video_id, segments
+            errors[route] = "No cues" if raw.strip() else "Empty"
+        except Exception as exc:
+            errors[route] = diagnostic(exc)
+    if not row.get("audioUrl") and row.get("id"):
+        try:
+            row["youtubeAudioReady"] = public_audio(video_id)
             if not row["youtubeAudioReady"]:
-                errors.append({"host":"youtube.com", "reason":"Public audio could not be verified"})
-    row["publisherAttemptErrors"] = errors
+                errors["audio"] = "No verified stream"
+        except Exception as exc:
+            row["youtubeAudioReady"] = False
+            errors["audio"] = diagnostic(exc)
+    row["youtubeDiagnostics"] = errors
+    row["publisherAttemptErrors"] = [{"host":"youtube.com", "reason":json.dumps(errors)}]
+    print("YouTube retrieval", video_id, json.dumps(errors), flush=True)
     return None

@@ -108,7 +108,7 @@ def publisher_fingerprint(links):
 def publisher_retry_due(row,now):
  if row.get("youtubeVideoId"):
   if row.get("youtubeAudioReady") or (row.get("audioUrl") and row.get("publisherAttempts")):return False
-  if row.get("youtubeRetrievalVersion")!=2:return True
+  if row.get("youtubeRetrievalVersion")!=3:return True
  if int(row.get("publisherAttempts",0))>=MAX_PUBLISHER_ATTEMPTS:return False
  due=row.get("publisherReassessmentAfter") or row.get("publisherRetryAfter")
  return not due or due<=now.isoformat()
@@ -470,7 +470,7 @@ def publisher_transcript(row):
   except Exception as exc:
    errors.append({
     "host":"youtube.com",
-    "reason":str(exc)[:200]
+    "reason":YT.diagnostic(exc)
    })
  for link in row.get("transcriptLinks",[]):
   if link.get("type")=="youtube/captions":continue
@@ -517,8 +517,8 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
    group=rows[i:min(i+4,max_items)]
    attempt_started=nowiso();attempt_clock=time.monotonic()
    for row in group:
-    if row.get("youtubeVideoId") and row.get("youtubeRetrievalVersion")!=2:
-     row.update(youtubeRetrievalVersion=2,publisherAttempts=0)
+    if row.get("youtubeVideoId") and row.get("youtubeRetrievalVersion")!=3:
+     row.update(youtubeRetrievalVersion=3,publisherAttempts=0)
      for key in ("publisherBlocked","publisherReassessmentAfter","publisherRetryAfter","publisherAttemptErrors"):
       row.pop(key,None)
     if row.get("publisherBlocked"):
