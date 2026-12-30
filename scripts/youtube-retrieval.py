@@ -2,6 +2,10 @@
 
 import datetime as dt
 import hashlib
+import http.cookiejar
+import contextvars
+import time
+import functools
 import html
 import json
 import re
@@ -43,9 +47,36 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
         )
 
 
+_session = contextvars.ContextVar("youtube_session", default=None)
+
+
+def public_session(fn):
+    """Keep the watch page and anonymous cookies local to one video attempt."""
+    @functools.wraps(fn)
+    def run(*args, **kwargs):
+        opener = urllib.request.build_opener(
+            SafeRedirect(), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        token = _session.set((opener, {}))
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _session.reset(token)
+    return run
+
+
 def fetch(url, limit=8_000_000):
+    session = _session.get()
+    if session and url in session[1]:
+        return session[1][url]
+    raw = _fetch(url, limit)
+    if session and "/watch?" in url:
+        session[1][url] = raw
+    return raw
+
+
+def _fetch(url, limit):
     validate_url(url)
-    opener = urllib.request.build_opener(SafeRedirect())
+    opener = _session.get()[0] if _session.get() else urllib.request.build_opener(SafeRedirect())
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0"}
@@ -587,9 +618,12 @@ def transcript_panel(video_id):
         method="POST"
     )
 
-    opener = urllib.request.build_opener(
-        SafeRedirect()
-    )
+    for header, field in (("X-YouTube-Client-Name", "INNERTUBE_CONTEXT_CLIENT_NAME"),
+                          ("X-YouTube-Client-Version", "INNERTUBE_CONTEXT_CLIENT_VERSION"),
+                          ("X-Goog-Visitor-Id", "VISITOR_DATA")):
+        if config.get(field):
+            request.add_header(header, str(config[field]))
+    opener = _session.get()[0] if _session.get() else urllib.request.build_opener(SafeRedirect())
 
     with opener.open(
         request, timeout=8
@@ -608,16 +642,14 @@ def transcript_panel(video_id):
     seen = set()
 
     for node in walk(result):
-        item = node.get(
-            "transcriptSegmentRenderer"
-        )
+        item = node.get("transcriptSegmentRenderer") or node.get("transcriptSegmentViewModel")
 
         if not isinstance(item, dict):
             continue
 
         snippet = item.get("snippet", {})
 
-        text = snippet.get("simpleText", "")
+        text = snippet.get("simpleText") or snippet.get("content", "")
 
         if not text:
             text = "".join(
@@ -669,6 +701,51 @@ def transcript_panel(video_id):
     return url, segments
 
 
+def audio_url(video_id):
+    """Only direct public audio. Never store signed URLs or follow media redirects."""
+    _, player, _, _ = video_metadata(video_id)
+    if player.get("playabilityStatus", {}).get("status") != "OK":
+        return None
+    for fmt in player.get("streamingData", {}).get("adaptiveFormats", []):
+        url = fmt.get("url", "")
+        u = urllib.parse.urlsplit(url)
+        if (fmt.get("mimeType", "").startswith("audio/") and u.scheme == "https"
+                and re.fullmatch(r"[a-z0-9.-]+[.]googlevideo[.]com", u.hostname or "")
+                and not u.username and not u.password and not u.port and u.path == "/videoplayback"):
+            return url
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise ValueError("Media redirect refused")
+
+
+def public_audio(video_id, destination=None):
+    url = audio_url(video_id)
+    if not url:
+        return False
+    headers = {"User-Agent": "Mozilla/5.0"}
+    if destination is None:
+        headers["Range"] = "bytes=0-511"
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=8) as response:
+        if response.headers.get_content_maintype() != "audio":
+            return False
+        chunk = response.read(512)
+        if len(chunk) < 512:
+            return False
+        if destination is not None:
+            with destination.open("wb") as out:
+                deadline = time.monotonic() + 40
+                while chunk:
+                    if time.monotonic() > deadline or out.tell() + len(chunk) > 256*1024*1024:
+                        raise ValueError("Media exceeds temporary download budget")
+                    out.write(chunk)
+                    chunk = response.read(256 * 1024)
+        return True
+
+
+@public_session
 def transcript(row):
     """Transcript panel first, public captions second."""
 
@@ -713,6 +790,22 @@ def transcript(row):
             )
         })
 
+    # Public timed text can work even when player metadata is incomplete.
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        for kind in ("", "&kind=asr"):
+            try:
+                raw = fetch("https://www.youtube.com/api/timedtext?lang=en&fmt=json3&v=" + video_id + kind)
+                segments = parse_captions(raw) if raw.strip() else []
+                if segments:
+                    return "https://www.youtube.com/watch?v=" + video_id, segments
+            except Exception:
+                continue
+        if not row.get("audioUrl") and row.get("id"):
+            try:
+                row["youtubeAudioReady"] = public_audio(video_id)
+            except Exception:
+                row["youtubeAudioReady"] = False
+            if not row["youtubeAudioReady"]:
+                errors.append({"host":"youtube.com", "reason":"Public audio could not be verified"})
     row["publisherAttemptErrors"] = errors
-
     return None

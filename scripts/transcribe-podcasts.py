@@ -106,6 +106,9 @@ def publisher_fingerprint(links):
  return hashlib.sha256(value.encode()).hexdigest()
 
 def publisher_retry_due(row,now):
+ if row.get("youtubeVideoId"):
+  if row.get("youtubeAudioReady") or (row.get("audioUrl") and row.get("publisherAttempts")):return False
+  if row.get("youtubeRetrievalVersion")!=2:return True
  if int(row.get("publisherAttempts",0))>=MAX_PUBLISHER_ATTEMPTS:return False
  due=row.get("publisherReassessmentAfter") or row.get("publisherRetryAfter")
  return not due or due<=now.isoformat()
@@ -419,10 +422,11 @@ def discover(now=None,fresh_only=False):
  podcast_rows=[row for row in state["episodes"].values() if row.get("source") in FEEDS and row.get("id")]
  for row in podcast_rows:
   if complete(row): row["state"]="transcribed"
+  elif row.get("youtubeVideoId") and row.get("state")=="retrieval_failed":continue
   elif not row["eligible"] and row.get("audioUrl","").startswith("https://"): row["state"]="audio_deferred"
   elif not row["eligible"]: row["state"]="audio_unavailable"
   elif row.get("state")!="failed": row["state"]="partial" if (ROOT/(row["id"]+".json")).exists() else "queued"
- ready=[r for r in podcast_rows if r.get("eligible") and not complete(r) and (not r.get("publisherOnly") or not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat()) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
+ ready=[r for r in podcast_rows if r.get("eligible") and not r.get("youtubeVideoId") and not complete(r) and (not r.get("publisherOnly") or not r.get("publisherRetryAfter") or r["publisherRetryAfter"]<=now.isoformat()) and (not r.get("retryAfter") or r["retryAfter"]<=now.isoformat())]
  selected=choose_next([r for r in ready if not fresh_only or fresh_row(r,now)],state,now,lambda r:(ROOT/(r["id"]+".json")).exists())
  if selected:
   state["lastAttempt"][selected["source"]]=now.isoformat()
@@ -469,6 +473,7 @@ def publisher_transcript(row):
     "reason":str(exc)[:200]
    })
  for link in row.get("transcriptLinks",[]):
+  if link.get("type")=="youtube/captions":continue
   url=link.get("url","")
   host=urllib.parse.urlparse(url).hostname or ""
   # Only known publisher-controlled transcript hosts; arbitrary RSS URLs are not fetched.
@@ -495,7 +500,7 @@ def save_publisher(row,published):
  print("Saved published transcript",row["id"],"segments",len(segments),flush=True)
 
 def audio_checkpoint_in_progress(row):
- if not row.get("audioUrl") or row.get("publisherOnly"):return False
+ if not (row.get("audioUrl") or row.get("youtubeAudioReady")) or row.get("publisherOnly"):return False
  cached=load(ROOT/(row["id"]+".json"),{})
  return cached.get("status")=="machine_transcript_partial" and int(cached.get("nextOffset") or 0)>0
 
@@ -512,6 +517,10 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
    group=rows[i:min(i+4,max_items)]
    attempt_started=nowiso();attempt_clock=time.monotonic()
    for row in group:
+    if row.get("youtubeVideoId") and row.get("youtubeRetrievalVersion")!=2:
+     row.update(youtubeRetrievalVersion=2,publisherAttempts=0)
+     for key in ("publisherBlocked","publisherReassessmentAfter","publisherRetryAfter","publisherAttemptErrors"):
+      row.pop(key,None)
     if row.get("publisherBlocked"):
      row["publisherReassessments"]=int(row.get("publisherReassessments",0))+1
      row.pop("publisherBlocked",None)
@@ -527,10 +536,12 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
     else:
      attempts=int(row.get("publisherAttempts",0))+1
      row["publisherAttempts"]=attempts
-     if row.get("audioUrl","").startswith("https://"):row["publisherOnly"]=False
+     if row.get("audioUrl","").startswith("https://") or row.get("youtubeAudioReady"):row["publisherOnly"]=False
      row["publisherError"]="No accessible timestamped publisher transcript"
      if row.get("publisherAttemptErrors"):row["publisherError"]+=": "+json.dumps(row["publisherAttemptErrors"])[:500]
-     if attempts>=MAX_PUBLISHER_ATTEMPTS:
+     if row.get("youtubeVideoId") and not row.get("publisherOnly"):
+      status="audio_ready"
+     elif attempts>=MAX_PUBLISHER_ATTEMPTS:
       row["publisherBlocked"]=True
       row.pop("publisherRetryAfter",None)
       status="blocked_retry_exhausted"
@@ -542,6 +553,11 @@ def batch_publisher(state,now,fetch=publisher_transcript,max_items=50,fresh_only
      else:
       row["publisherRetryAfter"]=(now+dt.timedelta(0)).isoformat()
       status="unavailable"
+     if row.get("youtubeVideoId") and status!="audio_ready":
+      row["state"]="retrieval_failed"
+      if attempts<MAX_PUBLISHER_ATTEMPTS:
+       row["publisherRetryAfter"]=(now+dt.timedelta(minutes=15*2**(attempts-1))).isoformat()
+       row.pop("publisherReassessmentAfter",None)
      record_stage(row,"publisher_transcript",attempt_started,status,completed_at,duration_ms,error=row["publisherError"],attempt=attempts)
    save(STATE,state)
  print("Publisher batch saved",count,"of",len(rows),"eligible; remaining retained",flush=True)
@@ -690,7 +706,16 @@ def transcribe(row,on_checkpoint=None,deadline=None,models=None):
  with tempfile.TemporaryDirectory() as tmp:
   # FFmpeg streams and seeks the public enclosure; no full-file download or size rejection.
   audio=row["audioUrl"]
-  if urllib.parse.urlparse(audio).scheme!="https":raise ValueError("HTTPS required")
+  if not audio and row.get("youtubeAudioReady"):
+   target=pathlib.Path(tmp)/"public-audio"
+   try:
+    if not YT.public_audio(row["youtubeVideoId"],target):raise ValueError()
+   except Exception:
+    row["youtubeAudioReady"]=False
+    row["publisherOnly"]=True
+    raise ValueError("Public YouTube audio could not be refreshed") from None
+   audio=str(target)
+  elif urllib.parse.urlparse(audio).scheme!="https":raise ValueError("HTTPS required")
   models={} if models is None else models
   model=models.get("whisper")
   # One download/model per run; checkpoint every chunk and stop before runner timeout.

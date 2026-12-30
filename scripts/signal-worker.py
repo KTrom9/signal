@@ -136,7 +136,7 @@ def requeue_targeted(state,queue):
    if ep.get("error") or ep.get("retryAfter"):
     ep["state"]="queued"
     ep.pop("recapAttempted",None)
-  audio=ep.get("audioUrl","").startswith("https://")
+  audio=ep.get("audioUrl","").startswith("https://") or bool(ep.get("youtubeAudioReady"))
   if audio or ep.get("transcriptLinks"):
    ep["eligible"]=True
    ep["publisherOnly"]=not audio or bool(ep.get("metadataOnly") and ep.get("transcriptLinks") and not ep.get("publisherAttempts"))
@@ -168,7 +168,7 @@ def requeue_quality_repair(ep,record,review,bad_guids,version):
  return True
 
 def audio_candidates(state,p,now,lane):
- return [ep for ep in state["episodes"].values() if in_lane(ep,now,lane,p) and ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and ep.get("audioUrl","").startswith("https://") and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
+ return [ep for ep in state["episodes"].values() if in_lane(ep,now,lane,p) and ep.get("eligible") and not ep.get("publisherOnly") and not p.complete(ep) and (ep.get("audioUrl","").startswith("https://") or ep.get("youtubeAudioReady")) and (not ep.get("retryAfter") or ep["retryAfter"]<=now.isoformat())]
 
 def audio_threads():
  # Affinity reflects the CPUs allocated to this process, not the host count.
