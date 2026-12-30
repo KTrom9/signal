@@ -383,7 +383,18 @@ def declarations(episode):
  rows=list(sentences(episode.get("segments",[])))
  for i,(stamp,original) in enumerate(rows):
   raw=original.strip().replace("’","'")
+  # A speaker may pivot from commentary to a direct wager, or give the
+  # quoted spread immediately after naming the team in a separate sentence.
+  pivot=re.search(r",\s+but (I(?:'m| am) (?:going to|gonna) take\b.*)$",raw,re.I)
+  if pivot and not re.search(r"\b(?:if|unless|yesterday|last night)\b",raw,re.I):raw=pivot[1]
+  raw=re.sub(r"^I(?:'m| am) (?:(?:going to|gonna) take|also on)\s+","Give me ",raw,flags=re.I)
   cue=CUE.match(raw)
+  if cue and re.fullmatch(r"(?:the )?[A-Za-z .&'-]{2,38}[.]",raw[cue.end():],re.I) and i+1<len(rows):
+   stamp2,following=rows[i+1]
+   follow=re.match(r"^I (?:got|took) ((?:plus|minus)\s+.+)",following,re.I)
+   if follow and 0<=stamp2-stamp<=12 and not conditional_follow_up(rows,i+1) and not any(s.get("speaker") or re.match(r"Speaker \d+:",s.get("text",""),re.I) for s in episode.get("segments",[]) if stamp<=s.get("start",0)<=stamp2):
+    raw=raw[:-1]+" "+follow[1]
+    original+=" "+following
   if not cue and not BLOCK.search(raw) and not RECOMMENDATION_BLOCK.search(raw):
    # Spoken introductions often precede a direct bet in the same caption.
    prefix=re.match(r"^(?:all right|okay|ok|so|for (?:my|our) (?:first|next|last|final) (?:bet|pick|play))[,.:! ]+",raw,re.I)
@@ -394,7 +405,9 @@ def declarations(episode):
   if conditional_follow_up(rows,i):continue
   context=" ".join(x[1] for x in rows[max(0,i-3):i+3])[:1500]
   body=spoken(raw[cue.end():]).strip()
-  body=re.sub(r"^(?:the\s+)","",body,flags=re.I)
+  body=re.sub(r"^(?:(?:it\s+)?with\s+)?(?:the\s+)*","",body,flags=re.I)
+  total=re.fullmatch(rf"(over|under)\s+({NUM})\s+(?:with|for|in)\s+(?:the )?({TEAM})\s+(?:and|vs\.?|versus|at|against)\s+(?:the )?({TEAM})(?: in (?:that|this) match ?up(?: there)?)?[.!]?",body,re.I)
+  if total:body=f"{total[3]} vs {total[4]} {total[1]} {total[2]}"
   if re.search(r"\b(?:laying|lay)\s*$",cue[0],re.I):
    body=re.sub(r"^the\s+(?=\d)","",body,flags=re.I)
    if re.match(r"\d",body):body="laying "+body
@@ -536,6 +549,11 @@ def matchup_declaration(ep,stamp,raw):
  body=q[cue.end():].strip().rstrip(".!")
  winner=re.fullmatch(r"(.+?)(?: here| in this one| tonight)* (?:to win(?: outright)?|(?:on the )?money ?line)(?: (?:against|over) (.+))?",body,re.I)
  total=re.fullmatch(r"(over|under) (\d{1,3}(?:\.5)?)(?: here| in this one| tonight)*",body,re.I)
+ named=re.fullmatch(r"(over|under)(?: here| in this one)* with (?:the )?(.+?) and (?:the )?(.+)",body,re.I)
+ if named:
+  return dict(alias=pair[0],opponentAlias=pair[1],market="totals",line=None,direction=named[1].lower(),
+              spokenPair=[named[2],named[3]],explicitSport=sport,seconds=int(stamp),quotation=raw,
+              context=ep["title"]+" "+raw,quotedPrice=None,reportedUnits=None,fixtureDay=day.isoformat())
  if winner:
   if norm(winner[1]) not in [norm(n) for n in pair]:return
   if norm(winner[1])!=norm(pair[0]):pair.reverse()
@@ -551,6 +569,24 @@ def matchup_declaration(ep,stamp,raw):
              line=float(total[2]) if total else None,direction=total[1].lower() if total else None,
              explicitSport=sport,seconds=int(stamp),quotation=raw,context=ep["title"]+" "+raw,
              quotedPrice=None,reportedUnits=None,fixtureDay=day.isoformat())
+
+def opening_total(events,sport,event,candidate):
+ # Confirm both spoken teams against the titled event. Never use a live or closing price.
+ values=set()
+ for league,game,_ in events:
+  if league!=sport or str(game.get("id"))!=event:continue
+  for comp in game.get("competitions",[]):
+   aliases=[team_aliases(x["team"]) for x in comp["competitors"]]
+   for names in aliases:
+    if "detroitmercytitans" in names:names.add("detroit")
+   a,b=map(norm,candidate["spokenPair"])
+   if len(aliases)!=2 or a==b or not any(a in aliases[i] and b in aliases[1-i] for i in (0,1)):continue
+   for odds in comp.get("odds") or []:
+    direction=candidate["direction"]
+    raw=(((odds.get("total") or {}).get(direction) or {}).get("open") or {}).get("line")
+    m=re.fullmatch(direction[0]+r"?(\d{1,3}(?:\.5)?)",str(raw),re.I)
+    if m and 0<float(m[1])<=400:values.add(float(m[1]))
+ return next(iter(values)) if len(values)==1 else None
 
 def retained_matchups(inventory,queue,now):
  for key,ep in inventory.items():
@@ -1097,6 +1133,8 @@ def team_aliases(team):
  full=norm(team.get("displayName",""))
  for actual,nickname in (("jacksonvillejaguars","jags"),("tennesseevolunteers","vols"),("tampabaybuccaneers","bucs"),("floridastateseminoles","noles"),("newenglandpatriots","pats"),("northcarolinatarheels","unc"),("northcarolinastatewolfpack","ncstate")):
   if full==actual:names.add(nickname)
+ if full=="ulmonroewarhawks":names.add("ulmonro")
+ if full=="minnesotagoldengophers":names.add("gophers")
  if full=="cincinnatibengals":names.update(("cincy","bangles"))
  if full=="tampabaybuccaneers":names.add("bucks")
  if full=="lasvegasraiders":names.add("vegas")
@@ -1575,6 +1613,16 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    relevant=opts.get("sportConstraint") or sports
    relevant_days={target.isoformat(),(target+dt.timedelta(days=1)).isoformat()} if target else None
    incomplete=any(f["sport"] in relevant and (not relevant_days or f["date"] in relevant_days) for f in failures)
+   # Missing future scoreboards need not hold a unique, exact same-day
+   # matchup when both teams are explicit and today's coverage is complete.
+   if incomplete and c.get("opponentAlias") and not target:
+    today_et=pub.astimezone(ET).date()
+    dates={today_et.isoformat(),(today_et+dt.timedelta(days=1)).isoformat()}
+    if not any(f["sport"] in relevant and f["date"] in dates for f in failures):
+     exact=match(dict(opts,allowFuzzy=False),events,now,pub)
+     if exact and exact[4].astimezone(ET).date()==today_et:
+      opts.update(allowFuzzy=False,targetDay=today_et)
+      incomplete=False
    if incomplete and ep.get("youtubeVideoId") and ep.get("model")=="publisher recap":continue
    if incomplete:
     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="independent_schedule_unavailable",seconds=c["seconds"]))
@@ -1606,6 +1654,12 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     if abs(line)!=1.5:
      calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
     market="puck line" if sport=="NHL" else "run line"
+   recovered_total=market=="totals" and line is None and c.get("spokenPair")
+   if recovered_total:
+    line=opening_total(events,sport,event,c)
+    if line is None:
+     item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="opening_total_unconfirmed",seconds=c["seconds"],quotation=c["quotation"]))
+     continue
    if market=="totals":team,opp=sorted((team,opp))
    if market=="first-half team total":
     if sport!="NBA" and sport!="NCAAB":
@@ -1659,6 +1713,9 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     call["handicapper"]=c.get("recapSpeaker")
     call["provenance"]="Official publisher recap; named selection and independent event match; no inferred odds or audio timestamp"
     if ep.get("youtubeVideoId"):call["provenance"]="Public YouTube description; explicit selection and independent event match; no inferred speaker or timestamp"
+   if recovered_total:
+    call["selection"]+=" (opening total)"
+    call["provenance"]+="; ESPN opening total recovered (not handicapper-quoted)"
    if call.get("handicapper"):
     call["id"]="AUTO-"+hashlib.sha256(f"{key}|{call['handicapper']}".encode()).hexdigest()[:20]
    duplicate=False

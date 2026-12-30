@@ -22,11 +22,18 @@ export async function activeFeeds(fetcher=fetch,env=process.env){
 }
 function clean(s){return String(s||'').replace(/^<!\[CDATA\[|\]\]>$/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&apos;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]*>/g,'').trim().slice(0,600)}
 function tag(xml,name){return clean(xml.match(new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+name+'>','i'))?.[1])}
-export function latestItem(xml){const items=[...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map(m=>{const title=tag(m[1],'title'),p=Date.parse(tag(m[1],'pubDate'));return {title,publishedAt:Number.isFinite(p)?new Date(p).toISOString():null}}).filter(x=>x.title&&x.publishedAt);return items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0]||null}
+export function latestItem(xml){const items=[...xml.matchAll(/<(?:item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/(?:item|entry)>/gi)].map(m=>{const title=tag(m[1],'title'),p=Date.parse(tag(m[1],'pubDate')||tag(m[1],'published'));return {title,publishedAt:Number.isFinite(p)?new Date(p).toISOString():null}}).filter(x=>x.title&&x.publishedAt);return items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0]||null}
 // Reuse the public RSS request for the associated official podcast artwork.
 // Only channel-level images are accepted, never episode-specific or executable URLs.
-export function feedArtwork(xml){const channel=String(xml||"").split(/<item(?:\s|>)/i)[0],itunes=channel.match(/<itunes:image\b[^>]*\bhref\s*=\s*["']([^"']+)["']/i)?.[1],rss=channel.match(/<image(?:\s[^>]*)?>([\s\S]*?)<\/image>/i)?.[1];const raw=clean(itunes||tag(rss||"","url"));try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null}catch{return null}}
-async function check(f){try{const r=await fetch(f.url,{signal:AbortSignal.timeout(8500),headers:{'User-Agent':'SignalFeedMonitor/1.0','Accept':'application/rss+xml, application/xml, text/xml'}});if(!r.ok)throw Error('HTTP '+r.status);const xml=await r.text();const latest=latestItem(xml);if(!latest)throw Error('No valid items');return {source:f.source,status:'ok',latest,artwork:feedArtwork(xml)}}catch{return {source:f.source,status:'unavailable',latest:null}}}
+export function feedArtwork(xml){const channel=String(xml||"").split(/<(?:item|entry)(?:\s|>)/i)[0],itunes=channel.match(/<itunes:image\b[^>]*\bhref\s*=\s*["']([^"']+)["']/i)?.[1],rss=channel.match(/<image(?:\s[^>]*)?>([\s\S]*?)<\/image>/i)?.[1];const raw=clean(itunes||tag(rss||"","url"));try{const u=new URL(raw);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null}catch{return null}}
+export function feedUrl(value){
+ const url=new URL(value),list=url.searchParams.get('list');
+ if(['www.youtube.com','youtube.com'].includes(url.hostname)&&url.pathname==='/playlist'&&list&&/^[A-Za-z0-9_-]+$/.test(list)){
+  return 'https://www.youtube.com/feeds/videos.xml?'+(list.startsWith('UU')&&list.length===24?'channel_id=UC'+list.slice(2):'playlist_id='+list);
+ }
+ return value;
+}
+async function check(f){try{const r=await fetch(feedUrl(f.url),{signal:AbortSignal.timeout(8500),headers:{'User-Agent':'SignalFeedMonitor/1.0','Accept':'application/rss+xml, application/xml, text/xml'}});if(!r.ok)throw Error('HTTP '+r.status);const xml=await r.text();const latest=latestItem(xml);if(!latest)throw Error('No valid items');return {source:f.source,status:'ok',latest,artwork:feedArtwork(xml)}}catch{return {source:f.source,status:'unavailable',latest:null}}}
 export default async function handler(req,res){
  if(req.method!=='GET')return res.status(405).json({error:'Read only'});
  res.setHeader('X-Content-Type-Options','nosniff');

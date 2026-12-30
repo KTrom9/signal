@@ -123,12 +123,13 @@ export default async function handler(req,res,{publishPOTD=false}={}){
  if(!url||!key)return res.status(503).json({error:'Database unavailable'});
  try{
   const opts={url,key};
-  const [picks,sources,episodes,registered,podcastHealth,affiliations,people,publicationQuotes,identityArtwork,sourceIntelligence]=await Promise.all([
+  const [picks,sources,episodes,registered,podcastHealth,feedProgress,affiliations,people,publicationQuotes,identityArtwork,sourceIntelligence]=await Promise.all([
    readPages('signal_published_picks',{select:'*',order:'date.desc.nullslast,id.asc'},opts),
    readPages('sources',{select:'id,name,sport,url,status,note,enabled',enabled:'eq.true',order:'name.asc'},opts),
    readPages('episodes',{select:'id,guid,source_id,title,episode_date,published_at,url',published:'eq.true',order:'episode_date.desc.nullslast,id.asc'},opts),
    readPages('signal_retrieval_sources',{select:'id,display_name,platform,handle,profile_url,enabled',enabled:'eq.true',order:'display_name.asc'},opts),
    readPages('signal_podcast_health',{select:'source,coverage_date,checked_at,feed_checked_at,status,message,episode_count,selection_count',order:'source.asc'},opts).catch(()=>[]),
+   readPages('signal_feed_progress',{select:'*',order:'source.asc'},opts).catch(()=>[]),
    readPages('source_handicappers',{select:'source_id,handicapper_id',order:'source_id.asc,handicapper_id.asc'},opts).catch(()=>[]),
    readPages('handicappers',{select:'id,name',order:'id.asc'},opts).catch(()=>[]),
    readPages('signal_publication_quotes',{select:'selection_id,captured_at,status,quotes',order:'selection_id.asc'},opts).catch(()=>[]),
@@ -149,7 +150,7 @@ export default async function handler(req,res,{publishPOTD=false}={}){
    ?readPOTDMarket
    :{};potdHistory=await readPOTDs({data,get,put,head,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
-  return res.status(200).json({...data,potdHistory,podcastHealth,identityArtwork,sourceIntelligence:combined,sourceHosts});
+  return res.status(200).json({...data,potdHistory,podcastHealth,feedProgress,identityArtwork,sourceIntelligence:combined,sourceHosts});
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}
 }
 
