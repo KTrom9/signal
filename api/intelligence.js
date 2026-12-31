@@ -40,7 +40,7 @@ export function buildIntelligence(picks,sources,episodes,today=new Intl.DateTime
   else history.push(p);
  }
  const sourceNames=new Map(sources.map(s=>[s.id,s.name]));
- const archive=episodes.map(e=>({guid:e.guid,source:sourceNames.get(e.source_id)||e.source_id,date:e.episode_date,title:e.title,url:e.url,publishedAt:e.published_at,calls:[]}));
+ const archive=episodes.map(e=>({guid:e.guid,source:sourceNames.get(e.source_id)||e.source_id,...(e.original_source_id?{originalSource:e.original_source_id}:{}),date:e.episode_date,title:e.title,url:e.url,publishedAt:e.published_at,calls:[]}));
  const byGuid=new Map(archive.filter(e=>e.guid).map(e=>[e.guid,e]));
  for(const p of [...history,...pendingPicks]){const ep=byGuid.get(p.episodeGuid);if(ep)ep.calls.push(p)}
  const current=[],episodeArchive=[],seen=new Set();
@@ -60,6 +60,7 @@ export function mergeRegisteredSources(sources,registered){
 }
 import '../lib/source-preferences.js';
 import '../lib/handicapper-profiles.js';
+import {groupPublisherSources} from '../lib/source-groups.mjs';
 export function consolidateHosts(picks,hosts,stats){
  const roster=new Map(),bySource=new Map();
  for(const {source,name} of hosts){
@@ -143,14 +144,15 @@ export default async function handler(req,res,{publishPOTD=false}={}){
   if(!picks.length||!sources.length)throw Error('Unexpected empty database');
   const sourceHosts=affiliations.map(r=>({source:r.source_id,name:people.find(p=>p.id===r.handicapper_id)?.name}));
   const combined=consolidateHosts(picks,sourceHosts,sourceIntelligence);
-  const data=buildIntelligence(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes);
-  data.sourceHosts=sourceHosts;
+  const grouped=groupPublisherSources(picks,mergeRegisteredSources(sources,registered.map(s=>({...s,name:s.display_name}))),episodes,sourceHosts,combined,globalThis.SignalProfiles.pickKey);
+  const data=buildIntelligence(grouped.picks,grouped.sources,grouped.episodes);
+  data.sourceHosts=grouped.hosts;
   let potdHistory=null;
   try{const [{get,put,head},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);const {readPOTDMarket}=await import('../lib/potd-market.mjs');const market=publishPOTD
    ?readPOTDMarket
    :{};potdHistory=await readPOTDs({data,get,put,head,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
-  return res.status(200).json({...data,potdHistory,podcastHealth,feedProgress,identityArtwork,sourceIntelligence:combined,sourceHosts});
+  return res.status(200).json({...data,potdHistory,podcastHealth,feedProgress,identityArtwork,sourceIntelligence:grouped.stats,sourceHosts:grouped.hosts});
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}
 }
 

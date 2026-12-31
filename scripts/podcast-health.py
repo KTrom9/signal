@@ -58,7 +58,7 @@ def health(inventory,queue,picks,now,failed=False,root=BASE/"transcripts"):
    else:issue=None
    if issue:issues.append(issue)
   if failed:status="pipeline_error";message="Processing run failed; published selections remain available."
-  elif feed.get("status")=="unavailable":status="feed_unavailable";message="Podcast feed unavailable; automatic retry scheduled."
+  elif feed.get("status")=="unavailable":status="feed_unavailable";message="Feed check failed; automatic retry scheduled."
   elif failures:status="pipeline_error";message="; ".join(dict.fromkeys(failures)).capitalize()+"."
   elif feed.get("status")!="ok":status="pending";message="Feed check pending."
   elif not episodes:

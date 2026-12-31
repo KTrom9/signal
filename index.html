@@ -2480,7 +2480,7 @@ function syncScopeControls(){for(const page of Object.keys(personalModes)){const
 function renderPersonalViews(){syncScopeControls();podcards();renderPastSignals();stats();accountUI?.render()}
 document.querySelectorAll("[data-personal-scope]").forEach(b=>b.onclick=()=>{personalModes[b.dataset.personalScope]=b.dataset.scopeMode;selectedDay=null;renderPersonalViews()});
 
-function renderFeed(){const root=$('feedmonitor');if(!root)return;const fmt=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'Unknown';$('feedcheck').textContent=feedState?'Feed check '+fmt(feedState.checkedAt):'Feed status unavailable';root.innerHTML=(feedState?.feeds||d.sources.map(s=>({source:s.name,status:'unavailable'}))).map(f=>{const a=d.feedProgress?.find(x=>x.source===f.source);
+function renderFeed(){const root=$('feedmonitor');if(!root)return;const fmt=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('en-US',{timeZone:'America/Detroit',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'Unknown';$('feedcheck').textContent=feedState?'Feed check '+fmt(feedState.checkedAt):'Feed status unavailable';root.innerHTML=(feedState?.feeds||(d.feedProgress?.length?d.feedProgress.map(s=>({source:s.source,status:'unavailable'})):d.sources.map(s=>({source:s.name,status:'unavailable'})))).map(f=>{const a=d.feedProgress?.find(x=>x.source===f.source);
  const h=d.podcastHealth?.find(x=>x.source===f.source);
  const pub=f.latest?.publishedAt;
  const knownVideo=f.latest?.videoId&&a?.video_ids?.includes(f.latest.videoId);
@@ -2492,7 +2492,7 @@ function renderFeed(){const root=$('feedmonitor');if(!root)return;const fmt=v=>v
  return '<div class="split"><div class="row"><b>'+e(f.source)+'</b><span class="pill">'+e(state)+'</span></div>'+
  [title,counts,activity?'Last worker activity · '+fmt(activity):'',f.status!=='ok'?'Live feed check failed':'',newer&&a.failed?'New release pending':''].filter(Boolean).map(t=>'<small>'+e(t)+'</small>').join('<br>')+'</div>'}).join('')}
 async function loadTeamAssets(){if(location.protocol==='file:')return;try{const r=await fetch('/api/team-assets');if(!r.ok)return;const data=await r.json();if(globalThis.SignalUIIcons?.setTeamAssets(data.teams))render()}catch{/* Bundled league-safe artwork remains usable. */}}
-async function checkFeeds(){try{const r=await fetch('/api/podcast-feeds');if(!r.ok)throw Error('feed');feedState=await r.json()}catch{feedState=null}globalThis.SignalUIIcons?.setFeedArt(feedState?.feeds);render()}
+async function checkFeeds(){try{const r=await fetch('/api/podcast-feeds');if(!r.ok)throw Error('feed');feedState=await r.json()}catch{feedState=null}const art=feedState?.feeds||[];const shared=(d.sources||[]).flatMap(s=>{if(!s.feeds?.length)return [];const image=art.find(f=>f.source===s.name&&f.artwork)||art.find(f=>s.feeds.some(m=>m.name===f.source)&&f.artwork);return image?[{...image,source:s.name}]:[]});globalThis.SignalUIIcons?.setFeedArt([...art,...shared]);render()}
 
 function pastDayLabel(day){return new Date(day+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}
 function pastResultCard(x){
