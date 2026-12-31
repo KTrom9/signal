@@ -284,11 +284,11 @@ def read_rss_feed(source,url,now,validators=None):
   key=hashlib.sha256(guid.encode()).hexdigest()[:24]
   eligible=bool(audio.startswith("https://"))
   # Full shows are retained in inventory. Dedicated segments take priority, not silently discarded.
-  priority=0 if source!="Kickoff with Boomer and Valenti" or dedicated_picks_title(title) else 1
+  priority=0 if dedicated_picks_title(title) else 1
   links=[{"url":n.get("url",""),"type":n.get("type","")} for n in item if n.tag.endswith("}transcript") and n.get("url","").startswith("https://")]
   # The published Omny clip ID is in the official enclosure path; do not assume arbitrary GUIDs are clip IDs.
   clip=re.search(r"/clips/([0-9a-f-]{36})/[0-9a-f-]{36}/([0-9a-f-]{36})/audio",audio,re.I)
-  if (source in ("The Daily Juice","Sharp or Square") or source in REGISTERED) and clip:
+  if clip:
    links.append({"url":"https://api.omny.fm/orgs/"+clip.group(1)+"/clips/"+clip.group(2)+"/transcript?format=JSON","type":"application/json"})
   eligible=eligible or bool(links)
   SHOW_NOTES[key]=item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
@@ -332,19 +332,9 @@ def complete(row):
  path=ROOT/(row["id"]+".json")
  obj=load(path,{})
  return obj.get("status")=="machine_transcript_unreviewed" and obj.get("complete",True)
-def preferred_source(now):
- local=now.astimezone(ET_ZONE)
- hour=local.hour
- weekday=local.weekday()
- if hour<6: return "The Daily Juice"
- if weekday==4 and 9<=hour<=16: return "Kickoff with Boomer and Valenti"
- if weekday in (1,3,6) and hour>=10: return "Sharp or Square"
- return None
-
 def choose_next(ready,state,now,partial):
- # Fresh releases outrank all backlog. During observed release windows prefer the expected feed.
+ # Fresh releases outrank backlog; all feeds use the same work-based priority.
  fresh=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=1)).isoformat()
- preferred=preferred_source(now)
  def rank(r):
   isfresh=r["date"]>=fresh
   if not isfresh:
@@ -355,7 +345,6 @@ def choose_next(ready,state,now,partial):
   return (0 if r["date"]==now.astimezone(ET_ZONE).date().isoformat() else 1 if isfresh else 2,
           0 if isfresh else r.get("priority",0),
           0 if isfresh or r["date"]>=(now.astimezone(ET_ZONE).date()-dt.timedelta(days=29)).isoformat() else 1,
-          0 if isfresh and r["source"]==preferred else 1 if not r.get("registeredSource") else 2,
           0 if partial(r) else 1,
           r.get("lastAttempt",""),
           -dt.datetime.fromisoformat(r["publishedAt"]).timestamp() if isfresh else 0,

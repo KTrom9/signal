@@ -19,7 +19,7 @@ class Fallback(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         self.row = dict(id='test', youtubeVideoId=vid, audioUrl='', publisherOnly=True,
-                        eligible=True, source='sample', date=now.date().isoformat(),
+                        eligible=True, source='sample', date=now.astimezone(p["ET_ZONE"]).date().isoformat(),
                         publishedAt=now.isoformat(), publisherAttempts=5, publisherBlocked=True,
                         transcriptLinks=[dict(type='youtube/captions',url='https://www.youtube.com/watch?v='+vid)])
         self.state = {'episodes':{'test':self.row}}

@@ -186,7 +186,7 @@ def nfl_name(s):
   if key in group:return group[0]
  return key
 def boomer_declarations(ep):
- if ep.get("source")!="Kickoff with Boomer and Valenti" or not re.search(r"\bWeek\s+\d+\b",ep.get("title",""),re.I) or not re.search(r"\bpicks\b",ep.get("title",""),re.I):return []
+ if not re.search(r"\bWeek\s+\d+\b",ep.get("title",""),re.I) or not re.search(r"\bpicks\b",ep.get("title",""),re.I):return []
  pieces=[];offsets=[];n=0
  for seg in ep.get("segments",[]):
   raw=re.sub(r"^Speaker\s+\d+:\s*","",str(seg.get("text","")),flags=re.I).strip().replace("’","'")
@@ -271,7 +271,6 @@ def announced_list_declarations(episode):
  return candidates
 
 def priced_card_declarations(episode,rows):
- if episode.get("source")!="The Daily Juice":return []
  out=[]
  for i,(stamp,raw) in enumerate(rows):
   m=re.fullmatch(r"(?:And )?take (?:the )?("+TEAM+r"),?\s+("+SIGN+r")\s*("+NUM+r")\s+at\s+(minus|plus)\s+(\d{3})[.!]?",spoken(raw),re.I)
@@ -281,7 +280,6 @@ def priced_card_declarations(episode,rows):
  return out
 
 def same_game_teaser_declarations(episode,rows):
- if episode.get("source")!="The Daily Juice":return []
  out=[]
  for i,(stamp,raw) in enumerate(rows):
   normalized=spoken(raw)
@@ -470,21 +468,18 @@ def declarations(episode):
    break
   # Multiple independent bets in one card are not assumed to be separate official plays.
   found.extend(candidates)
- if episode.get("source")=="The Daily Juice":
+ # All admitted sources receive the same extraction passes. Each pass
+ # still requires its own actual spoken evidence and market context.
+ if registered_episode(episode) and not retrospective(episode):
   found.extend(priced_card_declarations(episode,rows))
   found.extend(closing_declarations(episode,rows))
   found.extend(same_game_teaser_declarations(episode,rows))
   found.extend(final_recap_declarations(episode,rows))
   found.extend(weekend_card_declarations(episode))
- if episode.get("source")=="Sharp or Square":
   found.extend(contest_card_declarations(episode))
- if episode.get("source")=="Kickoff with Boomer and Valenti":
   found.extend(boomer_declarations(episode))
- if episode.get("source") in SOURCES:
   found.extend(conversational_declarations(episode,rows))
   found.extend(named_pick_declarations(episode,rows))
- if episode.get("registeredSource") is True and episode.get("sourcePlatform")=="Podcast":
-  found.extend(conversational_declarations(episode,rows))
   found.extend(registered_podcast_declarations(episode,rows))
   if single_matchup(episode):
    for idx,(stamp,raw) in enumerate(rows):
@@ -495,7 +490,17 @@ def declarations(episode):
  for c in special_market_declarations(episode,rows):
   if not any(candidate_key(c)==candidate_key(x) and c["seconds"]==x["seconds"] for x in found):found.append(c)
  found.extend(announced_list_declarations(episode))
- return found
+ unique={}
+ for c in found:
+  k=(candidate_key(c),c["seconds"],c.get("quotation"),c.get("recapSpeaker"),c.get("opponentAlias"))
+  if k not in unique:unique[k]=c
+  else:
+   # Keep the strongest matching context and evidence flags without
+   # replacing a directly quoted price or unit with an absent one.
+   first=unique[k]
+   for key,val in c.items():
+    if val is not None and (first.get(key) is None or key.endswith("Evidence")):first[key]=val
+ return list(unique.values())
 # A named official pick can be phrased as "A and B over X for our pick of the day".
 # Require the literal named matchup, direction, number and explicit forward-looking cue.
 NAMED_PICK=re.compile(r"^(?:the\s+)?(?P<body>.+?)\s+(?:here\s+)?for\s+(?:our|my|the)\s+(?:[a-z]+\s+)?(?:official\s+)?(?:pick|play|bet) of the day[.!]?$",re.I)
@@ -570,7 +575,7 @@ def matchup_declaration(ep,stamp,raw):
              explicitSport=sport,seconds=int(stamp),quotation=raw,context=ep["title"]+" "+raw,
              quotedPrice=None,reportedUnits=None,fixtureDay=day.isoformat())
 
-def opening_total(events,sport,event,candidate):
+def opening_total(events,sport,event,candidate,summary_cache=None,deadline=None):
  # Confirm both spoken teams against the titled event. Never use a live or closing price.
  values=set()
  for league,game,_ in events:
@@ -581,7 +586,18 @@ def opening_total(events,sport,event,candidate):
     if "detroitmercytitans" in names:names.add("detroit")
    a,b=map(norm,candidate["spokenPair"])
    if len(aliases)!=2 or a==b or not any(a in aliases[i] and b in aliases[1-i] for i in (0,1)):continue
-   for odds in comp.get("odds") or []:
+   odds_rows=comp.get("odds") or []
+   if not any((((o.get("total") or {}).get(candidate["direction"]) or {}).get("open") or {}).get("line") is not None for o in odds_rows) and summary_cache is not None and deadline is not None and deadline-time.monotonic()>8:
+    key=(sport,event)
+    if key not in summary_cache:
+     try:
+      url="https://site.api.espn.com/apis/site/v2/sports/"+LEAGUES[sport]+"/summary?"+urllib.parse.urlencode({"event":event})
+      with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"SignalResearch/1.0"}),timeout=8) as response:
+       summary=json.loads(response.read(12*1024*1024+1))
+      summary_cache[key]=summary.get("pickcenter",[]) if str(summary.get("header",{}).get("id"))==event else []
+     except (OSError,ValueError,KeyError,TypeError):summary_cache[key]=[]
+    odds_rows=summary_cache[key]
+   for odds in odds_rows:
     direction=candidate["direction"]
     raw=(((odds.get("total") or {}).get(direction) or {}).get("open") or {}).get("line")
     m=re.fullmatch(direction[0]+r"?(\d{1,3}(?:\.5)?)",str(raw),re.I)
@@ -590,7 +606,7 @@ def opening_total(events,sport,event,candidate):
 
 def retained_matchups(inventory,queue,now):
  for key,ep in inventory.items():
-  if not ep.get("processingComplete") or not ep.get("youtubeVideoId") or not ep.get("date") or not review_window(ep["date"],now):continue
+  if not ep.get("processingComplete") or not registered_episode(ep) or not ep.get("date") or not review_window(ep["date"],now):continue
   review=queue.get(ep.get("guid"),{})
   if review.get("fixtureReview") or not review.get("transcriptVersion") or not review.get("evaluationComplete"):continue
   candidates=[]
@@ -766,7 +782,7 @@ def deferred_publication(episode):
   if re.search(r"\b(?:bets?|picks?|plays?|props)\b",sentence,re.I) and re.search(r"\b(?:will (?:be|give)|going to|later|day of play)\b",sentence,re.I) and re.search(r"\b(?:discord|channel|newsletter)\b",sentence,re.I):return True
  return False
 
-RECOVERY_VERSION=21
+RECOVERY_VERSION=22
 CONTEXT_REVISION=1
 MAX_RETRIES=4
 def queue_write(path,queue):
@@ -903,7 +919,7 @@ CONTEST_FRAME=re.compile(r"\b(?:our final five|our picks are going to be)\b",re.
 CONTEST_END=re.compile(r"\b(?:give me your biggest bets|that's our show|that is our show|we will be back|we'll be back|those are our final five|our instant reactions)\b",re.I)
 CONTEST_PREFIX=re.compile(r"^(?:(?:and|then|the|again)[, ]+|(?:i think we(?:'re| are) doing|i guess we(?:'re| are) doing|we(?:'re| are) (?:on|doing|going to go with|going with)|we will go with)\s+)+",re.I)
 def contest_card_declarations(ep):
- if ep.get("source")!="Sharp or Square" or not re.search(r"\bFINAL NFL\b.*\bBets\b",ep.get("title",""),re.I):return []
+ if not re.search(r"\bFINAL NFL\b.*\bBets\b",ep.get("title",""),re.I):return []
  segs=ep.get("segments",[])
  if not segs:return []
  pieces=[];offsets=[];n=0
@@ -942,8 +958,8 @@ def contest_card_declarations(ep):
  return result
 
 def weekend_card_declarations(ep):
- # Narrow initial expansion to explicitly framed forward-looking Daily Juice cards.
- if ep.get("source")!="The Daily Juice" or not re.search(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",ep.get("title",""),re.I):return []
+ # Explicitly framed forward-looking cards from any admitted source.
+ if not re.search(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b",ep.get("title",""),re.I):return []
  if not re.search(r"\b(?:bets?|picks?|predictions)\b",ep.get("title",""),re.I) or re.search(r"\b(?:reaction|recap)\b",ep.get("title",""),re.I):return []
  segs=ep.get("segments",[])
  if not segs:return []
@@ -1357,7 +1373,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
  p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
  data=json.loads((root/"data.json").read_text(encoding="utf-8"))
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
- changed=False;cache={};evaluated=0;new_count=0;candidate_count=0
+ changed=False;cache={};summary_cache={};evaluated=0;new_count=0;candidate_count=0
  deadline=time.monotonic()+min(600,max(1,int(os.environ.get("SIGNAL_RECOVERY_SECONDS","480"))))
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
@@ -1404,7 +1420,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    prior["activeBackfill"]=True
    continue
   extraction_started=time.monotonic()
-  repeated_card=ep["source"]=="The Daily Juice" and any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
+  repeated_card=any(REPEATED_CARD_FRAME.search(raw) for _,raw in sentences(ep.get("segments",[])))
   conversational=conversational_declarations(ep,list(sentences(ep.get("segments",[]))))
   weekend_card=weekend_card_declarations(ep)
   contest_card=contest_card_declarations(ep)
@@ -1480,14 +1496,13 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   title=ep.get("title","")
   title_hint=title_sports(title)
   constraint=sorted(title_hint) if len(title_hint)==1 else []
-  if ep["source"]!="The Daily Juice" and re.search(r"\bNFL\b",title,re.I):constraint=["NFL"]
   explicit_sports={c.get("explicitSport") for c in candidates if c.get("explicitSport") in LEAGUES}
   for c in candidates:explicit_sports.update(title_sports(c.get("quotation","")))
-  if ep["source"]!="The Daily Juice" and constraint:sports=sorted(set(constraint)|explicit_sports)
-  if ep.get("registeredSource") is True and candidates and all(c.get("explicitSport") in LEAGUES for c in candidates):
+  if constraint:sports=sorted(set(constraint)|explicit_sports)
+  if candidates and all(c.get("explicitSport") in LEAGUES for c in candidates):
    sports=sorted({c["explicitSport"] for c in candidates})
   focused_list=bool(candidates) and all(c.get("announcedListEvidence") or c.get("fixtureDay") for c in candidates)
-  preview=ep["source"]=="The Daily Juice" and bool(re.search(r"\b(?:Thanksgiving|Black Friday|preview)\b",title,re.I))
+  preview=bool(re.search(r"\b(?:Thanksgiving|Black Friday|preview)\b",title,re.I))
   pub=iso(ep["publishedAt"])
   events=[];failures=[];event_keys=set();coverage={}
   verification_started=time.monotonic()
@@ -1495,10 +1510,8 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    days=1 if focused_list else 8
    # A local evening event may be indexed under the following UTC date.
    # match() still requires the exact Eastern day and unique event.
-   if ep["source"]=="The Daily Juice":
-    pub=iso(ep["publishedAt"])
-    stated=[day_hint(c,pub) for c in candidates]
-    days=max([days]+[(d-pub.astimezone(ET).date()).days+1 for d in stated if d is not None])
+   stated=[day_hint(c,pub) for c in candidates]
+   days=max([days]+[(d-pub.astimezone(ET).date()).days+1 for d in stated if d is not None])
    if not focused_list:days+=1
    for offset in range(days):
     day=pub.astimezone(ET).date() if focused_list else dt.date.fromisoformat(ep["date"])+dt.timedelta(days=offset)
@@ -1580,7 +1593,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
      if re.search(r"\b"+alias_words+r"\b",sentence,re.I):
       pair_context+=" "+" ".join(s for _,s in transcript_rows[max(0,row_idx-1):row_idx+2])
    explicit=title_sports(c.get("quotation",""))
-   candidate_constraint=[c["explicitSport"]] if c.get("explicitSport") else sorted(explicit) if len(explicit)==1 else (constraint if ep["source"]!="The Daily Juice" else [])
+   candidate_constraint=[c["explicitSport"]] if c.get("explicitSport") else sorted(explicit) if len(explicit)==1 else constraint
    pub=iso(ep["publishedAt"])
    target=dt.date.fromisoformat(c["fixtureDay"]) if c.get("fixtureDay") else day_hint(c,pub)
    if c.get("announcedListEvidence"):
@@ -1606,7 +1619,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     opts.update(sportConstraint=["NFL"],requirePair=True,allowFuzzy=False,latestDay=pub.astimezone(ET).date()+dt.timedelta(days=4))
    if c.get("weekendCardEvidence") and len(title_hint)==1:
     opts["sportConstraint"]=sorted(title_hint)
-   if ep["source"]=="The Daily Juice" and target and target!=pub.astimezone(ET).date():
+   if target and target!=pub.astimezone(ET).date():
     opts.update(sameDay=False,requirePair=True)
    # Unrelated league outages must not block a candidate with explicit sport evidence.
    # For ambiguous candidates all leagues remain required for unique matching.
@@ -1629,7 +1642,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     calls.append(dict(reported_call(ep,c,path.stem,version),_candidateIndex=idx));continue
    if re.match(r"^it\s+",opts["alias"],re.I) and re.search(r"\blay it\b",c.get("quotation",""),re.I):opts["alias"]=re.sub(r"^it\s+","",opts["alias"],flags=re.I)
    result=match(opts,events,now,pub)
-   if not result and ep["source"]=="The Daily Juice" and c.get("cardEvidence") and len(title_hint)>1 and re.search(r"\b(?:against|versus|vs\.?)\s+.+\s+in the (?:NFL|NBA|NHL|MLB)\.?$",quote,re.I):
+   if not result and c.get("cardEvidence") and len(title_hint)>1 and re.search(r"\b(?:against|versus|vs\.?)\s+.+\s+in the (?:NFL|NBA|NHL|MLB)\.?$",quote,re.I):
     result=match(dict(opts,sportConstraint=sorted(title_hint),requirePair=True,allowFuzzy=False),events,now,pub)
    if not result and preview and not target and re.search(r"\b(?:Thanksgiving|Black Friday|Thursday|Friday|tomorrow)\b",local,re.I):
     result=match(dict(opts,sameDay=False,requirePair=True),events,now,pub)
@@ -1656,7 +1669,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     market="puck line" if sport=="NHL" else "run line"
    recovered_total=market=="totals" and line is None and c.get("spokenPair")
    if recovered_total:
-    line=opening_total(events,sport,event,c)
+    line=opening_total(events,sport,event,c,summary_cache,deadline)
     if line is None:
      item.setdefault("unresolvedCandidates",[]).append(dict(candidateIndex=idx,reason="opening_total_unconfirmed",seconds=c["seconds"],quotation=c["quotation"]))
      continue

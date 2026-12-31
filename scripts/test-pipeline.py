@@ -35,12 +35,10 @@ class PipelineTests(unittest.TestCase):
   old=row("Kickoff with Boomer and Valenti","2026-12-11","2026-12-11T15:01:00+00:00")
   juice=row("The Daily Juice","2026-12-15","2026-12-15T06:31:00+00:00")
   sharp=row("Sharp or Square","2026-12-15","2026-12-15T18:12:00+00:00")
-  self.assertEqual(p.preferred_source(now),"Sharp or Square")
   self.assertIs(p.choose_next([old,juice,sharp],{"lastAttempt":{}},now,lambda r:False),sharp)
+  newer=dict(sharp,source="New feed",registeredSource=True,publishedAt="2026-12-15T18:13:00+00:00")
+  self.assertIs(p.choose_next([old,juice,sharp,newer],{"lastAttempt":{}},now,lambda r:False),newer)
   self.assertIs(p.choose_next([old,juice],{"lastAttempt":{}},now,lambda r:False),juice)
-  self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,11,16,0,tzinfo=p.UTC)),"Kickoff with Boomer and Valenti")
-  self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,14,2,17,tzinfo=p.UTC)),"Sharp or Square")
-  self.assertEqual(p.preferred_source(p.dt.datetime(2026,12,15,7,0,tzinfo=p.UTC)),"The Daily Juice")
  def test_dedicated_backlog_before_discussion(self):
   now=p.dt.datetime(2026,12,15,19,0,tzinfo=p.UTC)
   self.assertTrue(p.dedicated_picks_title("NFL Week 10 Picks: Lions-Patriots"))
@@ -335,8 +333,9 @@ class PipelineTests(unittest.TestCase):
    ep["segments"][2]["text"]=raw
    self.assertFalse([x for x in self.q.declarations(ep) if x.get("cardEvidence")])
   ep["segments"][2]["text"]="Once again we are going and playing BYU minus the seven."
-  ep["source"]="Sharp or Square"
-  self.assertFalse([x for x in self.q.declarations(ep) if x.get("cardEvidence")])
+  for name in ("Sharp or Square","Kickoff with Boomer and Valenti","VSiN Daily Morning Bets","Tony’s Picks","New registered source"):
+   ep.update(source=name,registeredSource=True,sourcePlatform="Podcast")
+   self.assertEqual([(x["alias"],x["line"]) for x in self.q.declarations(ep) if x.get("cardEvidence")],[("BYU",-7)])
  def test_card_requires_opponent_context(self):
   pub=self.q.iso("2026-12-13T12:00:00Z")
   e={"id":"1","competitions":[{"date":"2026-12-13T18:00:00Z","status":{"type":{"state":"post"}},"competitors":[{"team":{"displayName":"Buffalo Bills","name":"Bills"}},{"team":{"displayName":"Chicago Bears","name":"Bears"}}]}]}
