@@ -8,7 +8,8 @@ const a="Tony's Picks",b="Tony's Picks Best Bets",P=globalThis.SignalProfiles,S=
 const sources=[{id:a,name:a,sport:"Multi-sport"},{id:b,name:b,sport:"Multi-sport"},{id:"Other",name:"Other"}];
 test("Combine publisher feeds, preserve evidence, and deduplicate matching selections only",()=>{
  const base={source:a,result:"pending",selection:"Team ML",market:"moneyline",eventId:"123",team:"Team",gameDate:"2026-12-30",date:"2026-12-30",sourceUrl:"https://example.com/youtube",episodeGuid:"e1"};
- const grouped=groupPublisherSources([{...base,id:"one"},{...base,id:"two",source:b,result:"win",sourceUrl:"https://example.com/podcast",episodeGuid:"e2",scoreUrl:"https://example.com/score"},{...base,id:"three",source:b,eventId:"456",handicapper:"Bob"},{...base,id:"four",source:"Other"}],sources,[{id:"e2",guid:"e2",source_id:b}],[],[{name:b,identity_kind:"source",source_id:b}],P.pickKey);
+ const futureGameDate=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Detroit"}).format(new Date(Date.now()+2*86400000));
+ const grouped=groupPublisherSources([{...base,id:"one"},{...base,id:"two",source:b,result:"win",sourceUrl:"https://example.com/podcast",episodeGuid:"e2",scoreUrl:"https://example.com/score"},{...base,id:"three",source:b,eventId:"456",gameDate:futureGameDate,handicapper:"Bob"},{...base,id:"four",source:"Other"}],sources,[{id:"e2",guid:"e2",source_id:b}],[],[{name:b,identity_kind:"source",source_id:b}],P.pickKey);
  assert.deepEqual(grouped.sources.map(s=>s.name).sort(),["Other",a]);
  assert.deepEqual(grouped.sources.find(s=>s.name===a).platforms,["YouTube","Podcast"]);
  assert.equal(grouped.picks.length,3);
