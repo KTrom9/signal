@@ -20,15 +20,16 @@
 .identity-periods,.period-tabs{display:flex;gap:3px}
 .identity-periods button{border:0;background:#20252d;color:#9299a2;padding:7px 9px;border-radius:6px;font-size:11px;font-weight:750}
 .identity-periods button.active{background:#d5b45f;color:#101218}
-.identity-chart{position:relative;width:100%;height:240px;touch-action:none;cursor:crosshair;overflow:hidden}
+.identity-chart{position:relative;width:100%;height:144px;touch-action:none;cursor:crosshair;overflow:hidden}
 .identity-chart svg{display:block;width:100%;height:100%}
 .identity-zero{stroke:#59606a;stroke-width:1;stroke-dasharray:5 5}
 .identity-chart-line{fill:none;stroke:#e1bf68;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px #d6b65b55)}
 .identity-crosshair{display:none;position:absolute;inset:0;pointer-events:none}
 .identity-crosshair i{position:absolute;left:var(--identity-x);top:0;bottom:0;width:1px;background:#e4c278bb}
 .identity-crosshair b{position:absolute;left:var(--identity-x);top:var(--identity-y);width:9px;height:9px;border:2px solid #f2d98e;background:#171b21;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #d7b75d22}
-.identity-chart-tooltip{position:absolute;z-index:2;right:10px;top:10px;display:grid;gap:2px;min-width:125px;padding:9px 11px;background:#090c10e8;border:1px solid #5b5034;border-radius:8px;font-size:11px;pointer-events:none;box-shadow:0 10px 30px #0008}
-.identity-chart-tooltip strong{font-size:17px}
+.identity-chart-tooltip{position:absolute;z-index:2;right:5px;top:3px;display:none;gap:2px;min-width:100px;padding:9px 11px;background:#090c10e8;border:1px solid #5b5034;border-radius:8px;font-size:11px;pointer-events:none;box-shadow:0 10px 30px #0008}
+.identity-chart-tooltip.visible{display:grid}
+.identity-chart-tooltip strong{font-size:15px}
 .identity-chart-axis{display:flex;justify-content:space-between;color:#7f858e;font-size:10px}
 .identity-chart-empty,.identity-empty{padding:22px;color:#8f949d;text-align:center}
 .identity-trays{display:grid;gap:10px;margin-top:14px}
@@ -89,7 +90,7 @@
  .identity-chart-head{align-items:flex-start;flex-direction:column}
  .identity-periods{width:100%;justify-content:space-between}
  .identity-periods button{flex:1}
- .identity-chart{height:190px}
+ .identity-chart{height:115px}
  .identity-tray-grid{grid-template-columns:1fr}
  .identity-tendencies{grid-template-columns:1fr 1fr}
  .identity-streaks{grid-template-columns:1fr}
@@ -98,3 +99,27 @@
  .identity-odds-row>div{grid-column:1/-1}
  .identity-odds-row>span:first-of-type{justify-self:start}
 }
+
+
+/* Source-scoped calendar uses Signal's existing result classes and compact month grid. */
+.identity-calendar{margin-top:12px;padding:13px;background:#13171d;border:1px solid #303846;border-radius:16px}
+.identity-calendar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.identity-calendar-header h2{font-size:15px;margin:0;color:#eef0f2}
+.identity-calendar-controls{display:flex;align-items:center;gap:5px}
+.identity-calendar-controls button{min-width:28px;padding:3px 8px;font-size:18px;line-height:1.25}
+.identity-calendar-controls strong{padding:5px 7px;border-radius:6px;border:1px solid #343b45;background:#1b2028;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.identity-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.identity-calendar .cal-day{min-height:43px;height:43px;padding:3px 1px;gap:1px;overflow:hidden}
+.identity-calendar .cal-day.win{background:#163128;border-color:#25483a}
+.identity-calendar .cal-day.loss{background:#382126;border-color:#573039}
+.identity-calendar .cal-day.no-data{background:#101216}
+.identity-calendar .cal-day.current{outline:1px solid #d4af67;outline-offset:-1px}
+.identity-calendar .cal-day.selected{outline:1px solid #e8c66a;outline-offset:1px}
+.identity-calendar .cal-day .cal-date{font-size:11px}
+.identity-calendar .cal-day .cal-units{font-size:clamp(8px,2.5vw,11px)}
+.identity-calendar .cal-day .cal-record{font-size:9px}
+.identity-calendar .cal-day:disabled{opacity:.45}
+.identity-calendar-detail{border-top:1px solid #303846;margin-top:9px;padding-top:7px}
+.identity-calendar-result,.identity-calendar-pick{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;font-size:12px}
+.identity-calendar-pick{border-top:1px solid #252b33}
+@media(max-width:380px){.identity-calendar{padding:9px}.identity-calendar-grid{gap:3px}.identity-calendar .cal-day{min-height:40px;height:40px}.identity-calendar .cal-day .cal-record{font-size:8px}}

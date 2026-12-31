@@ -68,3 +68,45 @@ test("A show with only show-level picks opens without crediting its hosts",async
   assert.doesNotMatch(root.innerHTML,/Simon Hunter/);
  }finally{globalThis.document=original}
 });
+
+test("Compact calendar uses the selected identity's settled dates and supports month and day navigation",async()=>{
+ await import("../lib/handicapper-profiles.js");
+ await import("../lib/profile-ui.js");
+ const pick=(id,source,date,result)=>({id,selection:id,source,date,settledDate:date,result,scoreUrl:"https://example.org/score",sourceUrl:"https://example.org/original"});
+ const fixture={sources:[{name:"Tony's Picks"},{name:"Other"}],history:[
+  pick("A","Tony's Picks","2026-12-28","Loss"),
+  pick("B","Tony's Picks","2026-12-30","Win"),
+  pick("C","Tony's Picks","2026-12-30","Loss"),
+  pick("Old","Tony's Picks","2026-11-15","Win"),
+  pick("Other selection","Other","2026-12-30","Win"),
+  pick("Pending","Tony's Picks","2026-12-30","Pending")
+ ]};
+ let click;
+ const root={addEventListener(name,handler){if(name==="click")click=handler},querySelector(){return null}};
+ const original=globalThis.document;
+ try{
+  globalThis.document={getElementById:()=>root};
+  const ui=mountSignalProfiles({getData:()=>fixture,today:()=>"2026-12-30",grade:r=>r.result,getSourceUI:()=>({getPreferences:()=>({followed:[]})})});
+  ui.open(SignalSourcePreferences.cards(fixture).find(c=>c.name==="Tony's Picks").id);
+  const cell=date=>root.innerHTML.match(new RegExp('data-identity-day="'+date+'"[\\s\\S]*?<\\/button>'))?.[0];
+  const act=(selector,dataset)=>click({target:{closest:s=>s===selector?{dataset}:null}});
+  assert.match(root.innerHTML,/aria-label="Monthly performance calendar"/);
+  assert.match(root.innerHTML,/December 2026/);
+  assert.match(cell("2026-12-30"),/1–1/);
+  assert.match(cell("2026-12-30"),/-0\.09u/);
+  assert.match(cell("2026-12-31"),/disabled/);
+  act("[data-identity-day]",{identityDay:"2026-12-30"});
+  assert.match(root.innerHTML,/identity-calendar-pick"><span>B/);
+  assert.match(root.innerHTML,/identity-calendar-pick"><span>C/);
+  assert.doesNotMatch(root.innerHTML,/identity-calendar-pick"><span>Other selection|identity-calendar-pick"><span>Pending/);
+  act("[data-identity-month]",{identityMonth:"-1"});
+  assert.match(root.innerHTML,/November 2026/);
+  assert.match(cell("2026-11-15"),/1–0/);
+  ui.open(SignalSourcePreferences.cards(fixture).find(c=>c.name==="Other").id);
+  assert.match(root.innerHTML,/December 2026/);
+  assert.match(cell("2026-12-30"),/1–0/);
+  assert.doesNotMatch(root.innerHTML,/identity-calendar-detail/);
+  const css=readFileSync("lib/source-identity.css","utf8");
+  assert.match(css,/\.identity-chart\{height:115px\}/);
+ }finally{globalThis.document=original}
+});
