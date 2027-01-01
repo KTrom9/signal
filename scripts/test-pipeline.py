@@ -770,7 +770,51 @@ class RegisteredPodcastTests(unittest.TestCase):
   ep={"model":"publisher transcript","registeredHosts":["Test Host"],"registeredSpeakerAliases":{"T":"Test Host"},"segments":[{"start":40,"end":42,"text":"Speaker 2: I'm your"},{"start":42,"end":44,"text":"Speaker 2: host tonight, T, and welcome."},{"start":200.5,"end":202,"text":"Speaker 2: My pick."}]}
   self.assertEqual(q.verified_podcast_speaker(ep,200),"Test Host")
   self.assertIsNone(q.verified_podcast_speaker(dict(ep,model="machine"),200))
+class SharedSelectionQualityTests(unittest.TestCase):
+ def setUp(self):self.q=module("quality","publish-transcript.py")
+ def test_moneyline_aliases_preserve_original_evidence(self):
+  for quote,expected in [("Give me Green Bay I'll write moneyline.","Green Bay"),("Give me Lafayette here moneyline.","Lafayette")]:
+   ep={"complete":True,"segments":[{"start":10,"text":quote}]}
+   candidates=self.q.declarations(ep)
+   self.assertTrue(candidates)
+   for c in candidates:
+    actual=self.q.contextual_team_candidate(c,[(10,quote)])
+    self.assertEqual(actual["alias"],expected)
+    self.assertEqual(actual["quotation"],c["quotation"])
+    self.assertIsNone(actual["line"])
+ def test_asr_alias_requires_local_corroboration(self):
+  for alias in ("C&L","Cnall"):
+   c={"alias":alias,"market":"moneyline","seconds":10,"quotation":f"Give me {alias} moneyline."}
+   self.assertEqual(self.q.contextual_team_candidate(c,[])["alias"],alias)
+   actual=self.q.contextual_team_candidate(c,[(0,"DePaul faces the team coached by Shaheen Hallway.")])
+   self.assertEqual((actual["alias"],actual["opponentAlias"],actual["explicitSport"]),("Seton Hall","DePaul","NCAAB"))
+ def test_unidentified_target_stays_private(self):
+  for target in ("them out right","ash","dicks","this bunch in Holy Cross","fact you're still","a KC"):
+   self.assertTrue(self.q.malformed_target(target),target)
+  for target in ("Green Bay","Lafayette","Holy Cross","Kansas City","Ducks"):
+   self.assertFalse(self.q.malformed_target(target),target)
+ def test_pronoun_moneyline_requires_explicit_preceding_side(self):
+  c={"alias":"them out right","market":"moneyline","seconds":10,"quotation":"Give me them out right moneyline."}
+  self.assertEqual(self.q.contextual_team_candidate(c,[(0,"Bears versus Lions.")])["alias"],"them")
+  self.assertEqual(self.q.contextual_team_candidate(c,[(0,"I like the Bears.")])["alias"],"Bears")
+ def test_compound_recap_preserves_both_speakers_and_props(self):
+  ep={"complete":True,"model":"publisher recap","registeredHosts":["Sean Green","Ryan Kramer"],"segments":[{"start":0,"text":"Sean Green likes Jared Goff over 257.5 passing yards, while Ryan Kramer backs Isaiah Likely over 52.5 receiving yards."}]}
+  result=self.q.discussion_declarations(ep,self.q.declarations(ep))
+  self.assertEqual([(x["recapSpeaker"],x["player"],x["line"]) for x in result],[("Sean Green","Jared Goff",257.5),("Ryan Kramer","Isaiah Likely",52.5)])
+ def test_unique_full_player_schedule_match_without_team_in_recap(self):
+  pub=self.q.iso("2026-12-31T12:00:00Z")
+  event={"id":"1","date":"2026-12-31T20:00:00Z","competitions":[{"status":{"type":{"state":"post"}},"competitors":[{"team":{"id":"1","displayName":"Baltimore Ravens"},"leaders":[{"leaders":[{"athlete":{"displayName":"Isaiah Likely"}}]}]},{"team":{"id":"2","displayName":"Pittsburgh Steelers"}}]}]}
+  c={"player":"Isaiah Likely","alias":"Isaiah Likely","market":"player prop","line":52.5,"direction":"over","propMetric":"receiving yards","quotation":"Ryan Kramer backs Isaiah Likely over 52.5 receiving yards."}
+  result=self.q.prop_match(c,[("NFL",event,"https://example.com")],[(0,c["quotation"])],pub)
+  self.assertEqual((result["eventId"],result["team"],result["player"]),("1","Baltimore Ravens","Isaiah Likely"))
+  self.assertIsNone(self.q.prop_match(c,[("NFL",event,"x"),("NFL",dict(event,id="2"),"y")],[(0,c["quotation"])],pub))
+ def test_explicit_today_moneyline_ignores_other_dates(self):
+  pub=self.q.iso("2026-12-31T12:00:00Z")
+  self.assertEqual(str(self.q.day_hint({"quotation":"Give me Green Bay moneyline tonight."},pub)),"2026-12-31")
+  self.assertIsNone(self.q.day_hint({"quotation":"Give me Green Bay moneyline."},pub))
+
 if __name__=="__main__":unittest.main()
+
 
 
 

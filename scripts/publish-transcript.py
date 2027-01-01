@@ -295,6 +295,17 @@ def same_game_teaser_declarations(episode,rows):
   out.append(dict(alias=alias,opponentAlias=None,market="same-game teaser",line=line,direction=direction.lower(),teaserTotal=total,quotedPrice=odds,reportedUnits=float(units) if units else None,seconds=int(stamp),quotation=raw[:240],context=" ".join(t for _,t in rows[max(0,i-4):i+2])[:1500],cardEvidence=True))
  return out
 
+def recap_rows(ep,rows):
+ # Split only before a new registered speaker making a selection. Do not split
+ # a matchup or attribute a second handicapper's pick to the first.
+ if ep.get("model")!="publisher recap":return rows
+ hosts=[h for h in ep.get("registeredHosts",[]) if isinstance(h,str)]
+ names=hosts+[h.split()[0] for h in hosts if sum(x.split()[0].casefold()==h.split()[0].casefold() for x in hosts)==1]
+ if not names:return rows
+ names="|".join(re.escape(n) for n in sorted(set(names),key=len,reverse=True))
+ pattern=rf"(?i)\s*[,;]?\s+(?:while|whereas|and)\s+(?=(?:{names})\s+(?:backs|takes|likes|lays|plays|picks|bets|is taking|is playing)\b)"
+ return [(stamp,clause.strip()) for stamp,raw in rows for clause in re.split(pattern,raw) if clause.strip()]
+
 def recap_declarations(ep):
  # Written recaps are third-person evidence, never impersonated as audio.
  # Use the explicitly named host, forward-looking selection and literal line.
@@ -309,7 +320,7 @@ def recap_declarations(ep):
  person="|".join(re.escape(n) for n in sorted(names,key=len,reverse=True))
  cue=rf"\b(?P<person>{person})\s+(?:backs|backed|takes|took|plays|played|picks|picked|bets|bet|is taking|is playing|is going with)\s+(?:the\s+)?"
  for seg in ep.get("segments",[]):
-  for sentence in re.split(r"(?<=[.!?])\s+",seg["text"]):
+  for _,sentence in recap_rows(ep,[(seg["start"],x) for x in re.split(r"(?<=[.!?])\s+",seg["text"])]):
    if re.search(r"\b(?:last (?:week|night)|yesterday|cashed|won|lost|push(?:ed)?|if|might|maybe|would|could|think about|parlay|teaser)\b",sentence,re.I):continue
    for m in re.finditer(rf"{cue}(?P<team>[A-Za-z][A-Za-z .’'-]{{0,50}}?)\s*(?P<line>[+-]\s*\d+(?:\.5)?)(?![\d.])(?:\s*(?:at\s+)?\(?(?P<price>[+-]\d{{3,4}})\)?)?",sentence,re.I):
     line=float(m["line"].replace(" ",""))
@@ -639,7 +650,7 @@ def registered_podcast_declarations(episode,rows):
 
 # Preserve a selection discussion even when the market parser cannot normalize it.
 # Never infer a player, odds, line, game or personal wager from the wording.
-DISCUSSION_CUE=re.compile(r"\b(?:give me|i(?:'m| am) (?:taking|playing|laying|betting|going with|going to (?:take|play|bet|lay)|leaning)|i(?:'ll| will| would) (?:take|play|bet|lay)|i (?:like|love|prefer|lean|predict|pick|bet|played|took)|we(?:'re| are) (?:taking|playing|going with|leaning)|we (?:like|love|lean|pick|predict)|(?:my|our) (?:best |official )?(?:pick|play|bet|lean|prediction) (?:is|would be)|(?:lean|pick) (?:is|towards?|on)|(?:(?:he|she|(?-i:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}))\s+(?:backs|takes|lays|plays|picks|leans on|is taking|is playing)))\s+[^.!?]{2,}",re.I)
+DISCUSSION_CUE=re.compile(r"\b(?:give me|i(?:'m| am) (?:taking|playing|laying|betting|going with|going to (?:take|play|bet|lay)|leaning)|i(?:'ll| will| would) (?:take|play|bet|lay)|i (?:like|love|prefer|lean|predict|pick|bet|played|took)|we(?:'re| are) (?:taking|playing|going with|leaning)|we (?:like|love|lean|pick|predict)|(?:my|our) (?:best |official )?(?:pick|play|bet|lean|prediction) (?:is|would be)|(?:lean|pick) (?:is|towards?|on)|(?:(?:he|she|(?-i:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}))\s+(?:backs|takes|likes|lays|plays|picks|leans on|is taking|is playing)))\s+[^.!?]{2,}",re.I)
 RAW_MARKET=re.compile(r"\b(?:over|under|money\s*line|spread|points?|touchdowns?|yards?|rebounds?|assists?|goals?|puck line|run line|parlay|teaser|prop|cover|win|beat|favorite|underdog)\b|[+-]\s*\d",re.I)
 # Attach source-supported details to the raw record, never require them to publish.
 NFL_DISCUSSION_TEAMS="Cardinals Falcons Ravens Bills Panthers Bears Bengals Browns Cowboys Broncos Lions Packers Texans Colts Jaguars Chiefs Raiders Chargers Rams Dolphins Vikings Patriots Saints Giants Jets Eagles Steelers 49ers Seahawks Buccaneers Titans Commanders".split()
@@ -649,7 +660,7 @@ def discussion_details(quote,previous,aliases):
  if not cue:return {}
  body=quote.replace("’","'")[cue.start():]
  body=re.sub(r"^(?:give me|i(?:'m| am) (?:taking|playing|laying|betting|going with|leaning)|i(?:'ll| will| would) (?:take|play|bet|lay)|i (?:like|love|prefer|lean|predict|pick|bet|played|took)|we(?:'re| are) (?:taking|playing|going with|leaning)|we (?:like|love|lean|pick|predict))\s+(?:the\s+)?","",body,flags=re.I)
- body=re.sub(r"^(?:(?:he|she|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s+(?:backs|takes|lays|plays|picks|leans on|is taking|is playing)|(?:my|our) (?:best |official )?(?:pick|play|bet|lean|prediction) (?:is|would be))\s+(?:the\s+)?","",body)
+ body=re.sub(r"^(?:(?:he|she|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s+(?:backs|takes|likes|lays|plays|picks|leans on|is taking|is playing)|(?:my|our) (?:best |official )?(?:pick|play|bet|lean|prediction) (?:is|would be))\s+(?:the\s+)?","",body)
  names=sorted(aliases,key=len,reverse=True)
  direct=next((name for name in names if re.match(r"^"+re.escape(name)+r"\b",body,re.I)),None)
  # A capitalized team immediately after a cue is also useful verbatim.
@@ -667,7 +678,12 @@ def discussion_details(quote,previous,aliases):
  if not direct and reference and len(sides)==1:direct=sides[0][0]
  details={"alias":direct,"market":"side"} if direct else {}
  own=spoken(body)
- if direct and re.match(r"^"+re.escape(direct)+r"\s+(?:on the )?money\s*line\b",own,re.I):details.update(market="moneyline")
+ if direct and re.match(r"^"+re.escape(direct)+r"\s+(?:(?:here|too|out\s*right|i'll write)\s+)?(?:on the )?money\s*line\b",own,re.I):details.update(market="moneyline")
+ if reference and re.match(r"^them\s+(?:out\s*right\s+)?(?:on the )?money\s*line\b",own,re.I):
+  # A prior explicitly chosen side may support a pronoun; a matchup alone cannot.
+  chosen=[n for n in names if re.search(r"\b(?:i (?:like|love|prefer)|give me|i(?:'m| am) taking)\s+(?:the\s+)?"+re.escape(n)+r"\b",previous,re.I)]
+  if len(chosen)==1:details.update(alias=chosen[0],market="moneyline",line=None)
+  elif direct and len(sides)==1:details.update(alias=direct,market="moneyline",line=None)
  if direct:
   prop=re.match(rf"^{re.escape(direct)}\s*,?\s+(over|under)\s+({NUM})\s+((?:(?:passing|rushing|receiving|reception|longest rush|total)\s+)?(?:yards|points|rebounds|assists|receptions|goals|shots|strikeouts|touchdowns))\b",own,re.I)
   td=re.match(rf"^{re.escape(direct)}\s+(anytime touchdown|first touchdown|interception)\b",own,re.I)
@@ -680,7 +696,7 @@ def discussion_details(quote,previous,aliases):
  m=re.search(rf"(?<!\w)(getting|catching|receiving|plus|laying|minus|[+-])\s*({NUM})",own,re.I)
  if direct and m and re.match(r"^"+re.escape(direct)+r"\s*(?:(?:are|is|at)\s+)?(?:getting|catching|receiving|plus|laying|minus|[+-])",own,re.I) and not re.match(r"\s*%",own[m.end():]):
   details.update(market="spreads",line=float(m[2])*(-1 if m[1].lower() in ("laying","minus","-") else 1))
- elif direct and reference and len(sides)==1:
+ elif direct and reference and len(sides)==1 and details.get("market")!="moneyline":
   _,sign,line=sides[0]
   amount=re.search(rf"\bat\s+({NUM})",own,re.I)
   if amount:line=float(amount[1])
@@ -738,7 +754,7 @@ def explicit_side(c):
 
 def discussion_declarations(ep,structured):
  out=[]
- rows=list(sentences(ep.get("segments",[])))
+ rows=recap_rows(ep,list(sentences(ep.get("segments",[]))))
  aliases=set(NFL_DISCUSSION_TEAMS)|{c["alias"] for c in structured if c.get("alias")}
  for i,(stamp,raw) in enumerate(rows):
   quote=raw.strip()
@@ -1210,6 +1226,31 @@ def fuzzy_alias(candidate,team,sport):
  # approximate numbers, dates, markets, opponents or short abbreviations.
  names=team_aliases(team)
  return any(len(n)>=5 and abs(len(n)-len(alias))<=2 and edit_distance(alias,n)<=2 and alias_in_text({"displayName":n},candidate.get("localContext",""),5) for n in names)
+def contextual_team_candidate(c,rows):
+ # Normalize only the extracted team, never rewrite the source quotation or price.
+ if c.get("market") not in ("moneyline","first-half moneyline","spreads","side"):return c
+ alias=c.get("alias") or ""
+ alias=re.sub(r"\s+(?:here|too|out\s*right|i['’]ll write)$","",alias,flags=re.I).strip()
+ local=" ".join(t for stamp,t in rows if c["seconds"]-75<=stamp<=c["seconds"]+12)
+ context=local+" "+c.get("context","")
+ # Known ASR variant: corroboration must come from the same conversation
+ # and the independent opponent schedule, never from phonetics alone.
+ if norm(alias) in {"cl","cnall"} and re.search(r"\bDePaul\b",context,re.I) and re.search(r"\b(?:Seton Hall|Shaheen (?:Holloway|Hallway))\b",context,re.I):
+  return dict(c,alias="Seton Hall",opponentAlias="DePaul",explicitSport="NCAAB")
+ if norm(alias) in {"them","themoutright","it","they","those","this"} and c.get("market")=="moneyline":
+  # Use only the immediately preceding sentence, not a whole episode's picks.
+  previous=[t for stamp,t in rows if 0<=c["seconds"]-stamp<=45 and norm(t)!=norm(c.get("quotation","")) and stamp<c["seconds"]]
+  if previous:
+   m=re.search(r"\b(?i:i (?:like|love|prefer)|give me|i(?:'m| am) taking)\s+(?i:the\s+)?([A-Z][A-Za-z.'’-]*(?:\s+[A-Z][A-Za-z.'’-]*){0,3})(?=\s*(?:[.,!?]|$|with\b|to\b|plus\b|minus\b))",previous[-1])
+   if m:alias=m[1].rstrip(".")
+ return dict(c,alias=alias)
+
+def malformed_target(target):
+ # Not a team or player: pronouns, stray conversational clauses and
+ # uncorroborated ASR fragments from the published-card regressions.
+ key=norm(target)
+ return not key or key in {"them","themoutright","they","it","those","this","ash","dicks","cl","cnall","akc"} or bool(re.search(r"^(?:this bunch|fact you|the fact|you(?:'re| are)|a KC\b)|\b(?:you(?:'re| are) still|out right moneyline)\b",target,re.I))
+
 def candidate_rejection(c):
  alias=c.get("alias","")
  quote=c.get("quotation","")
@@ -1233,6 +1274,7 @@ def day_hint(c,published):
   target=["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].index(m[1].lower())
   return day+dt.timedelta(days=(target-day.weekday())%7)
  if re.search(r"\btomorrow\b",quote,re.I):return day+dt.timedelta(days=1)
+ if re.search(r"\b(?:today|tonight)\b",quote,re.I):return day
  return None
 def contextual_pair(candidate,team,other):
  # The explicit closing declaration may omit its opponent. Require a
@@ -1270,7 +1312,7 @@ def prop_match(c,events,rows,published):
       if (leader.get("team") or {}).get("id") not in (None,team.get("id")):continue
       # Omny sometimes drops the silent h in Rhamondre.
       if player_name_key(athlete)!=player_name_key(name):continue
-      if not (alias_in_text(team,context) or alias_in_text(other,context)):continue
+      if norm(athlete)!=norm(name) and not (alias_in_text(team,context) or alias_in_text(other,context)):continue
       matches[sport,event["id"],team["displayName"]]=dict(eventId=str(event["id"]),sport=sport,team=team["displayName"],opponent=other["displayName"],gameDate=target.isoformat(),startTime=start.isoformat(),scheduleUrl=url,player=athlete,selection=reported_label(dict(c,alias=athlete)),evidenceStatus="Explicit transcript declaration; independent schedule match",verificationStatus="explicit_transcript_schedule_match")
  return next(iter(matches.values())) if len(matches)==1 else None
 
@@ -1373,7 +1415,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
  p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
  data=json.loads((root/"data.json").read_text(encoding="utf-8"))
  queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else {}
- changed=False;cache={};summary_cache={};evaluated=0;new_count=0;candidate_count=0
+ changed=False;cache={};schedule_errors={};summary_cache={};evaluated=0;new_count=0;candidate_count=0
  deadline=time.monotonic()+min(600,max(1,int(os.environ.get("SIGNAL_RECOVERY_SECONDS","480"))))
  paths=list(pathlib.Path(transcript_root).glob("*.json"))
  episodes=[(path,normalize_episode(json.loads(path.read_text(encoding="utf-8")))) for path in paths]
@@ -1468,6 +1510,8 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
     if not (CUE.match(raw) or REGISTERED_WAGER.match(raw)) or BLOCK.search(raw) or RECOMMENDATION_BLOCK.search(raw):continue
     if not RAW_MARKET.search(raw) or any(norm(raw).startswith(norm(c.get("quotation",""))) or abs(c["seconds"]-stamp)<1 for c in item["declarations"]):continue
     item["declarations"].append(dict(alias=None,opponentAlias=None,market="pick discussion",line=None,direction=None,seconds=int(stamp),quotation=raw[:240],rawDiscussion=True))
+  transcript_rows=list(sentences(ep.get("segments",[])))
+  item["declarations"]=[contextual_team_candidate(c,transcript_rows) for c in item["declarations"]]
   item["explicitCandidates"]=len(item["declarations"])
   queue[guid]=item
   candidates=item["declarations"]
@@ -1506,17 +1550,25 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   pub=iso(ep["publishedAt"])
   events=[];failures=[];event_keys=set();coverage={}
   verification_started=time.monotonic()
-  for sport in sports if any(not c.get("rawDiscussion") or c.get("market")=="player prop" for c in candidates) else []:
-   days=1 if focused_list else 8
-   # A local evening event may be indexed under the following UTC date.
-   # match() still requires the exact Eastern day and unique event.
-   stated=[day_hint(c,pub) for c in candidates]
-   days=max([days]+[(d-pub.astimezone(ET).date()).days+1 for d in stated if d is not None])
-   if not focused_list:days+=1
-   for offset in range(days):
-    day=pub.astimezone(ET).date() if focused_list else dt.date.fromisoformat(ep["date"])+dt.timedelta(days=offset)
+  # Date-first requests keep today's events available even if a later
+  # scoreboard stalls. Explicitly dated selections need only their ET day
+  # and the following UTC scoreboard, not the full preview window.
+  stated=[dt.date.fromisoformat(c["fixtureDay"]) if c.get("fixtureDay") else day_hint(c,pub) for c in candidates]
+  first=pub.astimezone(ET).date()
+  if focused_list:
+   schedule_days={first}
+   for d in stated:
+    if d:schedule_days.update((d,d+dt.timedelta(days=1)))
+  elif all(stated):
+   schedule_days={d+dt.timedelta(days=offset) for d in stated for offset in (0,1)}
+  else:
+   days=max([8]+[(d-first).days+1 for d in stated if d is not None])+1
+   schedule_days={dt.date.fromisoformat(ep["date"])+dt.timedelta(days=offset) for offset in range(days)}
+  for day in sorted(schedule_days):
+   for sport in sports if any(not c.get("rawDiscussion") or c.get("market")=="player prop" for c in candidates) else []:
     key=(sport,day)
     try:
+     if key in schedule_errors:raise OSError(schedule_errors[key])
      if key not in cache:
       if time.monotonic()>deadline:raise TimeoutError("review time budget reached")
       cache[key]=schedule(sport,day)
@@ -1527,7 +1579,8 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
       if event_key in event_keys:continue
       event_keys.add(event_key);events.append((sport,e,url))
     except Exception as ex:
-     failures.append({"sport":sport,"date":day.isoformat(),"error":str(ex)[:160]})
+     schedule_errors[key]=str(ex)[:160]
+     failures.append({"sport":sport,"date":day.isoformat(),"error":schedule_errors[key]})
   item["scheduleCoverage"]=coverage
   if failures:
    item["scheduleErrors"]=failures
@@ -1535,7 +1588,6 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
   calls=[]
   item["evaluationComplete"]=True
   seen=set()
-  transcript_rows=list(sentences(ep.get("segments",[])))
   for idx,c in enumerate(candidates):
    c=dict(c,candidateIndex=idx)
    if c.get("market")=="moneyline" and re.search(r"\s+first[- ]half$",c.get("alias") or "",re.I):
@@ -1608,7 +1660,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    if c.get("announcedListEvidence"):
     opts.update(sameDay=True,requirePair=False,allowFuzzy=False)
    if c.get("recapSpeaker"):
-    opts.update(requirePair=True,allowFuzzy=False,localContext=local,pairContext=pair_context,matchupWindows=[*windows,c["context"]])
+    opts.update(requirePair=not (c.get("market")=="moneyline" and target and candidate_constraint),allowFuzzy=False,localContext=local,pairContext=pair_context,matchupWindows=[*windows,c["context"]])
    if c.get("registeredWagerEvidence"):
     opts.update(requirePair=True,allowFuzzy=False)
    if c.get("conversationalEvidence") or c.get("weekendCardEvidence") or c.get("contestCardEvidence"):
@@ -1779,7 +1831,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
    c=candidates[call["_candidateIndex"]]
    invalid=not target or norm(target) in {"them","they","it","those","this"} or call.get("market")=="prediction market"
    if not call.get("eventId"):
-    invalid=invalid or len(target.split())>7 or len(opp.split())>7 or re.search(r"\b(?:facing off|on the road|give me|against the spread)\b",target+" "+opp,re.I)
+    invalid=invalid or (not call.get("player") and malformed_target(target)) or len(target.split())>7 or len(opp.split())>7 or re.search(r"\b(?:facing off|on the road|give me|against the spread)\b",target+" "+opp,re.I)
     if call.get("market")=="side":invalid=True
    invalid=invalid or (call.get("market")=="side" and re.search(r"\b(?:first touchdown|anytime touchdown|player prop)\b",c.get("context","")+" "+c.get("quotation",""),re.I))
    if invalid:
@@ -1882,6 +1934,7 @@ def main(root,transcript_root,queue_path,withheld_ids=()):
  print("RECOVERY",json.dumps({"status":"partial" if remaining or pending_review else "eligible_pass_complete","remainingEligibleEpisodes":remaining,"pendingReviewEpisodes":pending_review,"evaluated":evaluated,"newVerified":new_count,"reconciled":reconciled,"temporaryBlocked":sum(x.get("recoveryStatus")=="temporarily_blocked" for x in queue.values()),"retryExhausted":sum(x.get("recoveryStatus")=="blocked_retry_exhausted" for x in queue.values())}),flush=True)
  print("Immediate publication snapshot changed:",changed,"; complete episodes queued for review:",len(queue),"; evaluated:",evaluated,"; candidates:",candidate_count,"; new verified:",new_count,"; unresolved:",sum(len(x.get("unresolvedCandidates",[]))+len(x.get("conflictingCandidates",[])) for x in queue.values()),flush=True)
 if __name__=="__main__":main(*sys.argv[1:])
+
 
 
 
