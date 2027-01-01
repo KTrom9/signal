@@ -148,9 +148,20 @@ export default async function handler(req,res,{publishPOTD=false}={}){
   const data=buildIntelligence(grouped.picks,grouped.sources,grouped.episodes);
   data.sourceHosts=grouped.hosts;
   let potdHistory=null;
-  try{const [{get,put,head},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);const {readPOTDMarket}=await import('../lib/potd-market.mjs');const market=publishPOTD
-   ?readPOTDMarket
-   :{};potdHistory=await readPOTDs({data,get,put,head,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json'});}catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
+  try{
+   const [{get,put,head},{readPOTDs}]=await Promise.all([import('@vercel/blob'),import('../lib/potd-history.mjs')]);
+   const {readPOTDMarket}=await import('../lib/potd-market.mjs');
+   const scheduled=publishPOTD&&process.env.VERCEL_ENV==='production';
+   let snapshot,publication=null;
+   const market=publishPOTD?now=>(snapshot??=readPOTDMarket(now)):{};
+   potdHistory=await readPOTDs({data,get,put,head,market,publish:publishPOTD,path:'signal/potd/'+(process.env.VERCEL_ENV==='production'?'production':'preview')+'.json',onPublished:scheduled?p=>{publication=p}:null});
+   if(scheduled){
+    try{
+     const {runShadowPOTD}=await import('../lib/potd-shadow.mjs');
+     await runShadowPOTD({publication,publicEntries:potdHistory,get,put,head,market});
+    }catch(error){console.warn('POTD shadow operation failed',String(error.message).slice(0,150))}
+   }
+  }catch(error){console.warn('POTD history unavailable',String(error.message).slice(0,120));}
   res.setHeader('Cache-Control','public, s-maxage=15, stale-while-revalidate=15');
   return res.status(200).json({...data,potdHistory,podcastHealth,feedProgress,identityArtwork,sourceIntelligence:grouped.stats,sourceHosts:grouped.hosts});
  }catch{res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Database unavailable'})}
